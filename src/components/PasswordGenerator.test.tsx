@@ -153,6 +153,25 @@ describe('PasswordGenerator', () => {
     expect(screen.getByText(/Bu oturumda henüz/)).toBeTruthy();
   });
 
+  it('does not wipe clipboard on unmount when host onCopyText owns clipboard lifecycle', async () => {
+    const onCopyText = vi.fn((text: string) => {
+      clipboardText = text;
+    });
+    const { unmount } = render(<PasswordGenerator onCopyText={onCopyText} />);
+
+    fireEvent.click(screen.getByTestId('password-generator-copy-button'));
+    expect(onCopyText).toHaveBeenCalledWith('CharPassword-123!', 'generator_password');
+    expect(clipboardText).toBe('CharPassword-123!');
+
+    unmount();
+    await act(async () => {
+      await Promise.resolve();
+    });
+
+    expect(readText).not.toHaveBeenCalled();
+    expect(clipboardText).toBe('CharPassword-123!');
+  });
+
   it('renders each strength bar tone from the generated password score', () => {
     generatePassword
       .mockReturnValueOnce('SecurePassword-123!')
