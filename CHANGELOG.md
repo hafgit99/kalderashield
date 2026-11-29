@@ -2,6 +2,12 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.8.0 - Desktop Clipboard Focus-Loss Preservation Fix
+
+### Fixed
+
+- **Preserved copied passwords, usernames, and 2FA codes on window blur and item/tab switching.** Separated visual badge clearing (`clearCopiedIndicator`) from destructive clipboard wiping (`clearCopiedField`) in `useClipboardFeedback`, updated `UnlockedApp` so switching focus to another window (`blur`/`hidden`) or selecting another vault card hides on-screen reveals without wiping the OS clipboard prematurely before the user can paste (`Ctrl+V`), and prevented `PasswordGenerator` from wiping delegated clipboard entries on tab unmount. Unchanged secrets remain protected and automatically wiped after the 30-second timer, on vault lock (`Ctrl+L`, auto-lock, `Win+L`, sleep, screen capture), or on application exit via native `clear_clipboard_if_unchanged_protected` (2,598 unit tests across 275 files + 103 Rust tests).
+
 ## 7.1.7.0 - Core Password Manager Hardening, Browser Extension 2FA/Card Autofill, Expanded Importers & Global Command Palette
 
 ### Added
