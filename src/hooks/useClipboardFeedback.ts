@@ -36,6 +36,11 @@ export function useClipboardFeedback(
     }
   }, []);
 
+  const clearCopiedIndicator = useCallback(() => {
+    clearFeedbackTimer();
+    setCopiedField(null);
+  }, [clearFeedbackTimer]);
+
   const clearCopiedField = useCallback(() => {
     clearFeedbackTimer();
     clearClipboardTimer();
@@ -76,5 +81,6 @@ export function useClipboardFeedback(
     copiedField,
     copyText,
     clearCopiedField,
+    clearCopiedIndicator,
   };
 }

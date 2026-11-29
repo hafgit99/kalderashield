@@ -76,7 +76,12 @@ export default function UnlockedApp({
   backgroundLockDelayMs,
 }: UnlockedAppProps) {
   const { t } = useLanguage();
-  const { copiedField, copyText: handleCopyText, clearCopiedField } = useClipboardFeedback();
+  const {
+    copiedField,
+    copyText: handleCopyText,
+    clearCopiedField,
+    clearCopiedIndicator,
+  } = useClipboardFeedback();
   const { revealed, toggleReveal, resetReveals } = useSensitiveReveal();
   const isPasswordRevealed = revealed.password;
   const isCardNumRevealed = revealed.cardNumber;
@@ -177,10 +182,14 @@ export default function UnlockedApp({
 
   // Y-23: stable identity — the runtime-security effects bind native
   // listeners once; a fresh callback here would tear them down every render.
+  // Clear only on-screen reveals and the visual "copied" badge on blur/hide so
+  // switching to another app to paste does not wipe the OS clipboard before the
+  // user can press Ctrl+V. The 30s auto-clear timer and vault-lock unmount path
+  // still wipe the clipboard reliably via native clear_clipboard_if_unchanged_protected.
   const handleSensitiveStateClear = useCallback(() => {
     resetReveals();
-    clearCopiedField();
-  }, [resetReveals, clearCopiedField]);
+    clearCopiedIndicator();
+  }, [resetReveals, clearCopiedIndicator]);
 
   const { privacyShieldVisible, screenRecordingDetected } = useRuntimeSecurity({
     unlocked,
@@ -427,7 +436,7 @@ export default function UnlockedApp({
   const { selectItem: handleSelectItem, selectAuditItem: handleAuditSelectItem } = useVaultSelection({
     setSelectedItem,
     resetReveals,
-    clearCopiedField,
+    clearCopiedField: clearCopiedIndicator,
     setActiveTab,
     setMobileActiveView,
   });

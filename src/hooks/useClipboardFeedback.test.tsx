@@ -97,4 +97,32 @@ describe('useClipboardFeedback', () => {
     expect(writeText).toHaveBeenLastCalledWith('');
     expect(result.current.copiedField).toBeNull();
   });
+
+  it('clearCopiedIndicator resets only the visual badge and preserves the clipboard until the 30s timer', async () => {
+    const { result } = renderHook(() => useClipboardFeedback(2000, 30000));
+
+    act(() => {
+      result.current.copyText('secret-2fa-123456', 'totp');
+    });
+
+    expect(clipboardText).toBe('secret-2fa-123456');
+    expect(result.current.copiedField).toBe('totp');
+
+    await act(async () => {
+      result.current.clearCopiedIndicator();
+      await Promise.resolve();
+    });
+
+    // Visual badge resets on blur/item-switch, while clipboard remains intact for pasting
+    expect(result.current.copiedField).toBeNull();
+    expect(clipboardText).toBe('secret-2fa-123456');
+
+    // Auto-clear timer still wipes the clipboard after 30 seconds
+    await act(async () => {
+      vi.advanceTimersByTime(30000);
+      await Promise.resolve();
+    });
+
+    expect(clipboardText).toBe('');
+  });
 });

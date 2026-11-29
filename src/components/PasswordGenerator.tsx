@@ -159,10 +159,13 @@ export default function PasswordGenerator({ onCopyText, copiedField }: PasswordG
 
   const copySecretWithAutoClear = (secret: string, fieldName: string) => {
     if (onCopyText) {
+      // Delegate clipboard write, 30s auto-clear, and lock-time wipe to the
+      // host vault controller so switching tabs away from Password Generator
+      // does not erase the freshly copied password before the user pastes it.
       onCopyText(secret, fieldName);
-    } else {
-      void writeClipboardText(secret);
+      return;
     }
+    void writeClipboardText(secret);
     clearClipboardTimer();
     lastCopiedPasswordRef.current = secret;
     clipboardClearTimerRef.current = setTimeout(() => {
