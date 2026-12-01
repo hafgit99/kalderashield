@@ -645,7 +645,7 @@ jobs:
         run: npm ci
 
       - name: Install cargo-cyclonedx
-        uses: taiki-e/install-action@25f51f6b1bf4e18876107cece836f4f77ac17c8c # v2.9.4 (SHA-pinned)
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.9.4 (SHA-pinned)
         with:
           tool: cargo-cyclonedx
 
@@ -1119,7 +1119,7 @@ jobs:
           echo "Every staged alias has a checksum entry."
 
       - name: Install cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v3.10.1 (SHA-pinned)
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v3.10.1 (SHA-pinned)
 
       - name: Sign all artifacts (Sigstore keyless)
         run: |
