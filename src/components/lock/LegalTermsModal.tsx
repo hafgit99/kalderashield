@@ -21,7 +21,7 @@
  * @license SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ShieldCheck, FileText, Lock, X } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Modal } from '../ui/Modal';

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { User, KeyRound, Wand2, Eye, EyeOff, QrCode, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { parseGoogleAuthenticatorMigrationUri } from '../../lib/otpMigration';

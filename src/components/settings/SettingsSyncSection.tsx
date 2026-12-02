@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { memo } from 'react';
+import { memo } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { useSyncSettings } from './SyncSettingsContext';
 import { Cloud, Wifi, Check, CloudOff, RotateCcw, CheckCircle, AlertCircle, RefreshCw, Server, Database } from 'lucide-react';

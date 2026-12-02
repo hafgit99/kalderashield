@@ -6,7 +6,6 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ReceiveShareModal from './ReceiveShareModal';
 import { LanguageProvider } from '../i18n/LanguageContext';
-import React from 'react';
 import type { DecryptedSharePayload } from '../lib/share';
 
 const mockPayload: DecryptedSharePayload = {

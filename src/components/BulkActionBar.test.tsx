@@ -6,7 +6,6 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import BulkActionBar from './BulkActionBar';
 import { LanguageProvider } from '../i18n/LanguageContext';
-import React from 'react';
 import type { VaultItem } from '../types';
 
 const mockItems: VaultItem[] = [

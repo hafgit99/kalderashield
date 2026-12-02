@@ -6,7 +6,6 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import SmartFolderCard from './SmartFolderCard';
 import { LanguageProvider } from '../i18n/LanguageContext';
-import React from 'react';
 import type { SmartFolder } from '../types';
 
 const mockSmartFolder: SmartFolder = {
