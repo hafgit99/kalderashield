@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { Database, RefreshCw, CheckCircle, AlertCircle, ShieldCheck } from 'lucide-react';
 import { isAndroidRuntime, isDesktopRuntime } from '../../lib/desktopStorage';

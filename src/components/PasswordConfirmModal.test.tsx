@@ -4,7 +4,6 @@
  * @vitest-environment jsdom
  */
 
-import React from 'react';
 import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
 import PasswordConfirmModal from './PasswordConfirmModal';

@@ -5,7 +5,7 @@
  * @license Apache-2.0
  */
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { ProgressFill } from '../ui/ProgressFill';
 import {

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, CheckCircle2, AlertTriangle, Eye, EyeOff, KeyRound, User, Globe, StickyNote, Download } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { DecryptedSharePayload } from '../lib/share';

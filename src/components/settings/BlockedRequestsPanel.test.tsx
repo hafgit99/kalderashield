@@ -9,7 +9,6 @@ import {
   securityEventCodes,
   clearBlockedNetworkEvents
 } from '../../lib/securityEvents';
-import React from 'react';
 
 const renderComponent = () => {
   return render(

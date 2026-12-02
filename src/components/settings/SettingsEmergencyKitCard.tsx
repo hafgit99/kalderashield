@@ -3,7 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
 import { Download, Check, ShieldAlert } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 

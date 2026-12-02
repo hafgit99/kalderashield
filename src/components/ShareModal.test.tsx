@@ -7,7 +7,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import ShareModal from './ShareModal';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import * as shareModule from '../lib/share';
-import React from 'react';
 import type { VaultItem } from '../types';
 
 vi.mock('../lib/share', () => ({

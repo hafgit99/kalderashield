@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, Copy, Check, Clock, QrCode, AlertTriangle, Lock } from 'lucide-react';
 import QRCode from 'qrcode';
 import { useLanguage } from '../i18n/LanguageContext';
