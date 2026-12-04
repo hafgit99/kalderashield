@@ -14,6 +14,7 @@ mod credential_handler;
 mod hibp;
 mod linux_security;
 mod native_messaging;
+mod pq_tls;
 mod secure_storage;
 mod sync_http;
 
@@ -1253,6 +1254,11 @@ pub fn run() {
         native_messaging::run_host();
         return;
     }
+
+    // Install KalderaShield's hybrid Post-Quantum TLS 1.3 provider
+    // (`X25519MLKEM768` + `secp256r1MLKEM768` ahead of classical ECDHE)
+    // before Tauri plugins (including `tauri-plugin-updater`) initialize.
+    pq_tls::install_default_crypto_provider();
 
     let credentials = std::sync::Arc::new(std::sync::Mutex::new(None));
     let initial_token = native_messaging::generate_token();

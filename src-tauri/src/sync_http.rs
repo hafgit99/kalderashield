@@ -13,11 +13,12 @@
 //   - Redirects are disabled (`Policy::none()`) to prevent open-redirect SSRF
 //     and Authorization header leakage.
 //   - Request and response bodies are strictly capped at 32 MiB.
-//   - Uses pinned rustls + webpki-roots with a 30-second timeout.
+//   - Uses pinned rustls with hybrid Post-Quantum key exchange
+//     (`X25519MLKEM768` / `secp256r1MLKEM768`, RFC 10024) + webpki-roots
+//     with a 30-second timeout.
 
 use std::collections::HashMap;
 use std::net::IpAddr;
-use std::sync::Arc;
 use std::time::Duration;
 
 const SYNC_HTTP_TIMEOUT: Duration = Duration::from_secs(30);
@@ -119,16 +120,7 @@ fn is_allowed_header_name(name: &str) -> bool {
 }
 
 fn tls_config() -> Result<rustls::ClientConfig, String> {
-    let mut roots = rustls::RootCertStore::empty();
-    roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-
-    Ok(rustls::ClientConfig::builder_with_provider(Arc::new(
-        rustls::crypto::ring::default_provider(),
-    ))
-    .with_safe_default_protocol_versions()
-    .map_err(|error| format!("failed to build sync TLS configuration: {error}"))?
-    .with_root_certificates(roots)
-    .with_no_client_auth())
+    crate::pq_tls::build_client_config("sync")
 }
 
 #[tauri::command]
@@ -266,6 +258,10 @@ mod tests {
 
     #[test]
     fn builds_sync_tls_config() {
-        assert!(tls_config().is_ok());
+        let cfg = tls_config().expect("sync TLS config should build");
+        assert_eq!(
+            cfg.crypto_provider().kx_groups[0].name(),
+            rustls::NamedGroup::X25519MLKEM768
+        );
     }
 }

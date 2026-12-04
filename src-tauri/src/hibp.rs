@@ -17,7 +17,6 @@ use std::collections::HashSet;
 use std::fs::File;
 use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 use std::time::Duration;
 
 const HIBP_RANGE_BASE_URL: &str = "https://api.pwnedpasswords.com/range/";
@@ -71,16 +70,7 @@ fn build_range_url(prefix: &str) -> Result<String, String> {
 }
 
 fn tls_config() -> Result<rustls::ClientConfig, String> {
-    let mut roots = rustls::RootCertStore::empty();
-    roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-
-    Ok(rustls::ClientConfig::builder_with_provider(Arc::new(
-        rustls::crypto::ring::default_provider(),
-    ))
-    .with_safe_default_protocol_versions()
-    .map_err(|error| format!("failed to build HIBP TLS configuration: {error}"))?
-    .with_root_certificates(roots)
-    .with_no_client_auth())
+    crate::pq_tls::build_client_config("HIBP")
 }
 
 /// Fetches the padded HIBP k-anonymity suffix list for a 5-hex SHA-1 prefix.
@@ -528,7 +518,11 @@ mod tests {
 
     #[test]
     fn builds_hibp_tls_config() {
-        assert!(tls_config().is_ok());
+        let cfg = tls_config().expect("HIBP TLS config should build");
+        assert_eq!(
+            cfg.crypto_provider().kx_groups[0].name(),
+            rustls::NamedGroup::X25519MLKEM768
+        );
     }
 
     #[test]

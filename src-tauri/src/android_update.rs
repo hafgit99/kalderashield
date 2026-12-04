@@ -23,7 +23,6 @@
 // would have failed certificate verification at runtime and produced the same
 // dead channel by another route.
 
-use std::sync::Arc;
 use std::time::Duration;
 
 /// Where the release publishes the Android update manifest.
@@ -75,21 +74,10 @@ fn redirect_policy() -> reqwest::redirect::Policy {
     })
 }
 
-/// The TLS configuration: rustls with the bundled Mozilla roots.
-///
-/// `rustls` is already in the build through the updater plugin, with the `ring`
-/// provider, so this adds no new cryptography and no new native build step.
+/// The TLS configuration: rustls with hybrid Post-Quantum key exchange
+/// (`X25519MLKEM768` / `secp256r1MLKEM768`, RFC 10024) and bundled Mozilla roots.
 fn tls_config() -> Result<rustls::ClientConfig, String> {
-    let mut roots = rustls::RootCertStore::empty();
-    roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
-
-    Ok(rustls::ClientConfig::builder_with_provider(Arc::new(
-        rustls::crypto::ring::default_provider(),
-    ))
-    .with_safe_default_protocol_versions()
-    .map_err(|error| format!("failed to build the TLS configuration: {error}"))?
-    .with_root_certificates(roots)
-    .with_no_client_auth())
+    crate::pq_tls::build_client_config("android update")
 }
 
 /// Fetches the Android update manifest and returns it as text.
@@ -177,9 +165,11 @@ mod tests {
 
     #[test]
     fn builds_a_tls_configuration() {
-        // Compilation proves the bundled roots and the `ring` provider are the
-        // versions rustls expects; this only guards the error path.
-        assert!(tls_config().is_ok());
+        let cfg = tls_config().expect("android update TLS config should build");
+        assert_eq!(
+            cfg.crypto_provider().kx_groups[0].name(),
+            rustls::NamedGroup::X25519MLKEM768
+        );
     }
 
     // Not part of `cargo test`: it reaches the network. Run it by hand with
