@@ -842,7 +842,7 @@ describe('SettingsPanel Emergency Kit controls', () => {
     // `isAccountSecretKeyRequired` already defaults to false in the mock.
     vi.mocked(getRememberedAccountSecretKey).mockReturnValue(null);
     const { container } = renderSettingsWithLanguage('en');
-    fireEvent.change(screen.getByPlaceholderText('A3-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX'), {
+    fireEvent.change(screen.getByPlaceholderText('A4-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX'), {
       target: { value: 'A3-ABCD-EFGH-JKLM-NPQR-STUV-WXYZ-2345-2673' },
     });
     fireEvent.click(screen.getByText('Save Kit'));
@@ -859,7 +859,7 @@ describe('SettingsPanel Emergency Kit controls', () => {
     fireEvent.click(screen.getByText('Save Kit'));
 
     await waitFor(() => {
-      expect(container.textContent).toContain('Enter a valid A3 Secret Key');
+      expect(container.textContent).toContain('Enter a valid A4/A3 Secret Key');
     });
     expect(saveEmergencyKit).not.toHaveBeenCalled();
   });
@@ -880,7 +880,7 @@ describe('SettingsPanel Emergency Kit controls', () => {
   it('shows the default save error when emergency kit saving fails without a message', async () => {
     vi.mocked(saveEmergencyKit).mockRejectedValueOnce(new Error());
     const { container } = renderSettingsWithLanguage('en');
-    const secretInput = screen.getByPlaceholderText('A3-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX');
+    const secretInput = screen.getByPlaceholderText('A4-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX');
 
     fireEvent.change(secretInput, {
       target: { value: 'A3-ABCD-EFGH-JKLM-NPQR-STUV-WXYZ-2345-2673' },

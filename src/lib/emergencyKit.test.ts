@@ -42,6 +42,12 @@ describe('emergencyKit', () => {
       'KalderaShield cannot recover the secret key or master password for you.',
     ]);
     expect(kit).not.toContain('Master Password:');
+
+    const a4SecretKey = 'A4-ABCD-EFGH-JKLM-NPQR-STUV-WXYZ-2345-2673-ABCD-EFGH-JKLM-NPQR-STUV';
+    const a4Kit = buildEmergencyKitText(a4SecretKey, { generatedAt: new Date('2026-06-20T12:00:00.000Z') });
+    expect(a4Kit).toContain(`Account Secret Key: ${a4SecretKey}`);
+    const a4Pdf = new TextDecoder().decode(buildEmergencyKitPdfBytes(a4SecretKey, { generatedAt: new Date('2026-06-20T12:00:00.000Z') }));
+    expect(a4Pdf).toContain(a4SecretKey);
   });
 
   it('rejects malformed secret keys before writing a kit', async () => {

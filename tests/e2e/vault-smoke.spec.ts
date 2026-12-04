@@ -9,7 +9,7 @@ test('downloads an emergency kit during first-run setup', async ({ page }) => {
 
   await page.getByTestId('lock-password-input').fill(masterPassword);
   await page.getByTestId('lock-confirm-password-input').fill(masterPassword);
-  await expect(page.getByTestId('lock-secret-key-input')).toHaveValue(/^A3-/);
+  await expect(page.getByTestId('lock-secret-key-input')).toHaveValue(/^A4-/);
 
   const downloadPromise = page.waitForEvent('download');
   await page.getByTestId('lock-emergency-kit-button').click();

@@ -266,7 +266,7 @@ describe('LockScreen', () => {
     await waitFor(() => {
       expect(setupMasterPasswordWithSecretKey).toHaveBeenCalledWith(
         'strong-pass-12',
-        expect.stringMatching(/^A3-/),
+        expect.stringMatching(/^A4-/),
         true,
       );
       expect(onUnlock).toHaveBeenCalledTimes(1);
@@ -287,7 +287,7 @@ describe('LockScreen', () => {
     await waitFor(() => {
       expect(setupMasterPasswordWithSecretKey).toHaveBeenCalledWith(
         'strong-pass-12',
-        expect.stringMatching(/^A3-/),
+        expect.stringMatching(/^A4-/),
         true,
       );
       expect(onUnlock).toHaveBeenCalledTimes(1);
@@ -308,7 +308,7 @@ describe('LockScreen', () => {
     await waitFor(() => {
       expect(setupMasterPasswordWithSecretKey).toHaveBeenCalledWith(
         'strong-pass-12',
-        expect.stringMatching(/^A3-/),
+        expect.stringMatching(/^A4-/),
         false,
       );
       expect(onUnlock).toHaveBeenCalledTimes(1);
@@ -794,7 +794,7 @@ describe('LockScreen', () => {
     });
 
     const input = screen.getByTestId('lock-secret-key-input') as HTMLInputElement;
-    expect(input.value).toMatch(/^A3-/);
+    expect(input.value).toMatch(/^A4-/);
     expect(screen.getByTestId('lock-emergency-kit-button')).toBeTruthy();
 
     resetDesktopSecureStorageForTests();
