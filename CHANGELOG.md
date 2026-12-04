@@ -2,6 +2,14 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.9.0 - Post-Quantum Security Hardening (Hybrid ML-KEM-768 TLS, 256-bit A4 Secret Key & FIPS 204 ML-DSA-65 Release Signing)
+
+### Added
+
+- **Hybrid Post-Quantum TLS 1.3 (`X25519MLKEM768` & `secp256r1MLKEM768`, RFC 10024 / NIST FIPS 203).** Added pure-Rust `src-tauri/src/pq_tls.rs` combining `ml-kem 0.3.4` (`ZeroizeOnDrop`) with `ring` ECDHE and wired it into `sync_http`, `hibp`, `android_update`, and Tauri's process-wide default `CryptoProvider` (`tauri-plugin-updater`), with 1-RTT classical `X25519` fallback via `hybrid_component()` for legacy servers.
+- **256-bit Post-Quantum Account Secret Key (`A4-`) with full legacy `A3-` compatibility.** Upgraded `generateAccountSecretKey()` in `src/lib/secretKey.ts` from 160-bit (`A3-`, 8×4 Base32) to 256-bit (`A4-`, 13×4 Base32) for a full 128-bit Grover security margin, wiping raw entropy buffers after encoding, while keeping `A3-` keys fully supported for existing vaults and Emergency Kit exports across all 12 locales.
+- **Hybrid Post-Quantum Release & Update Signing (`ML-DSA-65`, NIST FIPS 204).** Added standalone pure-Rust `kalderashield-pq-sig` crate/CLI (`ml-dsa 0.1.2`), pinned the release `ML-DSA-65` verifying key in `src-tauri/pq-release-pubkey.txt`, wired mandatory fail-closed `.pqsig` verification alongside classical `Ed25519` Minisign / Cosign checks in both desktop (`updater.ts` + `pq_sig.rs`) and Android (`android_update.rs`), and integrated automated `.pqsig` signing and verification into `.github/workflows/release-desktop.yml` and the `Y-19` release signing gate (2,598 unit tests across 275 files + 116 Rust tests).
+
 ## 7.1.8.0 - Desktop Clipboard Focus-Loss Preservation Fix
 
 ### Fixed

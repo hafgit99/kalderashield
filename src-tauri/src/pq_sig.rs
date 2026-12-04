@@ -209,8 +209,14 @@ mod tests {
 
     #[test]
     fn compiled_pq_pubkey_file_is_valid() {
-        // Must always parse cleanly (either None while unpinned, or Some(valid 1952B key)).
-        assert!(pinned_release_pubkey().is_ok());
+        // Pinned 1,952-byte NIST FIPS 204 ML-DSA-65 release verifying key must
+        // decode cleanly and remain non-empty.
+        let key = pinned_release_pubkey()
+            .expect("src-tauri/pq-release-pubkey.txt must decode as a valid ML-DSA-65 public key");
+        assert!(
+            key.is_some(),
+            "src-tauri/pq-release-pubkey.txt must pin a non-empty ML-DSA-65 public key"
+        );
     }
 
     #[test]
