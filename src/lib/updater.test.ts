@@ -250,6 +250,24 @@ describe('updater', () => {
 
       const result = await downloadAndApplyUpdate();
       expect(result).toEqual({ success: false, error: 'signature verification failed' });
+
+      // Fail-closed when ML-DSA-65 hybrid verification reports enforced + unverified
+      vi.mocked(invoke).mockResolvedValueOnce({ enforced: true, verified: false, algorithm: 'ML-DSA-65' });
+      const pqBlocked = await downloadAndApplyUpdate();
+      expect(pqBlocked).toEqual({
+        success: false,
+        error: 'Post-quantum ML-DSA-65 update signature verification failed.',
+      });
+      expect(update.downloadAndInstall).toHaveBeenCalledTimes(1);
+
+      // Fail-closed when ML-DSA-65 verification command rejects
+      vi.mocked(invoke).mockRejectedValueOnce(new Error('ML-DSA-65 signature verification failed'));
+      const pqRejected = await downloadAndApplyUpdate();
+      expect(pqRejected).toEqual({
+        success: false,
+        error: 'ML-DSA-65 signature verification failed',
+      });
+      expect(update.downloadAndInstall).toHaveBeenCalledTimes(1);
     });
   });
 

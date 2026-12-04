@@ -1140,9 +1140,83 @@ jobs:
             cosign sign-blob --yes --bundle "${f}.sigstore.json" "$f"
             [ -s "${f}.sigstore.json" ] || { echo "::error::cosign produced no bundle for ${f}"; exit 1; }
             signed=$((signed + 1))
-          done < <(find release-local/linux release-local/macos release-local/windows release-local/android release-local/extensions release-local/sbom release-local/updater release-local/SHA256SUMS.txt -type f ! -name '*.sig' ! -name '*.pem' ! -name '*.sigstore.json' -print0)
+          done < <(find release-local/linux release-local/macos release-local/windows release-local/android release-local/extensions release-local/sbom release-local/updater release-local/SHA256SUMS.txt -type f ! -name '*.sig' ! -name '*.pem' ! -name '*.sigstore.json' ! -name '*.pqsig' -print0)
           echo "Signed ${signed} artifact(s) with Sigstore keyless."
           [ "$signed" -gt 0 ] || { echo "::error::No artifacts were signed"; exit 1; }
+
+      - name: Setup Rust for ML-DSA-65 signing
+        uses: dtolnay/rust-toolchain@4360b52568e2003a75bf9bc1d59f33a8e3fc893c # stable (SHA-pinned)
+
+      - name: Sign release artifacts with ML-DSA-65 (NIST FIPS 204)
+        id: pqsign
+        env:
+          KALDERASHIELD_PQ_SIGNING_SEED: ${{ secrets.KALDERASHIELD_PQ_SIGNING_SEED }}
+        run: |
+          set -euo pipefail
+          PINNED_PUBKEY=$(grep -vE '^\s*(#|$)' src-tauri/pq-release-pubkey.txt | tr -d '[:space:]' || true)
+
+          if [ -n "$PINNED_PUBKEY" ] && [ -z "${KALDERASHIELD_PQ_SIGNING_SEED:-}" ]; then
+            echo "::error::src-tauri/pq-release-pubkey.txt pins an ML-DSA-65 key, so KALDERASHIELD_PQ_SIGNING_SEED is mandatory."
+            exit 1
+          fi
+
+          if [ -z "${KALDERASHIELD_PQ_SIGNING_SEED:-}" ]; then
+            echo "::notice::KALDERASHIELD_PQ_SIGNING_SEED is not configured and src-tauri/pq-release-pubkey.txt is unpinned — skipping ML-DSA-65 hybrid signing."
+            {
+              echo 'extra_files<<KALDERASHIELD_PQSIG_EOF'
+              echo 'KALDERASHIELD_PQSIG_EOF'
+            } >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          cargo build --manifest-path src-tauri/pq-sig/Cargo.toml --release --locked --target-dir "${RUNNER_TEMP}/pq-sign-target"
+          PQ_SIGN="${RUNNER_TEMP}/pq-sign-target/release/kalderashield-pq-sig"
+          DERIVED_PUBKEY=$("$PQ_SIGN" pubkey)
+
+          if [ -n "$PINNED_PUBKEY" ] && [ "$DERIVED_PUBKEY" != "$PINNED_PUBKEY" ]; then
+            echo "::error::KALDERASHIELD_PQ_SIGNING_SEED does not match the public key pinned in src-tauri/pq-release-pubkey.txt."
+            exit 1
+          fi
+
+          pq_signed=0
+          while IFS= read -r -d '' f; do
+            "$PQ_SIGN" sign "$f" --out "${f}.pqsig"
+            "$PQ_SIGN" verify "$f" "${f}.pqsig" --pubkey "$DERIVED_PUBKEY" >/dev/null
+            pq_signed=$((pq_signed + 1))
+          done < <(find release-local/linux release-local/macos release-local/windows release-local/android release-local/extensions release-local/sbom release-local/updater release-local/SHA256SUMS.txt -type f ! -name '*.sig' ! -name '*.pem' ! -name '*.sigstore.json' ! -name '*.pqsig' -print0)
+
+          extra_pq_files=(
+            "release-local/updater/latest.json.pqsig"
+            "release-local/updater/android-latest.json.pqsig"
+            "release-local/SHA256SUMS.txt.pqsig"
+          )
+
+          # Also sign version-less aliases staged for stable download URLs.
+          while IFS= read -r alias_file; do
+            [ -n "$alias_file" ] || continue
+            case "$alias_file" in
+              *.sig|*.pem|*.sigstore.json|*.pqsig) continue ;;
+            esac
+            if [ -f "$alias_file" ]; then
+              "$PQ_SIGN" sign "$alias_file" --out "${alias_file}.pqsig"
+              "$PQ_SIGN" verify "$alias_file" "${alias_file}.pqsig" --pubkey "$DERIVED_PUBKEY" >/dev/null
+              extra_pq_files+=("${alias_file}.pqsig")
+              pq_signed=$((pq_signed + 1))
+            fi
+          done <<< "${{ steps.alias.outputs.staged }}"
+
+          echo "Signed and verified ${pq_signed} artifact(s) with NIST FIPS 204 ML-DSA-65."
+          [ "$pq_signed" -gt 0 ] || { echo "::error::No artifacts were signed with ML-DSA-65"; exit 1; }
+
+          {
+            echo 'extra_files<<KALDERASHIELD_PQSIG_EOF'
+            for f in "${extra_pq_files[@]}"; do
+              if [ -f "$f" ]; then
+                echo "$f"
+              fi
+            done
+            echo 'KALDERASHIELD_PQSIG_EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Remove pre-existing release for tag (idempotent publish)
         env:
@@ -1189,6 +1263,7 @@ jobs:
             release-local/updater/android-latest.json
             release-local/SHA256SUMS.txt
             ${{ steps.alias.outputs.staged }}
+            ${{ steps.pqsign.outputs.extra_files }}
 
       - name: Attest build provenance (SLSA)
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2 (SHA-pinned)
@@ -1262,13 +1337,24 @@ jobs:
           #
           # `yes`, not `accept-new`: with a pinned key in known_hosts, any host
           # that is not that key must abort the upload rather than be learned.
+          backup_files=(
+            release-local/updater/latest.json
+            release-local/updater/latest.json.sigstore.json
+            release-local/updater/android-latest.json
+            release-local/updater/android-latest.json.sigstore.json
+            release-local/SHA256SUMS.txt
+            release-local/SHA256SUMS.txt.sigstore.json
+          )
+          for pqf in \
+            release-local/updater/latest.json.pqsig \
+            release-local/updater/android-latest.json.pqsig \
+            release-local/SHA256SUMS.txt.pqsig; do
+            if [ -f "$pqf" ]; then
+              backup_files+=("$pqf")
+            fi
+          done
           if scp -o BatchMode=yes -o StrictHostKeyChecking=yes \
-            release-local/updater/latest.json \
-            release-local/updater/latest.json.sigstore.json \
-            release-local/updater/android-latest.json \
-            release-local/updater/android-latest.json.sigstore.json \
-            release-local/SHA256SUMS.txt \
-            release-local/SHA256SUMS.txt.sigstore.json \
+            "${backup_files[@]}" \
             "$CLEAN_HOST:pub/"; then
             echo "Updater manifest published to backup endpoint."
           else

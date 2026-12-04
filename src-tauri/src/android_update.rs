@@ -32,6 +32,8 @@ use std::time::Duration;
 /// file name is version-less on purpose: the URL has to stay stable.
 const MANIFEST_URL: &str =
     "https://github.com/hafgit99/kalderashield/releases/latest/download/android-latest.json";
+const MANIFEST_PQSIG_URL: &str =
+    "https://github.com/hafgit99/kalderashield/releases/latest/download/android-latest.json.pqsig";
 
 /// The whole check has to finish quickly enough to feel like a startup task.
 const REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
@@ -128,7 +130,23 @@ pub async fn fetch_android_update_manifest() -> Result<String, String> {
         return Err("update manifest is larger than expected.".to_string());
     }
 
-    String::from_utf8(body.into()).map_err(|_| "update manifest is not valid UTF-8.".to_string())
+    let manifest_text = String::from_utf8(body.into())
+        .map_err(|_| "update manifest is not valid UTF-8.".to_string())?;
+
+    // Hybrid Post-Quantum verification: when a FIPS 204 ML-DSA-65 release public
+    // key is pinned in `src-tauri/pq-release-pubkey.txt`, fail closed unless
+    // `android-latest.json.pqsig` verifies against the exact manifest bytes.
+    if let Some(pubkey) = crate::pq_sig::pinned_release_pubkey()? {
+        crate::pq_sig::fetch_and_verify_release_pqsig(
+            MANIFEST_PQSIG_URL,
+            manifest_text.as_bytes(),
+            &pubkey,
+            "android PQ update",
+        )
+        .await?;
+    }
+
+    Ok(manifest_text)
 }
 
 #[cfg(test)]

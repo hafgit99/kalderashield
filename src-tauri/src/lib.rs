@@ -14,6 +14,7 @@ mod credential_handler;
 mod hibp;
 mod linux_security;
 mod native_messaging;
+mod pq_sig;
 mod pq_tls;
 mod secure_storage;
 mod sync_http;
@@ -1341,6 +1342,8 @@ pub fn run() {
         })
         .invoke_handler(tauri::generate_handler![
             android_update::fetch_android_update_manifest,
+            pq_sig::verify_desktop_update_pq_signature,
+            pq_sig::verify_pq_release_signature,
             hibp::fetch_hibp_range,
             hibp::select_hibp_local_file,
             hibp::validate_hibp_local_file,
