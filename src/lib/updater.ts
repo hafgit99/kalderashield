@@ -153,6 +153,19 @@ export async function downloadAndApplyUpdate(
       activeUpdateInstance = update;
     }
 
+    // Hybrid Post-Quantum update gate: when `src-tauri/pq-release-pubkey.txt`
+    // pins a FIPS 204 ML-DSA-65 public key, require `latest.json.pqsig` to
+    // verify BEFORE Tauri downloads/verifies the classical Ed25519 Minisign bundle.
+    const pqOutcome = await invoke<{ enforced?: boolean; verified?: boolean; algorithm?: string } | undefined>(
+      'verify_desktop_update_pq_signature',
+    );
+    if (pqOutcome?.enforced && !pqOutcome.verified) {
+      return {
+        success: false,
+        error: 'Post-quantum ML-DSA-65 update signature verification failed.',
+      };
+    }
+
     let totalBytes = 0;
     let downloadedBytes = 0;
 

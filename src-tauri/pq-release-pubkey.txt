@@ -1,0 +1,11 @@
+# KalderaShield NIST FIPS 204 (ML-DSA-65) Release Signing Public Key
+#
+# Leave empty until you generate your release keypair with:
+#   cargo run --manifest-path src-tauri/pq-sig/Cargo.toml --release -- keygen
+#
+# Store the private 32-byte seed ONLY in GitHub Actions Secrets as:
+#   KALDERASHIELD_PQ_SIGNING_SEED
+#
+# Paste the single-line base64 ML-DSA-65 public key (1,952 bytes decoded) below
+# and commit this file to activate mandatory hybrid (Ed25519 + ML-DSA-65)
+# update verification in both CI and the desktop/Android app.

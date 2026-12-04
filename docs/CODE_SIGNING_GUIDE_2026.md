@@ -97,3 +97,20 @@ publishable, rather than an unsigned one shipping.
 The updater signature is separate from platform code signing: it is what the
 built-in updater verifies, whereas Authenticode/Developer ID are what the
 operating system verifies. Both are required for a public desktop release.
+
+### Hybrid Post-Quantum release signatures (NIST FIPS 204 — ML-DSA-65)
+
+| Secret | Purpose |
+|---|---|
+| `KALDERASHIELD_PQ_SIGNING_SEED` | base64-encoded 32-byte FIPS 204 seed used by `src-tauri/pq-sig` to emit `.pqsig` (`ML-DSA-65`) signatures alongside classical Minisign (`Ed25519`) and Sigstore Cosign (`ECDSA P-256`) signatures |
+
+To activate mandatory hybrid Post-Quantum update verification:
+
+1. Generate a keypair offline:
+   `cargo run --manifest-path src-tauri/pq-sig/Cargo.toml --release -- keygen`
+2. Store **only** `SEED` in GitHub Actions Secrets as `KALDERASHIELD_PQ_SIGNING_SEED`.
+3. Paste `PUBKEY` into `src-tauri/pq-release-pubkey.txt` and commit it.
+
+Once `src-tauri/pq-release-pubkey.txt` is non-empty, both the release pipeline
+and the desktop/Android app updaters fail closed unless `ML-DSA-65` verification
+succeeds in addition to classical signature verification.

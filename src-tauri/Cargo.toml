@@ -44,6 +44,9 @@ sha2 = "0.11"
 # avoids C/CMake/NASM/Android-NDK cross-compilation breakage across all 8
 # release targets while keeping Apache-2.0/MIT licensing in `deny.toml`.
 ml-kem = { version = "0.3", features = ["getrandom", "zeroize"] }
+# Pure-Rust NIST FIPS 204 (ML-DSA-65) hybrid Post-Quantum release/update
+# signature verification (shared with the standalone `pq-sign` CLI binary).
+kalderashield-pq-sig = { version = "0.1.0", path = "pq-sig" }
 # The Android update check reads its manifest from Rust, because the release
 # asset host sends no CORS header and the webview can never read it. `rustls`
 # and `webpki-roots` are used explicitly instead of reqwest's platform

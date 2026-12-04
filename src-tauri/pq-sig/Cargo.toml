@@ -1,0 +1,16 @@
+[package]
+name = "kalderashield-pq-sig"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87.0"
+license = "Apache-2.0"
+description = "NIST FIPS 204 (ML-DSA-65) hybrid post-quantum release signing and verification for KalderaShield."
+
+[dependencies]
+base64 = "0.23"
+ml-dsa = { version = "0.1", default-features = false, features = ["alloc", "getrandom", "zeroize"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.11"
+zeroize = { version = "1.8", features = ["derive"] }
+getrandom = "0.4"
