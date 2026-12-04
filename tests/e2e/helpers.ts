@@ -22,7 +22,7 @@ export async function setupVault(page: Page, masterPassword: string) {
 
   await page.getByTestId('lock-password-input').fill(masterPassword);
   await page.getByTestId('lock-confirm-password-input').fill(masterPassword);
-  await expect(page.getByTestId('lock-secret-key-input')).toHaveValue(/^A3-/);
+  await expect(page.getByTestId('lock-secret-key-input')).toHaveValue(/^A4-/);
   accountSecretKeys.set(page, await page.getByTestId('lock-secret-key-input').inputValue());
   await page.getByTestId('lock-terms-checkbox').check();
   await page.getByTestId('lock-submit-button').click();
