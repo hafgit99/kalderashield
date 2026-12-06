@@ -2,6 +2,14 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.10.0 - Unified Calm Graphite Browser Extension & In-Page Autofill UI Redesign
+
+### Improved & Fixed
+
+- **Zero-overflow browser extension popup header & 2-column quick-control bar.** Separated the `Passkey` and `Auto-Submit` toggles out of the top brand bar into a balanced 2-column mini-switch grid (`controls-bar`), replaced the generic letter badge with the real KalderaShield shield emblem (`icons/icon48.png`), and added a live active-domain status indicator so the popup renders with `0 px` horizontal overflow across all 12 supported locales (including RTL Arabic) in both Dark and Light themes.
+- **Unified eye-friendly Calm Graphite & Slate-Indigo theme across popup and in-page autofill.** Replaced harsh green/cyan gradients and OS emojis with a cohesive neutral matte-graphite palette and crisp inline SVG icons across `src-extension/popup.html`, `src-extension/styles.css`, `src-extension/popup.ts`, and `src-extension/content.ts` — covering the inline input shield button, autofill dropdown, clickable locked-vault row (opens the desktop app directly), monogram account cards, inline password generator panel, and save/update banners.
+- **Extension popup DOM hygiene & regression tests.** Eliminated `innerHTML` and inline `style` attributes in `src-extension/popup.html` and `src-extension/popup.ts` in favor of safe `createElementNS` SVG helpers and semantic CSS classes, backed by `src-extension/popup.ui.test.ts` (2,601 unit tests across 276 files + 116 Rust tests).
+
 ## 7.1.9.0 - Post-Quantum Security Hardening (Hybrid ML-KEM-768 TLS, 256-bit A4 Secret Key & FIPS 204 ML-DSA-65 Release Signing)
 
 ### Added
