@@ -10,70 +10,74 @@ const inlineStyle = `
   }
   .KalderaShield-icon-btn {
     position: absolute !important;
-    right: 8px !important;
+    right: 7px !important;
     top: 50% !important;
     transform: translateY(-50%) !important;
-    width: 20px !important;
-    height: 20px !important;
-    border-radius: 4px !important;
-    background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%) !important;
-    color: white !important;
-    border: none !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 6px !important;
+    background: #1d2129 !important;
+    color: #d3daf0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
     padding: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
     cursor: pointer !important;
     z-index: 99999 !important;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2) !important;
-    opacity: 0.7 !important;
-    transition: opacity 0.2s, transform 0.2s !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28) !important;
+    opacity: 0.88 !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
   }
   .KalderaShield-icon-btn:hover {
     opacity: 1 !important;
-    transform: translateY(-50%) scale(1.1) !important;
+    background: #272d3a !important;
+    border-color: rgba(104, 134, 245, 0.55) !important;
+    color: #ffffff !important;
+    transform: translateY(-50%) scale(1.06) !important;
   }
   .KalderaShield-dropdown {
     position: absolute !important;
-    background: rgba(15, 23, 42, 0.95) !important;
-    backdrop-filter: blur(8px) !important;
+    background: #181b21 !important;
+    backdrop-filter: blur(12px) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 8px !important;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.5) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52) !important;
     z-index: 1000000 !important;
-    width: 240px !important;
-    max-height: 250px !important;
+    width: 280px !important;
+    max-height: 300px !important;
     overflow-y: auto !important;
-    font-family: 'Inter', sans-serif !important;
-    padding: 6px !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    padding: 8px !important;
     margin-top: 4px !important;
-    animation: KalderaShield-fade-in 0.2s ease-out !important;
+    animation: KalderaShield-fade-in 0.16s ease-out !important;
   }
   .KalderaShield-dropdown-item {
     padding: 8px 10px !important;
-    border-radius: 6px !important;
-    color: #f8fafc !important;
-    font-size: 12px !important;
+    border-radius: 8px !important;
+    color: #edeff3 !important;
+    font-size: 12.5px !important;
     cursor: pointer !important;
     display: flex !important;
-    flex-direction: column !important;
-    gap: 2px !important;
-    transition: background 0.15s !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: background-color 0.15s ease !important;
   }
   .KalderaShield-dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: #222630 !important;
   }
   .KalderaShield-dropdown-title {
     font-weight: 600 !important;
+    color: #edeff3 !important;
   }
   .KalderaShield-dropdown-user {
-    color: #94a3b8 !important;
-    font-size: 10px !important;
+    color: #949ca8 !important;
+    font-size: 11px !important;
   }
   .KalderaShield-dropdown-locked {
     padding: 10px !important;
-    color: #94a3b8 !important;
-    font-size: 11px !important;
+    color: #949ca8 !important;
+    font-size: 12px !important;
     text-align: center !important;
   }
   .KalderaShield-banner {
@@ -83,20 +87,20 @@ const inlineStyle = `
     transform: translateX(-50%) !important;
     width: 90% !important;
     max-width: 520px !important;
-    background: rgba(15, 23, 42, 0.9) !important;
+    background: #181b21 !important;
     backdrop-filter: blur(12px) !important;
     -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(16, 185, 129, 0.25) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1) !important;
-    padding: 12px 18px !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55) !important;
+    padding: 12px 16px !important;
     z-index: 2147483647 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    gap: 16px !important;
-    font-family: 'Inter', system-ui, sans-serif !important;
-    transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+    gap: 14px !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+    transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
   }
   .KalderaShield-banner.show {
     top: 16px !important;
@@ -107,16 +111,18 @@ const inlineStyle = `
     gap: 12px !important;
     flex: 1 !important;
   }
-        .KalderaShield-banner-logo {
-          width: 32px !important;
-          height: 32px !important;
-          background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%) !important;
-          border-radius: 8px !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          color: white !important;
-        }
+  .KalderaShield-banner-logo {
+    width: 32px !important;
+    height: 32px !important;
+    background: #20242c !important;
+    border: 1px solid rgba(104, 134, 245, 0.3) !important;
+    border-radius: 9px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #9bb3fc !important;
+    flex-shrink: 0 !important;
+  }
   .KalderaShield-banner-text {
     display: flex !important;
     flex-direction: column !important;
@@ -124,43 +130,45 @@ const inlineStyle = `
     text-align: left !important;
   }
   .KalderaShield-banner-title {
-    color: #ffffff !important;
+    color: #edeff3 !important;
     font-weight: 700 !important;
     font-size: 13px !important;
   }
   .KalderaShield-banner-desc {
-    color: #94a3b8 !important;
-    font-size: 11px !important;
+    color: #949ca8 !important;
+    font-size: 11.5px !important;
   }
   .KalderaShield-banner-actions {
     display: flex !important;
     gap: 8px !important;
   }
   .KalderaShield-banner-btn {
-    padding: 6px 14px !important;
-    border-radius: 6px !important;
+    padding: 7px 14px !important;
+    border-radius: 8px !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     cursor: pointer !important;
-    border: none !important;
-    transition: background 0.15s, transform 0.1s !important;
+    border: 1px solid transparent !important;
+    transition: background-color 0.15s ease, transform 0.1s ease, filter 0.15s ease !important;
   }
   .KalderaShield-banner-btn:active {
-    transform: scale(0.96) !important;
+    transform: scale(0.97) !important;
   }
   .KalderaShield-banner-btn-save {
-    background: #10b981 !important;
-    color: white !important;
+    background: #4b68db !important;
+    color: #f8fafc !important;
   }
   .KalderaShield-banner-btn-save:hover {
-    background: #059669 !important;
+    background: #5a76e5 !important;
   }
   .KalderaShield-banner-btn-dismiss {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #cbd5e1 !important;
+    background: #20242c !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #c2c8d2 !important;
   }
   .KalderaShield-banner-btn-dismiss:hover {
-    background: rgba(255, 255, 255, 0.15) !important;
+    background: #282d37 !important;
+    color: #edeff3 !important;
   }
   @keyframes KalderaShield-fade-in {
     from { opacity: 0; transform: translateY(-4px); }
@@ -371,16 +379,16 @@ let shadowRootRef: ShadowRoot | null = null;
 const EXTENSION_SHADOW_STYLES = `
   :host {
     all: initial !important;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
   .KalderaShield-dropdown {
     position: absolute !important;
     z-index: 2147483647 !important;
-    background: #121614 !important;
-    border: 1px solid rgba(52, 211, 153, 0.2) !important;
-    border-radius: 10px !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
-    padding: 6px !important;
+    background: #181b21 !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.54) !important;
+    padding: 8px !important;
     display: flex !important;
     flex-direction: column !important;
     gap: 4px !important;
@@ -388,15 +396,115 @@ const EXTENSION_SHADOW_STYLES = `
     overflow-y: auto !important;
     backdrop-filter: blur(12px) !important;
     font-size: 13px !important;
-    color: #e7ece9 !important;
+    color: #edeff3 !important;
+    box-sizing: border-box !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+  .KalderaShield-dropdown-divider {
+    height: 1px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    margin: 4px 2px !important;
+  }
+  .KalderaShield-dropdown-locked {
+    padding: 9px 10px !important;
+    border-radius: 9px !important;
+    background: #13151a !important;
+    border: 1px solid rgba(255, 255, 255, 0.07) !important;
+    color: #949ca8 !important;
+    font-size: 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
     box-sizing: border-box !important;
   }
-  .KalderaShield-gen-panel {
-    margin-top: 6px !important;
-    padding: 10px !important;
+  .KalderaShield-dropdown-locked-clickable {
+    cursor: pointer !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+  }
+  .KalderaShield-dropdown-locked-clickable:hover {
+    background: #20242c !important;
+    border-color: rgba(104, 134, 245, 0.3) !important;
+  }
+  .KalderaShield-dropdown-badge {
+    width: 28px !important;
+    height: 28px !important;
     border-radius: 8px !important;
-    background: rgba(16, 20, 18, 0.96) !important;
-    border: 1px solid rgba(52, 211, 153, 0.35) !important;
+    background: rgba(104, 134, 245, 0.12) !important;
+    border: 1px solid rgba(104, 134, 245, 0.26) !important;
+    color: #9bb3fc !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+  .KalderaShield-dropdown-badge-warn {
+    background: rgba(229, 115, 115, 0.14) !important;
+    border-color: rgba(229, 115, 115, 0.32) !important;
+    color: #f6b0b0 !important;
+  }
+  .KalderaShield-dropdown-badge svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  .KalderaShield-dropdown-copy {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1px !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+    text-align: left !important;
+  }
+  .KalderaShield-dropdown-locked-title {
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    color: #edeff3 !important;
+    line-height: 1.25 !important;
+  }
+  .KalderaShield-dropdown-locked-sub {
+    font-size: 11px !important;
+    color: #949ca8 !important;
+    line-height: 1.3 !important;
+  }
+  .KalderaShield-gen-trigger {
+    padding: 8px 10px !important;
+    border-radius: 9px !important;
+    background: #1d2129 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    cursor: pointer !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease !important;
+    box-sizing: border-box !important;
+  }
+  .KalderaShield-gen-trigger:hover {
+    background: #242934 !important;
+    border-color: rgba(104, 134, 245, 0.34) !important;
+  }
+  .KalderaShield-gen-trigger-label {
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+    color: #dfe4ee !important;
+    flex: 1 !important;
+    text-align: left !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .KalderaShield-gen-trigger-chevron {
+    width: 14px !important;
+    height: 14px !important;
+    color: #6c7482 !important;
+    flex-shrink: 0 !important;
+  }
+  .KalderaShield-gen-panel {
+    margin-top: 4px !important;
+    padding: 10px !important;
+    border-radius: 10px !important;
+    background: #121419 !important;
+    border: 1px solid rgba(255, 255, 255, 0.09) !important;
     display: flex !important;
     flex-direction: column !important;
     gap: 8px !important;
@@ -409,11 +517,11 @@ const EXTENSION_SHADOW_STYLES = `
     gap: 8px !important;
   }
   .KalderaShield-gen-label {
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     font-weight: 700 !important;
-    color: #7cb9a0 !important;
+    color: #949ca8 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.4px !important;
+    letter-spacing: 0.05em !important;
   }
   .KalderaShield-gen-lengths {
     display: flex !important;
@@ -421,62 +529,63 @@ const EXTENSION_SHADOW_STYLES = `
     gap: 4px !important;
   }
   .KalderaShield-gen-len-btn {
-    padding: 2px 6px !important;
-    border-radius: 4px !important;
-    border: 1px solid rgba(148, 163, 184, 0.25) !important;
-    background: rgba(255, 255, 255, 0.05) !important;
-    color: #cbd5e1 !important;
-    font-size: 10px !important;
+    padding: 2px 7px !important;
+    border-radius: 5px !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    background: #181b21 !important;
+    color: #949ca8 !important;
+    font-size: 10.5px !important;
     font-weight: 600 !important;
     cursor: pointer !important;
     line-height: 1.4 !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
   }
   .KalderaShield-gen-len-btn.active {
-    background: rgba(16, 185, 129, 0.22) !important;
-    border-color: rgba(16, 185, 129, 0.65) !important;
-    color: #6ee7b7 !important;
+    background: rgba(104, 134, 245, 0.16) !important;
+    border-color: rgba(104, 134, 245, 0.42) !important;
+    color: #b4c6fd !important;
   }
   .KalderaShield-gen-preview-row {
     display: flex !important;
     align-items: center !important;
     gap: 6px !important;
-    background: rgba(10, 14, 12, 0.92) !important;
-    border: 1px solid rgba(52, 211, 153, 0.16) !important;
-    border-radius: 6px !important;
+    background: #181b21 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px !important;
     padding: 8px 10px !important;
     box-sizing: border-box !important;
   }
   .KalderaShield-gen-preview {
     flex: 1 !important;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace !important;
-    font-size: 13px !important;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-size: 12.5px !important;
     font-weight: 600 !important;
     line-height: 1.45 !important;
-    letter-spacing: 0.4px !important;
+    letter-spacing: 0.3px !important;
     word-break: break-all !important;
     user-select: all !important;
-    color: #f8fafc !important;
+    color: #edeff3 !important;
   }
   .KalderaShield-char-letter {
-    color: #f8fafc !important;
+    color: #edeff3 !important;
   }
   .KalderaShield-char-digit {
-    color: #7aa2cf !important;
+    color: #9bb3fc !important;
   }
   .KalderaShield-char-symbol {
-    color: #7cb9a0 !important;
+    color: #c0a8e8 !important;
   }
   .KalderaShield-char-masked {
-    color: #94a3b8 !important;
+    color: #88919e !important;
     letter-spacing: 1.5px !important;
   }
   .KalderaShield-gen-eye-btn {
     flex-shrink: 0 !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    color: #e2e8f0 !important;
-    border-radius: 5px !important;
-    padding: 4px 6px !important;
+    background: #20242c !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #c2c8d2 !important;
+    border-radius: 6px !important;
+    padding: 4px 7px !important;
     font-size: 11px !important;
     cursor: pointer !important;
     display: flex !important;
@@ -484,7 +593,8 @@ const EXTENSION_SHADOW_STYLES = `
     justify-content: center !important;
   }
   .KalderaShield-gen-eye-btn:hover {
-    background: rgba(255, 255, 255, 0.16) !important;
+    background: #282e38 !important;
+    color: #edeff3 !important;
   }
   .KalderaShield-gen-actions {
     display: flex !important;
@@ -493,13 +603,13 @@ const EXTENSION_SHADOW_STYLES = `
     flex-wrap: wrap !important;
   }
   .KalderaShield-gen-btn {
-    padding: 6px 9px !important;
-    border-radius: 6px !important;
-    font-size: 11px !important;
+    padding: 7px 10px !important;
+    border-radius: 7px !important;
+    font-size: 11.5px !important;
     font-weight: 600 !important;
     cursor: pointer !important;
-    border: none !important;
-    transition: background 0.15s ease, transform 0.1s ease !important;
+    border: 1px solid transparent !important;
+    transition: background-color 0.15s ease, transform 0.1s ease !important;
     line-height: 1.2 !important;
   }
   .KalderaShield-gen-btn:active {
@@ -507,44 +617,44 @@ const EXTENSION_SHADOW_STYLES = `
   }
   .KalderaShield-gen-btn-primary {
     flex: 1 !important;
-    background: #3d8c6e !important;
-    color: #ffffff !important;
+    background: #4b68db !important;
+    color: #f8fafc !important;
   }
   .KalderaShield-gen-btn-primary:hover {
-    background: #32745b !important;
+    background: #5a76e5 !important;
   }
   .KalderaShield-gen-btn-secondary {
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: #e2e8f0 !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: #20242c !important;
+    color: #d6dce6 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
   }
   .KalderaShield-gen-btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.18) !important;
+    background: #282d37 !important;
   }
   .KalderaShield-banner-update {
-    border-color: rgba(59, 130, 246, 0.55) !important;
+    border-color: rgba(104, 134, 245, 0.35) !important;
   }
   .KalderaShield-banner-btn-update {
-    background: #2563eb !important;
-    color: #ffffff !important;
+    background: #4b68db !important;
+    color: #f8fafc !important;
   }
   .KalderaShield-banner-btn-update:hover {
-    background: #1d4ed8 !important;
+    background: #5a76e5 !important;
   }
   .KalderaShield-banner-btn-secondary {
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #e2e8f0 !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    background: #20242c !important;
+    color: #d6dce6 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
   }
   .KalderaShield-banner-btn-secondary:hover {
-    background: rgba(255, 255, 255, 0.16) !important;
+    background: #282d37 !important;
   }
   .KalderaShield-banner-select {
     margin-top: 6px !important;
-    background: rgba(2, 6, 23, 0.85) !important;
-    color: #f8fafc !important;
-    border: 1px solid rgba(148, 163, 184, 0.35) !important;
-    border-radius: 6px !important;
+    background: #121419 !important;
+    color: #edeff3 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 7px !important;
     padding: 4px 8px !important;
     font-size: 11px !important;
     max-width: 240px !important;
@@ -552,37 +662,32 @@ const EXTENSION_SHADOW_STYLES = `
   }
   .KalderaShield-dropdown-item {
     padding: 8px 10px !important;
-    border-radius: 6px !important;
+    border-radius: 9px !important;
     cursor: pointer !important;
     display: flex !important;
-    flex-direction: column !important;
-    gap: 2px !important;
-    transition: background 0.15s ease !important;
-    color: #f8fafc !important;
+    align-items: center !important;
+    gap: 10px !important;
+    transition: background-color 0.15s ease !important;
+    color: #edeff3 !important;
   }
   .KalderaShield-dropdown-item:hover {
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: #222630 !important;
   }
   .KalderaShield-dropdown-title {
     font-weight: 600 !important;
-    color: #f8fafc !important;
-    font-size: 13px !important;
+    color: #edeff3 !important;
+    font-size: 12.5px !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
   }
   .KalderaShield-dropdown-user {
     font-size: 11px !important;
-    color: #94a3b8 !important;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    color: #949ca8 !important;
     white-space: nowrap !important;
     overflow: hidden !important;
     text-overflow: ellipsis !important;
-  }
-  .KalderaShield-dropdown-locked {
-    padding: 10px !important;
-    text-align: center !important;
-    color: #94a3b8 !important;
-    font-size: 12px !important;
   }
   .KalderaShield-phishing-alert-banner {
     position: fixed !important;
@@ -592,12 +697,12 @@ const EXTENSION_SHADOW_STYLES = `
     z-index: 2147483647 !important;
     width: 90% !important;
     max-width: 600px !important;
-    background: linear-gradient(135deg, rgba(239, 68, 68, 0.95) 0%, rgba(185, 28, 28, 0.98) 100%) !important;
-    border: 1px solid #ef4444 !important;
+    background: linear-gradient(135deg, rgba(190, 42, 42, 0.96) 0%, rgba(153, 27, 27, 0.98) 100%) !important;
+    border: 1px solid rgba(248, 113, 113, 0.4) !important;
     border-radius: 12px !important;
     padding: 12px 16px !important;
     color: #ffffff !important;
-    box-shadow: 0 16px 40px rgba(239, 68, 68, 0.35) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45) !important;
     display: flex !important;
     align-items: center !important;
     gap: 12px !important;
@@ -630,42 +735,42 @@ const EXTENSION_SHADOW_STYLES = `
   }
   .KalderaShield-phishing-alert-domain {
     font-family: monospace !important;
-    background: rgba(0, 0, 0, 0.2) !important;
+    background: rgba(0, 0, 0, 0.24) !important;
     padding: 2px 6px !important;
     border-radius: 4px !important;
     font-size: 11px !important;
-    color: #fde047 !important;
+    color: #fde68a !important;
     display: inline-block !important;
     margin-top: 4px !important;
   }
   .KalderaShield-phishing-alert-btn {
-    background: rgba(255, 255, 255, 0.2) !important;
-    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.18) !important;
+    border: 1px solid rgba(255, 255, 255, 0.35) !important;
     color: #ffffff !important;
     padding: 6px 12px !important;
-    border-radius: 6px !important;
+    border-radius: 7px !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     cursor: pointer !important;
     flex-shrink: 0 !important;
   }
   .KalderaShield-phishing-alert-btn:hover {
-    background: rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.28) !important;
   }
   .KalderaShield-banner {
     position: fixed !important;
     top: 12px !important;
     right: 12px !important;
     z-index: 2147483647 !important;
-    background: #121614 !important;
-    border: 1px solid rgba(52, 211, 153, 0.4) !important;
-    border-radius: 12px !important;
-    padding: 12px 16px !important;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5) !important;
+    background: #181b21 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 13px !important;
+    padding: 12px 15px !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52) !important;
     display: flex !important;
     align-items: center !important;
-    gap: 16px !important;
-    color: #f8fafc !important;
+    gap: 14px !important;
+    color: #edeff3 !important;
     transform: translateY(-20px) !important;
     opacity: 0 !important;
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -678,18 +783,20 @@ const EXTENSION_SHADOW_STYLES = `
   .KalderaShield-banner-info {
     display: flex !important;
     align-items: center !important;
-    gap: 12px !important;
+    gap: 11px !important;
   }
-        .KalderaShield-banner-logo {
-          width: 28px !important;
-          height: 28px !important;
-          background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%) !important;
-          border-radius: 8px !important;
-          display: flex !important;
-          align-items: center !important;
-          justify-content: center !important;
-          color: white !important;
-        }
+  .KalderaShield-banner-logo {
+    width: 30px !important;
+    height: 30px !important;
+    background: #20242c !important;
+    border: 1px solid rgba(104, 134, 245, 0.3) !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #9bb3fc !important;
+    flex-shrink: 0 !important;
+  }
   .KalderaShield-banner-text {
     display: flex !important;
     flex-direction: column !important;
@@ -698,11 +805,11 @@ const EXTENSION_SHADOW_STYLES = `
   .KalderaShield-banner-title {
     font-weight: 700 !important;
     font-size: 13px !important;
-    color: #f8fafc !important;
+    color: #edeff3 !important;
   }
   .KalderaShield-banner-desc {
-    font-size: 11px !important;
-    color: #94a3b8 !important;
+    font-size: 11.5px !important;
+    color: #949ca8 !important;
   }
   .KalderaShield-banner-actions {
     display: flex !important;
@@ -710,26 +817,27 @@ const EXTENSION_SHADOW_STYLES = `
   }
   .KalderaShield-banner-btn {
     padding: 6px 12px !important;
-    border-radius: 6px !important;
+    border-radius: 7px !important;
     font-size: 12px !important;
     font-weight: 600 !important;
     cursor: pointer !important;
-    border: none !important;
+    border: 1px solid transparent !important;
   }
   .KalderaShield-banner-btn-save {
-    background: #10b981 !important;
-    color: white !important;
+    background: #4b68db !important;
+    color: #f8fafc !important;
   }
   .KalderaShield-banner-btn-save:hover {
-    background: #059669 !important;
+    background: #5a76e5 !important;
   }
   .KalderaShield-banner-btn-dismiss {
-    background: rgba(255, 255, 255, 0.1) !important;
-    color: #94a3b8 !important;
+    background: #20242c !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #949ca8 !important;
   }
   .KalderaShield-banner-btn-dismiss:hover {
-    background: rgba(255, 255, 255, 0.15) !important;
-    color: #f8fafc !important;
+    background: #282d37 !important;
+    color: #edeff3 !important;
   }
 `;
 
@@ -927,16 +1035,16 @@ function showInfoToast(message: string): void {
   toast.className = 'KalderaShield-info-toast';
   toast.style.cssText = `
     position: fixed !important; top: 20px !important; right: 20px !important; z-index: 2147483647 !important;
-    background: rgba(15, 23, 42, 0.96) !important; color: #ecfdf5 !important; padding: 11px 16px !important;
-    border-radius: 8px !important; border: 1px solid rgba(16, 185, 129, 0.5) !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
-    font-size: 12px !important; font-weight: 600 !important; box-shadow: 0 8px 24px rgba(0,0,0,0.35) !important;
+    background: #181b21 !important; color: #edeff3 !important; padding: 10px 15px !important;
+    border-radius: 10px !important; border: 1px solid rgba(104, 134, 245, 0.34) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 12px !important; font-weight: 600 !important; box-shadow: 0 10px 28px rgba(0,0,0,0.42) !important;
     display: flex !important; align-items: center !important; gap: 8px !important; transition: opacity 0.3s ease !important;
     pointer-events: auto !important;
   `;
   const icon = document.createElement('span');
   icon.textContent = '✓';
-  icon.style.color = '#34d399';
+  icon.style.color = '#9bb3fc';
   const text = document.createElement('span');
   text.textContent = message;
   toast.appendChild(icon);
@@ -1334,17 +1442,76 @@ function showDropdown(targetInput: HTMLInputElement, response: any) {
   window.addEventListener('scroll', closeDropdown, { passive: true });
   window.addEventListener('resize', closeDropdown, { passive: true });
 
+  const createDropdownSvg = (kind: 'lock' | 'key' | 'alert' | 'chevron') => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.9');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    const add = (tag: string, attrs: Record<string, string>) => {
+      const el = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      svg.appendChild(el);
+    };
+    if (kind === 'lock') {
+      add('rect', { width: '18', height: '11', x: '3', y: '11', rx: '2', ry: '2' });
+      add('path', { d: 'M7 11V7a5 5 0 0 1 10 0v4' });
+    } else if (kind === 'key') {
+      add('path', { d: 'm15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4' });
+      add('path', { d: 'm21 2-9.6 9.6' });
+      add('circle', { cx: '7.5', cy: '15.5', r: '5.5' });
+    } else if (kind === 'alert') {
+      add('path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z' });
+      add('path', { d: 'M12 9v4' });
+      add('path', { d: 'M12 17h.01' });
+    } else {
+      add('path', { d: 'm9 18 6-6-6-6' });
+    }
+    return svg;
+  };
+
   if (activePhishingThreat) {
     const warningMsg = document.createElement('div');
     warningMsg.className = 'KalderaShield-dropdown-locked';
-    warningMsg.style.color = '#ef4444';
-    warningMsg.style.fontWeight = 'bold';
-    warningMsg.textContent = translate('phishing.autofill.blocked', activeLanguage);
+    const badge = document.createElement('span');
+    badge.className = 'KalderaShield-dropdown-badge KalderaShield-dropdown-badge-warn';
+    badge.appendChild(createDropdownSvg('alert'));
+    const copy = document.createElement('div');
+    copy.className = 'KalderaShield-dropdown-copy';
+    const title = document.createElement('span');
+    title.className = 'KalderaShield-dropdown-locked-title';
+    title.style.color = '#f6b0b0';
+    title.textContent = translate('phishing.autofill.blocked', activeLanguage);
+    copy.appendChild(title);
+    warningMsg.append(badge, copy);
     dropdown.appendChild(warningMsg);
   } else if (!response || response.locked) {
     const lockedMsg = document.createElement('div');
-    lockedMsg.className = 'KalderaShield-dropdown-locked';
-    lockedMsg.textContent = translate('locked.title', activeLanguage);
+    lockedMsg.className = 'KalderaShield-dropdown-locked KalderaShield-dropdown-locked-clickable';
+    const badge = document.createElement('span');
+    badge.className = 'KalderaShield-dropdown-badge';
+    badge.appendChild(createDropdownSvg('lock'));
+    const copy = document.createElement('div');
+    copy.className = 'KalderaShield-dropdown-copy';
+    const title = document.createElement('span');
+    title.className = 'KalderaShield-dropdown-locked-title';
+    title.textContent = translate('locked.title', activeLanguage);
+    const sub = document.createElement('span');
+    sub.className = 'KalderaShield-dropdown-locked-sub';
+    sub.textContent = translate('btn.openApp', activeLanguage);
+    copy.append(title, sub);
+    const chevron = createDropdownSvg('chevron');
+    chevron.setAttribute('class', 'KalderaShield-gen-trigger-chevron');
+    lockedMsg.append(badge, copy, chevron);
+    lockedMsg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      chrome.runtime.sendMessage({ action: 'focus_window' });
+      closeDropdown();
+    });
     dropdown.appendChild(lockedMsg);
   } else {
     const credentials = response.credentials || [];
@@ -1353,15 +1520,26 @@ function showDropdown(targetInput: HTMLInputElement, response: any) {
         const option = document.createElement('div');
         option.className = 'KalderaShield-dropdown-item';
 
+        const avatar = document.createElement('span');
+        avatar.className = 'KalderaShield-dropdown-badge';
+        const initial = String(item.title || item.username || '?').trim().charAt(0).toUpperCase() || '?';
+        avatar.textContent = initial;
+        option.appendChild(avatar);
+
+        const copy = document.createElement('div');
+        copy.className = 'KalderaShield-dropdown-copy';
+
         const title = document.createElement('span');
         title.className = 'KalderaShield-dropdown-title';
         title.textContent = item.title;
-        option.appendChild(title);
+        copy.appendChild(title);
 
         const user = document.createElement('span');
         user.className = 'KalderaShield-dropdown-user';
-        user.textContent = item.username || '---';
-        option.appendChild(user);
+        user.textContent = item.username || '—';
+        copy.appendChild(user);
+
+        option.appendChild(copy);
 
         option.addEventListener('click', (e) => {
           e.stopPropagation();
@@ -1374,33 +1552,38 @@ function showDropdown(targetInput: HTMLInputElement, response: any) {
     } else {
       const emptyMsg = document.createElement('div');
       emptyMsg.className = 'KalderaShield-dropdown-locked';
-      emptyMsg.textContent = translate('no.matching', activeLanguage);
+      const copy = document.createElement('div');
+      copy.className = 'KalderaShield-dropdown-copy';
+      const sub = document.createElement('span');
+      sub.className = 'KalderaShield-dropdown-locked-sub';
+      sub.textContent = translate('no.matching', activeLanguage);
+      copy.appendChild(sub);
+      emptyMsg.appendChild(copy);
       dropdown.appendChild(emptyMsg);
     }
   }
 
   // Enjekte edilen "Güvenli Şifre Üret" Butonu ve Görünür Önizleme Paneli
   const genDivider = document.createElement('div');
-  genDivider.style.borderTop = '1px solid rgba(255, 255, 255, 0.08)';
-  genDivider.style.margin = '4px 0';
+  genDivider.className = 'KalderaShield-dropdown-divider';
   dropdown.appendChild(genDivider);
 
   const genOption = document.createElement('div');
-  genOption.className = 'KalderaShield-dropdown-item KalderaShield-gen-trigger';
-  genOption.style.background = 'rgba(16, 185, 129, 0.1)';
-  genOption.style.border = '1px dashed rgba(16, 185, 129, 0.3)';
-  genOption.style.marginTop = '4px';
+  genOption.className = 'KalderaShield-gen-trigger';
+
+  const genBadge = document.createElement('span');
+  genBadge.className = 'KalderaShield-dropdown-badge';
+  genBadge.appendChild(createDropdownSvg('key'));
 
   const genTitle = document.createElement('span');
-  genTitle.className = 'KalderaShield-dropdown-title';
-  genTitle.style.color = '#10b981';
-  genTitle.style.fontWeight = 'bold';
-  genTitle.style.display = 'flex';
-  genTitle.style.alignItems = 'center';
-  genTitle.style.gap = '4px';
-  genTitle.textContent = translate('section.generate', activeLanguage);
+  genTitle.className = 'KalderaShield-gen-trigger-label';
+  const rawGenerateText = translate('section.generate', activeLanguage);
+  genTitle.textContent = rawGenerateText.replace(/^[^\p{L}\p{N}]+/u, '').trim() || rawGenerateText;
 
-  genOption.appendChild(genTitle);
+  const genChevron = createDropdownSvg('chevron');
+  genChevron.setAttribute('class', 'KalderaShield-gen-trigger-chevron');
+
+  genOption.append(genBadge, genTitle, genChevron);
 
   let genPanel: HTMLDivElement | null = null;
   let currentGeneratedLength = 20;

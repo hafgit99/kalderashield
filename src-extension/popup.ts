@@ -19,19 +19,128 @@ let activeLanguage = getPreferredLanguage();
 let activeUrl = '';
 
 // DOM elements
-const lockedScreen = document.getElementById('lockedScreen') as HTMLDivElement;
+const lockedScreen = document.getElementById('lockedScreen') as HTMLElement;
 const credentialList = document.getElementById('credentialList') as HTMLDivElement;
 const searchWrapper = document.getElementById('searchWrapper') as HTMLDivElement;
 const searchInput = document.getElementById('searchInput') as HTMLInputElement;
+const searchClearBtn = document.getElementById('searchClearBtn') as HTMLButtonElement | null;
 const phishingBanner = document.getElementById('phishingBanner') as HTMLDivElement;
 const phishingText = document.getElementById('phishingText') as HTMLSpanElement;
 const langSelect = document.getElementById('langSelect') as HTMLSelectElement;
 const themeToggle = document.getElementById('themeToggle') as HTMLButtonElement;
 const toast = document.getElementById('toast') as HTMLDivElement;
+const toastMessage = document.getElementById('toastMessage') as HTMLSpanElement | null;
 const focusAppBtn = document.getElementById('focusAppBtn') as HTMLButtonElement;
+const focusAppBtnText = document.getElementById('focusAppBtnText') as HTMLSpanElement | null;
 const autoSubmitBtn = document.getElementById('autoSubmitBtn') as HTMLButtonElement;
 const autoSubmitText = document.getElementById('autoSubmitText') as HTMLSpanElement;
 const passkeyToggleBtn = document.getElementById('passkeyToggleBtn') as HTMLButtonElement | null;
+const vaultStatus = document.getElementById('vaultStatus') as HTMLDivElement | null;
+const activeSiteHost = document.getElementById('activeSiteHost') as HTMLSpanElement | null;
+
+type SvgIconName =
+  | 'user'
+  | 'key'
+  | 'credit-card'
+  | 'star'
+  | 'search'
+  | 'shield-alert'
+  | 'alert-triangle'
+  | 'unlock';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function createSvgIcon(name: SvgIconName, className?: string): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.9');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  if (className) svg.setAttribute('class', className);
+
+  const add = (tag: string, attrs: Record<string, string>) => {
+    const el = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      el.setAttribute(k, v);
+    }
+    svg.appendChild(el);
+  };
+
+  switch (name) {
+    case 'user':
+      add('path', { d: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2' });
+      add('circle', { cx: '12', cy: '7', r: '4' });
+      break;
+    case 'key':
+      add('path', { d: 'm15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4' });
+      add('path', { d: 'm21 2-9.6 9.6' });
+      add('circle', { cx: '7.5', cy: '15.5', r: '5.5' });
+      break;
+    case 'credit-card':
+      add('rect', { width: '20', height: '14', x: '2', y: '5', rx: '2' });
+      add('line', { x1: '2', x2: '22', y1: '10', y2: '10' });
+      break;
+    case 'star':
+      add('polygon', {
+        points: '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2',
+        fill: 'currentColor',
+      });
+      break;
+    case 'search':
+      add('circle', { cx: '11', cy: '11', r: '8' });
+      add('path', { d: 'm21 21-4.3-4.3' });
+      break;
+    case 'shield-alert':
+      add('path', { d: 'M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z' });
+      add('path', { d: 'M12 8v4' });
+      add('path', { d: 'M12 16h.01' });
+      break;
+    case 'alert-triangle':
+      add('path', { d: 'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z' });
+      add('path', { d: 'M12 9v4' });
+      add('path', { d: 'M12 17h.01' });
+      break;
+    case 'unlock':
+      add('rect', { width: '18', height: '11', x: '3', y: '11', rx: '2', ry: '2' });
+      add('path', { d: 'M7 11V7a5 5 0 0 1 9.9-1' });
+      break;
+  }
+
+  return svg;
+}
+
+function setVisible(el: HTMLElement | null, visible: boolean): void {
+  if (!el) return;
+  el.classList.toggle('is-hidden', !visible);
+}
+
+function formatHostDisplay(url: string): string {
+  if (!url || (!url.startsWith('http://') && !url.startsWith('https://'))) {
+    return 'Local Vault';
+  }
+  try {
+    return new URL(url).hostname.replace(/^www\./i, '') || 'Local Vault';
+  } catch {
+    return 'Local Vault';
+  }
+}
+
+function getAvatarLabel(item: CredentialItem): string {
+  const source = (item.title || item.username || '?').trim();
+  return source ? source[0]!.toUpperCase() : '?';
+}
+
+function getAvatarTone(item: CredentialItem): string {
+  const key = (item.title || item.url || item.id || '').toLowerCase();
+  let hash = 0;
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+  }
+  return String(hash % 4);
+}
 
 // Helper to update auto-submit button visual state
 function updateAutoSubmitState(isEnabled: boolean) {
@@ -95,22 +204,31 @@ focusAppBtn.addEventListener('click', () => {
 });
 
 // Initialize theme
-const currentTheme = localStorage.getItem('KalderaShield-extension-theme') || 'dark';
+const storedTheme = localStorage.getItem('KalderaShield-extension-theme');
+const currentTheme = storedTheme === 'light' ? 'light' : 'dark';
 document.body.className = currentTheme;
-themeToggle.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+themeToggle.setAttribute('aria-pressed', String(currentTheme === 'light'));
 
 themeToggle.addEventListener('click', () => {
   const newTheme = document.body.className === 'dark' ? 'light' : 'dark';
   document.body.className = newTheme;
   localStorage.setItem('KalderaShield-extension-theme', newTheme);
-  themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+  themeToggle.setAttribute('aria-pressed', String(newTheme === 'light'));
 });
 
 // Toast Helper
+let toastTimer: ReturnType<typeof setTimeout> | null = null;
 function showToast(message: string) {
-  toast.textContent = message;
+  if (toastMessage) {
+    toastMessage.textContent = message;
+  } else {
+    toast.textContent = message;
+  }
   toast.classList.add('show');
-  setTimeout(() => {
+  if (toastTimer) {
+    clearTimeout(toastTimer);
+  }
+  toastTimer = setTimeout(() => {
     toast.classList.remove('show');
   }, 2000);
 }
@@ -152,14 +270,20 @@ function applyTranslations() {
   document.documentElement.lang = activeLanguage;
   lockedTitle.textContent = translate('locked.title', activeLanguage);
   lockedDesc.textContent = translate('locked.description', activeLanguage);
-  focusAppBtn.textContent = translate('btn.openApp', activeLanguage);
+  if (focusAppBtnText) {
+    focusAppBtnText.textContent = translate('btn.openApp', activeLanguage);
+  } else {
+    focusAppBtn.textContent = translate('btn.openApp', activeLanguage);
+  }
   searchInput.placeholder = translate('search.placeholder', activeLanguage);
-  phishingText.textContent = translate('phishing.warning', activeLanguage);
+  if (phishingText) {
+    phishingText.textContent = translate('phishing.warning', activeLanguage);
+  }
   if (autoSubmitText) {
-    autoSubmitText.textContent = translate('settings.autoSubmitCompact' as any, activeLanguage);
+    autoSubmitText.textContent = translate('settings.autoSubmitCompact', activeLanguage);
   }
   if (autoSubmitBtn) {
-    autoSubmitBtn.title = translate('settings.autoSubmitTooltip' as any, activeLanguage) || translate('settings.autoSubmit', activeLanguage);
+    autoSubmitBtn.title = translate('settings.autoSubmitTooltip', activeLanguage) || translate('settings.autoSubmit', activeLanguage);
   }
 }
 
@@ -330,7 +454,10 @@ async function refreshUI() {
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     const activeTab = tabs[0];
     activeUrl = activeTab && activeTab.url ? activeTab.url : '';
-    
+    if (activeSiteHost) {
+      activeSiteHost.textContent = formatHostDisplay(activeUrl);
+    }
+
     // Query all credentials first so we can use domains for typo-squatting detection
     chrome.runtime.sendMessage(
       { action: 'list_credentials' },
@@ -340,18 +467,20 @@ async function refreshUI() {
           const basicResult = checkPhishing(activeUrl);
           renderPhishingBanner(basicResult);
 
-          lockedScreen.style.display = 'flex';
-          credentialList.style.display = 'none';
-          searchWrapper.style.display = 'none';
+          if (vaultStatus) vaultStatus.dataset.state = 'locked';
+          setVisible(lockedScreen, true);
+          setVisible(credentialList, false);
+          setVisible(searchWrapper, false);
           allCredentials = [];
           suggestedCredentials = [];
           favoriteCredentials = [];
           return;
         }
 
-        lockedScreen.style.display = 'none';
-        credentialList.style.display = 'flex';
-        searchWrapper.style.display = 'block';
+        if (vaultStatus) vaultStatus.dataset.state = 'unlocked';
+        setVisible(lockedScreen, false);
+        setVisible(credentialList, true);
+        setVisible(searchWrapper, true);
 
         allCredentials = response.credentials || [];
 
@@ -432,15 +561,15 @@ async function refreshUI() {
 // ─── Phishing Banner Renderer ─────────────────────────────────────────────────
 function renderPhishingBanner(result: PhishingResult) {
   if (!result.isSuspicious) {
-    phishingBanner.style.display = 'none';
+    setVisible(phishingBanner, false);
     return;
   }
 
-  phishingBanner.style.display = 'flex';
+  setVisible(phishingBanner, true);
 
   // Dynamic title & description based on threat type
-  let titleKey: string;
-  let descKey: string;
+  let titleKey: Parameters<typeof translate>[0];
+  let descKey: Parameters<typeof translate>[0];
   switch (result.threatType) {
     case 'homograph':
       titleKey = 'phishing.homograph';
@@ -459,23 +588,22 @@ function renderPhishingBanner(result: PhishingResult) {
       descKey = 'phishing.warning';
   }
 
-  const titleText = translate(titleKey as any, activeLanguage);
-  let descText = translate(descKey as any, activeLanguage);
+  // Strip leading legacy emoji prefixes from translation strings for clean SVG UI
+  const stripLeadingEmoji = (raw: string) => raw.replace(/^[^\p{L}\p{N}]+/u, '').trim() || raw;
+  const titleText = stripLeadingEmoji(translate(titleKey, activeLanguage));
+  let descText = translate(descKey, activeLanguage);
 
   // Append matched domain for typosquat/confusable
   if (result.matchedDomain && (result.threatType === 'typosquat' || result.threatType === 'confusable')) {
     descText += ` ${result.matchedDomain}`;
   }
 
-  // Build banner content
-  phishingBanner.innerHTML = '';
-  
+  // Build banner content safely without innerHTML
   const iconSpan = document.createElement('span');
   iconSpan.className = 'warning-icon';
-  iconSpan.textContent = result.threatType === 'homograph' ? '🛡️' : 
-                          result.threatType === 'confusable' ? '🔤' :
-                          result.threatType === 'typosquat' ? '🎯' : '⚠️';
-  phishingBanner.appendChild(iconSpan);
+  iconSpan.appendChild(
+    createSvgIcon(result.threatType === 'homograph' ? 'shield-alert' : 'alert-triangle')
+  );
 
   const textContainer = document.createElement('div');
   textContainer.className = 'phishing-text-container';
@@ -497,7 +625,7 @@ function renderPhishingBanner(result: PhishingResult) {
     textContainer.appendChild(detailsEl);
   }
 
-  phishingBanner.appendChild(textContainer);
+  phishingBanner.replaceChildren(iconSpan, textContainer);
 
   // Also notify the content script to show in-page warning
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -512,72 +640,92 @@ function renderPhishingBanner(result: PhishingResult) {
   });
 }
 
+function renderSectionHeader(label: string, count: number): HTMLDivElement {
+  const header = document.createElement('div');
+  header.className = 'section-header';
+
+  const titleEl = document.createElement('span');
+  titleEl.className = 'section-title';
+  titleEl.textContent = label;
+
+  const countEl = document.createElement('span');
+  countEl.className = 'section-count';
+  countEl.textContent = String(count);
+
+  header.append(titleEl, countEl);
+  return header;
+}
+
+function renderEmptyState(message: string): HTMLDivElement {
+  const box = document.createElement('div');
+  box.className = 'empty-state';
+
+  const iconWrap = document.createElement('div');
+  iconWrap.className = 'empty-state-icon';
+  iconWrap.appendChild(createSvgIcon('search'));
+
+  const text = document.createElement('p');
+  text.className = 'empty-state-text';
+  text.textContent = message;
+
+  box.append(iconWrap, text);
+  return box;
+}
+
 function displayInitialScreen() {
-  credentialList.innerHTML = '';
+  credentialList.replaceChildren();
 
   if (suggestedCredentials.length > 0) {
-    // Render suggested matches header
-    const header = document.createElement('div');
-    header.style.fontSize = '11px';
-    header.style.fontWeight = '600';
-    header.style.textTransform = 'uppercase';
-    header.style.color = 'var(--text-secondary)';
-    header.style.letterSpacing = '0.5px';
-    header.style.margin = '4px 0 10px 0';
-    header.textContent = translate('section.suggested', activeLanguage);
-    credentialList.appendChild(header);
-
+    credentialList.appendChild(
+      renderSectionHeader(translate('section.suggested', activeLanguage), suggestedCredentials.length)
+    );
     renderItemsToList(suggestedCredentials);
   } else if (favoriteCredentials.length > 0) {
-    // Render favorites header
-    const header = document.createElement('div');
-    header.style.fontSize = '11px';
-    header.style.fontWeight = '600';
-    header.style.textTransform = 'uppercase';
-    header.style.color = 'var(--text-secondary)';
-    header.style.letterSpacing = '0.5px';
-    header.style.margin = '4px 0 10px 0';
-    header.textContent = translate('section.favorites', activeLanguage);
-    credentialList.appendChild(header);
-
-    // Limit to 10 favorites to keep it clean and performant
-    renderItemsToList(favoriteCredentials.slice(0, 10));
+    const favoritesSlice = favoriteCredentials.slice(0, 10);
+    credentialList.appendChild(
+      renderSectionHeader(translate('section.favorites', activeLanguage), favoritesSlice.length)
+    );
+    renderItemsToList(favoritesSlice);
   } else {
-    // Search invitation placeholder
-    const invite = document.createElement('div');
-    invite.className = 'locked-desc';
-    invite.style.padding = '40px 16px';
-    invite.style.textAlign = 'center';
-    invite.textContent = translate('search.invitation', activeLanguage);
-    credentialList.appendChild(invite);
+    credentialList.appendChild(renderEmptyState(translate('search.invitation', activeLanguage)));
   }
+}
+
+function syncSearchClearButton() {
+  setVisible(searchClearBtn, searchInput.value.trim().length > 0);
 }
 
 // Bind Search input globally
 searchInput.oninput = (e) => {
   const q = (e.target as HTMLInputElement).value.toLowerCase().trim();
+  syncSearchClearButton();
   if (q === '') {
     displayInitialScreen();
   } else {
     // Search across ALL credentials in the vault
-    const filtered = allCredentials.filter(item => 
-      item.title.toLowerCase().includes(q) || 
+    const filtered = allCredentials.filter(item =>
+      item.title.toLowerCase().includes(q) ||
       item.username.toLowerCase().includes(q) ||
       item.url.toLowerCase().includes(q)
     );
-    
-    credentialList.innerHTML = '';
+
+    credentialList.replaceChildren();
     renderItemsToList(filtered);
   }
 };
 
+if (searchClearBtn) {
+  searchClearBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    syncSearchClearButton();
+    displayInitialScreen();
+    searchInput.focus();
+  });
+}
+
 function renderItemsToList(items: CredentialItem[]) {
   if (items.length === 0) {
-    const emptyMsg = document.createElement('div');
-    emptyMsg.className = 'locked-desc';
-    emptyMsg.style.padding = '20px 0';
-    emptyMsg.textContent = translate('no.matching', activeLanguage);
-    credentialList.appendChild(emptyMsg);
+    credentialList.appendChild(renderEmptyState(translate('no.matching', activeLanguage)));
     return;
   }
 
@@ -585,17 +733,35 @@ function renderItemsToList(items: CredentialItem[]) {
     const card = document.createElement('div');
     card.className = 'credential-item';
 
+    const avatar = document.createElement('div');
+    avatar.className = 'item-avatar';
+    avatar.dataset.tone = getAvatarTone(item);
+    if (item.category === 'card') {
+      avatar.appendChild(createSvgIcon('credit-card'));
+    } else {
+      avatar.textContent = getAvatarLabel(item);
+    }
+    card.appendChild(avatar);
+
     const info = document.createElement('div');
     info.className = 'credential-info';
-    
+
+    const titleRow = document.createElement('div');
+    titleRow.className = 'item-title-row';
+
     const title = document.createElement('span');
     title.className = 'item-title';
     title.textContent = item.title;
-    info.appendChild(title);
+    titleRow.appendChild(title);
+
+    if (item.favorite) {
+      titleRow.appendChild(createSvgIcon('star', 'item-fav-icon'));
+    }
+    info.appendChild(titleRow);
 
     const sub = document.createElement('span');
     sub.className = 'item-subtitle';
-    sub.textContent = item.username || '---';
+    sub.textContent = item.username || '—';
     info.appendChild(sub);
 
     // If it's a localhost / local dev domain
@@ -613,6 +779,7 @@ function renderItemsToList(items: CredentialItem[]) {
 
     // Autofill button — with domain validation gate (security fix Y1)
     const fillBtn = document.createElement('button');
+    fillBtn.type = 'button';
     fillBtn.className = 'btn-fill';
     fillBtn.textContent = translate('btn.fill', activeLanguage);
     fillBtn.addEventListener('click', (e) => {
@@ -623,9 +790,11 @@ function renderItemsToList(items: CredentialItem[]) {
 
     // Copy Username icon
     const copyUserBtn = document.createElement('button');
+    copyUserBtn.type = 'button';
     copyUserBtn.className = 'btn-icon';
-    copyUserBtn.innerHTML = '👤';
+    copyUserBtn.appendChild(createSvgIcon('user'));
     copyUserBtn.title = translate('item.username', activeLanguage);
+    copyUserBtn.setAttribute('aria-label', translate('item.username', activeLanguage));
     copyUserBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       copyToClipboardSecurely(item.username, false);
@@ -635,9 +804,11 @@ function renderItemsToList(items: CredentialItem[]) {
     // Copy Password icon
     if (item.password) {
       const copyPassBtn = document.createElement('button');
+      copyPassBtn.type = 'button';
       copyPassBtn.className = 'btn-icon';
-      copyPassBtn.innerHTML = '🔑';
+      copyPassBtn.appendChild(createSvgIcon('key'));
       copyPassBtn.title = translate('item.password', activeLanguage);
+      copyPassBtn.setAttribute('aria-label', translate('item.password', activeLanguage));
       copyPassBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         copyToClipboardSecurely(item.password || '', true);
@@ -648,11 +819,11 @@ function renderItemsToList(items: CredentialItem[]) {
     // On-demand 2FA / TOTP code copy + fill (raw TOTP secret stays in desktop app)
     if (item.hasTotp) {
       const copyTotpBtn = document.createElement('button');
-      copyTotpBtn.className = 'btn-icon';
+      copyTotpBtn.type = 'button';
+      copyTotpBtn.className = 'btn-icon btn-icon-totp';
       copyTotpBtn.textContent = '2FA';
-      copyTotpBtn.style.fontSize = '9px';
-      copyTotpBtn.style.fontWeight = '700';
       copyTotpBtn.title = translate('item.totp', activeLanguage);
+      copyTotpBtn.setAttribute('aria-label', translate('item.totp', activeLanguage));
       copyTotpBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         chrome.runtime.sendMessage(
@@ -671,7 +842,7 @@ function renderItemsToList(items: CredentialItem[]) {
     }
 
     card.appendChild(actions);
-    
+
     // Clicking card fills automatically — with domain validation gate (security fix Y1)
     card.addEventListener('click', () => {
       validateAndAutofill(item);
@@ -767,81 +938,71 @@ function showInsecureHttpWarning(item: CredentialItem, tabUrl: string): void {
 
   const overlay = document.createElement('div');
   overlay.id = 'insecureHttpOverlay';
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 9999;
-    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px;
-  `;
+  overlay.className = 'modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
 
   const dialog = document.createElement('div');
-  dialog.style.cssText = `
-    background: var(--bg-card, #1e1e2e); border-radius: 12px;
-    padding: 20px; max-width: 320px; width: 100%;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    border: 1px solid var(--border, rgba(255,255,255,0.1));
-  `;
+  dialog.className = 'modal-dialog';
 
   const icon = document.createElement('div');
-  icon.textContent = '🔓';
-  icon.style.cssText = 'font-size: 32px; text-align: center; margin-bottom: 12px;';
+  icon.className = 'modal-icon-badge';
+  icon.appendChild(createSvgIcon('unlock'));
 
   const title = document.createElement('div');
+  title.className = 'modal-title';
   title.textContent = translate('insecure.title', activeLanguage);
-  title.style.cssText = `
-    font-size: 15px; font-weight: 700; text-align: center;
-    color: var(--text-primary, #fff); margin-bottom: 8px;
-  `;
 
   const desc = document.createElement('div');
-  desc.style.cssText = `
-    font-size: 12px; color: var(--text-secondary, #aaa);
-    text-align: center; line-height: 1.5;
-  `;
+  desc.className = 'modal-desc';
   desc.textContent = translate('insecure.desc', activeLanguage);
 
-  const urlLine = document.createElement('div');
-  urlLine.style.cssText = 'margin-top: 12px; text-align: left; background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; font-size: 12px; word-break: break-all;';
-  const urlStrong = document.createElement('strong');
-  urlStrong.style.color = 'var(--accent-red, #ef4444)';
+  const urlBox = document.createElement('div');
+  urlBox.className = 'modal-detail-box';
+  const urlRow = document.createElement('div');
+  const urlStrong = document.createElement('span');
+  urlStrong.className = 'modal-detail-label-danger';
   urlStrong.textContent = `${translate('mismatch.page', activeLanguage)}: `;
   const urlSpan = document.createElement('span');
+  urlSpan.className = 'modal-detail-value';
   urlSpan.textContent = tabUrl;
-  urlLine.appendChild(urlStrong);
-  urlLine.appendChild(urlSpan);
-  desc.appendChild(urlLine);
+  urlRow.append(urlStrong, urlSpan);
+  urlBox.appendChild(urlRow);
+  desc.appendChild(urlBox);
+
+  const closeOverlay = () => {
+    document.removeEventListener('keydown', onKeyDown);
+    overlay.remove();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') closeOverlay();
+  };
+  document.addEventListener('keydown', onKeyDown);
 
   const btnRow = document.createElement('div');
-  btnRow.style.cssText = 'display: flex; gap: 8px; margin-top: 16px;';
+  btnRow.className = 'modal-actions';
 
   const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'btn-modal-cancel';
   cancelBtn.textContent = translate('mismatch.cancel', activeLanguage);
-  cancelBtn.style.cssText = `
-    flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border, rgba(255,255,255,0.15));
-    background: transparent; color: var(--text-primary, #fff); cursor: pointer;
-    font-size: 13px; font-weight: 600;
-  `;
-  cancelBtn.addEventListener('click', () => overlay.remove());
+  cancelBtn.addEventListener('click', closeOverlay);
 
   const proceedBtn = document.createElement('button');
+  proceedBtn.type = 'button';
+  proceedBtn.className = 'btn-modal-danger';
   proceedBtn.textContent = translate('mismatch.proceed', activeLanguage);
-  proceedBtn.style.cssText = `
-    flex: 1; padding: 10px; border-radius: 8px; border: none;
-    background: #ef4444; color: #fff; cursor: pointer;
-    font-size: 13px; font-weight: 600;
-  `;
   proceedBtn.addEventListener('click', () => {
-    overlay.remove();
+    closeOverlay();
     sendAutofillMessage(item, true /* userConfirmedMismatch: explicit HTTP opt-in (M5) */);
   });
 
-  btnRow.appendChild(cancelBtn);
-  btnRow.appendChild(proceedBtn);
-  dialog.appendChild(icon);
-  dialog.appendChild(title);
-  dialog.appendChild(desc);
-  dialog.appendChild(btnRow);
+  btnRow.append(cancelBtn, proceedBtn);
+  dialog.append(icon, title, desc, btnRow);
   overlay.appendChild(dialog);
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeOverlay();
+  });
   document.body.appendChild(overlay);
 }
 
@@ -850,110 +1011,86 @@ function showInsecureHttpWarning(item: CredentialItem, tabUrl: string): void {
  * User must explicitly confirm to proceed with autofill. (Security fix Y1 / R-3)
  */
 function showDomainMismatchWarning(item: CredentialItem, tabDomain: string, credDomain: string): void {
-  // Remove any existing warning
   const existing = document.getElementById('domainMismatchOverlay');
   if (existing) existing.remove();
 
   const overlay = document.createElement('div');
   overlay.id = 'domainMismatchOverlay';
-  overlay.style.cssText = `
-    position: fixed; inset: 0; z-index: 9999;
-    background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
-    display: flex; align-items: center; justify-content: center;
-    padding: 16px;
-  `;
+  overlay.className = 'modal-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-modal', 'true');
 
   const dialog = document.createElement('div');
-  dialog.style.cssText = `
-    background: var(--bg-card, #1e1e2e); border-radius: 12px;
-    padding: 20px; max-width: 320px; width: 100%;
-    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    border: 1px solid var(--border, rgba(255,255,255,0.1));
-  `;
+  dialog.className = 'modal-dialog';
 
   const icon = document.createElement('div');
-  icon.textContent = '⚠️';
-  icon.style.cssText = 'font-size: 32px; text-align: center; margin-bottom: 12px;';
+  icon.className = 'modal-icon-badge';
+  icon.appendChild(createSvgIcon('alert-triangle'));
 
   const title = document.createElement('div');
-  title.textContent = translate('mismatch.title' as any, activeLanguage);
-  title.style.cssText = `
-    font-size: 15px; font-weight: 700; text-align: center;
-    color: var(--text-primary, #fff); margin-bottom: 8px;
-  `;
+  title.className = 'modal-title';
+  title.textContent = translate('mismatch.title', activeLanguage);
 
   const desc = document.createElement('div');
-  desc.style.cssText = `
-    font-size: 12px; color: var(--text-secondary, #aaa);
-    text-align: center; line-height: 1.5; margin-bottom: 16px;
-  `;
-  const warningText = translate('mismatch.desc' as any, activeLanguage);
-  const credLabel = translate('mismatch.cred' as any, activeLanguage);
-  const pageLabel = translate('mismatch.page' as any, activeLanguage);
-
-  desc.textContent = warningText;
+  desc.className = 'modal-desc';
+  desc.textContent = translate('mismatch.desc', activeLanguage);
 
   const detailBox = document.createElement('div');
-  detailBox.style.cssText = 'margin-top: 12px; text-align: left; background: rgba(0,0,0,0.25); padding: 8px 12px; border-radius: 6px; font-size: 12px; word-break: break-all;';
+  detailBox.className = 'modal-detail-box';
 
   const credLine = document.createElement('div');
-  const credStrong = document.createElement('strong');
-  credStrong.style.color = 'var(--accent-green, #10b981)';
-  credStrong.textContent = `${credLabel}: `;
+  const credStrong = document.createElement('span');
+  credStrong.className = 'modal-detail-label-safe';
+  credStrong.textContent = `${translate('mismatch.cred', activeLanguage)}: `;
   const credSpan = document.createElement('span');
-  credSpan.textContent = credDomain || '(No domain configured)';
-  credLine.appendChild(credStrong);
-  credLine.appendChild(credSpan);
+  credSpan.className = 'modal-detail-value';
+  credSpan.textContent = credDomain || '—';
+  credLine.append(credStrong, credSpan);
 
   const pageLine = document.createElement('div');
-  pageLine.style.marginTop = '4px';
-  const pageStrong = document.createElement('strong');
-  pageStrong.style.color = 'var(--accent-red, #ef4444)';
-  pageStrong.textContent = `${pageLabel}: `;
+  const pageStrong = document.createElement('span');
+  pageStrong.className = 'modal-detail-label-danger';
+  pageStrong.textContent = `${translate('mismatch.page', activeLanguage)}: `;
   const pageSpan = document.createElement('span');
+  pageSpan.className = 'modal-detail-value';
   pageSpan.textContent = tabDomain;
-  pageLine.appendChild(pageStrong);
-  pageLine.appendChild(pageSpan);
+  pageLine.append(pageStrong, pageSpan);
 
-  detailBox.appendChild(credLine);
-  detailBox.appendChild(pageLine);
+  detailBox.append(credLine, pageLine);
   desc.appendChild(detailBox);
 
+  const closeOverlay = () => {
+    document.removeEventListener('keydown', onKeyDown);
+    overlay.remove();
+  };
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') closeOverlay();
+  };
+  document.addEventListener('keydown', onKeyDown);
+
   const btnRow = document.createElement('div');
-  btnRow.style.cssText = 'display: flex; gap: 8px; margin-top: 16px;';
+  btnRow.className = 'modal-actions';
 
   const cancelBtn = document.createElement('button');
-  cancelBtn.textContent = translate('mismatch.cancel' as any, activeLanguage);
-  cancelBtn.style.cssText = `
-    flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--border, rgba(255,255,255,0.15));
-    background: transparent; color: var(--text-primary, #fff); cursor: pointer;
-    font-size: 13px; font-weight: 600;
-  `;
-  cancelBtn.addEventListener('click', () => overlay.remove());
+  cancelBtn.type = 'button';
+  cancelBtn.className = 'btn-modal-cancel';
+  cancelBtn.textContent = translate('mismatch.cancel', activeLanguage);
+  cancelBtn.addEventListener('click', closeOverlay);
 
   const proceedBtn = document.createElement('button');
-  proceedBtn.textContent = translate('mismatch.proceed' as any, activeLanguage);
-  proceedBtn.style.cssText = `
-    flex: 1; padding: 10px; border-radius: 8px; border: none;
-    background: #ef4444; color: #fff; cursor: pointer;
-    font-size: 13px; font-weight: 600;
-  `;
+  proceedBtn.type = 'button';
+  proceedBtn.className = 'btn-modal-danger';
+  proceedBtn.textContent = translate('mismatch.proceed', activeLanguage);
   proceedBtn.addEventListener('click', () => {
-    overlay.remove();
+    closeOverlay();
     sendAutofillMessage(item, true /* userConfirmedMismatch */);
   });
 
-  btnRow.appendChild(cancelBtn);
-  btnRow.appendChild(proceedBtn);
-  dialog.appendChild(icon);
-  dialog.appendChild(title);
-  dialog.appendChild(desc);
-  dialog.appendChild(btnRow);
+  btnRow.append(cancelBtn, proceedBtn);
+  dialog.append(icon, title, desc, btnRow);
   overlay.appendChild(dialog);
-
-  // Click outside to cancel
   overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) overlay.remove();
+    if (e.target === overlay) closeOverlay();
   });
 
   document.body.appendChild(overlay);
