@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="ko" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">SHA-256 체크섬: 모든 릴리스는 설치 프로그램 옆에 SHA256SUMS.txt를 함께 제공합니다. 해시는 릴리스 파이프라인이 직접 모은 정확한 파일들로부터 계산되며, 수집 단계는 현재 빌드에서 나오지 않은 아티팩트를 거부합니다. 절반쯤 실패한 빌드가 오래된 설치 프로그램을 조용히 재사용할 수 없습니다.</p>
         <p data-i18n="p-dogrulama-p2">업데이터 서명: Tauri 업데이터 번들은 minisign으로 서명되고, 공개 키는 애플리케이션 자체에 내장됩니다. 업데이터 제안이 올바르게 서명되지 않았다면 앱이 거부합니다.</p>
         <p data-i18n="p-dogrulama-p3">릴리스 서명: 태그로 게이트되는 릴리스 파이프라인은 공개되는 모든 아티팩트를 키 없는 Sigstore 모드의 cosign으로 서명하며, 워크플로 실행의 OIDC 신원에 묶입니다. 파이프라인은 서명 게이트도 강제합니다. 아티팩트가 서명된 것으로 검증되지 않으면 Windows와 macOS 릴리스는 공개가 차단됩니다.</p>
-        <p data-i18n="p-dogrulama-p4">하나의 솔직한 주의 사항: 코드 서명 인증서가 아직 없기 때문에, 직접 빌드했거나 CI에서 내려받은 Windows 설치 프로그램은 Authenticode 서명이 없습니다. 서명 게이트가 이를 공개 릴리스에서 걸러내며, 직접 빌드로 얻었다면 실행하기 전에 SHA-256 해시를 검증하세요.</p></div>
+        <p data-i18n="p-dogrulama-p4">하나의 솔직한 주의 사항: 코드 서명 인증서가 아직 없기 때문에, 직접 빌드했거나 CI에서 내려받은 Windows 설치 프로그램은 Authenticode 서명이 없습니다. 서명 게이트가 이를 공개 릴리스에서 걸러내며, 직접 빌드로 얻었다면 실행하기 전에 SHA-256 해시를 검증하세요.</p>
+        <p data-i18n="p-dogrulama-p5">양자내성 서명(.pqsig): v7.1.9부터 모든 릴리스 매니페스트(latest.json, android-latest.json, SHA256SUMS.txt)는 NIST FIPS 204 ML-DSA-65로 추가 서명됩니다. 데스크톱 및 Android 클라이언트는 기존 minisign 및 cosign 검증과 함께 앱에 고정 내장된 1,952바이트 공개 키로 .pqsig를 엄격히 검증합니다.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">세 단계로 검증하는 방법</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">다운로드 평판 없는 서명되지 않은 실행 파일은 Windows SmartScreen과 백신 휴리스틱이 경고하는 바로 그 형태의 파일입니다. 이는 인증서가 없다는 사실의 비용이지 멀웨어의 증거가 아닙니다. SHA-256 해시를 검증하고, 백신이 공개된 체크섬과 일치하는 해시를 여전히 표시한다면 해당 벤더에 오탐으로 보고하세요. 이 한계는 저장소의 빌드 워크플로 주석에 공개적으로 문서화되어 있습니다.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">무결성</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">릴리스 진위성</h3>
           <p data-i18n="p-dogrulama-tech3-desc">공개되는 릴리스 아티팩트는 Sigstore의 키 없는 모드를 통해 서명되며, 릴리스 실행의 GitHub Actions OIDC 신원에 묶입니다.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">양자내성 서명</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">NIST FIPS 204 .pqsig 서명이 릴리스 매니페스트와 체크섬에 함께 제공되며 앱에 고정된 1,952바이트 검증 키로 엄격히 확인됩니다.</p>
         </article>
       </div>
     </div>

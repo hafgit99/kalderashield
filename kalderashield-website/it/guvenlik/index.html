@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="it" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -90,6 +90,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Non ancora. La pagina sullo stato dell’audit lo dichiara apertamente e descrive la verifica automatizzata presente oggi. Nascondere un audit non completato contraddirebbe tutto il resto di questo sito."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KalderaShield è protetto dai computer quantistici?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sì per archiviazione, trasporto e aggiornamenti. A riposo, AES-256-GCM, Argon2id e chiavi A4 a 256 bit offrono un margine post-quantistico di 128 bit. Sincronizzazione opzionale, HIBP e aggiornamenti negoziano X25519MLKEM768 (FIPS 203) TLS 1.3. I manifesti sono verificati con ML-DSA-65 (FIPS 204) più Ed25519. Le passkey WebAuthn seguono lo standard W3C ES256 / Ed25519 finché i browser non adotteranno WebAuthn post-quantistico."
       }
     }
   ]
@@ -191,7 +199,8 @@
       <div class="prose"><p data-i18n="p-guvenlik-p1">Non esiste un account KalderaShield né una copia del gestore lato server. Il tuo gestore cifrato è conservato sul tuo dispositivo e, se lo scegli, in file di backup cifrati che sposti tu. Un attaccante non può violare un server che non esiste.</p>
         <p data-i18n="p-guvenlik-p2">Ogni record è cifrato separatamente. Una chiave AES-256-GCM univoca a 256 bit viene derivata per ogni record tramite HKDF-SHA256, quindi decifrare un elemento non espone mai gli altri. Titoli, nomi utente, password e note esistono in chiaro solo dentro il payload cifrato autenticato.</p>
         <p data-i18n="p-guvenlik-p3">La password principale viene espansa con Argon2id — 64 MiB di memoria, 4 iterazioni e 2 vie su desktop e Android — e i parametri sono memorizzati nel gestore, così un gestore esistente non diventa mai più debole in silenzio.</p>
-        <p data-i18n="p-guvenlik-p4">Le build di produzione girano dietro una policy di air gap: le chiamate in uscita inattese tramite fetch, WebSocket, WebRTC e simili sono bloccate e registrate. L’unico traffico di rete è il controllo per intervalli di Have I Been Pwned, che invia i primi cinque caratteri di un hash SHA-1 e mai la tua password.</p></div>
+        <p data-i18n="p-guvenlik-p4">Le build di produzione girano dietro una policy di air gap: le chiamate in uscita inattese tramite fetch, WebSocket, WebRTC e simili sono bloccate e registrate. L’unico traffico di rete è il controllo per intervalli di Have I Been Pwned, che invia i primi cinque caratteri di un hash SHA-1 e mai la tua password.</p>
+        <p data-i18n="p-guvenlik-p5">Dalla v7.1.9, KalderaShield aggiunge difese ibride post-quantistiche standard NIST su tutti i livelli attivi: chiavi segrete A4 a 256 bit con AES-256-GCM e Argon2id per un margine simmetrico post-quantistico di 128 bit a riposo, TLS 1.3 ibrido X25519MLKEM768 (RFC 10024 / FIPS 203) per sincronizzazione E2EE, HIBP e aggiornamenti, e firme fail-closed ML-DSA-65 (FIPS 204) accanto a Ed25519.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-steps-title">Come si incastrano i livelli</h3>
@@ -223,7 +232,7 @@
         <p data-i18n="p-guvenlik-sec-body">Nessuna applicazione locale può proteggere un gestore su un dispositivo compromesso: il malware in esecuzione con il tuo account del sistema operativo mentre il gestore è sbloccato, i keylogger, l’acquisizione privilegiata dello schermo e l’ispezione della memoria sono tutti fuori da questo modello. Lo sblocco hardware è un involucro di comodità, non un sostituto della password principale. Un audit indipendente di terzi non è ancora stato completato — lo si dichiara apertamente, non lo si nasconde.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">Argon2id</span>
           <h3 data-i18n="p-guvenlik-tech1-title">KDF memory-hard</h3>
@@ -238,6 +247,11 @@
           <span class="eyebrow">Hava boşluğu politikası</span>
           <h3 data-i18n="p-guvenlik-tech3-title">Controllo del traffico in uscita</h3>
           <p data-i18n="p-guvenlik-tech3-desc">Le destinazioni in uscita inattese tramite fetch, XHR, WebSocket, sendBeacon, EventSource e WebRTC sono bloccate e registrate come eventi di sicurezza.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">FIPS 203 / 204</span>
+          <h3 data-i18n="p-guvenlik-tech4-title">Ibrido post-quantistico</h3>
+          <p data-i18n="p-guvenlik-tech4-desc">X25519MLKEM768 TLS 1.3 protegge sincronizzazione, HIBP e aggiornamenti dagli attacchi di raccolta anticipata; ML-DSA-65 firma le release con Ed25519; le nuove casseforti usano chiavi A4 a 256 bit.</p>
         </article>
       </div>
     </div>
@@ -258,6 +272,10 @@
       <details>
         <summary data-i18n="p-guvenlik-faq3-q">È stato eseguito un audit indipendente?</summary>
         <p data-i18n="p-guvenlik-faq3-a">Non ancora. La pagina sullo stato dell’audit lo dichiara apertamente e descrive la verifica automatizzata presente oggi. Nascondere un audit non completato contraddirebbe tutto il resto di questo sito.</p>
+      </details>
+      <details>
+        <summary data-i18n="p-guvenlik-faq4-q">KalderaShield è protetto dai computer quantistici?</summary>
+        <p data-i18n="p-guvenlik-faq4-a">Sì per archiviazione, trasporto e aggiornamenti. A riposo, AES-256-GCM, Argon2id e chiavi A4 a 256 bit offrono un margine post-quantistico di 128 bit. Sincronizzazione opzionale, HIBP e aggiornamenti negoziano X25519MLKEM768 (FIPS 203) TLS 1.3. I manifesti sono verificati con ML-DSA-65 (FIPS 204) più Ed25519. Le passkey WebAuthn seguono lo standard W3C ES256 / Ed25519 finché i browser non adotteranno WebAuthn post-quantistico.</p>
       </details></div>
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-rel-title">Approfondisci</h3>

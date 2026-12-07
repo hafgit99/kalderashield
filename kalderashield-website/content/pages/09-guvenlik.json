@@ -17,7 +17,8 @@
         "There is no KalderaShield account and no server-side vault copy. Your encrypted vault is stored on your device and, if you choose, in encrypted backup files that you move yourself. An attacker cannot breach a server that does not exist.",
         "Every record is encrypted separately. A unique 256-bit AES-256-GCM key is derived per record through HKDF-SHA256, so decrypting one item never exposes another. Titles, usernames, passwords and notes exist in plaintext only inside the authenticated ciphertext payload.",
         "The master password is stretched with Argon2id — 64 MiB of memory, 4 iterations and 2 lanes on desktop and Android — and the parameters are stored in the vault, so an existing vault never silently becomes weaker.",
-        "Production builds run behind an air-gap policy: unexpected outbound fetch, WebSocket, WebRTC and similar calls are blocked and logged. The only network traffic is the Have I Been Pwned range check, which sends the first five characters of a SHA-1 hash and never your password."
+        "Production builds run behind an air-gap policy: unexpected outbound fetch, WebSocket, WebRTC and similar calls are blocked and logged. The only network traffic is the Have I Been Pwned range check, which sends the first five characters of a SHA-1 hash and never your password.",
+        "Since v7.1.9, KalderaShield adds NIST-standardized hybrid post-quantum defenses across all active layers: 256-bit A4 Account Secret Keys alongside AES-256-GCM and Argon2id for a full 128-bit post-quantum symmetric margin at rest, hybrid X25519MLKEM768 (RFC 10024 / FIPS 203) TLS 1.3 for E2EE sync, HIBP and update requests, and fail-closed ML-DSA-65 (FIPS 204) release manifest signatures alongside Ed25519."
       ],
       "stepsTitle": "How the layers stack",
       "steps": [
@@ -57,6 +58,11 @@
           "tag": "Air-gap policy",
           "title": "Network egress control",
           "desc": "Unexpected outbound fetch, XHR, WebSocket, sendBeacon, EventSource and WebRTC destinations are blocked and recorded as security events."
+        },
+        {
+          "tag": "FIPS 203 / 204",
+          "title": "Post-quantum hybrid",
+          "desc": "X25519MLKEM768 TLS 1.3 protects outbound sync, HIBP and update links against Harvest-Now-Decrypt-Later; ML-DSA-65 signs releases alongside Ed25519; new vaults use 256-bit A4 secret keys."
         }
       ],
       "faqTitle": "About the security design",
@@ -72,6 +78,10 @@
         {
           "q": "Has an independent audit been performed?",
           "a": "Not yet. The audit status page states this openly and describes the automated verification that is in place today. Hiding an unfinished audit would contradict everything else on this site."
+        },
+        {
+          "q": "Is KalderaShield protected against quantum computers?",
+          "a": "Yes across vault storage, transport and updates. At rest, AES-256-GCM, Argon2id and 256-bit A4 Account Secret Keys maintain a 128-bit post-quantum margin. In transit, optional sync, HIBP and updater links negotiate hybrid X25519MLKEM768 (FIPS 203) TLS 1.3. Release manifests are verified with ML-DSA-65 (FIPS 204) plus Ed25519. WebAuthn passkeys follow current W3C ES256 / Ed25519 standards until browsers adopt post-quantum WebAuthn."
         }
       ],
       "relatedTitle": "Go deeper",
@@ -105,7 +115,8 @@
         "KalderaShield hesabı yoktur, sunucu tarafında kasa kopyası yoktur. Şifreli kasanız cihazınızda ve siz isterseniz kendinizin taşıdığı şifreli yedek dosyalarında saklanır. Saldırgan, var olmayan bir sunucuya sızamaz.",
         "Her kayıt ayrı şifrelenir. HKDF-SHA256 ile her kayda özgü 256 bitlik bir AES-256-GCM anahtarı türetilir; bir öğenin çözülmesi başka hiçbir öğeyi ele vermez. Başlıklar, kullanıcı adları, parolalar ve notlar düz metin olarak yalnızca kimliği doğrulanmış şifreli yükün içinde bulunur.",
         "Ana parola Argon2id ile uzatılır — masaüstünde ve Android'de 64 MiB bellek, 4 iterasyon, 2 hat — ve parametreler kasanın içinde saklanır; böylece mevcut bir kasa sessizce zayıflamaz.",
-        "Üretim derlemeleri hava boşluğu politikası arkasında çalışır: beklenmeyen giden fetch, WebSocket, WebRTC ve benzeri çağrılar engellenir ve günlüğe yazılır. Tek ağ trafiği, SHA-1 karmasının yalnızca ilk beş karakterini gönderen Have I Been Pwned aralık sorgusudur; parolanız asla gönderilmez."
+        "Üretim derlemeleri hava boşluğu politikası arkasında çalışır: beklenmeyen giden fetch, WebSocket, WebRTC ve benzeri çağrılar engellenir ve günlüğe yazılır. Tek ağ trafiği, SHA-1 karmasının yalnızca ilk beş karakterini gönderen Have I Been Pwned aralık sorgusudur; parolanız asla gönderilmez.",
+        "v7.1.9 sürümünden bu yana KalderaShield, tüm aktif katmanlarda NIST standartlı hibrit kuantum sonrası savunmalar uygular: durgun veride AES-256-GCM ve Argon2id yanında 128-bit kuantum sonrası simetrik marj için 256-bit A4 Hesap Gizli Anahtarı; E2EE eşitleme, HIBP ve güncelleme bağlantılarında hibrit X25519MLKEM768 (RFC 10024 / FIPS 203) TLS 1.3; ve sürüm manifestolarında Ed25519 yanında fail-closed ML-DSA-65 (FIPS 204) imzaları."
       ],
       "stepsTitle": "Katmanlar nasıl üst üste biner",
       "steps": [
@@ -145,6 +156,11 @@
           "tag": "Hava boşluğu politikası",
           "title": "Ağ çıkış denetimi",
           "desc": "Beklenmeyen giden fetch, XHR, WebSocket, sendBeacon, EventSource ve WebRTC hedefleri engellenir ve güvenlik olayı olarak kaydedilir."
+        },
+        {
+          "tag": "FIPS 203 / 204",
+          "title": "Kuantum sonrası hibrit",
+          "desc": "X25519MLKEM768 TLS 1.3 giden eşitleme, HIBP ve güncelleme bağlantılarını Şimdi-Topla-Sonra-Çöz saldırılarına karşı korur; ML-DSA-65 sürümleri Ed25519 yanında imzalar; yeni kasalar 256-bit A4 gizli anahtarı kullanır."
         }
       ],
       "faqTitle": "Güvenlik tasarımı hakkında",
@@ -160,6 +176,10 @@
         {
           "q": "Bağımsız bir denetim yapıldı mı?",
           "a": "Henüz hayır. Denetim durumu sayfası bunu açıkça yazar ve bugün yerinde olan otomatik doğrulamayı anlatır. Tamamlanmamış bir denetimi gizlemek, sitedeki diğer her şeyle çelişirdi."
+        },
+        {
+          "q": "KalderaShield kuantum bilgisayarlara karşı korumalı mı?",
+          "a": "Evet — kasa depolaması, ağ aktarımı ve yazılım güncellemelerinde. Durgun veride AES-256-GCM, Argon2id ve 256-bit A4 Hesap Gizli Anahtarı 128-bit kuantum sonrası güvenlik marjı sağlar. İsteğe bağlı eşitleme, HIBP ve güncelleme bağlantıları hibrit X25519MLKEM768 (FIPS 203) TLS 1.3 kullanır. Sürüm manifestoları ML-DSA-65 (FIPS 204) ve Ed25519 ile çift katmanlı doğrulanır. WebAuthn passkey kayıtları ise tarayıcılar kuantum sonrası WebAuthn'a geçene kadar güncel W3C ES256 / Ed25519 standardını izler."
         }
       ],
       "relatedTitle": "Daha derine inin",

@@ -43,6 +43,7 @@ const ROWS = [
   ['comp-row-passkeys', [['comp-val-yes', 'yes'], ['comp-val-yes', 'yes'], ['comp-val-varies', 'partial']]],
   ['comp-row-ext', [['comp-val-yes', 'yes'], ['comp-val-varies', 'partial'], ['comp-val-varies', 'partial']]],
   ['comp-row-airgap', [['comp-val-yes', 'yes'], ['comp-val-no', 'no'], ['comp-val-varies', 'partial']]],
+  ['comp-row-pqc', [['comp-val-yes', 'yes'], ['comp-val-varies', 'partial'], ['comp-val-no', 'no']]],
 ];
 
 const HEAD = ['comp-th-criteria', 'comp-th-kalderashield', 'comp-th-cloud', 'comp-th-offline'];

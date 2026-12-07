@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="tr" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">SHA-256 sağlama toplamları: her sürüm, kurucuların yanında SHA256SUMS.txt ile gelir. Karma, boru hattı tarafından topladığı tam dosyalardan hesaplanır ve toplama adımı, geçerli derlemeden gelmeyen dosyaları reddeder — yarım kalmış bir derleme eski bir kurucuyu sessizce yeniden kullanamaz.</p>
         <p data-i18n="p-dogrulama-p2">Güncelleme imzaları: Tauri güncelleme paketleri minisign ile imzalanır ve açık anahtar uygulamanın kendisine gömülüdür. Doğru imzalanmamış bir güncelleme teklifini uygulama kabul etmez.</p>
         <p data-i18n="p-dogrulama-p3">Sürüm imzaları: etiket-kapılı sürüm boru hattı, yayımlanan her dosyayı iş akışının OIDC kimliğine bağlanan keyless Sigstore modunda cosign ile imzalar. Boru hattı ayrıca bir imza kapısı uygular: Windows ve macOS sürümleri, dosyaları imzalı olarak doğrulanmadıkça yayımlanamaz.</p>
-        <p data-i18n="p-dogrulama-p4">Dürüst bir not: kod imzalama sertifikası var olmadığından, CI'dan derlediğiniz veya indirdiğiniz Windows kurucuları Authenticode açısından imzasızdır. İmza kapısı onları herkese açık sürümlerden uzak tutar; bir derlemeden elde ettiyseniz çalıştırmadan önce SHA-256 karmasını doğrulayın.</p></div>
+        <p data-i18n="p-dogrulama-p4">Dürüst bir not: kod imzalama sertifikası var olmadığından, CI'dan derlediğiniz veya indirdiğiniz Windows kurucuları Authenticode açısından imzasızdır. İmza kapısı onları herkese açık sürümlerden uzak tutar; bir derlemeden elde ettiyseniz çalıştırmadan önce SHA-256 karmasını doğrulayın.</p>
+        <p data-i18n="p-dogrulama-p5">Kuantum sonrası imzalar (.pqsig): v7.1.9'dan bu yana her sürüm manifestosu (latest.json, android-latest.json ve SHA256SUMS.txt) ek olarak NIST FIPS 204 ML-DSA-65 ile imzalanır. Masaüstü ve Android istemcileri, klasik minisign ve cosign denetimlerinin yanında .pqsig imzasını uygulamaya gömülü 1.952 baytlık doğrulama anahtarıyla fail-closed doğrular.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">Üç adımda doğrulama</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">İndirme itibarı olmayan imzasız bir çalıştırılabilir, Windows SmartScreen'in ve antivirüs sezgisellerinin uyarması beklenen dosya görünümüdür — bu, sertifikanın olmayışının maliyetidir, kötü amaçlı yazılım kanıtı değil. SHA-256 karmasını doğrulayın; antivirüsünüz yayımlanan sağlama ile eşleşen bir karmayı hâlâ işaretliyorsa üreticisine yanlış pozitif olarak bildirin. Depodaki derleme iş akışı yorumları bu sınırlamayı açıkça belgeler.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Bütünlük</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Sürüm özgünlüğü</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Yayımlanan sürüm dosyaları Sigstore üzerinden keyless imzalanır ve sürüm çalıştırmasının GitHub Actions OIDC kimliğine bağlanır.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Kuantum sonrası imzalar</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">NIST FIPS 204 .pqsig imzaları sürüm manifestolarına ve sağlama toplamlarına eşlik eder; uygulamaya sabitlenmiş 1.952 baytlık anahtarla fail-closed doğrulanır.</p>
         </article>
       </div>
     </div>

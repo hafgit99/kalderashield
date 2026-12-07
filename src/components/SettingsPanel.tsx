@@ -33,6 +33,7 @@ import { SettingsRecoverySection } from './settings/SettingsRecoverySection';
 import { SettingsDangerZone } from './settings/SettingsDangerZone';
 import { SettingsEmergencyKitCard } from './settings/SettingsEmergencyKitCard';
 import { SettingsAutoLockCard } from './settings/SettingsAutoLockCard';
+import { SettingsPostQuantumCard } from './settings/SettingsPostQuantumCard';
 import { SettingsStorageMigrationCard } from './settings/SettingsStorageMigrationCard';
 import { SettingsExtensionTokenCard } from './settings/SettingsExtensionTokenCard';
 import { SettingsUpdateCard } from './settings/SettingsUpdateCard';
@@ -278,6 +279,9 @@ export default function SettingsPanel({
               onSubmit={handlePasswordChange}
             />
           </div>
+
+          {/* Post-Quantum Cryptography (PQC) Protection Summary */}
+          <SettingsPostQuantumCard />
 
           {/*
             Emergency Kit Card.

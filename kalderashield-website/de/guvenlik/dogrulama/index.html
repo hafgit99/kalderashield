@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="de" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">SHA-256-Prüfsummen: Jede Veröffentlichung liefert eine SHA256SUMS.txt neben den Installationsprogrammen aus. Der Hash wird von der Release-Pipeline aus genau den Dateien berechnet, die sie eingesammelt hat, und der Sammelschritt lehnt Artefakte ab, die nicht aus dem aktuellen Build stammen — ein halb fehlgeschlagener Build kann nicht stillschweigend ein altes Installationsprogramm wiederverwenden.</p>
         <p data-i18n="p-dogrulama-p2">Updater-Signaturen: Die Tauri-Updater-Pakete sind mit minisign signiert, und der öffentliche Schlüssel ist in der Anwendung selbst eingebettet. Ist ein Update-Angebot nicht korrekt signiert, weist die App es zurück.</p>
         <p data-i18n="p-dogrulama-p3">Release-Signaturen: Die tag-gesteuerte Release-Pipeline signiert jedes veröffentlichte Artefakt mit cosign im keyless Sigstore-Modus, gebunden an die OIDC-Identität des Workflow-Laufs. Die Pipeline erzwingt außerdem ein Signatur-Gate: Windows- und macOS-Releases dürfen nicht veröffentlicht werden, es sei denn, ihre Artefakte sind als signiert verifiziert.</p>
-        <p data-i18n="p-dogrulama-p4">Eine ehrliche Einschränkung: Solange kein Code-Signing-Zertifikat existiert, sind Windows-Installationsprogramme, die Sie selbst bauen oder aus der CI herunterladen, nicht mit Authenticode signiert. Das Signatur-Gate hält sie aus öffentlichen Releases fern; wenn Sie eines über einen Build erhalten, verifizieren Sie den SHA-256-Hash, bevor Sie es ausführen.</p></div>
+        <p data-i18n="p-dogrulama-p4">Eine ehrliche Einschränkung: Solange kein Code-Signing-Zertifikat existiert, sind Windows-Installationsprogramme, die Sie selbst bauen oder aus der CI herunterladen, nicht mit Authenticode signiert. Das Signatur-Gate hält sie aus öffentlichen Releases fern; wenn Sie eines über einen Build erhalten, verifizieren Sie den SHA-256-Hash, bevor Sie es ausführen.</p>
+        <p data-i18n="p-dogrulama-p5">Post-Quanten-Signaturen (.pqsig): Seit v7.1.9 wird jedes Release-Manifest (latest.json, android-latest.json und SHA256SUMS.txt) zusätzlich mit NIST FIPS 204 ML-DSA-65 signiert. Desktop- und Android-Clients prüfen die .pqsig-Signatur fail-closed mit dem fest eingebetteten 1.952-Byte-Prüfschlüssel neben minisign und cosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">So verifizieren Sie in drei Schritten</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">Eine unsignierte ausführbare Datei ohne Download-Reputation ist genau die Art von Datei, vor der Windows SmartScreen und Antivirus-Heuristiken warnen — das ist eine Folge des fehlenden Zertifikats, kein Hinweis auf Schadsoftware. Verifizieren Sie den SHA-256-Hash, und falls Ihr Antivirus weiterhin einen Hash markiert, der der veröffentlichten Prüfsumme entspricht, melden Sie den Fehlalarm an den Hersteller. Die Kommentare im Build-Workflow im Repository dokumentieren diese Einschränkung offen.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Integrität</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Release-Authentizität</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Veröffentlichte Release-Artefakte werden keyless über Sigstore signiert, gebunden an die GitHub-Actions-OIDC-Identität des Release-Laufs.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Post-Quanten-Signaturen</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">NIST FIPS 204 .pqsig-Signaturen begleiten Release-Manifeste und Prüfsummen und werden fail-closed mit dem in der App verankerten 1.952-Byte-Schlüssel geprüft.</p>
         </article>
       </div>
     </div>

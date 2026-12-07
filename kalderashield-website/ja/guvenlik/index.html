@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="ja" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -90,6 +90,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "まだです。監査状況のページがこのことを公開しており、現在整っている自動検証についても説明しています。未完成の監査を隠すことは、このサイトのほかのすべての主張と矛盾します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KalderaShield は量子コンピュータから保護されていますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。保管庫の保存、通信、更新の各層で対応しています。保存時は AES-256-GCM、Argon2id、256ビット A4 キーが128ビットの耐量子マージンを維持し、任意の同期・HIBP・更新通信はハイブリッド X25519MLKEM768（FIPS 203）TLS 1.3 をネゴシエートします。リリースマニフェストは ML-DSA-65（FIPS 204）と Ed25519 で検証されます。WebAuthn パスキーはブラウザが耐量子 WebAuthn に対応するまで現行 W3C の ES256 / Ed25519 に準拠します。"
       }
     }
   ]
@@ -191,7 +199,8 @@
       <div class="prose"><p data-i18n="p-guvenlik-p1">KalderaShield のアカウントは存在せず、サーバー側に保管庫のコピーもありません。暗号化された保管庫は端末上に保存され、自分で選んだ場合は、自分で移動させる暗号化バックアップファイルにも保存されます。攻撃者が侵害できるサーバーは、そもそも存在しません。</p>
         <p data-i18n="p-guvenlik-p2">各レコードは個別に暗号化されます。HKDF-SHA256 によってレコードごとに一意の 256 ビット AES-256-GCM 鍵が導出されるため、ある 1 項目を復号しても別の項目は露出しません。タイトル、ユーザー名、パスワード、メモが平文として存在するのは、認証付き暗号文ペイロードの中だけです。</p>
         <p data-i18n="p-guvenlik-p3">マスターパスワードは Argon2id で伸長されます（デスクトップ版と Android 版ではメモリ 64 MiB、4 反復、2 レーン）。パラメータは保管庫内に記録されるため、既存の保管庫が黙って弱くなることはありません。</p>
-        <p data-i18n="p-guvenlik-p4">製品版のビルドはエアギャップポリシーの下で動作します。予期しない外向きの通信 ― データの取得、常時接続、対話型の通信などの呼び出し ― は遮断され、記録されます。唯一のネットワーク通信は HIBP の範囲クエリで、送られるのは SHA-1 ハッシュの先頭 5 文字だけで、パスワード自体は送られません。</p></div>
+        <p data-i18n="p-guvenlik-p4">製品版のビルドはエアギャップポリシーの下で動作します。予期しない外向きの通信 ― データの取得、常時接続、対話型の通信などの呼び出し ― は遮断され、記録されます。唯一のネットワーク通信は HIBP の範囲クエリで、送られるのは SHA-1 ハッシュの先頭 5 文字だけで、パスワード自体は送られません。</p>
+        <p data-i18n="p-guvenlik-p5">v7.1.9以降、KalderaShield はすべてのアクティブ層に NIST 標準のハイブリッド耐量子防御を追加しています。保存時は AES-256-GCM と Argon2id に加え256ビット A4 アカウントキーで128ビットの耐量子対称安全マージンを確保し、通信時は E2EE 同期・HIBP・更新接続でハイブリッド X25519MLKEM768（RFC 10024 / FIPS 203）TLS 1.3 を使用し、リリースマニフェストは Ed25519 と併せて ML-DSA-65（FIPS 204）で厳格に検証されます。</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-steps-title">層が重なるしくみ</h3>
@@ -223,7 +232,7 @@
         <p data-i18n="p-guvenlik-sec-body">侵害された端末上の保管庫を、ローカルアプリケーションは守れません。保管庫の解錠中にあなたの OS アカウントで動くマルウェア、キーロガー、特権を持つ画面キャプチャ、メモリの検査は、いずれもこのモデルの範囲外です。ハードウェア解錠は利便性のための包み込みであって、マスターパスワードの代わりにはなりません。独立した第三者監査はまだ完了していません。それは隠さず、公表されています。</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">Argon2id</span>
           <h3 data-i18n="p-guvenlik-tech1-title">メモリ困難な KDF</h3>
@@ -238,6 +247,11 @@
           <span class="eyebrow">Hava boşluğu politikası</span>
           <h3 data-i18n="p-guvenlik-tech3-title">ネットワーク送信の制御</h3>
           <p data-i18n="p-guvenlik-tech3-desc">予期しない外向きの通信 ― 要求の送信、双方向の接続、分析用の通知、イベントの受信、対話型の通信など ― は遮断され、セキュリティイベントとして記録されます。</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">FIPS 203 / 204</span>
+          <h3 data-i18n="p-guvenlik-tech4-title">耐量子ハイブリッド</h3>
+          <p data-i18n="p-guvenlik-tech4-desc">X25519MLKEM768 TLS 1.3 が同期・HIBP・更新通信を将来の復号脅威から保護し、ML-DSA-65 が Ed25519 と併せてリリースを署名、新規保管庫は256ビット A4 キーを採用します。</p>
         </article>
       </div>
     </div>
@@ -258,6 +272,10 @@
       <details>
         <summary data-i18n="p-guvenlik-faq3-q">独立した監査は実施されましたか。</summary>
         <p data-i18n="p-guvenlik-faq3-a">まだです。監査状況のページがこのことを公開しており、現在整っている自動検証についても説明しています。未完成の監査を隠すことは、このサイトのほかのすべての主張と矛盾します。</p>
+      </details>
+      <details>
+        <summary data-i18n="p-guvenlik-faq4-q">KalderaShield は量子コンピュータから保護されていますか？</summary>
+        <p data-i18n="p-guvenlik-faq4-a">はい。保管庫の保存、通信、更新の各層で対応しています。保存時は AES-256-GCM、Argon2id、256ビット A4 キーが128ビットの耐量子マージンを維持し、任意の同期・HIBP・更新通信はハイブリッド X25519MLKEM768（FIPS 203）TLS 1.3 をネゴシエートします。リリースマニフェストは ML-DSA-65（FIPS 204）と Ed25519 で検証されます。WebAuthn パスキーはブラウザが耐量子 WebAuthn に対応するまで現行 W3C の ES256 / Ed25519 に準拠します。</p>
       </details></div>
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-rel-title">さらに詳しく</h3>

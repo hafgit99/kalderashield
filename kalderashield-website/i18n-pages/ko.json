@@ -737,5 +737,13 @@
   "p-sss-rel-title": "더 깊이 들어가기",
   "p-sss-rel1": "보안 개요",
   "p-sss-rel2": "다운로드",
-  "p-sss-rel3": "소스 코드"
+  "p-sss-rel3": "소스 코드",
+  "p-guvenlik-p5": "v7.1.9부터 KalderaShield는 모든 활성 계층에 NIST 표준 하이브리드 양자내성 방어를 적용합니다. 저장 시에는 AES-256-GCM, Argon2id와 256비트 A4 계정 비밀 키로 128비트 양자내성 대칭 여유를 확보하고, 전송 시에는 E2EE 동기화·HIBP·업데이트 연결에 하이브리드 X25519MLKEM768(RFC 10024 / FIPS 203) TLS 1.3을 사용하며, 릴리스 매니페스트는 Ed25519와 함께 ML-DSA-65(FIPS 204)로 엄격하게 검증합니다.",
+  "p-guvenlik-tech4-title": "양자내성 하이브리드",
+  "p-guvenlik-tech4-desc": "X25519MLKEM768 TLS 1.3이 동기화·HIBP·업데이트 연결을 선 수집 후 해독 위협으로부터 보호하고, ML-DSA-65가 Ed25519와 함께 릴리스에 서명하며 새 보관함은 256비트 A4 키를 사용합니다.",
+  "p-guvenlik-faq4-q": "KalderaShield는 양자 컴퓨터로부터 보호되나요?",
+  "p-guvenlik-faq4-a": "네, 보관함 저장·전송·업데이트 전반에서 보호됩니다. 저장 시 AES-256-GCM, Argon2id, 256비트 A4 키가 128비트 양자내성 여유를 유지합니다. 선택적 동기화·HIBP·업데이트 연결은 하이브리드 X25519MLKEM768(FIPS 203) TLS 1.3을 협상합니다. 릴리스 매니페스트는 ML-DSA-65(FIPS 204)와 Ed25519로 검증됩니다. WebAuthn 패스키는 브라우저가 양자내성 WebAuthn을 채택하기 전까지 현행 W3C ES256 / Ed25519 표준을 따릅니다.",
+  "p-dogrulama-p5": "양자내성 서명(.pqsig): v7.1.9부터 모든 릴리스 매니페스트(latest.json, android-latest.json, SHA256SUMS.txt)는 NIST FIPS 204 ML-DSA-65로 추가 서명됩니다. 데스크톱 및 Android 클라이언트는 기존 minisign 및 cosign 검증과 함께 앱에 고정 내장된 1,952바이트 공개 키로 .pqsig를 엄격히 검증합니다.",
+  "p-dogrulama-tech4-title": "양자내성 서명",
+  "p-dogrulama-tech4-desc": "NIST FIPS 204 .pqsig 서명이 릴리스 매니페스트와 체크섬에 함께 제공되며 앱에 고정된 1,952바이트 검증 키로 엄격히 확인됩니다."
 }

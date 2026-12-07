@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="ru" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">Контрольные суммы SHA-256: каждый релиз содержит файл SHA256SUMS.txt рядом с установщиками. Хэш вычисляется конвейером релиза из тех самых файлов, которые он собрал, а шаг сбора отклоняет артефакты не из текущей сборки — наполовину неудавшаяся сборка не сможет незаметно использовать старый установщик.</p>
         <p data-i18n="p-dogrulama-p2">Подписи обновлений: пакеты обновления Tauri подписаны minisign, а открытый ключ встроен в само приложение. Если предложение обновления подписано неверно, приложение его отклоняет.</p>
         <p data-i18n="p-dogrulama-p3">Подписи релизов: конвейер релиза, открываемый только тегом, подписывает каждый опубликованный артефакт с помощью cosign в режиме Sigstore без личного ключа, с привязкой к OIDC-идентификатору релизного запуска. Конвейер также применяет шлюз подписи: релизы Windows и macOS не могут быть опубликованы, пока их артефакты не проверены как подписанные.</p>
-        <p data-i18n="p-dogrulama-p4">Одна честная оговорка: пока сертификата подписи кода нет, установщики Windows, собранные вами или загруженные из CI, не подписаны Authenticode. Шлюз подписи не пускает их в публичные релизы; если вы получили такой файл из сборки, проверьте хэш SHA-256 перед запуском.</p></div>
+        <p data-i18n="p-dogrulama-p4">Одна честная оговорка: пока сертификата подписи кода нет, установщики Windows, собранные вами или загруженные из CI, не подписаны Authenticode. Шлюз подписи не пускает их в публичные релизы; если вы получили такой файл из сборки, проверьте хэш SHA-256 перед запуском.</p>
+        <p data-i18n="p-dogrulama-p5">Постквантовые подписи (.pqsig): начиная с версии 7.1.9 каждый манифест релиза (latest.json, android-latest.json и SHA256SUMS.txt) дополнительно подписывается по стандарту NIST FIPS 204 ML-DSA-65. Настольный и Android-клиенты проверяют .pqsig по встроенному 1952-байтному ключу наряду с minisign и cosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">Как проверить за три шага</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">Неподписанный исполняемый файл без репутации загрузок — именно та форма файла, о которой предупреждают Windows SmartScreen и эвристики антивирусов; это издержка отсутствия сертификата, а не признак вредоносного ПО. Проверьте хэш SHA-256, и если ваш антивирус всё же помечает хэш, совпадающий с опубликованной контрольной суммой, сообщите о ложном срабатывании его разработчику. Комментарии в скрипте сборки в репозитории открыто документируют это ограничение.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Целостность</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Подлинность релизов</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Опубликованные артефакты релиза подписываются через Sigstore без личного ключа, с привязкой к OIDC-идентификатору GitHub Actions релизного запуска.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Постквантовые подписи</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">Подписи NIST FIPS 204 .pqsig сопровождают манифесты и контрольные суммы и проверяются встроенным в приложение 1952-байтным ключом.</p>
         </article>
       </div>
     </div>

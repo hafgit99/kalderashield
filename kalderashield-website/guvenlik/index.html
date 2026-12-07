@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="tr" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -90,6 +90,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Henüz hayır. Denetim durumu sayfası bunu açıkça yazar ve bugün yerinde olan otomatik doğrulamayı anlatır. Tamamlanmamış bir denetimi gizlemek, sitedeki diğer her şeyle çelişirdi."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KalderaShield kuantum bilgisayarlara karşı korumalı mı?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Evet — kasa depolaması, ağ aktarımı ve yazılım güncellemelerinde. Durgun veride AES-256-GCM, Argon2id ve 256-bit A4 Hesap Gizli Anahtarı 128-bit kuantum sonrası güvenlik marjı sağlar. İsteğe bağlı eşitleme, HIBP ve güncelleme bağlantıları hibrit X25519MLKEM768 (FIPS 203) TLS 1.3 kullanır. Sürüm manifestoları ML-DSA-65 (FIPS 204) ve Ed25519 ile çift katmanlı doğrulanır. WebAuthn passkey kayıtları ise tarayıcılar kuantum sonrası WebAuthn'a geçene kadar güncel W3C ES256 / Ed25519 standardını izler."
       }
     }
   ]
@@ -191,7 +199,8 @@
       <div class="prose"><p data-i18n="p-guvenlik-p1">KalderaShield hesabı yoktur, sunucu tarafında kasa kopyası yoktur. Şifreli kasanız cihazınızda ve siz isterseniz kendinizin taşıdığı şifreli yedek dosyalarında saklanır. Saldırgan, var olmayan bir sunucuya sızamaz.</p>
         <p data-i18n="p-guvenlik-p2">Her kayıt ayrı şifrelenir. HKDF-SHA256 ile her kayda özgü 256 bitlik bir AES-256-GCM anahtarı türetilir; bir öğenin çözülmesi başka hiçbir öğeyi ele vermez. Başlıklar, kullanıcı adları, parolalar ve notlar düz metin olarak yalnızca kimliği doğrulanmış şifreli yükün içinde bulunur.</p>
         <p data-i18n="p-guvenlik-p3">Ana parola Argon2id ile uzatılır — masaüstünde ve Android'de 64 MiB bellek, 4 iterasyon, 2 hat — ve parametreler kasanın içinde saklanır; böylece mevcut bir kasa sessizce zayıflamaz.</p>
-        <p data-i18n="p-guvenlik-p4">Üretim derlemeleri hava boşluğu politikası arkasında çalışır: beklenmeyen giden fetch, WebSocket, WebRTC ve benzeri çağrılar engellenir ve günlüğe yazılır. Tek ağ trafiği, SHA-1 karmasının yalnızca ilk beş karakterini gönderen Have I Been Pwned aralık sorgusudur; parolanız asla gönderilmez.</p></div>
+        <p data-i18n="p-guvenlik-p4">Üretim derlemeleri hava boşluğu politikası arkasında çalışır: beklenmeyen giden fetch, WebSocket, WebRTC ve benzeri çağrılar engellenir ve günlüğe yazılır. Tek ağ trafiği, SHA-1 karmasının yalnızca ilk beş karakterini gönderen Have I Been Pwned aralık sorgusudur; parolanız asla gönderilmez.</p>
+        <p data-i18n="p-guvenlik-p5">v7.1.9 sürümünden bu yana KalderaShield, tüm aktif katmanlarda NIST standartlı hibrit kuantum sonrası savunmalar uygular: durgun veride AES-256-GCM ve Argon2id yanında 128-bit kuantum sonrası simetrik marj için 256-bit A4 Hesap Gizli Anahtarı; E2EE eşitleme, HIBP ve güncelleme bağlantılarında hibrit X25519MLKEM768 (RFC 10024 / FIPS 203) TLS 1.3; ve sürüm manifestolarında Ed25519 yanında fail-closed ML-DSA-65 (FIPS 204) imzaları.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-steps-title">Katmanlar nasıl üst üste biner</h3>
@@ -223,7 +232,7 @@
         <p data-i18n="p-guvenlik-sec-body">Hiçbir yerel uygulama, ele geçirilmiş bir cihazdaki kasayı koruyamaz: kasa açıkken OS hesabınızla çalışan kötü amaçlı yazılım, tuş kaydediciler, yetkili ekran yakalama ve bellek incelemesi bu modelin dışındadır. Donanım kilit açma bir kolaylık sarmalayıcısıdır, ana parolanın yerine geçmez. Bağımsız bir üçüncü taraf denetimi henüz tamamlanmadı — bu gizlenmiyor, açıkça yazılıyor.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">Argon2id</span>
           <h3 data-i18n="p-guvenlik-tech1-title">Bellek sert KDF</h3>
@@ -238,6 +247,11 @@
           <span class="eyebrow">Hava boşluğu politikası</span>
           <h3 data-i18n="p-guvenlik-tech3-title">Ağ çıkış denetimi</h3>
           <p data-i18n="p-guvenlik-tech3-desc">Beklenmeyen giden fetch, XHR, WebSocket, sendBeacon, EventSource ve WebRTC hedefleri engellenir ve güvenlik olayı olarak kaydedilir.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">FIPS 203 / 204</span>
+          <h3 data-i18n="p-guvenlik-tech4-title">Kuantum sonrası hibrit</h3>
+          <p data-i18n="p-guvenlik-tech4-desc">X25519MLKEM768 TLS 1.3 giden eşitleme, HIBP ve güncelleme bağlantılarını Şimdi-Topla-Sonra-Çöz saldırılarına karşı korur; ML-DSA-65 sürümleri Ed25519 yanında imzalar; yeni kasalar 256-bit A4 gizli anahtarı kullanır.</p>
         </article>
       </div>
     </div>
@@ -258,6 +272,10 @@
       <details>
         <summary data-i18n="p-guvenlik-faq3-q">Bağımsız bir denetim yapıldı mı?</summary>
         <p data-i18n="p-guvenlik-faq3-a">Henüz hayır. Denetim durumu sayfası bunu açıkça yazar ve bugün yerinde olan otomatik doğrulamayı anlatır. Tamamlanmamış bir denetimi gizlemek, sitedeki diğer her şeyle çelişirdi.</p>
+      </details>
+      <details>
+        <summary data-i18n="p-guvenlik-faq4-q">KalderaShield kuantum bilgisayarlara karşı korumalı mı?</summary>
+        <p data-i18n="p-guvenlik-faq4-a">Evet — kasa depolaması, ağ aktarımı ve yazılım güncellemelerinde. Durgun veride AES-256-GCM, Argon2id ve 256-bit A4 Hesap Gizli Anahtarı 128-bit kuantum sonrası güvenlik marjı sağlar. İsteğe bağlı eşitleme, HIBP ve güncelleme bağlantıları hibrit X25519MLKEM768 (FIPS 203) TLS 1.3 kullanır. Sürüm manifestoları ML-DSA-65 (FIPS 204) ve Ed25519 ile çift katmanlı doğrulanır. WebAuthn passkey kayıtları ise tarayıcılar kuantum sonrası WebAuthn'a geçene kadar güncel W3C ES256 / Ed25519 standardını izler.</p>
       </details></div>
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-rel-title">Daha derine inin</h3>

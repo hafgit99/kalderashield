@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="en" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">SHA-256 checksums: every release ships a SHA256SUMS.txt next to the installers. The hash is computed by the release pipeline from the exact files it collected, and the collection step refuses artifacts that are not from the current build — a half-failed build cannot silently reuse an old installer.</p>
         <p data-i18n="p-dogrulama-p2">Updater signatures: the Tauri updater bundles are signed with minisign, and the public key is embedded in the application itself. If an updater offer is not correctly signed, the app refuses it.</p>
         <p data-i18n="p-dogrulama-p3">Release signatures: the tag-gated release pipeline signs every published artifact with cosign in keyless Sigstore mode, bound to the workflow run's OIDC identity. The pipeline also enforces a signing gate: Windows and macOS releases are blocked from publishing unless their artifacts are verified as signed.</p>
-        <p data-i18n="p-dogrulama-p4">One honest caveat: while no code-signing certificate exists, Windows installers you build or download from CI are unsigned by Authenticode. The signing gate keeps them out of public releases; if you obtain one through a build, verify the SHA-256 hash before running it.</p></div>
+        <p data-i18n="p-dogrulama-p4">One honest caveat: while no code-signing certificate exists, Windows installers you build or download from CI are unsigned by Authenticode. The signing gate keeps them out of public releases; if you obtain one through a build, verify the SHA-256 hash before running it.</p>
+        <p data-i18n="p-dogrulama-p5">Post-quantum signatures (.pqsig): since v7.1.9, every release manifest (latest.json, android-latest.json and SHA256SUMS.txt) is additionally signed with NIST FIPS 204 ML-DSA-65. Desktop and Android clients verify the .pqsig signature fail-closed against the pinned 1,952-byte verifying key compiled into the app alongside classical minisign and cosign checks.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">How to verify in three steps</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">An unsigned executable with no download reputation is exactly the shape of file that Windows SmartScreen and antivirus heuristics warn about — this is a cost of having no certificate, not evidence of malware. Verify the SHA-256 hash, and if your antivirus still flags a hash that matches the published checksum, report the false positive to its vendor. The build workflow comments in the repository document this limitation openly.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Integrity</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Release authenticity</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Published release artifacts are signed keylessly through Sigstore, bound to the GitHub Actions OIDC identity of the release run.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Post-quantum signatures</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">NIST FIPS 204 .pqsig signatures accompany release manifests and checksums, verified fail-closed with the 1,952-byte verifying key pinned in the app.</p>
         </article>
       </div>
     </div>

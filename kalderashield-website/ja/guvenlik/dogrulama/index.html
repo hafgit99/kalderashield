@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="ja" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">SHA-256 チェックサム。すべてのリリースがインストーラーの隣に SHA256SUMS.txt を同梱します。ハッシュはリリースパイプラインが収集した正確なファイルから計算され、収集ステップは現在のビルドでない成果物を拒みます。中途半端に失敗したビルドが古いインストーラーを黙って再利用することはできません。</p>
         <p data-i18n="p-dogrulama-p2">アップデータの署名。Tauri のアップデータバンドルは minisign で署名され、公開鍵はアプリケーション自体に埋め込まれています。アップデータの提示が正しく署名されていなければ、アプリはそれを拒否します。</p>
         <p data-i18n="p-dogrulama-p3">リリースの署名。タグで管理されたリリースパイプラインは、公開されるすべての成果物に、ワークフロー実行の OIDC アイデンティティに紐づくキーレスの Sigstore モードで cosign の署名を付けます。パイプラインは署名ゲートも強制します。成果物の署名が検証されない限り、Windows 版と macOS 版のリリースは公開できません。</p>
-        <p data-i18n="p-dogrulama-p4">1 つ正直な注意点があります。コード署名証明書が存在しないあいだは、自分でビルドした Windows インストーラーや CI から入手したものには、Windows の正式なコード署名が付いていません。署名ゲートはそれらを公開リリースから締め出します。ビルドから入手した場合は、実行する前に SHA-256 ハッシュを検証してください。</p></div>
+        <p data-i18n="p-dogrulama-p4">1 つ正直な注意点があります。コード署名証明書が存在しないあいだは、自分でビルドした Windows インストーラーや CI から入手したものには、Windows の正式なコード署名が付いていません。署名ゲートはそれらを公開リリースから締め出します。ビルドから入手した場合は、実行する前に SHA-256 ハッシュを検証してください。</p>
+        <p data-i18n="p-dogrulama-p5">耐量子署名（.pqsig）：v7.1.9以降、すべてのリリースマニフェスト（latest.json、android-latest.json、SHA256SUMS.txt）は NIST FIPS 204 ML-DSA-65 でも署名されます。デスクトップ版と Android 版は minisign と cosign に加え、アプリに固定組み込みされた1,952バイトの公開鍵で .pqsig を厳格に検証します。</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">3 ステップでの検証方法</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">ダウンロードの実績のない未署名の実行ファイルは、Windows のダウンロード警告やアンチウイルスのヒューリスティックが警告するファイルの形そのものです。これは証明書を持たないことのコストであって、マルウェアの証拠ではありません。SHA-256 ハッシュを検証し、公開済みチェックサムと一致するハッシュをアンチウイルスがまだ検出する場合は、誤検知としてベンダーに報告してください。この制限はリポジトリのビルドワークフローのコメントに公開されています。</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">完全性</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">リリースの真正性</h3>
           <p data-i18n="p-dogrulama-tech3-desc">公開されたリリース成果物は、リリース実行を行った GitHub の CI ワークフローの OIDC アイデンティティに紐づく形で、Sigstore によるキーレス署名が付けられます。</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">耐量子署名</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">NIST FIPS 204 の .pqsig 署名がマニフェストとチェックサムに付属し、アプリに固定された1,952バイトの公開鍵で厳格に検証されます。</p>
         </article>
       </div>
     </div>

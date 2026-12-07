@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="fr" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">Sommes de contrôle SHA-256 : chaque version livre un SHA256SUMS.txt à côté des installateurs. Le hachage est calculé par le pipeline de version à partir des fichiers exacts qu’il a collectés, et l’étape de collecte refuse les artefacts qui ne proviennent pas de la version en cours — une version à moitié échouée ne peut pas réutiliser silencieusement un vieil installateur.</p>
         <p data-i18n="p-dogrulama-p2">Signatures du programme de mise à jour : les lots du programme de mise à jour Tauri sont signés avec minisign, et la clé publique est intégrée dans l’application elle-même. Si une offre de mise à jour n’est pas correctement signée, l’application la refuse.</p>
         <p data-i18n="p-dogrulama-p3">Signatures de version : le pipeline de versions protégé par balise signe chaque artefact publié avec cosign en mode Sigstore sans clé, lié à l’identité OIDC de l’exécution du workflow. Le pipeline applique aussi un garde-fou de signature : les versions Windows et macOS ne peuvent pas être publiées tant que leurs artefacts ne sont pas vérifiés comme signés.</p>
-        <p data-i18n="p-dogrulama-p4">Une réserve honnête : tant qu’aucun certificat de signature de code n’existe, les installateurs Windows que vous compilez ou téléchargez depuis CI sont non signés au sens d’Authenticode. Le garde-fou de signature les tient à l’écart des versions publiques ; si vous en obtenez un par une compilation, vérifiez le hachage SHA-256 avant de l’exécuter.</p></div>
+        <p data-i18n="p-dogrulama-p4">Une réserve honnête : tant qu’aucun certificat de signature de code n’existe, les installateurs Windows que vous compilez ou téléchargez depuis CI sont non signés au sens d’Authenticode. Le garde-fou de signature les tient à l’écart des versions publiques ; si vous en obtenez un par une compilation, vérifiez le hachage SHA-256 avant de l’exécuter.</p>
+        <p data-i18n="p-dogrulama-p5">Signatures post-quantiques (.pqsig) : depuis la v7.1.9, chaque manifeste (latest.json, android-latest.json et SHA256SUMS.txt) est aussi signé avec NIST FIPS 204 ML-DSA-65. Les clients bureau et Android vérifient .pqsig en mode fail-closed grâce à la clé de 1 952 octets intégrée à l’application, en plus de minisign et cosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">Comment vérifier en trois étapes</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">Un exécutable non signé sans réputation de téléchargement a exactement la forme de fichier que Windows SmartScreen et les heuristiques antivirus signalent — c’est le prix de l’absence de certificat, pas la preuve d’un maliciel. Vérifiez le hachage SHA-256, et si votre antivirus signale encore un hachage qui correspond à la somme de contrôle publiée, signalez le faux positif à son éditeur. Les commentaires du workflow de compilation dans le dépôt documentent cette limitation ouvertement.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Intégrité</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Authenticité des versions</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Les artefacts des versions publiées sont signés sans clé via Sigstore, liés à l’identité OIDC GitHub Actions de l’exécution de la version.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Signatures post-quantiques</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">Les signatures NIST FIPS 204 .pqsig accompagnent les manifestes et sommes de contrôle, vérifiées en mode fail-closed avec la clé de 1 952 octets épinglée dans l’application.</p>
         </article>
       </div>
     </div>
