@@ -568,15 +568,20 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release-local/firefox
-          XPI="release-local/firefox/$(node -p "'kalderashield-firefox-v' + require('./package.json').version + '.xpi'")"
+          XPI="release-local/firefox/$(node -p "'kalderashield-firefox-v' + require('./src-extension/manifest.json').version + '.xpi'")"
           echo "signed-by-amo=true" > release-local/firefox/AMO_SIGNING_STATUS.txt
           if [ -n "$WEB_EXT_API_KEY" ] && [ -n "$WEB_EXT_API_SECRET" ]; then
             if npm run sign:firefox:xpi -- --skip-build; then
               # Guard against a truncated xpi: web-ext exiting 0 does not prove
               # the download finished, and `if-no-files-found` cannot see inside
-              # a file that exists.
+              # a file that exists. Also confirm Mozilla's signature entries exist.
               if ! unzip -tqq "$XPI" >/dev/null 2>&1; then
                 echo "::error::AMO-reported success but ${XPI} is not a valid zip archive"
+                echo "signed-by-amo=false" > release-local/firefox/AMO_SIGNING_STATUS.txt
+                exit 1
+              fi
+              if ! unzip -l "$XPI" | grep -qiE 'META-INF/mozilla\.(rsa|sf)$'; then
+                echo "::error::AMO-reported success but ${XPI} is missing META-INF/mozilla.* signature entries"
                 echo "signed-by-amo=false" > release-local/firefox/AMO_SIGNING_STATUS.txt
                 exit 1
               fi
@@ -594,7 +599,7 @@ jobs:
         run: |
           npm run extension:safari
           mkdir -p release-local/safari
-          VERSION=$(node -p "require('./package.json').version")
+          VERSION=$(node -p "require('./src-extension/manifest.json').version")
           zip -qr "release-local/safari/kalderashield-safari-v${VERSION}-webextension.zip" dist-extension-safari
           echo "Safari WebExtension bundle zipped (native Safari app wrapper still requires Xcode conversion on macOS)."
 

@@ -7,12 +7,16 @@ const chromeDistDir = path.join(rootDir, 'dist-extension');
 const stagingDir = path.join(rootDir, '.tmp', 'chrome-zip');
 const artifactsDir = path.join(rootDir, 'release-local', 'chrome');
 const edgeArtifactsDir = path.join(rootDir, 'release-local', 'edge');
-const packageJson = require(path.join(rootDir, 'package.json'));
+const sourceManifest = JSON.parse(fs.readFileSync(path.join(rootDir, 'src-extension', 'manifest.json'), 'utf8'));
+const extensionVersion = sourceManifest.version;
+if (typeof extensionVersion !== 'string' || !/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(extensionVersion)) {
+  throw new Error('src-extension/manifest.json must declare a valid numeric version.');
+}
 
 const args = new Set(process.argv.slice(2));
 const skipBuild = args.has('--skip-build');
-const zipName = `kalderashield-chrome-v${packageJson.version}.zip`;
-const edgeZipName = `kalderashield-edge-v${packageJson.version}.zip`;
+const zipName = `kalderashield-chrome-v${extensionVersion}.zip`;
+const edgeZipName = `kalderashield-edge-v${extensionVersion}.zip`;
 
 const excludedNames = new Set([
   'KalderaShield-host.bat',
@@ -87,6 +91,12 @@ function assertChromeManifest() {
 
   if (!manifest.background?.service_worker) {
     throw new Error('Chrome MV3 build must use background.service_worker');
+  }
+
+  if (manifest.version !== extensionVersion) {
+    throw new Error(
+      `Chrome manifest version ${manifest.version} does not match src-extension/manifest.json ${extensionVersion}. Run npm run build:extension before packaging.`,
+    );
   }
 }
 

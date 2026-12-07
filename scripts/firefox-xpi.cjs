@@ -7,14 +7,21 @@ const rootDir = path.resolve(__dirname, '..');
 const firefoxDistDir = path.join(rootDir, 'dist-extension-firefox');
 const stagingDir = path.join(rootDir, '.tmp', 'firefox-xpi');
 const artifactsDir = path.join(rootDir, 'release-local', 'firefox');
-const packageJson = require(path.join(rootDir, 'package.json'));
+const sourceManifestPath = path.join(rootDir, 'src-extension', 'manifest.json');
+
+function readExtensionVersion(manifestPath = sourceManifestPath) {
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  if (typeof manifest.version !== 'string' || !/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(manifest.version)) {
+    throw new Error(`${manifestPath} must declare a valid numeric version.`);
+  }
+  return manifest.version;
+}
 
 const args = new Set(process.argv.slice(2));
 const shouldSign = args.has('--sign');
 const skipBuild = args.has('--skip-build');
 const channel = process.env.AMO_CHANNEL || 'unlisted';
 const approvalTimeout = process.env.AMO_APPROVAL_TIMEOUT || process.env.WEB_EXT_APPROVAL_TIMEOUT;
-const xpiName = `kalderashield-firefox-v${packageJson.version}.xpi`;
 
 const AMO_API_BASE = 'https://addons.mozilla.org/api/v5';
 
@@ -130,7 +137,7 @@ function readStagedManifest() {
   return JSON.parse(fs.readFileSync(path.join(stagingDir, 'manifest.json'), 'utf8'));
 }
 
-function assertFirefoxManifest() {
+function assertFirefoxManifest(expectedVersion = readExtensionVersion()) {
   const manifest = readStagedManifest();
   const geckoId = manifest.browser_specific_settings?.gecko?.id;
 
@@ -138,18 +145,13 @@ function assertFirefoxManifest() {
     throw new Error('Firefox manifest must include browser_specific_settings.gecko.id = kalderashield@hafgit99.com');
   }
 
-  // The packaged manifest must carry the release version.
-  //
-  // `build-extension.js` stamps `package.json`'s version into every built
-  // manifest, so this normally passes without anyone thinking about it. The
-  // check exists because a stale staging directory (or a build that skipped the
-  // stamping step) would otherwise produce an XPI with an old version, and AMO
-  // rejects a version it has already signed -- the failure would appear as a
-  // confusing upload error on release day, not as a stale manifest.
-  if (manifest.version !== packageJson.version) {
+  // The packaged manifest must match src-extension/manifest.json.
+  // Keeping staging clean ensures dist-extension-firefox wasn't left stale
+  // from an earlier extension version.
+  if (manifest.version !== expectedVersion) {
     throw new Error(
-      'Firefox manifest version ' + manifest.version + ' does not match package.json ' +
-      packageJson.version + '. Run npm run build:extension before packaging.',
+      'Firefox manifest version ' + manifest.version + ' does not match src-extension/manifest.json ' +
+      expectedVersion + '. Run npm run build:extension before packaging.',
     );
   }
 
@@ -202,48 +204,111 @@ function createAmoJwt(apiKey, apiSecret) {
 }
 
 /**
+ * Checks whether an XPI buffer contains Mozilla's PKCS#7 / manifest signature
+ * entries (`META-INF/mozilla.rsa` or `META-INF/mozilla.sf`) in its ZIP central
+ * directory.
+ */
+function hasMozillaSignature(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 22) {
+    return false;
+  }
+
+  let eocd = -1;
+  for (let i = buffer.length - 22; i >= 0 && i >= buffer.length - 22 - 0xffff; i--) {
+    if (buffer.readUInt32LE(i) === 0x06054b50) {
+      eocd = i;
+      break;
+    }
+  }
+  if (eocd < 0) return false;
+
+  const entryCount = buffer.readUInt16LE(eocd + 10);
+  let pointer = buffer.readUInt32LE(eocd + 16);
+
+  for (let i = 0; i < entryCount; i++) {
+    if (pointer + 46 > buffer.length) return false;
+    if (buffer.readUInt32LE(pointer) !== 0x02014b50) return false;
+
+    const nameLength = buffer.readUInt16LE(pointer + 28);
+    const extraLength = buffer.readUInt16LE(pointer + 30);
+    const commentLength = buffer.readUInt16LE(pointer + 32);
+    if (pointer + 46 + nameLength > buffer.length) return false;
+
+    const name = buffer.toString('utf8', pointer + 46, pointer + 46 + nameLength);
+    if (/^META-INF\/mozilla\.(rsa|sf)$/i.test(name)) {
+      return true;
+    }
+
+    pointer += 46 + nameLength + extraLength + commentLength;
+  }
+
+  return false;
+}
+
+/**
  * Downloads the artifact AMO already signed for this version.
  *
- * Why this exists: AMO accepts a given version exactly once. A release whose
- * publish job fails after the extension job signed burns that version -- the
- * next attempt gets `409 Conflict: Version X already exists` and the pipeline
- * published an *unsigned* XPI, which Firefox Release refuses to install. That
- * is not a hypothetical: v7.0.25 hit it, after the publish job failed on an
- * unrelated path-separator bug.
+ * Why this exists: AMO accepts a given version exactly once. When desktop releases
+ * ship without extension code changes, `src-extension/manifest.json` stays on
+ * the already-approved extension version, and this helper retrieves the signed
+ * XPI directly from AMO API v5 in seconds instead of resubmitting or waiting on
+ * a manual review queue.
  *
- * The version was signed from the same commit (the release is tag-gated and the
- * version comes from package.json), so the file AMO holds is the file this
- * build would have produced. Reusing it is strictly better than shipping an
- * unsigned package, and the alternative -- bumping the version to get a new
- * signature -- would publish a version nobody tested.
- *
- * @returns {Promise<boolean>} whether a signed artifact was written
+ * @returns {Promise<{status: 'signed'|'not_found'|'pending'|'error', httpStatus?: number, fileStatus?: string, bytes?: number, message?: string}>}
  */
-async function fetchAlreadySignedXpi(apiKey, apiSecret, guid, version, destination) {
-  if (typeof fetch !== 'function') {
-    console.error('This Node.js has no global fetch, so the signed artifact cannot be retrieved.');
-    return false;
+async function fetchAlreadySignedXpi(
+  apiKey,
+  apiSecret,
+  guid,
+  version,
+  destination,
+  fetchImpl = globalThis.fetch,
+) {
+  if (typeof fetchImpl !== 'function') {
+    const message = 'This Node.js has no global fetch, so the signed artifact cannot be retrieved.';
+    console.error(message);
+    return { status: 'error', message };
   }
 
   const jwt = createAmoJwt(apiKey, apiSecret);
   const versionUrl =
     `${AMO_API_BASE}/addons/addon/${encodeURIComponent(guid)}/versions/${encodeURIComponent(version)}/`;
 
-  console.log(`\nAMO already signed ${version}; asking it for that artifact: ${versionUrl}`);
-  const metadataResponse = await fetch(versionUrl, {
+  console.log(`\nChecking AMO for existing extension version ${version}: ${versionUrl}`);
+  const metadataResponse = await fetchImpl(versionUrl, {
     headers: { Authorization: `JWT ${jwt}`, Accept: 'application/json' },
   });
 
+  if (metadataResponse.status === 404) {
+    return { status: 'not_found', httpStatus: 404 };
+  }
+
   if (!metadataResponse.ok) {
-    console.error(`AMO version lookup failed with HTTP ${metadataResponse.status}.`);
-    return false;
+    const message = `AMO version lookup failed with HTTP ${metadataResponse.status}.`;
+    console.error(message);
+    return { status: 'error', httpStatus: metadataResponse.status, message };
   }
 
   const metadata = await metadataResponse.json();
+  const fileStatus = metadata?.file?.status;
+
+  if (fileStatus === 'unreviewed') {
+    const message = `AMO version ${version} is already submitted and awaiting review (status=unreviewed).`;
+    console.error(message);
+    return { status: 'pending', fileStatus, message };
+  }
+
+  if (fileStatus !== 'public') {
+    const message = `AMO version ${version} is not signed/public (status=${fileStatus || 'unknown'}).`;
+    console.error(message);
+    return { status: 'error', fileStatus: fileStatus || 'unknown', message };
+  }
+
   const fileUrl = metadata?.file?.url;
   if (typeof fileUrl !== 'string' || !fileUrl) {
-    console.error('AMO returned no download URL for this version.');
-    return false;
+    const message = 'AMO returned no download URL for this version.';
+    console.error(message);
+    return { status: 'error', fileStatus, message };
   }
 
   // The download URL comes from a remote API response, so it is checked before
@@ -254,36 +319,46 @@ async function fetchAlreadySignedXpi(apiKey, apiSecret, guid, version, destinati
   try {
     parsedFileUrl = new URL(fileUrl);
   } catch {
-    console.error('AMO returned a download URL that is not a URL.');
-    return false;
+    const message = 'AMO returned a download URL that is not a URL.';
+    console.error(message);
+    return { status: 'error', fileStatus, message };
   }
   if (parsedFileUrl.protocol !== 'https:') {
-    console.error(`Refusing to download the signed XPI over ${parsedFileUrl.protocol}.`);
-    return false;
+    const message = `Refusing to download the signed XPI over ${parsedFileUrl.protocol}.`;
+    console.error(message);
+    return { status: 'error', fileStatus, message };
   }
   if (!/(^|\.)mozilla\.org$/i.test(parsedFileUrl.hostname) && !/(^|\.)mozilla\.net$/i.test(parsedFileUrl.hostname)) {
-    console.error(`Refusing to download the signed XPI from an unexpected host: ${parsedFileUrl.hostname}`);
-    return false;
+    const message = `Refusing to download the signed XPI from an unexpected host: ${parsedFileUrl.hostname}`;
+    console.error(message);
+    return { status: 'error', fileStatus, message };
   }
 
-  const fileResponse = await fetch(parsedFileUrl, { headers: { Authorization: `JWT ${jwt}` } });
+  const fileResponse = await fetchImpl(parsedFileUrl.toString(), { headers: { Authorization: `JWT ${jwt}` } });
   if (!fileResponse.ok) {
-    console.error(`Downloading the signed XPI failed with HTTP ${fileResponse.status}.`);
-    return false;
+    const message = `Downloading the signed XPI failed with HTTP ${fileResponse.status}.`;
+    console.error(message);
+    return { status: 'error', httpStatus: fileResponse.status, fileStatus, message };
   }
 
   const bytes = Buffer.from(await fileResponse.arrayBuffer());
 
-  // A signed XPI is a zip; refuse anything that is not, rather than publishing
-  // an error page as an extension package.
+  // A signed XPI is a zip carrying META-INF/mozilla.*; refuse unsigned or error payloads.
   if (bytes.length < 4 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
-    console.error('The downloaded artifact is not a zip/XPI.');
-    return false;
+    const message = 'The downloaded artifact is not a zip/XPI.';
+    console.error(message);
+    return { status: 'error', fileStatus, message };
+  }
+  if (!hasMozillaSignature(bytes)) {
+    const message = 'The downloaded artifact is missing Mozilla signature entries (META-INF/mozilla.*).';
+    console.error(message);
+    return { status: 'error', fileStatus, message };
   }
 
+  fs.mkdirSync(path.dirname(destination), { recursive: true });
   fs.writeFileSync(destination, bytes);
   console.log(`AMO-signed xpi retrieved (${bytes.length} bytes) and installed as ${path.basename(destination)}`);
-  return true;
+  return { status: 'signed', fileStatus, bytes: bytes.length };
 }
 
 function isAlreadySignedError(output) {
@@ -291,6 +366,9 @@ function isAlreadySignedError(output) {
 }
 
 async function main() {
+  const extensionVersion = readExtensionVersion();
+  const xpiName = `kalderashield-firefox-v${extensionVersion}.xpi`;
+
   if (!skipBuild) {
     run('npm', ['run', 'build:extension']);
   }
@@ -301,7 +379,7 @@ async function main() {
 
   fs.mkdirSync(artifactsDir, { recursive: true });
   copyCleanExtension(firefoxDistDir, stagingDir);
-  const manifest = assertFirefoxManifest();
+  const manifest = assertFirefoxManifest(extensionVersion);
   const guid = manifest.browser_specific_settings.gecko.id;
 
   run('npx', ['web-ext', 'lint', '--source-dir', stagingDir]);
@@ -331,6 +409,33 @@ async function main() {
     process.exit(1);
   }
 
+  const unsignedPath = path.join(artifactsDir, xpiName);
+
+  // Check AMO first so desktop releases without extension edits reuse the
+  // already-approved XPI immediately instead of re-submitting or timing out.
+  const existing = await fetchAlreadySignedXpi(
+    apiKey,
+    apiSecret,
+    guid,
+    extensionVersion,
+    unsignedPath,
+  );
+  if (existing.status === 'signed') {
+    console.log(`Reused already AMO-signed xpi for extension version ${extensionVersion}.`);
+    console.log(`\nFirefox artifact output: ${artifactsDir}`);
+    return;
+  }
+  if (existing.status === 'pending') {
+    console.error(existing.message || `AMO version ${extensionVersion} is awaiting review.`);
+    process.exit(1);
+  }
+  if (existing.status === 'error' && existing.fileStatus === 'disabled') {
+    console.error(
+      `AMO version ${extensionVersion} is disabled/rejected; bump src-extension/manifest.json before retrying.`,
+    );
+    process.exit(1);
+  }
+
   const signArgs = [
     'web-ext',
     'sign',
@@ -356,7 +461,6 @@ async function main() {
 
   const signResult = runCapture('npx', signArgs, { env: signEnv });
   const signOutput = `${signResult.stdout}\n${signResult.stderr}`;
-  const unsignedPath = path.join(artifactsDir, xpiName);
 
   if (signResult.status === 0) {
     // `web-ext sign` has no --filename (that flag is `build`-only), so AMO names
@@ -377,6 +481,11 @@ async function main() {
     }
 
     const signedPath = path.join(artifactsDir, signedXpis[0]);
+    if (!hasMozillaSignature(fs.readFileSync(signedPath))) {
+      console.error(`Downloaded ${signedXpis[0]} is missing Mozilla signature entries (META-INF/mozilla.*).`);
+      process.exit(1);
+    }
+
     fs.rmSync(unsignedPath, { force: true });
     if (signedXpis[0] !== xpiName) {
       fs.renameSync(signedPath, unsignedPath);
@@ -386,21 +495,23 @@ async function main() {
     return;
   }
 
-  // The version is already signed. Recover the artifact AMO holds instead of
-  // failing the release (which would publish an unsigned package).
+  // Race-condition fallback: if AMO reports this version already exists, try
+  // fetching it again before giving up.
   if (isAlreadySignedError(signOutput)) {
     const recovered = await fetchAlreadySignedXpi(
       apiKey,
       apiSecret,
       guid,
-      packageJson.version,
+      extensionVersion,
       unsignedPath,
     );
-    if (recovered) {
+    if (recovered.status === 'signed') {
       console.log(`\nFirefox artifact output: ${artifactsDir}`);
       return;
     }
-    console.error('AMO has this version signed, but the signed artifact could not be retrieved.');
+    console.error(
+      recovered.message || 'AMO has this version signed, but the signed artifact could not be retrieved.',
+    );
   }
 
   // Any other failure is reported as it happened; the caller decides whether to
@@ -417,4 +528,10 @@ if (require.main === module) {
 
 // Exported for the tests: the JWT is security-relevant and a wrong base64url
 // alphabet would only fail at AMO, on release day.
-module.exports = { createAmoJwt, isAlreadySignedError };
+module.exports = {
+  createAmoJwt,
+  isAlreadySignedError,
+  hasMozillaSignature,
+  fetchAlreadySignedXpi,
+  readExtensionVersion,
+};

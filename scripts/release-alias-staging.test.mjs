@@ -345,3 +345,27 @@ describe('release checksum manifest', () => {
     expect(step).toMatch(/exit 1/);
   });
 });
+
+describe('decoupled extension versioning in release workflow', () => {
+  const workflow = readFileSync(WORKFLOW, 'utf8');
+
+  function readStepBlock(stepHeader) {
+    const start = workflow.indexOf(stepHeader);
+    expect(start, `step missing: ${stepHeader}`).toBeGreaterThan(-1);
+    const next = workflow.indexOf('\n      - name:', start + 10);
+    return workflow.slice(start, next === -1 ? undefined : next);
+  }
+
+  it('Sign Firefox xpi with Mozilla AMO reads src-extension/manifest.json and checks META-INF/mozilla', () => {
+    const block = readStepBlock('      - name: Sign Firefox xpi with Mozilla AMO (optional)');
+    expect(block).toContain('./src-extension/manifest.json');
+    expect(block).not.toContain('./package.json');
+    expect(block).toContain('META-INF/mozilla');
+  });
+
+  it('Package Safari WebExtension bundle reads src-extension/manifest.json', () => {
+    const block = readStepBlock('      - name: Package Safari WebExtension bundle');
+    expect(block).toContain('./src-extension/manifest.json');
+    expect(block).not.toContain('./package.json');
+  });
+});
