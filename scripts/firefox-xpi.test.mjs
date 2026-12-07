@@ -7,9 +7,18 @@
  * exactly when a mistake costs a version number.
  */
 import { createHmac } from 'node:crypto';
-import { describe, expect, it } from 'vitest';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
 
-import { createAmoJwt, isAlreadySignedError } from './firefox-xpi.cjs';
+import {
+  createAmoJwt,
+  fetchAlreadySignedXpi,
+  hasMozillaSignature,
+  isAlreadySignedError,
+  readExtensionVersion,
+} from './firefox-xpi.cjs';
 
 function decodeSegment(segment) {
   const padded = segment.replace(/-/g, '+').replace(/_/g, '/');
@@ -83,5 +92,244 @@ describe('AMO JWT', () => {
   it('produces a different token each time', () => {
     // `jti` is fresh per call, which is what stops a replayed token.
     expect(createAmoJwt(apiKey, apiSecret)).not.toBe(createAmoJwt(apiKey, apiSecret));
+  });
+});
+
+function buildZipBuffer(entryNames) {
+  const localParts = [];
+  const cdParts = [];
+  let offset = 0;
+
+  for (const name of entryNames) {
+    const nameBuf = Buffer.from(name, 'utf8');
+    const localHeader = Buffer.alloc(30 + nameBuf.length);
+    localHeader.writeUInt32LE(0x04034b50, 0);
+    localHeader.writeUInt16LE(20, 4);
+    localHeader.writeUInt16LE(nameBuf.length, 26);
+    nameBuf.copy(localHeader, 30);
+    localParts.push(localHeader);
+
+    const cdHeader = Buffer.alloc(46 + nameBuf.length);
+    cdHeader.writeUInt32LE(0x02014b50, 0);
+    cdHeader.writeUInt16LE(20, 4);
+    cdHeader.writeUInt16LE(20, 6);
+    cdHeader.writeUInt16LE(nameBuf.length, 28);
+    cdHeader.writeUInt32LE(offset, 42);
+    nameBuf.copy(cdHeader, 46);
+    cdParts.push(cdHeader);
+
+    offset += localHeader.length;
+  }
+
+  const cdBuf = Buffer.concat(cdParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0);
+  eocd.writeUInt16LE(entryNames.length, 8);
+  eocd.writeUInt16LE(entryNames.length, 10);
+  eocd.writeUInt32LE(cdBuf.length, 12);
+  eocd.writeUInt32LE(offset, 16);
+
+  return Buffer.concat([...localParts, cdBuf, eocd]);
+}
+
+describe('Mozilla XPI signature check and version lookup', () => {
+  it('reads a numeric extension version from src-extension/manifest.json', () => {
+    const manifestVersion = JSON.parse(readFileSync(path.resolve('src-extension/manifest.json'), 'utf8')).version;
+    expect(readExtensionVersion()).toBe(manifestVersion);
+    expect(readExtensionVersion()).toMatch(/^\d+\.\d+\.\d+(?:\.\d+)?$/);
+  });
+
+  it('detects Mozilla signature entries in XPI archives', () => {
+    expect(hasMozillaSignature(buildZipBuffer(['manifest.json', 'META-INF/mozilla.rsa']))).toBe(true);
+    expect(hasMozillaSignature(buildZipBuffer(['manifest.json', 'META-INF/mozilla.sf']))).toBe(true);
+    expect(hasMozillaSignature(buildZipBuffer(['manifest.json', 'background.js']))).toBe(false);
+    expect(hasMozillaSignature(Buffer.from('not a zip'))).toBe(false);
+  });
+});
+
+describe('AMO pre-sign signed XPI reuse', () => {
+  const tempDirs = [];
+
+  afterEach(() => {
+    while (tempDirs.length > 0) {
+      rmSync(tempDirs.pop(), { recursive: true, force: true });
+    }
+  });
+
+  function makeDestination() {
+    const dir = mkdtempSync(path.join(tmpdir(), 'firefox-xpi-test-'));
+    tempDirs.push(dir);
+    return path.join(dir, 'out.xpi');
+  }
+
+  it('downloads and installs an already public signed XPI', async () => {
+    const destination = makeDestination();
+    const signedZip = buildZipBuffer(['manifest.json', 'META-INF/mozilla.rsa']);
+    const fetchMock = async (url) => {
+      if (url.includes('/api/v5/')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            file: {
+              status: 'public',
+              url: 'https://addons.mozilla.org/firefox/downloads/file/123/addon-7.1.10.0.xpi',
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        arrayBuffer: async () => signedZip,
+      };
+    };
+
+    const result = await fetchAlreadySignedXpi(
+      'user:1:2',
+      'secret',
+      'kalderashield@hafgit99.com',
+      '7.1.10.0',
+      destination,
+      fetchMock,
+    );
+
+    expect(result).toEqual({ status: 'signed', fileStatus: 'public', bytes: signedZip.length });
+    expect(existsSync(destination)).toBe(true);
+    expect(readFileSync(destination)).toEqual(signedZip);
+  });
+
+  it('returns pending without writing when AMO version is unreviewed', async () => {
+    const destination = makeDestination();
+    const fetchMock = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        file: {
+          status: 'unreviewed',
+          url: 'https://addons.mozilla.org/firefox/downloads/file/124/addon-7.1.11.0.xpi',
+        },
+      }),
+    });
+
+    const result = await fetchAlreadySignedXpi(
+      'user:1:2',
+      'secret',
+      'kalderashield@hafgit99.com',
+      '7.1.11.0',
+      destination,
+      fetchMock,
+    );
+
+    expect(result.status).toBe('pending');
+    expect(result.fileStatus).toBe('unreviewed');
+    expect(existsSync(destination)).toBe(false);
+  });
+
+  it('returns error without writing when AMO version is disabled', async () => {
+    const destination = makeDestination();
+    const fetchMock = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        file: {
+          status: 'disabled',
+        },
+      }),
+    });
+
+    const result = await fetchAlreadySignedXpi(
+      'user:1:2',
+      'secret',
+      'kalderashield@hafgit99.com',
+      '7.1.9.0',
+      destination,
+      fetchMock,
+    );
+
+    expect(result.status).toBe('error');
+    expect(result.fileStatus).toBe('disabled');
+    expect(existsSync(destination)).toBe(false);
+  });
+
+  it('rejects a public XPI download that lacks Mozilla signature entries', async () => {
+    const destination = makeDestination();
+    const unsignedZip = buildZipBuffer(['manifest.json', 'background.js']);
+    const fetchMock = async (url) => {
+      if (url.includes('/api/v5/')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            file: {
+              status: 'public',
+              url: 'https://addons.mozilla.org/firefox/downloads/file/125/unsigned.xpi',
+            },
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        arrayBuffer: async () => unsignedZip,
+      };
+    };
+
+    const result = await fetchAlreadySignedXpi(
+      'user:1:2',
+      'secret',
+      'kalderashield@hafgit99.com',
+      '7.1.10.0',
+      destination,
+      fetchMock,
+    );
+
+    expect(result.status).toBe('error');
+    expect(result.message).toMatch(/META-INF\/mozilla/);
+    expect(existsSync(destination)).toBe(false);
+  });
+
+  it('refuses download URLs from non-Mozilla hosts', async () => {
+    const destination = makeDestination();
+    const fetchMock = async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        file: {
+          status: 'public',
+          url: 'https://evil.example/a.xpi',
+        },
+      }),
+    });
+
+    const result = await fetchAlreadySignedXpi(
+      'user:1:2',
+      'secret',
+      'kalderashield@hafgit99.com',
+      '7.1.10.0',
+      destination,
+      fetchMock,
+    );
+
+    expect(result.status).toBe('error');
+    expect(result.message).toMatch(/unexpected host/i);
+    expect(existsSync(destination)).toBe(false);
+  });
+
+  it('returns not_found when AMO returns 404', async () => {
+    const destination = makeDestination();
+    const fetchMock = async () => ({ ok: false, status: 404 });
+
+    const result = await fetchAlreadySignedXpi(
+      'user:1:2',
+      'secret',
+      'kalderashield@hafgit99.com',
+      '7.1.12.0',
+      destination,
+      fetchMock,
+    );
+
+    expect(result).toEqual({ status: 'not_found', httpStatus: 404 });
+    expect(existsSync(destination)).toBe(false);
   });
 });
