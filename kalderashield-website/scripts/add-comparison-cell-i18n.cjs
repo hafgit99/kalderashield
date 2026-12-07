@@ -83,6 +83,20 @@ const ROWS = {
     ja: 'エアギャップ通信制御ポリシー', ko: '에어갭 네트워크 송신 차단 정책',
     zh: '气隙网络出站阻断策略', ar: 'سياسة حظر الاتصال الصادر (Air-Gap)',
   },
+  'comp-row-pqc': {
+    tr: 'Kuantum sonrası hibrit koruma (ML-KEM-768 / ML-DSA-65)',
+    en: 'Post-quantum hybrid protection (ML-KEM-768 / ML-DSA-65)',
+    de: 'Post-Quanten-Hybridschutz (ML-KEM-768 / ML-DSA-65)',
+    fr: 'Protection hybride post-quantique (ML-KEM-768 / ML-DSA-65)',
+    es: 'Protección híbrida poscuántica (ML-KEM-768 / ML-DSA-65)',
+    it: 'Protezione ibrida post-quantistica (ML-KEM-768 / ML-DSA-65)',
+    pt: 'Proteção híbrida pós-quântica (ML-KEM-768 / ML-DSA-65)',
+    ru: 'Постквантовая гибридная защита (ML-KEM-768 / ML-DSA-65)',
+    ja: '耐量子ハイブリッド保護（ML-KEM-768 / ML-DSA-65）',
+    ko: '양자내성 하이브리드 보호(ML-KEM-768 / ML-DSA-65)',
+    zh: '混合后量子防护（ML-KEM-768 / ML-DSA-65）',
+    ar: 'حماية هجينة مقاومة للكم (ML-KEM-768 / ML-DSA-65)',
+  },
 };
 
 const VALUES = {

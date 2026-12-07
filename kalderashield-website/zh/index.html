@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="zh" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -176,7 +176,7 @@
         <li>
           <a href="/zh/guvenlik/denetim-durumu/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3.2v5.2c0 4.6-3 7.9-7 9.6-4-1.7-7-5-7-9.6V6.2L12 3z"></path><path d="M9 12l2 2 4-4.5"></path></svg>
-            <span data-i18n="badge-tests">2,601 项测试 · 90% 覆盖率</span>
+            <span data-i18n="badge-tests">2,603 项测试 · 90% 覆盖率</span>
           </a>
         </li>
         <li>
@@ -194,7 +194,7 @@
         <li>
           <a href="/zh/guvenlik/">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"></rect><path d="M8 10.5V7.5a4 4 0 018 0v3"></path></svg>
-            <span data-i18n="badge-crypto">Argon2id · AES-256-GCM</span>
+            <span data-i18n="badge-crypto">AES-256-GCM · ML-KEM-768 · ML-DSA-65</span>
           </a>
         </li>
         <li>
@@ -211,7 +211,7 @@
     <div class="wrap">
       <div class="stats-row">
         <div class="stat">
-          <span class="stat-num" data-count="2601">2,601</span>
+          <span class="stat-num" data-count="2603">2,603</span>
           <span class="stat-label" data-i18n="stats-tests">单元测试</span>
         </div>
         <div class="stat">
@@ -332,7 +332,7 @@
       <h2 data-i18n="sec-title">安全架构</h2>
       <p class="prose muted" data-i18n="sec-desc">保险库数据在设备上加密。保护程度取决于主密码强度、保险库保存的 KDF 参数、设备安全性及应用使用方式。没有任何密码学设计能够保证抵御所有攻击场景。</p>
 
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow" data-i18n="sec-c1-tag">AEAD 认证加密</span>
           <h3 data-i18n="sec-c1-title">AES-256-GCM 隔离</h3>
@@ -347,6 +347,11 @@
           <span class="eyebrow" data-i18n="sec-c3-tag">Zero-Knowledge</span>
           <h3 data-i18n="sec-c3-title">零知识安全沙箱</h3>
           <p data-i18n="sec-c3-desc">主密码和派生密钥在客户端处理。保护程度也取决于运行应用的设备及用户环境的安全性。</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow" data-i18n="sec-c4-tag">NIST FIPS 203 / 204</span>
+          <h3 data-i18n="sec-c4-title">混合后量子防护</h3>
+          <p data-i18n="sec-c4-desc">同步、HIBP 与更新连接采用混合 X25519MLKEM768（TLS 1.3），发布清单通过 ML-DSA-65 + Ed25519 双重验证，新建密码库使用 256 位 A4 账户密钥。</p>
         </article>
       </div>
 
@@ -489,6 +494,12 @@
               <td data-check="yes" data-i18n="comp-val-yes">是</td>
               <td data-check="no" data-i18n="comp-val-no">否</td>
               <td data-check="partial" data-i18n="comp-val-varies">视产品而定</td>
+            </tr>
+            <tr>
+              <th scope="row" data-i18n="comp-row-pqc">混合后量子防护（ML-KEM-768 / ML-DSA-65）</th>
+              <td data-check="yes" data-i18n="comp-val-yes">是</td>
+              <td data-check="partial" data-i18n="comp-val-varies">视产品而定</td>
+              <td data-check="no" data-i18n="comp-val-no">否</td>
             </tr>
           </tbody>
         </table>

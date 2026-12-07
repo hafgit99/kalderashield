@@ -17,7 +17,8 @@
         "SHA-256 checksums: every release ships a SHA256SUMS.txt next to the installers. The hash is computed by the release pipeline from the exact files it collected, and the collection step refuses artifacts that are not from the current build — a half-failed build cannot silently reuse an old installer.",
         "Updater signatures: the Tauri updater bundles are signed with minisign, and the public key is embedded in the application itself. If an updater offer is not correctly signed, the app refuses it.",
         "Release signatures: the tag-gated release pipeline signs every published artifact with cosign in keyless Sigstore mode, bound to the workflow run's OIDC identity. The pipeline also enforces a signing gate: Windows and macOS releases are blocked from publishing unless their artifacts are verified as signed.",
-        "One honest caveat: while no code-signing certificate exists, Windows installers you build or download from CI are unsigned by Authenticode. The signing gate keeps them out of public releases; if you obtain one through a build, verify the SHA-256 hash before running it."
+        "One honest caveat: while no code-signing certificate exists, Windows installers you build or download from CI are unsigned by Authenticode. The signing gate keeps them out of public releases; if you obtain one through a build, verify the SHA-256 hash before running it.",
+        "Post-quantum signatures (.pqsig): since v7.1.9, every release manifest (latest.json, android-latest.json and SHA256SUMS.txt) is additionally signed with NIST FIPS 204 ML-DSA-65. Desktop and Android clients verify the .pqsig signature fail-closed against the pinned 1,952-byte verifying key compiled into the app alongside classical minisign and cosign checks."
       ],
       "stepsTitle": "How to verify in three steps",
       "steps": [
@@ -52,6 +53,11 @@
           "tag": "cosign",
           "title": "Release authenticity",
           "desc": "Published release artifacts are signed keylessly through Sigstore, bound to the GitHub Actions OIDC identity of the release run."
+        },
+        {
+          "tag": "ML-DSA-65",
+          "title": "Post-quantum signatures",
+          "desc": "NIST FIPS 204 .pqsig signatures accompany release manifests and checksums, verified fail-closed with the 1,952-byte verifying key pinned in the app."
         }
       ],
       "faqTitle": "About verification",
@@ -100,7 +106,8 @@
         "SHA-256 sağlama toplamları: her sürüm, kurucuların yanında SHA256SUMS.txt ile gelir. Karma, boru hattı tarafından topladığı tam dosyalardan hesaplanır ve toplama adımı, geçerli derlemeden gelmeyen dosyaları reddeder — yarım kalmış bir derleme eski bir kurucuyu sessizce yeniden kullanamaz.",
         "Güncelleme imzaları: Tauri güncelleme paketleri minisign ile imzalanır ve açık anahtar uygulamanın kendisine gömülüdür. Doğru imzalanmamış bir güncelleme teklifini uygulama kabul etmez.",
         "Sürüm imzaları: etiket-kapılı sürüm boru hattı, yayımlanan her dosyayı iş akışının OIDC kimliğine bağlanan keyless Sigstore modunda cosign ile imzalar. Boru hattı ayrıca bir imza kapısı uygular: Windows ve macOS sürümleri, dosyaları imzalı olarak doğrulanmadıkça yayımlanamaz.",
-        "Dürüst bir not: kod imzalama sertifikası var olmadığından, CI'dan derlediğiniz veya indirdiğiniz Windows kurucuları Authenticode açısından imzasızdır. İmza kapısı onları herkese açık sürümlerden uzak tutar; bir derlemeden elde ettiyseniz çalıştırmadan önce SHA-256 karmasını doğrulayın."
+        "Dürüst bir not: kod imzalama sertifikası var olmadığından, CI'dan derlediğiniz veya indirdiğiniz Windows kurucuları Authenticode açısından imzasızdır. İmza kapısı onları herkese açık sürümlerden uzak tutar; bir derlemeden elde ettiyseniz çalıştırmadan önce SHA-256 karmasını doğrulayın.",
+        "Kuantum sonrası imzalar (.pqsig): v7.1.9'dan bu yana her sürüm manifestosu (latest.json, android-latest.json ve SHA256SUMS.txt) ek olarak NIST FIPS 204 ML-DSA-65 ile imzalanır. Masaüstü ve Android istemcileri, klasik minisign ve cosign denetimlerinin yanında .pqsig imzasını uygulamaya gömülü 1.952 baytlık doğrulama anahtarıyla fail-closed doğrular."
       ],
       "stepsTitle": "Üç adımda doğrulama",
       "steps": [
@@ -135,6 +142,11 @@
           "tag": "cosign",
           "title": "Sürüm özgünlüğü",
           "desc": "Yayımlanan sürüm dosyaları Sigstore üzerinden keyless imzalanır ve sürüm çalıştırmasının GitHub Actions OIDC kimliğine bağlanır."
+        },
+        {
+          "tag": "ML-DSA-65",
+          "title": "Kuantum sonrası imzalar",
+          "desc": "NIST FIPS 204 .pqsig imzaları sürüm manifestolarına ve sağlama toplamlarına eşlik eder; uygulamaya sabitlenmiş 1.952 baytlık anahtarla fail-closed doğrulanır."
         }
       ],
       "faqTitle": "Doğrulama hakkında",

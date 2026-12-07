@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="es" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">Sumas de verificación SHA-256: cada versión incluye un archivo SHA256SUMS.txt junto a los instaladores. El hash lo calcula la canalización de versiones a partir de los archivos exactos que recogió, y el paso de recogida rechaza los artefactos que no vienen de la compilación actual: una compilación a medias fallida no puede reutilizar en silencio un instalador antiguo.</p>
         <p data-i18n="p-dogrulama-p2">Firmas del actualizador: los paquetes del actualizador de Tauri se firman con minisign, y la clave pública está integrada en la propia aplicación. Si una oferta de actualización no está bien firmada, la aplicación la rechaza.</p>
         <p data-i18n="p-dogrulama-p3">Firmas de la versión: la canalización de versiones, protegida por etiquetas, firma cada artefacto publicado con cosign en modo keyless de Sigstore, vinculado a la identidad OIDC de la ejecución del workflow. La canalización también impone una compuerta de firma: las versiones de Windows y macOS no pueden publicarse salvo que sus artefactos estén verificados como firmados.</p>
-        <p data-i18n="p-dogrulama-p4">Una advertencia honesta: mientras no exista ningún certificado de firma de código, los instaladores de Windows que compiles o descargues de CI no llevan firma de Authenticode. La compuerta de firma los mantiene fuera de las versiones públicas; si obtienes uno mediante una compilación, verifica su hash SHA-256 antes de ejecutarlo.</p></div>
+        <p data-i18n="p-dogrulama-p4">Una advertencia honesta: mientras no exista ningún certificado de firma de código, los instaladores de Windows que compiles o descargues de CI no llevan firma de Authenticode. La compuerta de firma los mantiene fuera de las versiones públicas; si obtienes uno mediante una compilación, verifica su hash SHA-256 antes de ejecutarlo.</p>
+        <p data-i18n="p-dogrulama-p5">Firmas poscuánticas (.pqsig): desde la v7.1.9, cada manifiesto de lanzamiento (latest.json, android-latest.json y SHA256SUMS.txt) se firma además con NIST FIPS 204 ML-DSA-65. Los clientes de escritorio y Android verifican .pqsig en modo fail-closed con la clave integrada de 1.952 bytes junto a minisign y cosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">Cómo verificar en tres pasos</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">Un ejecutable sin firma ni reputación de descargas tiene exactamente la forma de archivo ante la que avisan Windows SmartScreen y las heurísticas de los antivirus; es un coste de no tener certificado, no una prueba de malware. Verifica el hash SHA-256 y, si tu antivirus sigue marcando un hash que coincide con la suma publicada, informa del falso positivo a su fabricante. Los comentarios del workflow de compilación en el repositorio documentan esta limitación abiertamente.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Integridad</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Autenticidad de la versión</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Los artefactos de las versiones publicadas se firman sin clave mediante Sigstore, vinculado a la identidad OIDC de GitHub Actions de la ejecución que publicó la versión.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Firmas poscuánticas</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">Las firmas NIST FIPS 204 .pqsig acompañan manifiestos y sumas de verificación, validadas en modo fail-closed con la clave de 1.952 bytes fijada en la aplicación.</p>
         </article>
       </div>
     </div>

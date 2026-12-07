@@ -737,5 +737,13 @@
   "p-sss-rel-title": "Páginas relacionadas",
   "p-sss-rel1": "Visão geral de segurança",
   "p-sss-rel2": "Transferências",
-  "p-sss-rel3": "Código-fonte"
+  "p-sss-rel3": "Código-fonte",
+  "p-guvenlik-p5": "Desde a v7.1.9, o KalderaShield adiciona defesas híbridas pós-quânticas padronizadas pelo NIST em todas as camadas ativas: chaves secretas A4 de 256 bits com AES-256-GCM e Argon2id para margem simétrica pós-quântica de 128 bits em repouso, TLS 1.3 híbrido X25519MLKEM768 (RFC 10024 / FIPS 203) para sincronização E2EE, HIBP e atualizações, e assinaturas fail-closed ML-DSA-65 (FIPS 204) ao lado de Ed25519.",
+  "p-guvenlik-tech4-title": "Híbrido pós-quântico",
+  "p-guvenlik-tech4-desc": "X25519MLKEM768 TLS 1.3 protege sincronização, HIBP e atualizações contra captura antecipada; ML-DSA-65 assina versões junto com Ed25519; novos cofres usam chaves A4 de 256 bits.",
+  "p-guvenlik-faq4-q": "O KalderaShield é protegido contra computadores quânticos?",
+  "p-guvenlik-faq4-a": "Sim no armazenamento, transporte e atualizações. Em repouso, AES-256-GCM, Argon2id e chaves A4 de 256 bits mantêm margem pós-quântica de 128 bits. Sincronização opcional, HIBP e atualizações negociam X25519MLKEM768 (FIPS 203) TLS 1.3. Manifestos são verificados com ML-DSA-65 (FIPS 204) mais Ed25519. Passkeys WebAuthn seguem o padrão W3C ES256 / Ed25519 atual até os navegadores adotarem WebAuthn pós-quântico.",
+  "p-dogrulama-p5": "Assinaturas pós-quânticas (.pqsig): desde a v7.1.9, cada manifesto (latest.json, android-latest.json e SHA256SUMS.txt) também é assinado com NIST FIPS 204 ML-DSA-65. Os clientes desktop e Android verificam .pqsig em modo fail-closed com a chave de 1.952 bytes compilada no app, junto a minisign e cosign.",
+  "p-dogrulama-tech4-title": "Assinaturas pós-quânticas",
+  "p-dogrulama-tech4-desc": "Assinaturas NIST FIPS 204 .pqsig acompanham manifestos e somas de verificação, validadas em modo fail-closed com a chave de 1.952 bytes fixada no aplicativo."
 }

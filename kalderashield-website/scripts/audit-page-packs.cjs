@@ -64,6 +64,11 @@ const OK_TERMS = [
   // Lowercase forms: these are established loanwords written lowercase in
   // Russian and Chinese technical copy, so they are not untranslated text.
   'passkey', 'passkeys', 'pwned',
+  // Post-Quantum Cryptography (NIST FIPS 203 / 204 & RFC 10024) identifiers.
+  'X25519MLKEM768', 'secp256r1MLKEM768', 'ML-KEM-768', 'ML-KEM', 'ML-DSA-65',
+  'ML-DSA', 'FIPS', 'NIST', 'RFC', 'TLS', 'pqsig', 'Ed25519', 'ES256', 'W3C',
+  'PQC', 'HNDL', 'E2EE', 'fail-closed', 'fail', 'closed', 'pubkey',
+  'android-latest.json', 'android',
 ];
 
 /* Longest term first. Splitting "Passkeys" by the shorter "Passkey" would

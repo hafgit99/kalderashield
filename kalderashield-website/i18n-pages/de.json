@@ -737,5 +737,13 @@
   "p-sss-rel-title": "Verwandte Seiten",
   "p-sss-rel1": "Sicherheitsübersicht",
   "p-sss-rel2": "Herunterladen",
-  "p-sss-rel3": "Quellcode"
+  "p-sss-rel3": "Quellcode",
+  "p-guvenlik-p5": "Seit v7.1.9 ergänzt KalderaShield alle aktiven Ebenen um NIST-standardisierte hybride Post-Quanten-Abwehr: 256-Bit-A4-Kontoschlüssel neben AES-256-GCM und Argon2id für volle 128-Bit-Post-Quanten-Marge im Ruhezustand, hybrides X25519MLKEM768 (RFC 10024 / FIPS 203) TLS 1.3 für E2EE-Sync, HIBP und Updates sowie fail-closed ML-DSA-65-Signaturen (FIPS 204) neben Ed25519.",
+  "p-guvenlik-tech4-title": "Post-Quanten-Hybrid",
+  "p-guvenlik-tech4-desc": "X25519MLKEM768 TLS 1.3 schützt ausgehende Sync-, HIBP- und Update-Verbindungen vor Harvest-Now-Decrypt-Later; ML-DSA-65 signiert Releases neben Ed25519; neue Tresore nutzen 256-Bit-A4-Schlüssel.",
+  "p-guvenlik-faq4-q": "Ist KalderaShield gegen Quantencomputer geschützt?",
+  "p-guvenlik-faq4-a": "Ja, für Tresorspeicher, Übertragung und Updates. Im Ruhezustand sichern AES-256-GCM, Argon2id und 256-Bit-A4-Schlüssel eine 128-Bit-Post-Quanten-Marge. Optionale Sync-, HIBP- und Update-Verbindungen nutzen hybrides X25519MLKEM768 (FIPS 203) TLS 1.3. Release-Manifeste werden mit ML-DSA-65 (FIPS 204) plus Ed25519 geprüft. WebAuthn-Passkeys folgen dem aktuellen W3C-ES256-/Ed25519-Standard, bis Browser Post-Quanten-WebAuthn einführen.",
+  "p-dogrulama-p5": "Post-Quanten-Signaturen (.pqsig): Seit v7.1.9 wird jedes Release-Manifest (latest.json, android-latest.json und SHA256SUMS.txt) zusätzlich mit NIST FIPS 204 ML-DSA-65 signiert. Desktop- und Android-Clients prüfen die .pqsig-Signatur fail-closed mit dem fest eingebetteten 1.952-Byte-Prüfschlüssel neben minisign und cosign.",
+  "p-dogrulama-tech4-title": "Post-Quanten-Signaturen",
+  "p-dogrulama-tech4-desc": "NIST FIPS 204 .pqsig-Signaturen begleiten Release-Manifeste und Prüfsummen und werden fail-closed mit dem in der App verankerten 1.952-Byte-Schlüssel geprüft."
 }

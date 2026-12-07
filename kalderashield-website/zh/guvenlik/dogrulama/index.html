@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="zh" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">SHA-256 校验和：每次发布都在安装包旁附带 SHA256SUMS.txt。哈希由发布流水线根据它收集的确切文件计算，收集步骤会拒绝任何不是来自当前构建的产物——半途失败的构建无法悄悄复用旧安装包。</p>
         <p data-i18n="p-dogrulama-p2">更新器签名：Tauri 更新器捆绑包使用 minisign 签名，公钥内嵌于应用本身。如果更新器提供的文件没有正确签名，应用会拒绝它。</p>
         <p data-i18n="p-dogrulama-p3">发布签名：由标签门禁的发布流水线以 cosign 的 Sigstore 无密钥模式为每个已发布的产物签名，并绑定到工作流运行的 OIDC 身份。流水线还强制执行签名门禁：除非产物被验证为已签名，否则 Windows 和 macOS 发布将被阻止发布。</p>
-        <p data-i18n="p-dogrulama-p4">一个诚实的提醒：在代码签名证书存在之前，你自行构建或从 CI 下载的 Windows 安装包没有 Authenticode 签名。签名门禁会把它们挡在正式发布之外；如果你通过构建取得了一份文件，请在运行前验证其 SHA-256 哈希。</p></div>
+        <p data-i18n="p-dogrulama-p4">一个诚实的提醒：在代码签名证书存在之前，你自行构建或从 CI 下载的 Windows 安装包没有 Authenticode 签名。签名门禁会把它们挡在正式发布之外；如果你通过构建取得了一份文件，请在运行前验证其 SHA-256 哈希。</p>
+        <p data-i18n="p-dogrulama-p5">后量子签名（.pqsig）：自 7.1.9 起，所有发布清单（latest.json、android-latest.json 与 SHA256SUMS.txt）均额外使用 NIST FIPS 204 ML-DSA-65 签名。桌面端与 Android 客户端在经典 minisign 与 cosign 校验之外，使用内置 1,952 字节公钥对 .pqsig 执行严格校验。</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">如何分三步完成验证</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">一个没有签名、也没有下载信誉的可执行文件，正是 Windows SmartScreen 和杀毒软件启发式规则会警告的那类文件——这是没有证书的代价，而不是恶意软件的证据。请验证 SHA-256 哈希；如果你的杀毒软件仍然标记一个与已公布校验和一致的哈希，请向其厂商报告误报。仓库中的构建工作流注释公开记录了这一局限。</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">完整性</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">发布真实性</h3>
           <p data-i18n="p-dogrulama-tech3-desc">已发布的产物通过 Sigstore 无密钥方式签名，绑定到该次发布运行的 GitHub Actions OIDC 身份。</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">后量子签名</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">NIST FIPS 204 .pqsig 签名随发布清单与校验和一同发布，由应用内置的 1,952 字节固定公钥执行严格校验。</p>
         </article>
       </div>
     </div>

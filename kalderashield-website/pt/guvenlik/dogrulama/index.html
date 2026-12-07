@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="pt" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">Checksums SHA-256: cada lançamento envia um SHA256SUMS.txt ao lado dos instaladores. O hash é calculado pelo pipeline de lançamento a partir dos ficheiros exatos que recolheu, e o passo de recolha recusa artefactos que não sejam da compilação atual — uma compilação meio falhada não consegue reutilizar silenciosamente um instalador antigo.</p>
         <p data-i18n="p-dogrulama-p2">Assinaturas do atualizador: os pacotes do atualizador Tauri são assinados com minisign, e a chave pública está incorporada na própria aplicação. Se uma oferta de atualização não estiver corretamente assinada, a aplicação recusa-a.</p>
         <p data-i18n="p-dogrulama-p3">Assinaturas de lançamento: o pipeline de lançamento condicionado por tags assina cada artefacto publicado com cosign em modo keyless do Sigstore, vinculado à identidade OIDC da execução do workflow. O pipeline também impõe uma verificação de assinatura: os lançamentos de Windows e macOS são impedidos de publicar a menos que os seus artefactos estejam verificados como assinados.</p>
-        <p data-i18n="p-dogrulama-p4">Uma ressalva honesta: enquanto não existir certificado de assinatura de código, os instaladores de Windows que compiles ou transfiras do CI não são assinados por Authenticode. A verificação de assinatura mantém-nos fora dos lançamentos públicos; se obtiveres um através de uma compilação, verifica o hash SHA-256 antes de o correr.</p></div>
+        <p data-i18n="p-dogrulama-p4">Uma ressalva honesta: enquanto não existir certificado de assinatura de código, os instaladores de Windows que compiles ou transfiras do CI não são assinados por Authenticode. A verificação de assinatura mantém-nos fora dos lançamentos públicos; se obtiveres um através de uma compilação, verifica o hash SHA-256 antes de o correr.</p>
+        <p data-i18n="p-dogrulama-p5">Assinaturas pós-quânticas (.pqsig): desde a v7.1.9, cada manifesto (latest.json, android-latest.json e SHA256SUMS.txt) também é assinado com NIST FIPS 204 ML-DSA-65. Os clientes desktop e Android verificam .pqsig em modo fail-closed com a chave de 1.952 bytes compilada no app, junto a minisign e cosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">Como verificar em três passos</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">Um executável não assinado sem reputação de transferência é exatamente o tipo de ficheiro sobre o qual o Windows SmartScreen e as heurísticas dos antivírus avisam — isto é um custo de não haver certificado, não evidência de software malicioso. Verifica o hash SHA-256 e, se o teu antivírus continuar a sinalizar um hash que corresponde ao checksum publicado, reporta o falso positivo ao fornecedor. Os comentários do workflow de compilação no repositório documentam esta limitação abertamente.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Integridade</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Autenticidade do lançamento</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Os artefactos de lançamento publicados são assinados sem chave através do Sigstore, vinculados à identidade OIDC do GitHub Actions da execução do lançamento.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Assinaturas pós-quânticas</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">Assinaturas NIST FIPS 204 .pqsig acompanham manifestos e somas de verificação, validadas em modo fail-closed com a chave de 1.952 bytes fixada no aplicativo.</p>
         </article>
       </div>
     </div>

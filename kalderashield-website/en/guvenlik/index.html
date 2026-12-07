@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="en" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -90,6 +90,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Not yet. The audit status page states this openly and describes the automated verification that is in place today. Hiding an unfinished audit would contradict everything else on this site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is KalderaShield protected against quantum computers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes across vault storage, transport and updates. At rest, AES-256-GCM, Argon2id and 256-bit A4 Account Secret Keys maintain a 128-bit post-quantum margin. In transit, optional sync, HIBP and updater links negotiate hybrid X25519MLKEM768 (FIPS 203) TLS 1.3. Release manifests are verified with ML-DSA-65 (FIPS 204) plus Ed25519. WebAuthn passkeys follow current W3C ES256 / Ed25519 standards until browsers adopt post-quantum WebAuthn."
       }
     }
   ]
@@ -191,7 +199,8 @@
       <div class="prose"><p data-i18n="p-guvenlik-p1">There is no KalderaShield account and no server-side vault copy. Your encrypted vault is stored on your device and, if you choose, in encrypted backup files that you move yourself. An attacker cannot breach a server that does not exist.</p>
         <p data-i18n="p-guvenlik-p2">Every record is encrypted separately. A unique 256-bit AES-256-GCM key is derived per record through HKDF-SHA256, so decrypting one item never exposes another. Titles, usernames, passwords and notes exist in plaintext only inside the authenticated ciphertext payload.</p>
         <p data-i18n="p-guvenlik-p3">The master password is stretched with Argon2id — 64 MiB of memory, 4 iterations and 2 lanes on desktop and Android — and the parameters are stored in the vault, so an existing vault never silently becomes weaker.</p>
-        <p data-i18n="p-guvenlik-p4">Production builds run behind an air-gap policy: unexpected outbound fetch, WebSocket, WebRTC and similar calls are blocked and logged. The only network traffic is the Have I Been Pwned range check, which sends the first five characters of a SHA-1 hash and never your password.</p></div>
+        <p data-i18n="p-guvenlik-p4">Production builds run behind an air-gap policy: unexpected outbound fetch, WebSocket, WebRTC and similar calls are blocked and logged. The only network traffic is the Have I Been Pwned range check, which sends the first five characters of a SHA-1 hash and never your password.</p>
+        <p data-i18n="p-guvenlik-p5">Since v7.1.9, KalderaShield adds NIST-standardized hybrid post-quantum defenses across all active layers: 256-bit A4 Account Secret Keys alongside AES-256-GCM and Argon2id for a full 128-bit post-quantum symmetric margin at rest, hybrid X25519MLKEM768 (RFC 10024 / FIPS 203) TLS 1.3 for E2EE sync, HIBP and update requests, and fail-closed ML-DSA-65 (FIPS 204) release manifest signatures alongside Ed25519.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-steps-title">How the layers stack</h3>
@@ -223,7 +232,7 @@
         <p data-i18n="p-guvenlik-sec-body">No local application can protect a vault on a compromised device: malware running with your OS account while the vault is unlocked, keyloggers, privileged screen capture and memory inspection are all outside this model. Hardware unlock is a convenience wrapper, not a replacement for the master password. An independent third-party audit has not been completed yet — that is stated openly, not hidden.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">Argon2id</span>
           <h3 data-i18n="p-guvenlik-tech1-title">Memory-hard KDF</h3>
@@ -238,6 +247,11 @@
           <span class="eyebrow">Hava boşluğu politikası</span>
           <h3 data-i18n="p-guvenlik-tech3-title">Network egress control</h3>
           <p data-i18n="p-guvenlik-tech3-desc">Unexpected outbound fetch, XHR, WebSocket, sendBeacon, EventSource and WebRTC destinations are blocked and recorded as security events.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">FIPS 203 / 204</span>
+          <h3 data-i18n="p-guvenlik-tech4-title">Post-quantum hybrid</h3>
+          <p data-i18n="p-guvenlik-tech4-desc">X25519MLKEM768 TLS 1.3 protects outbound sync, HIBP and update links against Harvest-Now-Decrypt-Later; ML-DSA-65 signs releases alongside Ed25519; new vaults use 256-bit A4 secret keys.</p>
         </article>
       </div>
     </div>
@@ -258,6 +272,10 @@
       <details>
         <summary data-i18n="p-guvenlik-faq3-q">Has an independent audit been performed?</summary>
         <p data-i18n="p-guvenlik-faq3-a">Not yet. The audit status page states this openly and describes the automated verification that is in place today. Hiding an unfinished audit would contradict everything else on this site.</p>
+      </details>
+      <details>
+        <summary data-i18n="p-guvenlik-faq4-q">Is KalderaShield protected against quantum computers?</summary>
+        <p data-i18n="p-guvenlik-faq4-a">Yes across vault storage, transport and updates. At rest, AES-256-GCM, Argon2id and 256-bit A4 Account Secret Keys maintain a 128-bit post-quantum margin. In transit, optional sync, HIBP and updater links negotiate hybrid X25519MLKEM768 (FIPS 203) TLS 1.3. Release manifests are verified with ML-DSA-65 (FIPS 204) plus Ed25519. WebAuthn passkeys follow current W3C ES256 / Ed25519 standards until browsers adopt post-quantum WebAuthn.</p>
       </details></div>
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-rel-title">Go deeper</h3>

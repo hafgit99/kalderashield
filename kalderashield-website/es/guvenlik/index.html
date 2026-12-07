@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="es" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -90,6 +90,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Todavía no. La página de estado de la auditoría lo declara abiertamente y describe la verificación automatizada que existe hoy. Esconder una auditoría sin terminar contradiría todo lo demás de este sitio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Está protegido KalderaShield frente a ordenadores cuánticos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, en almacenamiento, transporte y actualizaciones. En reposo, AES-256-GCM, Argon2id y las claves A4 de 256 bits mantienen un margen poscuántico de 128 bits. La sincronización opcional, HIBP y las actualizaciones negocian X25519MLKEM768 (FIPS 203) TLS 1.3. Los manifiestos se verifican con ML-DSA-65 (FIPS 204) y Ed25519. Las passkeys WebAuthn siguen el estándar W3C ES256 / Ed25519 actual hasta que los navegadores adopten WebAuthn poscuántico."
       }
     }
   ]
@@ -191,7 +199,8 @@
       <div class="prose"><p data-i18n="p-guvenlik-p1">No existe ninguna cuenta de KalderaShield ni copia de la bóveda en el servidor. Tu bóveda cifrada se guarda en tu dispositivo y, si así lo decides, en archivos de copia de seguridad cifrados que mueves tú. Un atacante no puede atacar un servidor que no existe.</p>
         <p data-i18n="p-guvenlik-p2">Cada registro se cifra por separado. Mediante HKDF-SHA256 se deriva una clave AES-256-GCM única de 256 bits por registro, así que descifrar un elemento nunca expone otro. Los títulos, los nombres de usuario, las contraseñas y las notas solo existen en texto claro dentro de la carga cifrada autenticada.</p>
         <p data-i18n="p-guvenlik-p3">La contraseña maestra se refuerza con Argon2id (64 MiB de memoria, 4 iteraciones y 2 lanes en escritorio y Android), y los parámetros quedan guardados en la bóveda, de modo que una bóveda existente nunca se debilita en silencio.</p>
-        <p data-i18n="p-guvenlik-p4">Las compilaciones de producción se ejecutan tras una política de aislamiento de red: las llamadas salientes inesperadas por fetch, WebSocket, WebRTC y similares se bloquean y quedan registradas. El único tráfico de red es la comprobación por rangos de Have I Been Pwned, que envía los primeros cinco caracteres de un hash SHA-1 y nunca tu contraseña.</p></div>
+        <p data-i18n="p-guvenlik-p4">Las compilaciones de producción se ejecutan tras una política de aislamiento de red: las llamadas salientes inesperadas por fetch, WebSocket, WebRTC y similares se bloquean y quedan registradas. El único tráfico de red es la comprobación por rangos de Have I Been Pwned, que envía los primeros cinco caracteres de un hash SHA-1 y nunca tu contraseña.</p>
+        <p data-i18n="p-guvenlik-p5">Desde la v7.1.9, KalderaShield incorpora defensas híbridas poscuánticas estandarizadas por NIST en todas las capas activas: claves secretas A4 de 256 bits junto a AES-256-GCM y Argon2id para un margen simétrico poscuántico de 128 bits en reposo, TLS 1.3 híbrido X25519MLKEM768 (RFC 10024 / FIPS 203) para sincronización E2EE, HIBP y actualizaciones, y firmas fail-closed ML-DSA-65 (FIPS 204) junto a Ed25519.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-steps-title">Cómo se apilan las capas</h3>
@@ -223,7 +232,7 @@
         <p data-i18n="p-guvenlik-sec-body">Ninguna aplicación local puede proteger una bóveda en un dispositivo comprometido: el malware que se ejecuta con tu cuenta del sistema operativo mientras la bóveda está desbloqueada, los registradores de teclas, la captura de pantalla privilegiada y la inspección de memoria están fuera de este modelo. El desbloqueo por hardware es un envoltorio de comodidad, no un sustituto de la contraseña maestra. Todavía no se ha completado una auditoría independiente de terceros, y así se declara abiertamente, sin esconderlo.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">Argon2id</span>
           <h3 data-i18n="p-guvenlik-tech1-title">KDF resistente a la memoria</h3>
@@ -238,6 +247,11 @@
           <span class="eyebrow">Hava boşluğu politikası</span>
           <h3 data-i18n="p-guvenlik-tech3-title">Control del tráfico saliente</h3>
           <p data-i18n="p-guvenlik-tech3-desc">Los destinos salientes inesperados por fetch, XHR, WebSocket, sendBeacon, EventSource y WebRTC se bloquean y se registran como eventos de seguridad.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">FIPS 203 / 204</span>
+          <h3 data-i18n="p-guvenlik-tech4-title">Híbrido poscuántico</h3>
+          <p data-i18n="p-guvenlik-tech4-desc">X25519MLKEM768 TLS 1.3 protege sincronización, HIBP y actualizaciones frente a ataques de captura anticipada; ML-DSA-65 firma los lanzamientos junto a Ed25519; las nuevas bóvedas usan claves A4 de 256 bits.</p>
         </article>
       </div>
     </div>
@@ -258,6 +272,10 @@
       <details>
         <summary data-i18n="p-guvenlik-faq3-q">¿Se ha realizado una auditoría independiente?</summary>
         <p data-i18n="p-guvenlik-faq3-a">Todavía no. La página de estado de la auditoría lo declara abiertamente y describe la verificación automatizada que existe hoy. Esconder una auditoría sin terminar contradiría todo lo demás de este sitio.</p>
+      </details>
+      <details>
+        <summary data-i18n="p-guvenlik-faq4-q">¿Está protegido KalderaShield frente a ordenadores cuánticos?</summary>
+        <p data-i18n="p-guvenlik-faq4-a">Sí, en almacenamiento, transporte y actualizaciones. En reposo, AES-256-GCM, Argon2id y las claves A4 de 256 bits mantienen un margen poscuántico de 128 bits. La sincronización opcional, HIBP y las actualizaciones negocian X25519MLKEM768 (FIPS 203) TLS 1.3. Los manifiestos se verifican con ML-DSA-65 (FIPS 204) y Ed25519. Las passkeys WebAuthn siguen el estándar W3C ES256 / Ed25519 actual hasta que los navegadores adopten WebAuthn poscuántico.</p>
       </details></div>
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-rel-title">Para profundizar</h3>

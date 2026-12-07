@@ -737,5 +737,13 @@
   "p-sss-rel-title": "相关页面",
   "p-sss-rel1": "安全总览",
   "p-sss-rel2": "下载",
-  "p-sss-rel3": "源代码"
+  "p-sss-rel3": "源代码",
+  "p-guvenlik-p5": "自 7.1.9 版本起，KalderaShield 在全部活跃安全层引入了符合 NIST 标准的混合后量子防护：静态存储方面结合 AES-256-GCM、Argon2id 与 256 位 A4 账户密钥提供完整的 128 位后量子对称安全裕度；传输方面在 E2EE 同步、HIBP 与更新连接上采用混合 X25519MLKEM768（RFC 10024 / FIPS 203）TLS 1.3；发布验证方面在 Ed25519 之外增加强制校验的 ML-DSA-65（FIPS 204）签名。",
+  "p-guvenlik-tech4-title": "混合后量子防护",
+  "p-guvenlik-tech4-desc": "X25519MLKEM768 TLS 1.3 保护出站同步、HIBP 与更新连接免受先收集后解密攻击；ML-DSA-65 与 Ed25519 双重签名发布包；新建密码库采用 256 位 A4 密钥。",
+  "p-guvenlik-faq4-q": "KalderaShield 能否抵御量子计算机威胁？",
+  "p-guvenlik-faq4-a": "可以，涵盖密码库存储、网络传输与软件更新。静态层面由 AES-256-GCM、Argon2id 与 256 位 A4 密钥维持 128 位后量子安全裕度；可选同步、HIBP 与更新链路协商混合 X25519MLKEM768（FIPS 203）TLS 1.3；发布清单通过 ML-DSA-65（FIPS 204）与 Ed25519 联合验证。WebAuthn 通行密钥在浏览器全面采用后量子 WebAuthn 前遵循现行 W3C ES256 / Ed25519 标准。",
+  "p-dogrulama-p5": "后量子签名（.pqsig）：自 7.1.9 起，所有发布清单（latest.json、android-latest.json 与 SHA256SUMS.txt）均额外使用 NIST FIPS 204 ML-DSA-65 签名。桌面端与 Android 客户端在经典 minisign 与 cosign 校验之外，使用内置 1,952 字节公钥对 .pqsig 执行严格校验。",
+  "p-dogrulama-tech4-title": "后量子签名",
+  "p-dogrulama-tech4-desc": "NIST FIPS 204 .pqsig 签名随发布清单与校验和一同发布，由应用内置的 1,952 字节固定公钥执行严格校验。"
 }

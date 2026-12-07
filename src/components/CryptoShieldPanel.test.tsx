@@ -42,6 +42,7 @@ describe('CryptoShieldPanel', () => {
     expect(screen.getByText('WebCrypto AES-256-GCM')).toBeTruthy();
     expect(screen.getByText('Yerel Zero-Knowledge')).toBeTruthy();
     expect(screen.getByText('Argon2id: 64 MiB, 4 geçiş')).toBeTruthy();
+    expect(screen.getByTestId('crypto-pq-value').textContent).toBe('ML-KEM-768 · ML-DSA-65 · A4-256');
     expect(screen.getByText('KalderaShield Kalkanı Koruyor')).toBeTruthy();
   });
 

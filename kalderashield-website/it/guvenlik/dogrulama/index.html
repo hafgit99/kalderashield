@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="it" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">Checksum SHA-256: ogni rilascio spedisce un file SHA256SUMS.txt accanto agli installer. L’hash è calcolato dalla pipeline di rilascio sui file esatti che ha raccolto, e il passaggio di raccolta rifiuta gli artefatti che non provengono dalla build corrente — una build fallita a metà non può riutilizzare in silenzio un installer vecchio.</p>
         <p data-i18n="p-dogrulama-p2">Firme dell’updater: i bundle dell’updater Tauri sono firmati con minisign, e la chiave pubblica è incorporata nell’applicazione stessa. Se una proposta di aggiornamento non è firmata correttamente, l’applicazione la rifiuta.</p>
         <p data-i18n="p-dogrulama-p3">Firme di rilascio: la pipeline di rilascio vincolata ai tag firma ogni artefatto pubblicato con cosign in modalità keyless Sigstore, vincolata all’identità OIDC dell’esecuzione del workflow. La pipeline impone anche un controllo di firma: i rilasci Windows e macOS sono bloccati dalla pubblicazione a meno che i loro artefatti non risultino verificati come firmati.</p>
-        <p data-i18n="p-dogrulama-p4">Un’avvertenza onesta: finché non esiste un certificato di firma del codice, gli installer Windows che costruisci o scarichi dalla CI non sono firmati con Authenticode. Il controllo di firma li tiene fuori dai rilasci pubblici; se ne ottieni uno tramite una build, verifica l’hash SHA-256 prima di eseguirlo.</p></div>
+        <p data-i18n="p-dogrulama-p4">Un’avvertenza onesta: finché non esiste un certificato di firma del codice, gli installer Windows che costruisci o scarichi dalla CI non sono firmati con Authenticode. Il controllo di firma li tiene fuori dai rilasci pubblici; se ne ottieni uno tramite una build, verifica l’hash SHA-256 prima di eseguirlo.</p>
+        <p data-i18n="p-dogrulama-p5">Firme post-quantistiche (.pqsig): dalla v7.1.9, ogni manifesto di rilascio (latest.json, android-latest.json e SHA256SUMS.txt) è firmato anche con NIST FIPS 204 ML-DSA-65. I client desktop e Android verificano .pqsig in modalità fail-closed con la chiave da 1.952 byte incorporata nell’app, oltre a minisign e cosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">Come verificare in tre passi</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">Un eseguibile non firmato e senza reputazione di download ha esattamente la forma di file su cui Windows SmartScreen e le euristiche degli antivirus fanno scattare l’avviso — è un costo dell’assenza di certificato, non un’indicazione di malware. Verifica l’hash SHA-256 e, se il tuo antivirus segnala ancora un hash che corrisponde al checksum pubblicato, segnala il falso positivo al suo fornitore. I commenti del workflow di build nel repository documentano apertamente questa limitazione.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">Integrità</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">Autenticità del rilascio</h3>
           <p data-i18n="p-dogrulama-tech3-desc">Gli artefatti di rilascio pubblicati sono firmati in modalità keyless tramite Sigstore, vincolati all’identità OIDC di GitHub Actions dell’esecuzione del rilascio.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">Firme post-quantistiche</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">Le firme NIST FIPS 204 .pqsig accompagnano manifesti e checksum, verificate in modalità fail-closed con la chiave da 1.952 byte fissata nell’app.</p>
         </article>
       </div>
     </div>

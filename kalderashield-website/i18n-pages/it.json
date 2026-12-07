@@ -737,5 +737,13 @@
   "p-sss-rel-title": "Pagine correlate",
   "p-sss-rel1": "Panoramica della sicurezza",
   "p-sss-rel2": "Scarica",
-  "p-sss-rel3": "Codice sorgente"
+  "p-sss-rel3": "Codice sorgente",
+  "p-guvenlik-p5": "Dalla v7.1.9, KalderaShield aggiunge difese ibride post-quantistiche standard NIST su tutti i livelli attivi: chiavi segrete A4 a 256 bit con AES-256-GCM e Argon2id per un margine simmetrico post-quantistico di 128 bit a riposo, TLS 1.3 ibrido X25519MLKEM768 (RFC 10024 / FIPS 203) per sincronizzazione E2EE, HIBP e aggiornamenti, e firme fail-closed ML-DSA-65 (FIPS 204) accanto a Ed25519.",
+  "p-guvenlik-tech4-title": "Ibrido post-quantistico",
+  "p-guvenlik-tech4-desc": "X25519MLKEM768 TLS 1.3 protegge sincronizzazione, HIBP e aggiornamenti dagli attacchi di raccolta anticipata; ML-DSA-65 firma le release con Ed25519; le nuove casseforti usano chiavi A4 a 256 bit.",
+  "p-guvenlik-faq4-q": "KalderaShield è protetto dai computer quantistici?",
+  "p-guvenlik-faq4-a": "Sì per archiviazione, trasporto e aggiornamenti. A riposo, AES-256-GCM, Argon2id e chiavi A4 a 256 bit offrono un margine post-quantistico di 128 bit. Sincronizzazione opzionale, HIBP e aggiornamenti negoziano X25519MLKEM768 (FIPS 203) TLS 1.3. I manifesti sono verificati con ML-DSA-65 (FIPS 204) più Ed25519. Le passkey WebAuthn seguono lo standard W3C ES256 / Ed25519 finché i browser non adotteranno WebAuthn post-quantistico.",
+  "p-dogrulama-p5": "Firme post-quantistiche (.pqsig): dalla v7.1.9, ogni manifesto di rilascio (latest.json, android-latest.json e SHA256SUMS.txt) è firmato anche con NIST FIPS 204 ML-DSA-65. I client desktop e Android verificano .pqsig in modalità fail-closed con la chiave da 1.952 byte incorporata nell’app, oltre a minisign e cosign.",
+  "p-dogrulama-tech4-title": "Firme post-quantistiche",
+  "p-dogrulama-tech4-desc": "Le firme NIST FIPS 204 .pqsig accompagnano manifesti e checksum, verificate in modalità fail-closed con la chiave da 1.952 byte fissata nell’app."
 }

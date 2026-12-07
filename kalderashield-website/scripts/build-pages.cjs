@@ -97,8 +97,9 @@ const blocks = {
 
   tech: (c, k) => {
     if (!c.tech || !c.tech.length) return '';
+    const gridClass = c.tech.length === 4 ? 'grid grid-2 mt-md' : 'grid grid-3 mt-md';
     return `
-      <div class="grid grid-3 mt-md">
+      <div class="${gridClass}">
         ${c.tech
           .map(
             (t, i) => `<article class="card">

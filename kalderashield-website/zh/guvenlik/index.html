@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="zh" dir="ltr" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -90,6 +90,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "还没有。审计状态页公开说明了这一点，并介绍了目前已有的自动化验证。掩盖一次未完成的审计，将与本网站的其他一切相矛盾。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "KalderaShield 能否抵御量子计算机威胁？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "可以，涵盖密码库存储、网络传输与软件更新。静态层面由 AES-256-GCM、Argon2id 与 256 位 A4 密钥维持 128 位后量子安全裕度；可选同步、HIBP 与更新链路协商混合 X25519MLKEM768（FIPS 203）TLS 1.3；发布清单通过 ML-DSA-65（FIPS 204）与 Ed25519 联合验证。WebAuthn 通行密钥在浏览器全面采用后量子 WebAuthn 前遵循现行 W3C ES256 / Ed25519 标准。"
       }
     }
   ]
@@ -191,7 +199,8 @@
       <div class="prose"><p data-i18n="p-guvenlik-p1">KalderaShield 没有账户体系，也没有服务器端的密码库副本。加密后的密码库保存在你的设备上；如果你愿意，也可以保存在由你自行转移的加密备份文件中。攻击者无法攻破一台根本不存在的服务器。</p>
         <p data-i18n="p-guvenlik-p2">每条记录独立加密。每条记录都通过 HKDF-SHA256 派生出唯一的 256 位 AES-256-GCM 密钥，因此解密某一条目绝不会暴露其他条目。标题、用户名、密码和备注只有在经过认证的密文载荷内部才以明文形式存在。</p>
         <p data-i18n="p-guvenlik-p3">主密码通过 Argon2id 进行拉伸——桌面版和 Android 版使用 64 MiB 内存、4 次迭代和 2 路并行——参数保存在密码库本身之中，因此现有密码库不会在无声无息中变弱。</p>
-        <p data-i18n="p-guvenlik-p4">生产构建在气隙策略下运行：意外的出站请求、WebSocket、WebRTC 及类似调用都会被阻止并记录。唯一的网络流量是 Have I Been Pwned 范围检查，它只发送 SHA-1 哈希的前五个字符，绝不会发送你的密码。</p></div>
+        <p data-i18n="p-guvenlik-p4">生产构建在气隙策略下运行：意外的出站请求、WebSocket、WebRTC 及类似调用都会被阻止并记录。唯一的网络流量是 Have I Been Pwned 范围检查，它只发送 SHA-1 哈希的前五个字符，绝不会发送你的密码。</p>
+        <p data-i18n="p-guvenlik-p5">自 7.1.9 版本起，KalderaShield 在全部活跃安全层引入了符合 NIST 标准的混合后量子防护：静态存储方面结合 AES-256-GCM、Argon2id 与 256 位 A4 账户密钥提供完整的 128 位后量子对称安全裕度；传输方面在 E2EE 同步、HIBP 与更新连接上采用混合 X25519MLKEM768（RFC 10024 / FIPS 203）TLS 1.3；发布验证方面在 Ed25519 之外增加强制校验的 ML-DSA-65（FIPS 204）签名。</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-steps-title">各层如何叠加</h3>
@@ -223,7 +232,7 @@
         <p data-i18n="p-guvenlik-sec-body">任何本地应用都无法保护一台已失陷设备上的密码库：在密码库解锁期间以你的操作系统账户运行的恶意软件、键盘记录器、特权屏幕捕获和内存检查，都在本模型的范围之外。硬件解锁只是便利性封装，不能替代主密码。独立的第三方审计尚未完成——这一点被公开陈述，而不是被掩盖。</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">Argon2id</span>
           <h3 data-i18n="p-guvenlik-tech1-title">内存困难型 KDF</h3>
@@ -238,6 +247,11 @@
           <span class="eyebrow">Hava boşluğu politikası</span>
           <h3 data-i18n="p-guvenlik-tech3-title">网络出站控制</h3>
           <p data-i18n="p-guvenlik-tech3-desc">意外的出站 fetch、XHR、WebSocket、sendBeacon、EventSource 和 WebRTC 目标都会被阻止，并作为安全事件记录。</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">FIPS 203 / 204</span>
+          <h3 data-i18n="p-guvenlik-tech4-title">混合后量子防护</h3>
+          <p data-i18n="p-guvenlik-tech4-desc">X25519MLKEM768 TLS 1.3 保护出站同步、HIBP 与更新连接免受先收集后解密攻击；ML-DSA-65 与 Ed25519 双重签名发布包；新建密码库采用 256 位 A4 密钥。</p>
         </article>
       </div>
     </div>
@@ -258,6 +272,10 @@
       <details>
         <summary data-i18n="p-guvenlik-faq3-q">是否进行过独立审计？</summary>
         <p data-i18n="p-guvenlik-faq3-a">还没有。审计状态页公开说明了这一点，并介绍了目前已有的自动化验证。掩盖一次未完成的审计，将与本网站的其他一切相矛盾。</p>
+      </details>
+      <details>
+        <summary data-i18n="p-guvenlik-faq4-q">KalderaShield 能否抵御量子计算机威胁？</summary>
+        <p data-i18n="p-guvenlik-faq4-a">可以，涵盖密码库存储、网络传输与软件更新。静态层面由 AES-256-GCM、Argon2id 与 256 位 A4 密钥维持 128 位后量子安全裕度；可选同步、HIBP 与更新链路协商混合 X25519MLKEM768（FIPS 203）TLS 1.3；发布清单通过 ML-DSA-65（FIPS 204）与 Ed25519 联合验证。WebAuthn 通行密钥在浏览器全面采用后量子 WebAuthn 前遵循现行 W3C ES256 / Ed25519 标准。</p>
       </details></div>
       
       <h3 class="eyebrow mt-xl" data-i18n="p-guvenlik-rel-title">深入了解</h3>

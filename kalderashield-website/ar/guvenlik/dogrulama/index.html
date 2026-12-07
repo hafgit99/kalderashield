@@ -4,7 +4,7 @@
   The placeholder list lives in assets/templates/page.html.
 --><html lang="ar" dir="rtl" data-site-version="7.1.10"><head>
 <meta charset="utf-8">
-<meta name="x-test-count" content="2601">
+<meta name="x-test-count" content="2603">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#08090e" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#fcfbf9" media="(prefers-color-scheme: light)">
@@ -188,7 +188,8 @@
       <div class="prose"><p data-i18n="p-dogrulama-p1">مجاميع SHA-256 الاختبارية: كل إصدار يضم ملف SHA256SUMS.txt بجوار مثبّتاته. وتُحسب التجزئة في خط أنابيب الإصدار من الملفات نفسها التي جمعها، وترفض خطوة الجمع أي مخرجات ليست من البنية الحالية — فبنية فشلت جزئيًا لا تستطيع إعادة استخدام مثبّت قديم بصمت.</p>
         <p data-i18n="p-dogrulama-p2">تواقيع المحدِّث: حزم المحدِّث في Tauri موقَّعة بـminisign، والمفتاح العلني مضمّن في التطبيق نفسه. وإذا كان عرض التحديث غير موقَّع توقيقًا صحيحًا فقد رفضه التطبيق.</p>
         <p data-i18n="p-dogrulama-p3">تواقيع الإصدار: يوقّع خط أنابيب الإصدار المشروط بالوسوم كل مخرجات منشورة بـcosign في وضع Sigstore بلا مفاتيح، مرتبطًا بهوية OIDC لتشغيل سير العمل. ويفرض خط الأنابيب أيضًا بوابة توقيع: تُحجَب إصدارات Windows وmacOS عن النشر ما لم يُتحقق من مخرجاتها بوصفها موقَّعة.</p>
-        <p data-i18n="p-dogrulama-p4">تنبيه صادق واحد: ما دامت لا توجد شهادة توقيع شيفرة، تكون مثبّتات Windows التي تبنيها بنفسك أو تنزّلها من CI غير موقَّعة عبر Authenticode. وتمنع بوابة التوقيع نشرها في الإصدارات العلنية؛ وإذا حصلت على واحدة عبر بنية فتحقّق من تجزئة SHA-256 قبل تشغيلها.</p></div>
+        <p data-i18n="p-dogrulama-p4">تنبيه صادق واحد: ما دامت لا توجد شهادة توقيع شيفرة، تكون مثبّتات Windows التي تبنيها بنفسك أو تنزّلها من CI غير موقَّعة عبر Authenticode. وتمنع بوابة التوقيع نشرها في الإصدارات العلنية؛ وإذا حصلت على واحدة عبر بنية فتحقّق من تجزئة SHA-256 قبل تشغيلها.</p>
+        <p data-i18n="p-dogrulama-p5">توقيعات ما بعد الكم (.pqsig): منذ الإصدار 7.1.9 يُوقَّع كل بيان إصدار (latest.json وandroid-latest.json وSHA256SUMS.txt) أيضاً باستخدام NIST FIPS 204 ML-DSA-65. وتتحقق تطبيقات سطح المكتب وAndroid من توقيع .pqsig بشكل صارم بمفتاح التحقق المدمج بطول 1,952 بايت إلى جانب minisign وcosign.</p></div>
 
       
       <h3 class="eyebrow mt-xl" data-i18n="p-dogrulama-steps-title">كيف تتحقق في ثلاث خطوات</h3>
@@ -220,7 +221,7 @@
         <p data-i18n="p-dogrulama-sec-body">الملف التنفيذي غير الموقَّع بلا سمعة تنزيل هو تمامًا الشكل الذي تحذّر منه استدلالات Windows SmartScreen وبرامج الحماية من الفيروسات — وهذه كلفة غياب الشهادة، لا دليل على برمجية خبيثة. تحقّق من تجزئة SHA-256، وإذا ما زال برنامج الحماية لديك يعلّم تجزئة تطابق المجموع الاختباري المنشور فأبلغ بائعه بالإيجابي الزائف. وتوثّق تعليقات سير عمل البناء في المستودع هذا القيد بوضوح.</p>
       </div>
       
-      <div class="grid grid-3 mt-md">
+      <div class="grid grid-2 mt-md">
         <article class="card">
           <span class="eyebrow">SHA-256</span>
           <h3 data-i18n="p-dogrulama-tech1-title">السلامة</h3>
@@ -235,6 +236,11 @@
           <span class="eyebrow">cosign</span>
           <h3 data-i18n="p-dogrulama-tech3-title">أصالة الإصدار</h3>
           <p data-i18n="p-dogrulama-tech3-desc">تُوقَّع مخرجات الإصدار المنشورة بلا مفاتيح عبر Sigstore، مرتبطةً بهوية OIDC لتشغيل GitHub Actions الخاص بالإصدار.</p>
+        </article>
+        <article class="card">
+          <span class="eyebrow">ML-DSA-65</span>
+          <h3 data-i18n="p-dogrulama-tech4-title">توقيعات مقاومة للكم</h3>
+          <p data-i18n="p-dogrulama-tech4-desc">ترافق توقيعات NIST FIPS 204 .pqsig بيانات الإصدار وقيم التحقق، ويتم التحقق منها بشكل صارم عبر المفتاح المثبّت داخل التطبيق بطول 1,952 بايت.</p>
         </article>
       </div>
     </div>

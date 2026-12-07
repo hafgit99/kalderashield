@@ -59,6 +59,12 @@ export default function CryptoShieldPanel({ compact = false }: CryptoShieldPanel
             <span className="text-brand-secondary bg-brand-secondary/10 px-2 py-0.5 rounded border border-brand-secondary/20 font-semibold">
               {t('dashboard.crypto.hashDepthValue')}
             </span>
+            <span
+              data-testid="crypto-pq-badge"
+              className="text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded border border-brand-primary/25 font-semibold"
+            >
+              {t('dashboard.crypto.pqValue')}
+            </span>
           </div>
         </div>
         {degradationAlert}
@@ -93,6 +99,15 @@ export default function CryptoShieldPanel({ compact = false }: CryptoShieldPanel
             <span className="font-semibold text-on-surface">{t('dashboard.crypto.hashDepth')}</span>
             <span className="font-mono text-[11px] text-brand-secondary bg-brand-secondary/10 px-2.5 py-0.5 rounded border border-brand-secondary/25 font-bold">
               {t('dashboard.crypto.hashDepthValue')}
+            </span>
+          </div>
+          <div className="flex items-center justify-between border-b border-outline-variant/10 pb-2">
+            <span className="font-semibold text-on-surface">{t('dashboard.crypto.pqLabel')}</span>
+            <span
+              data-testid="crypto-pq-value"
+              className="font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2.5 py-0.5 rounded border border-brand-primary/25 font-bold"
+            >
+              {t('dashboard.crypto.pqValue')}
             </span>
           </div>
           <div className="flex items-center justify-between">
