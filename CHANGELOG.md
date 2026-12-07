@@ -2,6 +2,17 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.11.0 - Post-Quantum Security Visibility (App UI & Website) and Rust Security Dependency Update
+
+### Added
+
+- **In-app Post-Quantum Security (PQC) status panel & Dashboard badge across all 12 locales.** Added `SettingsPostQuantumCard` under Settings → Security (`NIST FIPS 203 / 204`) surfacing all four cryptographic protection layers transparently — Vault & 256-bit `A4` Account Secret Key (`AES-256-GCM` + `Argon2id`), Hybrid PQ TLS 1.3 (`X25519MLKEM768`, RFC 10024), fail-closed `ML-DSA-65` + `Ed25519` update signatures, and the W3C WebAuthn passkey scope note — and surfaced the `ML-KEM-768 · ML-DSA-65 · A4-256` badge in `CryptoShieldPanel` (`2,603` unit tests across `277` files + `116` Rust tests).
+- **12-locale website Post-Quantum Cryptography documentation.** Updated the `kalderashield.com` hero trust bar, 2×2 Security Architecture showcase, Comparison Matrix, Security Overview (`/guvenlik/`), and Verification Guide (`/guvenlik/dogrulama/`) across all 12 languages with accurate `ML-KEM-768`, `ML-DSA-65`, and `256-bit A4` technical details.
+
+### Security
+
+- **Upgraded `serde_json` from `1.0.154` to `1.0.157`** in `src-tauri/Cargo.lock` and `src-tauri/pq-sig/Cargo.lock` to resolve `RUSTSEC-2026-0649` (unvalidated `RawValue` deserialization from `Map`) and `RUSTSEC-2026-0650` (nesting-depth stack overflow via `$serde_json::private::RawValue`).
+
 ## 7.1.10.0 - Unified Calm Graphite Browser Extension & In-Page Autofill UI Redesign
 
 ### Improved & Fixed
