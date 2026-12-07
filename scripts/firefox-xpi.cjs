@@ -8,13 +8,24 @@ const firefoxDistDir = path.join(rootDir, 'dist-extension-firefox');
 const stagingDir = path.join(rootDir, '.tmp', 'firefox-xpi');
 const artifactsDir = path.join(rootDir, 'release-local', 'firefox');
 const sourceManifestPath = path.join(rootDir, 'src-extension', 'manifest.json');
+const EXPECTED_GECKO_ID = 'kalderashield@hafgit99.com';
+
+function sanitizeNumericVersion(version) {
+  if (typeof version !== 'string') {
+    throw new Error(`Invalid extension version: ${String(version)}`);
+  }
+  const match = /^(\d+)\.(\d+)\.(\d+)(?:\.(\d+))?$/.exec(version);
+  if (!match) {
+    throw new Error(`Invalid numeric extension version: ${version}`);
+  }
+  const parts = [match[1], match[2], match[3], ...(match[4] !== undefined ? [match[4]] : [])]
+    .map((part) => String(Number.parseInt(part, 10)));
+  return parts.join('.');
+}
 
 function readExtensionVersion(manifestPath = sourceManifestPath) {
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  if (typeof manifest.version !== 'string' || !/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(manifest.version)) {
-    throw new Error(`${manifestPath} must declare a valid numeric version.`);
-  }
-  return manifest.version;
+  return sanitizeNumericVersion(manifest.version);
 }
 
 const args = new Set(process.argv.slice(2));
@@ -141,8 +152,8 @@ function assertFirefoxManifest(expectedVersion = readExtensionVersion()) {
   const manifest = readStagedManifest();
   const geckoId = manifest.browser_specific_settings?.gecko?.id;
 
-  if (geckoId !== 'kalderashield@hafgit99.com') {
-    throw new Error('Firefox manifest must include browser_specific_settings.gecko.id = kalderashield@hafgit99.com');
+  if (geckoId !== EXPECTED_GECKO_ID) {
+    throw new Error(`Firefox manifest must include browser_specific_settings.gecko.id = ${EXPECTED_GECKO_ID}`);
   }
 
   // The packaged manifest must match src-extension/manifest.json.
@@ -270,11 +281,26 @@ async function fetchAlreadySignedXpi(
     return { status: 'error', message };
   }
 
+  if (guid !== EXPECTED_GECKO_ID) {
+    const message = 'Refusing to query AMO for unexpected add-on ID.';
+    console.error(message);
+    return { status: 'error', message };
+  }
+
+  let safeVersion;
+  try {
+    safeVersion = sanitizeNumericVersion(version);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error(message);
+    return { status: 'error', message };
+  }
+
   const jwt = createAmoJwt(apiKey, apiSecret);
   const versionUrl =
-    `${AMO_API_BASE}/addons/addon/${encodeURIComponent(guid)}/versions/${encodeURIComponent(version)}/`;
+    `${AMO_API_BASE}/addons/addon/${encodeURIComponent(EXPECTED_GECKO_ID)}/versions/${encodeURIComponent(safeVersion)}/`;
 
-  console.log(`\nChecking AMO for existing extension version ${version}: ${versionUrl}`);
+  console.log(`\nChecking AMO for existing extension version ${safeVersion}: ${versionUrl}`);
   const metadataResponse = await fetchImpl(versionUrl, {
     headers: { Authorization: `JWT ${jwt}`, Accept: 'application/json' },
   });
