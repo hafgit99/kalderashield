@@ -185,7 +185,7 @@
     "fast-check": "^4.11.0",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
-    "knip": "^6.51.1",
+    "knip": "^6.52.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.23.15",
     "typescript-eslint": "^8.74.0",
