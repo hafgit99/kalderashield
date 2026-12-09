@@ -314,6 +314,11 @@ impl ActiveKeyExchange for ActiveHybridKx {
 /// Post-Quantum key exchange (`X25519MLKEM768`, `secp256r1MLKEM768`) prioritized
 /// ahead of `ring`'s classical ECDHE groups (`X25519`, `SECP256R1`, `SECP384R1`).
 pub fn hybrid_pq_crypto_provider() -> CryptoProvider {
+    // `rustls` 0.23.48 deprecated `ring::default_provider()` solely because
+    // `ring` lacks built-in post-quantum key exchange. We use it strictly as
+    // the base symmetric/signature provider and immediately prepend our
+    // FIPS 203 hybrid PQ groups (`X25519MLKEM768`, `secp256r1MLKEM768`) below.
+    #[allow(deprecated)]
     let mut provider = rustls::crypto::ring::default_provider();
     let mut kx_groups: Vec<&'static dyn SupportedKxGroup> =
         Vec::with_capacity(provider.kx_groups.len() + 2);
