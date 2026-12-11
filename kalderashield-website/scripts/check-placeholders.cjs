@@ -72,8 +72,11 @@ function foreignOrigin(text) {
  * policy is required to name them -- "Free code signing provided by SignPath.io,
  * certificate by SignPath Foundation" -- and because the reporting address for a
  * certificate signed under their name is their own. A page that has to quote
- * those words cannot also be forbidden from linking to them. */
+ * those words cannot also be forbidden from linking to them. addons.mozilla.org
+ * is here because the Firefox extension is publicly listed on the official
+ * Mozilla Add-ons (AMO) store for one-click install and automatic updates. */
 const ALLOWED_HOSTS = new Set([
+  'addons.mozilla.org',
   'github.com',
   'www.apache.org',
   'www.w3.org',
