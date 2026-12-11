@@ -2,6 +2,14 @@
 
 KalderaShield's Firefox extension is built from `src-extension/` into `dist-extension-firefox/`, then packaged or signed from a clean staging folder.
 
+## Official Mozilla Add-ons (AMO) Store Listing
+
+The Firefox extension (`kalderashield@hafgit99.com`) is publicly listed on Mozilla Add-ons starting with version `7.1.12.0`:
+
+- **Store URL:** https://addons.mozilla.org/firefox/addon/kalderashield-extension/
+- End users install directly from Mozilla Add-ons with automatic updates.
+- When releasing a new **listed** extension version after editing `src-extension/`, submit both the built `.xpi` (`npm run package:firefox:xpi`) and a reproducible source archive (`src-extension/`, `src/styles/tokens.css`, `scripts/build-extension.js`, `package.json`, `package-lock.json`) on AMO Developer Hub (`On this site`), then update `src-extension/manifest.json` on `main` once AMO approves the new version.
+
 ## Extension Versioning (Decoupled From Desktop)
 
 `src-extension/manifest.json` owns the browser extension version independently of desktop `package.json`:

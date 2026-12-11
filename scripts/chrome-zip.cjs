@@ -98,6 +98,10 @@ function assertChromeManifest() {
       `Chrome manifest version ${manifest.version} does not match src-extension/manifest.json ${extensionVersion}. Run npm run build:extension before packaging.`,
     );
   }
+
+  if (manifest.browser_specific_settings) {
+    throw new Error('Chrome/Edge manifest must not contain browser_specific_settings (Firefox/Safari-only key).');
+  }
 }
 
 function createZip(sourceDirectory, destinationZipPath) {

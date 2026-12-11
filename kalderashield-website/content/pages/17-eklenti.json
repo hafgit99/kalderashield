@@ -54,8 +54,8 @@
         },
         {
           "tag": "Firefox 142+",
-          "title": "Signed for release Firefox",
-          "desc": "The Firefox build ships as a Mozilla-signed XPI (AMO), so it installs persistently on Release and Beta; the Chromium build loads unpacked or through your organization's policy."
+          "title": "Listed on Mozilla Add-ons (AMO)",
+          "desc": "The Firefox extension is published on the official Mozilla Add-ons (AMO) store with one-click installation and automatic updates for Release and Beta; a signed XPI backup is also published on GitHub Releases, while the Chromium build loads unpacked or through your organization's policy."
         }
       ],
       "faqTitle": "Extension questions",
@@ -141,8 +141,8 @@
         },
         {
           "tag": "Firefox 142+",
-          "title": "Sürüm Firefox'u için imzalı",
-          "desc": "Firefox derlemesi Mozilla imzalı XPI (AMO) olarak gelir, Release ve Beta'da kalıcı kurulur; Chromium derlemesi açılmamış olarak ya da kuruluşunuzun politikasıyla yüklenir."
+          "title": "Mozilla Add-ons (AMO) mağazasında",
+          "desc": "Firefox eklentisi resmi Mozilla Add-ons (AMO) mağazasında yayımlanmıştır; Release ve Beta sürümlerinde tek tıkla kurulur ve otomatik güncellenir. İmzalı XPI yedeği GitHub Releases üzerinde de sunulur; Chromium derlemesi açılmamış olarak ya da kuruluşunuzun politikasıyla yüklenir."
         }
       ],
       "faqTitle": "Eklenti soruları",

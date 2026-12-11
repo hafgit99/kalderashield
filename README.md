@@ -100,7 +100,7 @@ Full localization across 12 languages, verified at **100% key parity (1,222 keys
 | **Linux Desktop** | AppImage, DEB (+ detached signatures) | 🔒 Verified (PipeWire / D-Bus screen recording shield active, Tauri updater signatures verified) |
 | **macOS Desktop** | *Not published* — awaiting Apple notarization | 🔒 Build-verified (Native WebExtension bridge) |
 | **Android Mobile** | Signed APKs: `arm64-v8a`, `armeabi-v7a`, `x86_64`, universal. An App Bundle is produced by `npm run android:build`, but is **not** attached to the release | 🔒 Verified (Multi-ABI, AndroidKeyStore, Autofill Service, FLAG_SECURE) |
-| **Browser Extension** | Chromium/Edge ZIP, Firefox XPI, Safari WebExtension ZIP | 🔒 Verified (Closed Shadow DOM, 30s clipboard auto-clear, eTLD+1) |
+| **Browser Extension** | [Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) + signed XPI, Chromium/Edge ZIP, Safari WebExtension ZIP | 🔒 Verified (Closed Shadow DOM, 30s clipboard auto-clear, eTLD+1) |
 
 **Why some rows have no artifacts.** v7.0.20 publishes Linux, Android and the
 browser extensions only. The release pipeline fails closed on unsigned desktop
@@ -341,7 +341,7 @@ npm run package:firefox:xpi
 - ✍️ [Code Signing Policy](CODE_SIGNING_POLICY.md) — required by the [SignPath Foundation](https://signpath.org/terms.html) for open-source signing: which artifacts are signed, by whom, under which key custody, and who approves each signature. Published at <https://kalderashield.com/code-signing-policy.html>.
 - 📮 [Plan: unsigned Windows preview, then the site](docs/WINDOWS_UNSIGNED_RELEASE_PLAN.md) · [SignPath application values](docs/SIGNPATH_APPLICATION_2026.md) (prepared, not submitted) · [Go-live checklist](docs/GO_LIVE_CHECKLIST.md)
 - 🤖 [Android Readiness & Hardware Security](docs/ANDROID_READINESS.md)
-- 🦊 [Firefox XPI Packaging & AMO Guide](FIREFOX_XPI.md)
+- 🦊 [Firefox XPI Packaging & AMO Guide](FIREFOX_XPI.md) · [Mozilla Add-ons Store](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)
 - 🍏 [Safari Manifest V3 Extension Guide](SAFARI_EXTENSION.md)
 
 ---
