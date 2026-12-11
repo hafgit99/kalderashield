@@ -128,18 +128,24 @@ async function build() {
   const safariManifestPath = path.join(outDirSafari, 'manifest.json');
   const safariManifest = JSON.parse(fs.readFileSync(safariManifestPath, 'utf8'));
 
-  // Safari MV3 manifest refinements
-  if (!safariManifest.browser_specific_settings) {
-    safariManifest.browser_specific_settings = {
-      safari: {
-        strict_min_version: '15.4',
-      },
-    };
-  }
+  // Safari MV3 manifest refinements (replace Firefox gecko settings with Safari)
+  safariManifest.browser_specific_settings = {
+    safari: {
+      strict_min_version: '15.4',
+    },
+  };
 
   fs.writeFileSync(safariManifestPath, JSON.stringify(safariManifest, null, 2));
 
   console.log('Safari-optimized WebExtension build completed inside dist-extension-safari/ !');
+
+  // Strip Firefox-only browser_specific_settings from the Chromium/Edge build
+  // after Firefox and Safari outputs have been copied, so Chrome Web Store and
+  // Microsoft Edge Add-ons receive a clean MV3 manifest without Gecko warnings.
+  if (distManifest.browser_specific_settings) {
+    delete distManifest.browser_specific_settings;
+    fs.writeFileSync(distManifestPath, JSON.stringify(distManifest, null, 2));
+  }
 }
 
 build().catch((err) => {
