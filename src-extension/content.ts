@@ -1,7 +1,19 @@
-import { translate, getPreferredLanguage } from './i18n';
+import {
+  translate,
+  getPreferredLanguage,
+  syncExtensionLanguageFromStorage,
+  subscribeExtensionLanguageChanges,
+  ExtensionLanguage,
+} from './i18n';
 import { extractRegistrableDomain, extractRegistrableDomainFromUrl, isSuspiciousIdnHostname } from './psl-utils';
 
-const activeLanguage = getPreferredLanguage();
+let activeLanguage: ExtensionLanguage = getPreferredLanguage();
+syncExtensionLanguageFromStorage((lang) => {
+  activeLanguage = lang;
+});
+subscribeExtensionLanguageChanges((lang) => {
+  activeLanguage = lang;
+});
 
 // CSS injected dynamically for the inline overlay, icon, and premium banner
 const inlineStyle = `

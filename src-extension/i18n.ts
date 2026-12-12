@@ -731,6 +731,12 @@ export const extensionLanguageLabels: Record<ExtensionLanguage, string> = {
 
 let memoryLangStorage: string | null = null;
 
+export const EXTENSION_LANGUAGE_STORAGE_KEY = 'kalderashield_ext_lang';
+
+export function isSupportedExtensionLanguage(value: unknown): value is ExtensionLanguage {
+  return typeof value === 'string' && (supportedExtensionLanguages as readonly string[]).includes(value);
+}
+
 export function getPreferredLanguage(): ExtensionLanguage {
   let saved: string | null = null;
   try {
@@ -744,14 +750,14 @@ export function getPreferredLanguage(): ExtensionLanguage {
     saved = memoryLangStorage;
   }
 
-  if (saved && (supportedExtensionLanguages as readonly string[]).includes(saved)) {
-    return saved as ExtensionLanguage;
+  if (isSupportedExtensionLanguage(saved)) {
+    return saved;
   }
   
   try {
     if (typeof navigator !== 'undefined' && navigator.language) {
-      const browserLang = navigator.language.substring(0, 2).toLowerCase() as ExtensionLanguage;
-      if ((supportedExtensionLanguages as readonly string[]).includes(browserLang)) {
+      const browserLang = navigator.language.substring(0, 2).toLowerCase();
+      if (isSupportedExtensionLanguage(browserLang)) {
         return browserLang;
       }
     }
@@ -770,6 +776,70 @@ export function savePreferredLanguage(lang: ExtensionLanguage): void {
     // ignore
   }
   memoryLangStorage = lang;
+  try {
+    if (typeof chrome !== 'undefined' && chrome.storage?.local?.set) {
+      chrome.storage.local.set({ [EXTENSION_LANGUAGE_STORAGE_KEY]: lang });
+    }
+  } catch {
+    // ignore outside extension runtime
+  }
+}
+
+export function syncExtensionLanguageFromStorage(
+  onLanguage: (lang: ExtensionLanguage) => void,
+  options?: { seedIfMissing?: ExtensionLanguage },
+): void {
+  try {
+    if (typeof chrome === 'undefined' || !chrome.storage?.local?.get) {
+      return;
+    }
+    chrome.storage.local.get([EXTENSION_LANGUAGE_STORAGE_KEY], (res) => {
+      const stored = res?.[EXTENSION_LANGUAGE_STORAGE_KEY];
+      if (isSupportedExtensionLanguage(stored)) {
+        memoryLangStorage = stored;
+        onLanguage(stored);
+      } else if (options?.seedIfMissing && isSupportedExtensionLanguage(options.seedIfMissing)) {
+        try {
+          chrome.storage.local.set({ [EXTENSION_LANGUAGE_STORAGE_KEY]: options.seedIfMissing });
+        } catch {
+          // ignore
+        }
+      }
+    });
+  } catch {
+    // ignore outside extension runtime
+  }
+}
+
+export function subscribeExtensionLanguageChanges(
+  onLanguage: (lang: ExtensionLanguage) => void,
+): () => void {
+  try {
+    if (typeof chrome === 'undefined' || !chrome.storage?.onChanged?.addListener) {
+      return () => {};
+    }
+    const listener = (
+      changes: Record<string, chrome.storage.StorageChange>,
+      areaName: string,
+    ) => {
+      if (areaName !== 'local') return;
+      const next = changes[EXTENSION_LANGUAGE_STORAGE_KEY]?.newValue;
+      if (isSupportedExtensionLanguage(next)) {
+        memoryLangStorage = next;
+        onLanguage(next);
+      }
+    };
+    chrome.storage.onChanged.addListener(listener);
+    return () => {
+      try {
+        chrome.storage.onChanged.removeListener(listener);
+      } catch {
+        // ignore
+      }
+    };
+  } catch {
+    return () => {};
+  }
 }
 
 export function translate(key: keyof typeof extensionTranslations['en'], lang?: ExtensionLanguage): string {

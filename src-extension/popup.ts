@@ -1,4 +1,10 @@
-import { translate, getPreferredLanguage, savePreferredLanguage, ExtensionLanguage } from './i18n';
+import {
+  translate,
+  getPreferredLanguage,
+  savePreferredLanguage,
+  syncExtensionLanguageFromStorage,
+  ExtensionLanguage,
+} from './i18n';
 import { extractRegistrableDomain, extractRegistrableDomainFromUrl, isSuspiciousIdnHostname } from './psl-utils';
 
 // Interfaces for response credentials
@@ -189,8 +195,20 @@ if (autoSubmitBtn) {
 const lockedTitle = document.getElementById('lockedTitle') as HTMLHeadingElement;
 const lockedDesc = document.getElementById('lockedDesc') as HTMLParagraphElement;
 
-// Initialize language dropdown
+// Initialize language dropdown and mirror preference to chrome.storage.local
+// so content scripts on web pages share the exact selected language.
 langSelect.value = activeLanguage;
+syncExtensionLanguageFromStorage(
+  (storedLang) => {
+    if (storedLang !== activeLanguage) {
+      activeLanguage = storedLang;
+      langSelect.value = activeLanguage;
+      applyTranslations();
+      refreshUI();
+    }
+  },
+  { seedIfMissing: activeLanguage },
+);
 langSelect.addEventListener('change', (e) => {
   activeLanguage = (e.target as HTMLSelectElement).value as ExtensionLanguage;
   savePreferredLanguage(activeLanguage);

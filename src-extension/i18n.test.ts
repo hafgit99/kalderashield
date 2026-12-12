@@ -5,6 +5,9 @@ import {
   translate,
   getPreferredLanguage,
   savePreferredLanguage,
+  syncExtensionLanguageFromStorage,
+  subscribeExtensionLanguageChanges,
+  EXTENSION_LANGUAGE_STORAGE_KEY,
   extensionLanguageLabels,
 } from './i18n';
 
@@ -71,5 +74,63 @@ describe('extension i18n support', () => {
 
     savePreferredLanguage('de');
     expect(getPreferredLanguage()).toBe('de');
+
+    // Verify chrome.storage.local sync + live onChanged propagation to content scripts
+    const store: Record<string, unknown> = {};
+    const listeners: Array<(changes: Record<string, { newValue?: unknown }>, areaName: string) => void> = [];
+    const prevChrome = (globalThis as any).chrome;
+    (globalThis as any).chrome = {
+      storage: {
+        local: {
+          get: (keys: string[], cb: (res: Record<string, unknown>) => void) => {
+            const out: Record<string, unknown> = {};
+            for (const k of keys) out[k] = store[k];
+            cb(out);
+          },
+          set: (obj: Record<string, unknown>) => {
+            const changes: Record<string, { oldValue?: unknown; newValue?: unknown }> = {};
+            for (const [k, v] of Object.entries(obj)) {
+              changes[k] = { oldValue: store[k], newValue: v };
+              store[k] = v;
+            }
+            for (const fn of listeners) fn(changes, 'local');
+          },
+        },
+        onChanged: {
+          addListener: (fn: (changes: Record<string, { newValue?: unknown }>, areaName: string) => void) => {
+            listeners.push(fn);
+          },
+          removeListener: (fn: (changes: Record<string, { newValue?: unknown }>, areaName: string) => void) => {
+            const idx = listeners.indexOf(fn);
+            if (idx >= 0) listeners.splice(idx, 1);
+          },
+        },
+      },
+    };
+
+    try {
+      let synced: string | null = null;
+      // Seeds storage when missing
+      syncExtensionLanguageFromStorage((l) => { synced = l; }, { seedIfMissing: 'en' });
+      expect(store[EXTENSION_LANGUAGE_STORAGE_KEY]).toBe('en');
+
+      // Reads stored language on subsequent sync
+      syncExtensionLanguageFromStorage((l) => { synced = l; });
+      expect(synced).toBe('en');
+
+      // Live updates when popup calls savePreferredLanguage
+      let liveLang: string | null = null;
+      const unsub = subscribeExtensionLanguageChanges((l) => { liveLang = l; });
+      savePreferredLanguage('fr');
+      expect(store[EXTENSION_LANGUAGE_STORAGE_KEY]).toBe('fr');
+      expect(liveLang).toBe('fr');
+
+      // Unsubscribe stops updates
+      unsub();
+      savePreferredLanguage('en');
+      expect(liveLang).toBe('fr');
+    } finally {
+      (globalThis as any).chrome = prevChrome;
+    }
   });
 });
