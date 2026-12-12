@@ -5,6 +5,8 @@ import {
   buildFirefoxHostManifest,
   chromeOriginFromId,
   collectValidatedOriginsFromObjects,
+  DEFAULT_CHROME_EXTENSION_IDS,
+  LEGACY_CHROME_EXTENSION_ID,
   normalizeChromeExtensionId,
   PRIMARY_CHROME_EXTENSION_ID,
 } from './native-host-manifest.mjs';
@@ -49,8 +51,13 @@ describe('buildAllowedOrigins', () => {
   });
 
   it('starts from the primary signed extension ID in real usage', () => {
+    expect(PRIMARY_CHROME_EXTENSION_ID).toBe('oaeaklikcpdikgdeopmfibjljpdhjbfk');
     expect(buildAllowedOrigins([PRIMARY_CHROME_EXTENSION_ID])).toEqual([
       `chrome-extension://${PRIMARY_CHROME_EXTENSION_ID}/`,
+    ]);
+    expect(buildAllowedOrigins(DEFAULT_CHROME_EXTENSION_IDS)).toEqual([
+      `chrome-extension://${PRIMARY_CHROME_EXTENSION_ID}/`,
+      `chrome-extension://${LEGACY_CHROME_EXTENSION_ID}/`,
     ]);
   });
 });
