@@ -8,9 +8,9 @@ import {
   buildFirefoxHostManifest,
   chromeOriginFromId,
   collectValidatedOriginsFromObjects,
+  DEFAULT_CHROME_EXTENSION_IDS,
   FIREFOX_EXTENSION_ID,
   HOST_NAME,
-  PRIMARY_CHROME_EXTENSION_ID,
 } from './native-host-manifest.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -91,7 +91,7 @@ for (const legacyPath of legacyManifestPaths) {
 }
 
 const allowedOrigins = [
-  chromeOriginFromId(PRIMARY_CHROME_EXTENSION_ID),
+  ...DEFAULT_CHROME_EXTENSION_IDS.map((id) => chromeOriginFromId(id)),
   ...collectValidatedOriginsFromObjects(legacyManifests),
 ].filter((origin, index, all) => origin !== null && !all.slice(0, index).includes(origin));
 if (extensionId) {

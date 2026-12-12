@@ -12,7 +12,16 @@ export const HOST_DESCRIPTION = 'KalderaShield Native Messaging Host';
 export const FIREFOX_EXTENSION_ID = 'kalderashield@hafgit99.com';
 
 /** Primary signed Chrome Web Store extension ID. */
-export const PRIMARY_CHROME_EXTENSION_ID = 'bfjfdbphbmdfinjddbbegnlclanbpnch';
+export const PRIMARY_CHROME_EXTENSION_ID = 'oaeaklikcpdikgdeopmfibjljpdhjbfk';
+
+/** Previously registered Chromium extension ID retained for smooth local migration. */
+export const LEGACY_CHROME_EXTENSION_ID = 'bfjfdbphbmdfinjddbbegnlclanbpnch';
+
+/** Official Chromium extension IDs permitted by default during host registration. */
+export const DEFAULT_CHROME_EXTENSION_IDS = Object.freeze([
+  PRIMARY_CHROME_EXTENSION_ID,
+  LEGACY_CHROME_EXTENSION_ID,
+]);
 
 const CHROME_ID_PATTERN = /^[a-p]{32}$/;
 
