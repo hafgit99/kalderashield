@@ -6,6 +6,6 @@ Allow: /
 # sitemap lists every indexable URL; nothing else exists to crawl.
 
 # Without this line a crawler has to guess where the sitemap lives. The host
-# comes from site.config.json, and check-placeholders.cjs fails the build if this
-# line and that file ever disagree.
+# comes from site.config.json, and scripts/check-v2.cjs fails when this line
+# and that file disagree.
 Sitemap: https://kalderashield.com/sitemap.xml

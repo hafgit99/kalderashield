@@ -21,6 +21,9 @@
  *      hardened headers are actually sent
  *   8. The published facts (version, test count) come from site.config.json
  *   9. v1's 288 URLs either still resolve or redirect to a page v2 has
+ *  10. Every in-page #anchor resolves to an id that exists, on this page or the
+ *      one it points at
+ *  11. v1's working tree is untouched (skipped once v1 is removed)
  */
 
 const fs = require('node:fs');
@@ -66,7 +69,7 @@ function step(label, fn) {
 }
 
 // ---------------------------------------------------------------- 1. syntax ---
-step('[1/9] JS syntax, inline styles, claim placeholders', () => {
+step('[1/10] JS syntax, inline styles, claim placeholders', () => {
   const jsTargets = [
     'assets/js/app.js',
     'assets/js/crypto-lab.js',
@@ -127,6 +130,11 @@ let htmlChecked = 0;
 let rtlCount = 0;
 let blankLinksChecked = 0;
 
+/* Anchors are checked after every page is known: `href="/tr/#foo"` can only be
+ * resolved once the target page's ids have been collected. */
+const pageIds = new Map();
+const pageAnchors = new Map();
+
 function auditHtmlFile(relFile, expectedLang, routePath, is404) {
   const full = path.join(ROOT, relFile);
   if (!fs.existsSync(full)) {
@@ -135,6 +143,9 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
   }
   const html = fs.readFileSync(full, 'utf8');
   htmlChecked += 1;
+
+  pageIds.set(relFile, new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
+  pageAnchors.set(relFile, [...html.matchAll(/href="([^"#]*#[^"]+)"/g)].map((m) => m[1]));
 
   if (/\bGPL\b|gpl-3\.0/i.test(html)) fail(`Stale GPL license reference in ${relFile}`);
   if (/security@kalderashield\.com/i.test(html)) fail(`Non-existent security@kalderashield.com in ${relFile}`);
@@ -239,7 +250,7 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
   }
 }
 
-step('[2-5] License, locale/RTL, SEO meta, JSON-LD, link security', () => {
+step('[2-5/10] License, locale/RTL, SEO meta, JSON-LD, link security', () => {
   for (const code of LOCALE_ORDER) {
     for (const r of ROUTES) {
       const rel = code === 'en' ? r.relFile : `${code}/${r.relFile}`;
@@ -252,7 +263,7 @@ step('[2-5] License, locale/RTL, SEO meta, JSON-LD, link security', () => {
 });
 
 // ---------------------------------------------------------------- 6. sitemap ---
-step('[6/9] sitemap, generated redirects, published claims', () => {
+step('[6/10] sitemap, robots, security.txt, generated redirects, published claims', () => {
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
   const locMatches = sitemap.match(new RegExp(`<loc>${DOMAIN.replace(/\./g, '\\.')}[^<]+</loc>`, 'g')) || [];
   if (locMatches.length !== LOCALE_ORDER.length * ROUTES.length) {
@@ -291,6 +302,44 @@ step('[6/9] sitemap, generated redirects, published claims', () => {
   }
   if (!home.includes(formattedTests)) {
     fail(`Home metrics do not print ${formattedTests}`);
+  }
+
+  // robots.txt and security.txt point at the deployment's own domain and
+  // mailbox. They are hand-written files next to generated ones, so they are
+  // the ones that drift.
+  const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+  if (!robots.includes(`Sitemap: ${DOMAIN}/sitemap.xml`)) {
+    fail(`robots.txt does not point at ${DOMAIN}/sitemap.xml`);
+  }
+
+  const securityTxt = fs.readFileSync(path.join(ROOT, '.well-known/security.txt'), 'utf8');
+  if (!securityTxt.includes(`Contact: mailto:${config.email.security}`)) {
+    fail(`security.txt Contact is not ${config.email.security}`);
+  }
+  if (!securityTxt.includes(`Canonical: ${DOMAIN}/.well-known/security.txt`)) {
+    fail(`security.txt Canonical is not ${DOMAIN}/.well-known/security.txt`);
+  }
+  const expires = (securityTxt.match(/^Expires:\s*(\S+)$/m) || [])[1];
+  if (!expires || Number.isNaN(Date.parse(expires)) || Date.parse(expires) < Date.now()) {
+    fail(`security.txt Expires is missing, unparsable or in the past: ${expires}`);
+  }
+
+  // Search Console verification: present in the markup when configured, and it
+  // must be the configured token.
+  const googleToken = config.verification && config.verification.google;
+  if (googleToken) {
+    if (!home.includes(`<meta name="google-site-verification" content="${googleToken}">`)) {
+      fail('google-site-verification meta is missing from the homepage');
+    }
+  }
+
+  // The social card must exist where the metadata says it does.
+  const ogImage = (home.match(/<meta property="og:image" content="([^"]+)">/) || [])[1];
+  if (!ogImage || !ogImage.startsWith(`${DOMAIN}/`)) {
+    fail(`og:image is missing or not absolute: ${ogImage}`);
+  } else {
+    const ogPath = path.join(ROOT, ogImage.slice(DOMAIN.length).replace(/^\//, ''));
+    if (!fs.existsSync(ogPath)) fail(`og:image file does not exist: ${ogPath}`);
   }
 });
 
@@ -387,8 +436,8 @@ async function liveHttpStep() {
     child.kill();
   }
 
-  if (failures === before) console.log('PASS [7/9] Live HTTP & hardened headers');
-  else console.error(`FAIL [7/9] Live HTTP & hardened headers — ${failures - before} error(s)`);
+  if (failures === before) console.log('PASS [7/10] Live HTTP & hardened headers');
+  else console.error(`FAIL [7/10] Live HTTP & hardened headers — ${failures - before} error(s)`);
 }
 
 // ----------------------------------------------------- 8. v1 URL continuity ---
@@ -400,7 +449,7 @@ function v2Serves(pathname) {
   return fs.existsSync(path.join(direct, 'index.html'));
 }
 
-step('[8/9] v1 URLs: served, or redirected to a page v2 has', () => {
+step('[8/10] v1 URLs: served, or redirected to a page v2 has', () => {
   const sitemapPath = path.join(V1_ROOT, 'sitemap.xml');
   if (!fs.existsSync(sitemapPath)) {
     console.log('  v1 sitemap not present (v1 removed) — continuity check skipped');
@@ -431,8 +480,44 @@ step('[8/9] v1 URLs: served, or redirected to a page v2 has', () => {
   console.log(`  ${locs.length} v1 URLs: ${served} still served, ${redirected} redirected, 0 unmatched`);
 });
 
-// ------------------------------------------------------- 9. v1 left alone ---
-step('[9/9] Production kalderashield-website/ untouched', () => {
+// ------------------------------------------------------ 9. anchor targets ---
+step('[9/10] In-page anchors resolve', () => {
+  let checked = 0;
+  for (const [relFile, hrefs] of pageAnchors) {
+    for (const href of hrefs) {
+      if (/^https?:/i.test(href)) continue;
+      const hashIndex = href.indexOf('#');
+      const withoutHash = href.slice(0, hashIndex);
+      const fragment = href.slice(hashIndex + 1);
+      if (!fragment) continue;
+      checked += 1;
+
+      let targetRel;
+      if (!withoutHash) {
+        targetRel = relFile;
+      } else {
+        const abs = withoutHash.startsWith('/')
+          ? path.join(ROOT, withoutHash.slice(1))
+          : path.join(ROOT, path.dirname(relFile), withoutHash);
+        const exists = fs.existsSync(abs);
+        const file = exists && fs.statSync(abs).isDirectory() ? path.join(abs, 'index.html') : abs;
+        targetRel = path.relative(ROOT, file).replace(/\\/g, '/');
+      }
+
+      if (!pageIds.has(targetRel)) {
+        fail(`${relFile}: ${href} points at a page that is not generated (${targetRel})`);
+        continue;
+      }
+      if (!pageIds.get(targetRel).has(fragment)) {
+        fail(`${relFile}: ${href} — no id="${fragment}" in ${targetRel}`);
+      }
+    }
+  }
+  console.log(`  ${checked} anchors checked across ${pageIds.size} pages`);
+});
+
+// ------------------------------------------------------- 10. v1 left alone ---
+step('[10/10] Production kalderashield-website/ untouched', () => {
   if (!fs.existsSync(V1_ROOT)) {
     console.log('  v1 directory not present — nothing to protect');
     return;

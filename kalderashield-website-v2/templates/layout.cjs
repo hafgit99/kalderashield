@@ -171,6 +171,16 @@ function renderPage({
     ? '\n  <script src="/assets/js/crypto-lab.js" defer></script>'
     : '';
 
+  /* Search Console verification. The domain is already verified by the TXT
+   * record (`google-site-verification=...` on kalderashield.com), which is why
+   * no token was ever in the v1 markup; the meta tag is the second method and
+   * survives a DNS change. Empty config emits nothing. */
+  const VERIFICATION_NAMES = { google: 'google-site-verification', bing: 'msvalidate.01' };
+  const verificationTags = Object.entries(config.verification || {})
+    .filter(([, value]) => typeof value === 'string' && value.trim() !== '')
+    .map(([key, value]) => `  <meta name="${VERIFICATION_NAMES[key] || key}" content="${escapeAttr(value)}">`)
+    .join('\n');
+
   return applyClaims(`<!DOCTYPE html>
 <html lang="${loc.code}" dir="${loc.dir}" data-theme="dark" data-site-version="${config.release.desktop}">
 <head>
@@ -180,7 +190,7 @@ function renderPage({
   <meta name="description" content="${escapeAttr(description)}">
   <meta name="keywords" content="${escapeAttr(loc.keywords)}">
   <meta name="author" content="KalderaShield">
-  <meta name="robots" content="${robotsContent}">
+${verificationTags ? `${verificationTags}\n` : ''}  <meta name="robots" content="${robotsContent}">
   <meta name="theme-color" content="#07090f">
   <link rel="canonical" href="${canonicalUrl}">
 ${hreflangs}
@@ -195,14 +205,15 @@ ${hreflangs}
 ${ogAltLocales}
   <meta property="og:title" content="${escapeAttr(title)}">
   <meta property="og:description" content="${escapeAttr(description)}">
-  <meta property="og:image" content="${DOMAIN}/assets/images/og-card.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image" content="${DOMAIN}/assets/images/og-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="${escapeAttr(title)}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${escapeAttr(title)}">
   <meta name="twitter:description" content="${escapeAttr(description)}">
-  <meta name="twitter:image" content="${DOMAIN}/assets/images/og-card.png">
+  <meta name="twitter:image" content="${DOMAIN}/assets/images/og-card.jpg">
   <meta name="twitter:image:alt" content="${escapeAttr(title)}">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/base.css">
