@@ -283,7 +283,10 @@ step('[6/10] sitemap, robots, security.txt, generated redirects, published claim
   const redirectsPath = path.join(ROOT, 'deploy/nginx/redirects.conf');
   if (!fs.existsSync(redirectsPath)) {
     fail('deploy/nginx/redirects.conf is missing; run scripts/build-redirects.cjs');
-  } else if (fs.readFileSync(redirectsPath, 'utf8') !== nginxRedirects()) {
+  } else if (fs.readFileSync(redirectsPath, 'utf8').replace(/\r\n/g, '\n') !== nginxRedirects()) {
+    // Normalise CRLF: a Windows checkout writes the file with CRLF while the
+    // generator emits LF, and comparing the raw text would fail on every
+    // developer machine for a file that is perfectly current.
     fail('deploy/nginx/redirects.conf is out of date; run scripts/build-redirects.cjs');
   }
 
