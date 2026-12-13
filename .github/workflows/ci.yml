@@ -371,6 +371,48 @@ jobs:
       # time-boxed state rather than a regression. Add it here when the domain
       # is chosen.
 
+  website-v2:
+    name: Website v2 gates
+    runs-on: ubuntu-latest
+    # npm ci for the claims step, the generator, the eight gates (one of which
+    # starts the preview server and probes 153 URLs) and the reproducibility
+    # diff. The v1 job next door needs 25 minutes because it installs Chromium
+    # for a contrast audit; this one needs none of that.
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The v2 site is zero-dependency itself (plain Node scripts), but the
+      # claims gate needs vitest to count the suite the same way a release does.
+      - name: Published test claims match the suite
+        run: node kalderashield-website-v2/scripts/check-claims.cjs
+
+      - name: Build v2 pages and the nginx redirect block
+        run: |
+          node kalderashield-website-v2/scripts/build-v2.cjs
+          node kalderashield-website-v2/scripts/build-redirects.cjs
+
+      - name: Security, SEO and locale gates
+        run: node kalderashield-website-v2/scripts/check-v2.cjs
+
+      # The committed tree must be exactly what the generator produces. Without
+      # this, a template change can land while the pages it generates stay
+      # stale, and the server keeps serving the old markup.
+      - name: Generated output is reproducible
+        run: |
+          git diff --exit-code -- kalderashield-website-v2 \
+            || (echo "::error::v2 output is out of date; run node kalderashield-website-v2/scripts/build-v2.cjs and commit the result" && git diff --stat && exit 1)
+
   rust-tests:
     name: Rust check and tests
     runs-on: ubuntu-latest

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr" data-theme="dark" data-site-version="7.1.11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コード署名ポリシー — KalderaShield</title>
+  <meta name="description" content="Linux・Android・Firefox AMO・ML-DSA-65・Windows の署名状況。">
+  <meta name="keywords" content="オフライン パスワードマネージャー, ローカル パスワード管理, 耐量子暗号, オープンソース, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, パスキー, Apache-2.0">
+  <meta name="author" content="KalderaShield">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://kalderashield.com/ja/code-signing-policy.html">
+  <link rel="alternate" hreflang="en" href="https://kalderashield.com/code-signing-policy.html">
+  <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/code-signing-policy.html">
+  <link rel="alternate" hreflang="de" href="https://kalderashield.com/de/code-signing-policy.html">
+  <link rel="alternate" hreflang="fr" href="https://kalderashield.com/fr/code-signing-policy.html">
+  <link rel="alternate" hreflang="es" href="https://kalderashield.com/es/code-signing-policy.html">
+  <link rel="alternate" hreflang="it" href="https://kalderashield.com/it/code-signing-policy.html">
+  <link rel="alternate" hreflang="pt" href="https://kalderashield.com/pt/code-signing-policy.html">
+  <link rel="alternate" hreflang="ru" href="https://kalderashield.com/ru/code-signing-policy.html">
+  <link rel="alternate" hreflang="ja" href="https://kalderashield.com/ja/code-signing-policy.html">
+  <link rel="alternate" hreflang="ko" href="https://kalderashield.com/ko/code-signing-policy.html">
+  <link rel="alternate" hreflang="zh" href="https://kalderashield.com/zh/code-signing-policy.html">
+  <link rel="alternate" hreflang="ar" href="https://kalderashield.com/ar/code-signing-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://kalderashield.com/code-signing-policy.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KalderaShield">
+  <meta property="og:url" content="https://kalderashield.com/ja/code-signing-policy.html">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:title" content="コード署名ポリシー — KalderaShield">
+  <meta property="og:description" content="Linux・Android・Firefox AMO・ML-DSA-65・Windows の署名状況。">
+  <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="コード署名ポリシー — KalderaShield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="コード署名ポリシー — KalderaShield">
+  <meta name="twitter:description" content="Linux・Android・Firefox AMO・ML-DSA-65・Windows の署名状況。">
+  <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="コード署名ポリシー — KalderaShield">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kalderashield.com/#organization",
+      "name": "KalderaShield",
+      "url": "https://kalderashield.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kalderashield.com/assets/images/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/hafgit99/kalderashield",
+        "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+        "https://www.bestpractices.dev/en/projects/14390"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "security",
+        "email": "admin@kalderashield.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kalderashield.com/#website",
+      "url": "https://kalderashield.com/",
+      "name": "KalderaShield",
+      "inLanguage": "ja",
+      "publisher": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kalderashield.com/ja/code-signing-policy.html#webpage",
+      "url": "https://kalderashield.com/ja/code-signing-policy.html",
+      "name": "コード署名ポリシー — KalderaShield",
+      "description": "Linux・Android・Firefox AMO・ML-DSA-65・Windows の署名状況。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://kalderashield.com/#website"
+      },
+      "about": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://kalderashield.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "コード署名ポリシー",
+          "item": "https://kalderashield.com/ja/code-signing-policy.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/ja/" aria-label="KalderaShield ホーム">
+        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
+        <span>Kaldera<span class="brand-accent">Shield</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="/ja/urun/">製品</a>
+        <a class="nav-link" href="/ja/guvenlik/">セキュリティ</a>
+        <a class="nav-link" href="/ja/eklenti/">拡張機能</a>
+        <a class="nav-link" href="/ja/download/">ダウンロード</a>
+        <a class="nav-link" href="/ja/sss/">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="pill-switch"
+          data-theme-toggle
+          data-label-dark="ダーク"
+          data-label-light="ライト"
+          data-label-system="システム"
+          aria-label="テーマ切替">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span data-theme-label>ダーク</span>
+        </button>
+
+        <details class="lang-menu">
+          <summary class="pill-switch" aria-label="言語を選択">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>JA</span>
+          </summary>
+          <div class="lang-dropdown" role="menu" aria-label="言語を選択">
+            <a class="lang-option" href="/code-signing-policy.html" hreflang="en" lang="en"><span>English</span><span class="lang-code">en</span></a>
+            <a class="lang-option" href="/tr/code-signing-policy.html" hreflang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">tr</span></a>
+            <a class="lang-option" href="/de/code-signing-policy.html" hreflang="de" lang="de"><span>Deutsch</span><span class="lang-code">de</span></a>
+            <a class="lang-option" href="/fr/code-signing-policy.html" hreflang="fr" lang="fr"><span>Français</span><span class="lang-code">fr</span></a>
+            <a class="lang-option" href="/es/code-signing-policy.html" hreflang="es" lang="es"><span>Español</span><span class="lang-code">es</span></a>
+            <a class="lang-option" href="/it/code-signing-policy.html" hreflang="it" lang="it"><span>Italiano</span><span class="lang-code">it</span></a>
+            <a class="lang-option" href="/pt/code-signing-policy.html" hreflang="pt" lang="pt"><span>Português</span><span class="lang-code">pt</span></a>
+            <a class="lang-option" href="/ru/code-signing-policy.html" hreflang="ru" lang="ru"><span>Русский</span><span class="lang-code">ru</span></a>
+            <a class="lang-option" href="/ja/code-signing-policy.html" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><span class="lang-code">ja</span></a>
+            <a class="lang-option" href="/ko/code-signing-policy.html" hreflang="ko" lang="ko"><span>한국어</span><span class="lang-code">ko</span></a>
+            <a class="lang-option" href="/zh/code-signing-policy.html" hreflang="zh" lang="zh"><span>中文</span><span class="lang-code">zh</span></a>
+            <a class="lang-option" href="/ar/code-signing-policy.html" hreflang="ar" lang="ar"><span>العربية</span><span class="lang-code">ar</span></a>
+          </div>
+        </details>
+
+        <a class="btn btn-primary btn-sm" href="/ja/download/">v7.1.11 入手</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="メニューを開く">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/ja/">ホーム</a>
+          <span>/</span>
+          <span>コード署名ポリシー</span>
+        </nav>
+        <div class="section-head">
+          <span class="eyebrow">最終更新: 2026年10月 · 12言語で提供。</span>
+          <h1>コード署名・検証ポリシー</h1>
+          <p class="lead">各プラットフォームの署名状況を正確に公開しています。</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-band">
+      <div class="wrap">
+        <article class="legal-card reveal">
+<h2>1. このポリシーが定めること</h2>
+      <p>このページは、KalderaShield のどのリリース成果物が、誰によって、どの鍵の管理方式で署名され、各署名について誰が承認責任を負うかを示します。同じ文書のソース版はリポジトリにあります: <a href="https://github.com/hafgit99/kalderashield/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">CODE_SIGNING_POLICY.md</a></p>
+
+      <h2>2. Windows</h2>
+      <p>Free code signing provided by SignPath.io, certificate by SignPath Foundation.</p>
+      <p><strong>状態：申請は準備完了、前提条件を満たしています。</strong>KalderaShield は SignPath Foundation プログラムに申請する準備を目的としており、给对方の定めた前提条件をすべて満たしています。署名される形式の Windows インストーラーが公開済みで、プロジェクトのページは公開中であり、このポリシーはトップページおよびダウンロードページからリンクされています。残っているのはフォームの送信、アカウントの多要素認証の確認、そしてセキュリティ連絡先用メールアドレスに返信があることの確認です。<strong>この節の記述は、現在のところ Windows のファイルに署名があることを意味しません</strong>—署名は一切されておらず、この文は最初の署名済みリリースの前に、 事後ではなく、更新されます。</p>
+      <p>署名されるファイルは、NSIS インストーラー（<code>KalderaShield_&lt;バージョン&gt;_x64-setup.exe</code>）、一元管理パッケージ向け MSI パッケージ（<code>KalderaShield_&lt;バージョン&gt;_x64.msi</code>）、そしてインストール不要のポータブル実行ファイル（<code>KalderaShield_&lt;バージョン&gt;_x64-portable.exe</code>）です。三つともこのリポジトリからビルドされ、<a href="https://github.com/hafgit99/kalderashield/releases" target="_blank" rel="noopener noreferrer">リリースページ</a>で公開されます。このリポジトリからビルドされていない成果物が本プロジェクトの証明書で署名されることはなく、第三者のバイナリをこの証明書で再署名することもありません。</p>
+      <p><strong>鍵の管理:</strong>秘密鍵は SignPath の HSM 上で生成され、保管されます。本プロジェクトは鍵を一切保持せず、エクスポートもせず、ビルドランナーや開発者マシンに送信することもありません。署名は、本リポジトリの CI が送信し、責任者が承認した署名リクエストに応えて、SignPath 側で行われます。</p>
+      <p><strong>連鎖:</strong> バージョンタグを push → GitHub Actions がファイルをビルド（ワークフローは公開、第三者アクションはコミット SHA で固定、トークン権限は読み取り専用）→ ビルドが SignPath へアップロードして署名リクエストを発行（署名はしない）→ 承認者が承認または却下 → SignPath が Foundation 証明書で署名 → 署名済みファイルを <code>SHA256SUMS.txt</code> と共に公開。すべてのリリースで人手による承認が必要です。無人の署名経路は存在せず、近い将来も追加されません。</p>
+      <p>有効な SignPath Foundation 署名は、そのバイナリが、リリースが示すコミットにおける本リポジトリのソースコードからの検証可能な自動ビルドであることを意味します。<strong>ソフトウェアが監査済み</strong>であることを意味せず、アプリケーションに対するセキュリティの推奨でもありません。本プロジェクトは脅威モデルと品質ゲート文書を公開していますが、完了した独立した第三者セキュリティ監査は持っていません。</p>
+
+      <h2>3. チームの役割</h2>
+      <p>KalderaShield は一人が保守しています。これはチームとして提示するのではなく、ここではっきり記載しています。以下は SignPath が求める役割であり、単独のメンテナが正直に埋められるのはそれらのみだからです。このリポジトリへの書き込み権限を持つすべてのアカウントは、多要素認証を使用しています。</p>
+      <div><p><strong>著者 (Authors)</strong> — 追加のレビューなしにソースコードを変更できる人:</p>
+      <ul>
+        <li><code>hafgit99</code> — <a href="https://github.com/hafgit99" target="_blank" rel="noopener noreferrer">github.com/hafgit99</a></li>
+      </ul>
+      <p>書き込み権限を持つアカウントはこれだけです。リポジトリは組織ではなく個人のアカウントが所有しているため、書き込み経路は MFA が有効な単一の身元です。</p></div>
+      <div><p><strong>レビュアー (Reviewers)</strong> — コミッター以外が提案したすべての変更を、マージ前にレビューする人:</p>
+      <ul>
+        <li><code>hafgit99</code></li>
+      </ul>
+      <p>現在コミット権限のない貢献者はいないため、この役割は単に薄いというだけでなく、実質的に空いています。</p></div>
+      <div><p><strong>承認者 (Approvers)</strong> — 成果物が署名される前に各署名リクエストを承認する人:</p>
+      <ul>
+        <li><code>hafgit99</code></li>
+      </ul>
+      <p><strong>既知の不足:</strong> 三つの役割を同一人物が兼ねているため、コードを書く人が自分の署名も承認してしまいます。SignPath のモデルは承認者が「チーム全体の信頼される人」であることを前提としており、それは複数人のチームメンバーが存在することを前提としており、第二の承認者を追加する計画はありますが、まだ実現していません。これを不合格の理由と考える審査者は、承認の後にではなく今言うべきです。</p></div>
+
+      <h2>4. プライバシーポリシー</h2>
+      <p><strong>SignPath が求める表現で: 本プログラムは、ユーザーまたはこれをインストール・運用する人が明示的に求める場合を除き、他のネットワーク接続システムに何らの情報もも転送しません。</strong></p>
+      <p><span>KalderaShield はオフラインファーストでゼロ知識に基づくパスワードマネージャーです。保管庫の内容はデバイス上でマスターパスワードから導出された鍵により暗号化され、送信されることはありません。アカウントも、同期サービスも、テレメトリも、分析も存在しません。Windows のバイナリには、オペレーティングシステム自身のコンポーネント以外にネットワーククライアントは一切含まれていません。全文:</span> <a href="/ja/privacy.html">プライバシーポリシー</a>. <span>利用者に影響する第三者コンポーネントの挙動は LICENSE-3RD-PARTY.md に記載されています。</span></p>
+
+      <h2>5. その他のプラットフォーム</h2>
+      <p><strong>macOS</strong> — 成果物は Apple Developer ID で署名され、Apple が notarize します。証明書はまだ発行されていないため、署名済みの macOS 成果物は存在せず、公開されているものもありません。<strong>Linux</strong> — <code>.deb</code>、<code>.rpm</code>、<code>.AppImage</code> は切り離された GPG 署名（<code>.sig</code>）付きで、SBOM とブラウザ拡張パッケージは鍵なし Sigstore 署名（<code>.sigstore.json</code>）付きで公開されます。<strong>Android</strong> — リリース APK は GitHub Actions のシークレットに保管されたリリース用 keystore で署名され、Android の署名は Authenticode とは別物です。実際に署名されるまで、どのプラットフォームも署名済みとは説明されません。</p>
+      <p><strong>現在の状況：</strong>Linux・Android・ブラウザ拡張は公開・署名済みです。<strong>Windows インストーラーは他プラットフォームと同じリリース（<code>latest</code>）に未署名で公開</strong>されており、Authenticode 署名はありません。Windows SmartScreen の警告が出ます（「詳細情報」→「実行」）。実行前に SHA256SUMS.txt で SHA-256 を検証してください。SignPath Foundation への申請は<strong>まだ提出されていません</strong>。macOS は証明書未取得のため未公開です。</p>
+      <p>Windows バイナリは <code>.github/workflows/</code> で明示的な変数 <code>ALLOW_UNSIGNED_PLATFORMS</code> が設定された場合のみ Authenticode 未署名で <code>latest</code> に含められます。すべてのファイルには SHA256SUMS.txt および minisign/Sigstore の検証ファイルが添付されます。証明書の設定後にこの例外は削除されます。詳細：<a href="https://github.com/hafgit99/kalderashield/blob/main/docs/CODE_SIGNING_GUIDE_2026.md" target="_blank" rel="noopener noreferrer">コード署名・成果物署名ガイド</a>。</p>
+
+      <h2>6. 問題の報告</h2>
+      <p>SignPath Foundation の証明書で署名された成果物がこのポリシーに違反していると思う場合は、そのハッシュと理由を添えて <a href="mailto:support@signpath.io">support@signpath.io</a> へ報告してください。これらの成果物に関するその他の事項は <a href="mailto:admin@kalderashield.com">admin@kalderashield.com</a> へ連絡してください。開示の手順は <a href="https://github.com/hafgit99/kalderashield/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a> にあります。</p>
+
+      <p class="muted">相違がある場合は、本ポリシーのトルコ語正文が優先します。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/ja/">
+            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
+            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          </a>
+          <p class="footer-brand-desc">Apache-2.0 ライセンスのローカル優先・耐量子対応・ゼロテレメトリ オープンソース パスワードマネージャー。</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="/ja/urun/">製品機能</a></li>
+            <li><a href="/ja/guvenlik/">セキュリティ & PQ</a></li>
+            <li><a href="/ja/eklenti/">ブラウザ拡張機能</a></li>
+            <li><a href="/ja/sss/">よくある質問</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>ダウンロード</h3>
+          <ul>
+            <li><a href="/ja/download/">ダウンロード (v7.1.11)</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 公式ストア (AMO)</a></li>
+            <li><a href="/ja/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/ja/download/#dl-android">Android APK</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>セキュリティ・法務</h3>
+          <ul>
+            <li><a href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">ソースコード (GitHub)</a></li>
+            <li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/ja/terms.html">利用規約 (Apache-2.0)</a></li>
+            <li><a href="/ja/code-signing-policy.html">コード署名ポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KalderaShield · Apache-2.0 オープンソース · Cookie なし・テレメトリゼロ</span>
+        <span class="mono">KalderaShield v7.1.11 · Apache-2.0 · 12 Locales · Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

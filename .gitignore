@@ -128,6 +128,12 @@ src-tauri/tauri.dev.conf.json
 promo-video/
 kalderashield-website/assets/video/
 
+# v2: the same rendered mp4, same rule. The poster, the twelve subtitle tracks
+# and the markup that references them are tracked; only the bytes stay out. The
+# deploy must therefore carry the file -- deploy/README.md says where it goes
+# and how to check that it arrived.
+kalderashield-website-v2/assets/video/*.mp4
+
 # Professional structure audit (private; the sibling docs/ reports above follow
 # the same rule and are excluded from the GitHub remote for the same reason)
 PROFESYONEL_YAPI_DENETIM_RAPORU.md
