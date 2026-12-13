@@ -94,7 +94,7 @@ section {
 
 .stack-sm { display: grid; gap: 10px; }
 .stack-md { display: grid; gap: 18px; }
-.stack-lg { display: grid; gap: 30px; }
+.stack-lg { display: grid; gap: 30px; grid-template-columns: minmax(0, 1fr); }
 .mt-sm { margin-top: 12px; }
 .mt-md { margin-top: 20px; }
 .mt-lg { margin-top: 32px; }

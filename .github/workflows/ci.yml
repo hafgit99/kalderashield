@@ -125,6 +125,13 @@ jobs:
       - name: Run the suite
         run: npx playwright test --project=chromium --workers=1 --reporter=line
 
+      # The website is a browser artifact too, and the first deployment shipped
+      # with the menu button off-screen at 390px and 680px tables widening the
+      # page instead of scrolling. The browser is already installed here; the
+      # check starts its own preview server and needs no app build.
+      - name: Mobile layout check (site v2)
+        run: node kalderashield-website-v2/scripts/check-mobile.cjs
+
       # Uploaded on failure as well as success. The Playwright HTML report is
       # the only place the `error-context.md` snapshot lives, and a snapshot
       # nobody can open is the same as no snapshot: the previous rounds of this

@@ -91,8 +91,12 @@ scratch/
 # Website (kept local, excluded from GitHub remote)
 aegisvault-website/
 
-# Self-hosted backup infra (kept local, excluded from GitHub remote)
-deploy/
+# Self-hosted backup infra (kept local, excluded from GitHub remote).
+# The leading slash matters: without it this matches `deploy/` at any depth and
+# silently swallows kalderashield-website-v2/deploy/, which is the site's nginx
+# configuration -- the first deployment ran without CSP, HSTS or the v1
+# redirects because of exactly that.
+/deploy/
 
 # Local testing and debug configs
 args/
