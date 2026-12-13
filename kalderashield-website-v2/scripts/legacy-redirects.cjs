@@ -114,7 +114,16 @@ function nginxRedirects() {
 
   for (const lang of LANGS) {
     for (const section of SECTIONS) {
-      lines.push(`location ~ ^/${lang}/${section.from}/(.+)$ { return 301 ${sectionTarget(lang, section)}; }`);
+      // The lookahead is not cosmetic. `/tr/urun/` is served by try_files, and
+      // serving a directory re-enters location matching as
+      // `/tr/urun/index.html`; without the lookahead this rule matches that
+      // internal URI and redirects it to `/tr/urun/`, which serves the index
+      // again -- a redirect loop on every section page. Found on the live site,
+      // after the redirect block shipped: the preview server has no redirects,
+      // so check-v2's own probes never walked into it.
+      lines.push(
+        `location ~ ^/${lang}/${section.from}/(?!index\\.html$)(.+)$ { return 301 ${sectionTarget(lang, section)}; }`
+      );
     }
   }
 
@@ -138,7 +147,9 @@ function nginxRedirects() {
   );
 
   for (const section of SECTIONS) {
-    lines.push(`location ~ ^/${section.from}/(.+)$ { return 301 ${sectionTarget('tr', section)}; }`);
+    lines.push(
+      `location ~ ^/${section.from}/(?!index\\.html$)(.+)$ { return 301 ${sectionTarget('tr', section)}; }`
+    );
   }
   for (const section of SECTIONS) {
     if (section.indexSurvives) continue;

@@ -290,6 +290,24 @@ step('[6/10] sitemap, robots, security.txt, generated redirects, published claim
     fail('deploy/nginx/redirects.conf is out of date; run scripts/build-redirects.cjs');
   }
 
+  // A deep rule that also matches the section's own index.html loops: serving
+  // /tr/urun/ re-enters location matching as /tr/urun/index.html, the rule
+  // matches that, and redirects to /tr/urun/ again. The live site did exactly
+  // that for every product and security page, because the preview server this
+  // suite starts has no redirect rules at all -- a reminder that a gate can
+  // only see what it serves.
+  if (fs.existsSync(redirectsPath)) {
+    const rules = fs
+      .readFileSync(redirectsPath, 'utf8')
+      .split(/\r?\n/)
+      .filter((line) => line.startsWith('location ~ '));
+    for (const rule of rules) {
+      if (rule.includes('/(.+)$') && !rule.includes('(?!index\\.html$)')) {
+        fail(`redirect rule would loop on its own index page: ${rule}`);
+      }
+    }
+  }
+
   // The nginx configuration has to be in the repository, not merely on the
   // author's disk. The first deployment went live without CSP, HSTS or the v1
   // redirects because a bare `deploy/` rule in .gitignore matched this
