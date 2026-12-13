@@ -41,7 +41,7 @@ Tercih edilen yol `rsync` (silinen dosyaları da temizler):
 ```bash
 rsync -avz --delete \
   --exclude '.well-known/acme-challenge/' \
-  kalderashield-website-v2/ kullanici@SUNUCU:/var/www/kalderashield.com/
+  kalderashield-website-v2/ kullanici@SUNUCU:/var/www/kalderashield/
 ```
 
 `--delete` burada güvenli: hedef dizin yalnızca bu sitenin ağacını içerir.
@@ -84,8 +84,8 @@ Alternatif (rsync yoksa):
 tar -czf /tmp/kalderashield-site.tar.gz -C kalderashield-website-v2 .
 scp /tmp/kalderashield-site.tar.gz kullanici@SUNUCU:/tmp/
 ssh kullanici@SUNUCU
-sudo tar -xzf /tmp/kalderashield-site.tar.gz -C /var/www/kalderashield.com/
-sudo chown -R www-data:www-data /var/www/kalderashield.com/
+sudo tar -xzf /tmp/kalderashield-site.tar.gz -C /var/www/kalderashield/
+sudo chown -R www-data:www-data /var/www/kalderashield/
 ```
 
 `deploy/`, `scripts/`, `templates/` ve `i18n/` dizinleri de kopyalanır; zararsız
@@ -96,14 +96,70 @@ durması bir sorun değil, sadece gereksiz yer kaplar.
 
 ## 3. nginx (bir kez)
 
+Belge kökü **`/var/www/kalderashield`** (`.com` yok). `root` satırı ve bu
+kılavuzdaki tüm yollar bu dizini gösterir; farklı bir dizin kullanıyorsan
+`kalderashield.com.conf` içindeki iki `root` satırını da güncelle.
+
+### 3.0 Önce keşif (salt okunur)
+
+Uygulamadan önce sunucunun mevcut durumunu gör; hiçbiri değişiklik yapmaz:
+
 ```bash
+nginx -v
+ls -la /var/www/kalderashield | head
+ls -l /etc/nginx/sites-enabled/
+sudo nginx -T | grep -n "server_name .*kalderashield"
+sudo nginx -T | grep -n "root .*kalderashield"
+sudo ls -l /etc/letsencrypt/live/kalderashield.com/
+```
+
+Bu çıktı, hangi dosyanın hâlihazırda etkin olduğunu ve geri dönüş için neyi
+saklaman gerektiğini söyler.
+
+### 3.1 Uygula
+
+```bash
+# 0) mevcut konfigürasyonun yedeği (geri dönüş için)
+sudo tar -czf /root/nginx-backup-$(date +%F).tar.gz /etc/nginx/sites-enabled /etc/nginx/sites-available /etc/nginx/snippets
+
 sudo cp deploy/nginx/kalderashield.com.conf  /etc/nginx/sites-available/kalderashield.com
 sudo cp deploy/nginx/security-headers.conf   /etc/nginx/snippets/kalderashield-headers.conf
 sudo cp deploy/nginx/redirects.conf          /etc/nginx/snippets/kalderashield-v1-redirects.conf
-sudo ln -s /etc/nginx/sites-available/kalderashield.com /etc/nginx/sites-enabled/
+sudo ln -sf /etc/nginx/sites-available/kalderashield.com /etc/nginx/sites-enabled/kalderashield.com
 sudo rm -f /etc/nginx/sites-enabled/default
+
+# 1) sadece test et — reload YOK
+sudo nginx -t
+```
+
+`nginx -t` **"syntax is ok"** demeden devam etme. Hata verirse:
+
+```bash
+# geri al
+sudo rm -f /etc/nginx/sites-enabled/kalderashield.com
+sudo tar -xzf /root/nginx-backup-$(date +%F).tar.gz -C /
 sudo nginx -t && sudo systemctl reload nginx
 ```
+
+Test geçtiyse:
+
+```bash
+sudo systemctl reload nginx
+```
+
+### 3.2 Doğrula
+
+```bash
+curl -sI https://kalderashield.com/ | grep -Ei 'strict-transport|content-security|x-frame|referrer|permissions'
+curl -sIo /dev/null -w '%{http_code} %{redirect_url}\n' https://www.kalderashield.com/
+curl -sIo /dev/null -w '%{http_code} %{redirect_url}\n' https://kalderashield.com/en/urun/passkeys/
+curl -sIo /dev/null -w '%{http_code} %{redirect_url}\n' https://kalderashield.com/tr/platformlar/windows/
+curl -sI https://kalderashield.com/assets/css/base.css | grep -i cache-control
+```
+
+Beklenen: güvenlik başlıkları görünür, www → 301 apex, eski URL'ler 301,
+`base.css` → `no-cache`.
+
 
 Sertifika (DNS `kalderashield.com` ve `www.kalderashield.com` bu sunucuya
 bakıyorken):
@@ -159,11 +215,11 @@ Site statik olduğu için geri alma bir önceki ağacı geri koymaktır:
 
 ```bash
 # yayın öncesi yedek
-sudo tar -czf /var/backups/kalderashield-site-$(date +%F).tar.gz -C /var/www/kalderashield.com .
+sudo tar -czf /var/backups/kalderashield-site-$(date +%F).tar.gz -C /var/www/kalderashield .
 
 # geri alma
-sudo rm -rf /var/www/kalderashield.com/*
-sudo tar -xzf /var/backups/kalderashield-site-YYYY-MM-DD.tar.gz -C /var/www/kalderashield.com/
+sudo rm -rf /var/www/kalderashield/*
+sudo tar -xzf /var/backups/kalderashield-site-YYYY-MM-DD.tar.gz -C /var/www/kalderashield/
 ```
 
 nginx konfigürasyonu değiştiyse `git revert` + `nginx -t` + reload gerekir.
