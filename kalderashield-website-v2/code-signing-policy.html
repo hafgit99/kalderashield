@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark" data-site-version="7.1.11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code Signing Policy — KalderaShield</title>
+  <meta name="description" content="Platform-by-platform signing status: Linux, Android, Firefox AMO, ML-DSA-65 (.pqsig), Cosign, and Windows Authenticode notice.">
+  <meta name="keywords" content="offline password manager, local-first password manager, post-quantum password manager, open source password manager, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, passkey manager, zero telemetry, Apache-2.0, Firefox password extension, BIP-39 recovery">
+  <meta name="author" content="KalderaShield">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://kalderashield.com/code-signing-policy.html">
+  <link rel="alternate" hreflang="en" href="https://kalderashield.com/code-signing-policy.html">
+  <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/code-signing-policy.html">
+  <link rel="alternate" hreflang="de" href="https://kalderashield.com/de/code-signing-policy.html">
+  <link rel="alternate" hreflang="fr" href="https://kalderashield.com/fr/code-signing-policy.html">
+  <link rel="alternate" hreflang="es" href="https://kalderashield.com/es/code-signing-policy.html">
+  <link rel="alternate" hreflang="it" href="https://kalderashield.com/it/code-signing-policy.html">
+  <link rel="alternate" hreflang="pt" href="https://kalderashield.com/pt/code-signing-policy.html">
+  <link rel="alternate" hreflang="ru" href="https://kalderashield.com/ru/code-signing-policy.html">
+  <link rel="alternate" hreflang="ja" href="https://kalderashield.com/ja/code-signing-policy.html">
+  <link rel="alternate" hreflang="ko" href="https://kalderashield.com/ko/code-signing-policy.html">
+  <link rel="alternate" hreflang="zh" href="https://kalderashield.com/zh/code-signing-policy.html">
+  <link rel="alternate" hreflang="ar" href="https://kalderashield.com/ar/code-signing-policy.html">
+  <link rel="alternate" hreflang="x-default" href="https://kalderashield.com/code-signing-policy.html">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KalderaShield">
+  <meta property="og:url" content="https://kalderashield.com/code-signing-policy.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:title" content="Code Signing Policy — KalderaShield">
+  <meta property="og:description" content="Platform-by-platform signing status: Linux, Android, Firefox AMO, ML-DSA-65 (.pqsig), Cosign, and Windows Authenticode notice.">
+  <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Code Signing Policy — KalderaShield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Code Signing Policy — KalderaShield">
+  <meta name="twitter:description" content="Platform-by-platform signing status: Linux, Android, Firefox AMO, ML-DSA-65 (.pqsig), Cosign, and Windows Authenticode notice.">
+  <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="Code Signing Policy — KalderaShield">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kalderashield.com/#organization",
+      "name": "KalderaShield",
+      "url": "https://kalderashield.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kalderashield.com/assets/images/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/hafgit99/kalderashield",
+        "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+        "https://www.bestpractices.dev/en/projects/14390"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "security",
+        "email": "admin@kalderashield.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kalderashield.com/#website",
+      "url": "https://kalderashield.com/",
+      "name": "KalderaShield",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kalderashield.com/code-signing-policy.html#webpage",
+      "url": "https://kalderashield.com/code-signing-policy.html",
+      "name": "Code Signing Policy — KalderaShield",
+      "description": "Platform-by-platform signing status: Linux, Android, Firefox AMO, ML-DSA-65 (.pqsig), Cosign, and Windows Authenticode notice.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://kalderashield.com/#website"
+      },
+      "about": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://kalderashield.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Code Signing Policy",
+          "item": "https://kalderashield.com/code-signing-policy.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="KalderaShield Home">
+        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
+        <span>Kaldera<span class="brand-accent">Shield</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="/urun/">Product</a>
+        <a class="nav-link" href="/guvenlik/">Security & PQ</a>
+        <a class="nav-link" href="/eklenti/">Extension</a>
+        <a class="nav-link" href="/download/">Downloads</a>
+        <a class="nav-link" href="/sss/">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="pill-switch"
+          data-theme-toggle
+          data-label-dark="Dark"
+          data-label-light="Light"
+          data-label-system="System"
+          aria-label="Switch theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span data-theme-label>Dark</span>
+        </button>
+
+        <details class="lang-menu">
+          <summary class="pill-switch" aria-label="Select language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>EN</span>
+          </summary>
+          <div class="lang-dropdown" role="menu" aria-label="Select language">
+            <a class="lang-option" href="/code-signing-policy.html" hreflang="en" lang="en" aria-current="true"><span>English</span><span class="lang-code">en</span></a>
+            <a class="lang-option" href="/tr/code-signing-policy.html" hreflang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">tr</span></a>
+            <a class="lang-option" href="/de/code-signing-policy.html" hreflang="de" lang="de"><span>Deutsch</span><span class="lang-code">de</span></a>
+            <a class="lang-option" href="/fr/code-signing-policy.html" hreflang="fr" lang="fr"><span>Français</span><span class="lang-code">fr</span></a>
+            <a class="lang-option" href="/es/code-signing-policy.html" hreflang="es" lang="es"><span>Español</span><span class="lang-code">es</span></a>
+            <a class="lang-option" href="/it/code-signing-policy.html" hreflang="it" lang="it"><span>Italiano</span><span class="lang-code">it</span></a>
+            <a class="lang-option" href="/pt/code-signing-policy.html" hreflang="pt" lang="pt"><span>Português</span><span class="lang-code">pt</span></a>
+            <a class="lang-option" href="/ru/code-signing-policy.html" hreflang="ru" lang="ru"><span>Русский</span><span class="lang-code">ru</span></a>
+            <a class="lang-option" href="/ja/code-signing-policy.html" hreflang="ja" lang="ja"><span>日本語</span><span class="lang-code">ja</span></a>
+            <a class="lang-option" href="/ko/code-signing-policy.html" hreflang="ko" lang="ko"><span>한국어</span><span class="lang-code">ko</span></a>
+            <a class="lang-option" href="/zh/code-signing-policy.html" hreflang="zh" lang="zh"><span>中文</span><span class="lang-code">zh</span></a>
+            <a class="lang-option" href="/ar/code-signing-policy.html" hreflang="ar" lang="ar"><span>العربية</span><span class="lang-code">ar</span></a>
+          </div>
+        </details>
+
+        <a class="btn btn-primary btn-sm" href="/download/">Download v7.1.11</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Toggle menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Code Signing Policy</span>
+        </nav>
+        <div class="section-head">
+          <span class="eyebrow">Last updated: October 2026 · Available in 12 languages.</span>
+          <h1>Code Signing & Verification Policy</h1>
+          <p class="lead">We document the exact cryptographic signing posture of every release artifact transparently.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-band">
+      <div class="wrap">
+        <article class="legal-card reveal">
+<h2>1. What this policy determines</h2>
+      <p>This page states which KalderaShield release artifacts are signed, by whom, under which key custody arrangement, and who is accountable for approving each signature. The source version of the same document in the repository: <a href="https://github.com/hafgit99/kalderashield/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">CODE_SIGNING_POLICY.md</a></p>
+
+      <h2>2. Windows</h2>
+      <p>Free code signing provided by SignPath.io, certificate by SignPath Foundation.</p>
+      <p><strong>Status: application prepared, preconditions met.</strong> KalderaShield is applying to the SignPath Foundation program and has met every stated precondition: Windows installers are published in the form that should be signed, the project page is live, and this policy is linked from the home page and the download page. What remains is submitting the form, confirming multi-factor authentication on the accounts, and confirming that the security contact address is answered. <strong>Nothing in this section means any Windows file is currently signed</strong> — none is, and this text is updated before the first signed release rather than after it.</p>
+      <p>The files to be signed are the NSIS installer (<code>KalderaShield_&lt;version&gt;_x64-setup.exe</code>), the MSI package for managed deployment (<code>KalderaShield_&lt;version&gt;_x64.msi</code>) and the portable executable that needs no installation (<code>KalderaShield_&lt;version&gt;_x64-portable.exe</code>). All three are built from this repository and published on the <a href="https://github.com/hafgit99/kalderashield/releases" target="_blank" rel="noopener noreferrer">releases page</a>. No artifact not built from this repository is signed with this project's certificate, and no third-party binary is re-signed under it.</p>
+      <p><strong>Key custody:</strong> the private key is generated and stored on SignPath's HSM. This project never holds it, never exports it, and never transmits it to a build runner or a developer machine. Signing happens on SignPath's side, in response to a signature request that this repository's CI submits and a human approves.</p>
+      <p><strong>Chain:</strong> a version tag is pushed → GitHub Actions builds the files (workflows are public, third-party actions are pinned by commit SHA, token permissions are read-only) → the build uploads them to SignPath and raises a signature request without signing → an Approver approves or rejects → SignPath signs with the Foundation certificate → the signed file is published together with <code>SHA256SUMS.txt</code>. Every release requires manual approval; there is no unattended signing path and none will be added.</p>
+      <p>A valid SignPath Foundation signature means the binary is a verifiable, automated build of the source code in this repository at the commit the release names. It does <strong>not</strong> mean the software has been audited, and it is not a security endorsement of the application. This project publishes a threat model and quality-gate documentation, but has no completed independent third-party security audit.</p>
+
+      <h2>3. Team roles</h2>
+      <p>KalderaShield is maintained by a single person. That is stated here rather than presented as a team, because the roles below are the ones SignPath requires and a single maintainer can only honestly fill them alone. All accounts with write access to this repository use multi-factor authentication.</p>
+      <div><p><strong>Authors</strong> — people who may modify the source code without additional review:</p>
+      <ul>
+        <li><code>hafgit99</code> — <a href="https://github.com/hafgit99" target="_blank" rel="noopener noreferrer">github.com/hafgit99</a></li>
+      </ul>
+      <p>This is the only account with write access. The repository is owned by a personal account rather than an organisation, so the write path is a single identity with MFA on it.</p></div>
+      <div><p><strong>Reviewers</strong> — people who review every change proposed by a non-committer before it is merged:</p>
+      <ul>
+        <li><code>hafgit99</code></li>
+      </ul>
+      <p>There are no non-committer contributors at present, so this role is currently vacant in practice rather than merely thin.</p></div>
+      <div><p><strong>Approvers</strong> — people who approve each signature request before the artifact is signed:</p>
+      <ul>
+        <li><code>hafgit99</code></li>
+      </ul>
+      <p><strong>Known gap:</strong> with one person holding all three roles, the person who writes the code also approves its signature. SignPath's model assumes an Approver is "trusted by the entire team", which presumes more than one team member. Adding a second Approver is planned and not yet done. A reviewer who considers this disqualifying should say so now rather than after approval.</p></div>
+
+      <h2>4. Privacy policy</h2>
+      <p><strong>In the terms SignPath asks for: this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.</strong></p>
+      <p><span>KalderaShield is an offline-first, zero-knowledge password manager. Vault contents are encrypted on the device with keys derived from the master password and are never transmitted. There is no account, no sync service, no telemetry and no analytics. The Windows binaries contain no network client of any kind beyond the operating system's own components. Full text:</span> <a href="/privacy.html">Privacy policy</a>. <span>The behaviour of third-party components that affects users is covered by LICENSE-3RD-PARTY.md.</span></p>
+
+      <h2>5. Other platforms</h2>
+      <p><strong>macOS</strong> — artifacts are signed with an Apple Developer ID and notarized by Apple. The certificate has not been issued yet, so no macOS artifact has been signed and none is published. <strong>Linux</strong> — <code>.deb</code>, <code>.rpm</code> and <code>.AppImage</code> are published with detached GPG signatures (<code>.sig</code>); SBOMs and browser-extension packages with keyless Sigstore signatures (<code>.sigstore.json</code>). <strong>Android</strong> — release APKs are signed with a release keystore held in GitHub Actions secrets; Android signing is separate from Authenticode. No platform is described as signed until it is.</p>
+      <p><strong>Current status:</strong> Linux, Android and the browser extension are published and signed. <strong>Windows installers ship in the same release (<code>latest</code>) as unsigned builds</strong> with no Authenticode signature. Unsigned files trigger the Windows SmartScreen "Windows protected your PC" warning, and you must click "More info" → "Run anyway" to run the installer; this is expected. Verify the SHA-256 digest against SHA256SUMS.txt before running it. The SignPath Foundation application <strong>has not yet been submitted</strong>. macOS is not yet published (certificate not yet issued).</p>
+      <p>Windows artifacts are included in the <code>latest</code> release from <code>.github/workflows/</code> only under the explicit <code>ALLOW_UNSIGNED_PLATFORMS</code> repository variable without an Authenticode signature; every file is still published with SHA256SUMS.txt and minisign/Sigstore verification artifacts. Once a code-signing certificate is configured, the unsigned opt-in will be removed and all Windows binaries will be Authenticode-signed automatically. Documentation: <a href="https://github.com/hafgit99/kalderashield/blob/main/docs/CODE_SIGNING_GUIDE_2026.md" target="_blank" rel="noopener noreferrer">Code Signing &amp; Artifact Signing Guide</a>.</p>
+
+      <h2>6. Reporting a problem</h2>
+      <p>If you believe an artifact signed with a SignPath Foundation certificate violates this policy, report it to <a href="mailto:support@signpath.io">support@signpath.io</a> with the artifact's hash and the reason. For anything else about these artifacts, use <a href="mailto:admin@kalderashield.com">admin@kalderashield.com</a>; the disclosure process is in <a href="https://github.com/hafgit99/kalderashield/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>.</p>
+
+      <p class="muted">In case of any discrepancy, the Turkish text of this policy governs.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/">
+            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
+            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          </a>
+          <p class="footer-brand-desc">Post-quantum ready, local-first, zero-telemetry open-source password manager released under the Apache-2.0 license.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="/urun/">Product Features</a></li>
+            <li><a href="/guvenlik/">Security & PQ</a></li>
+            <li><a href="/eklenti/">Browser Extension</a></li>
+            <li><a href="/sss/">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Downloads</h3>
+          <ul>
+            <li><a href="/download/">Download Center (v7.1.11)</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox Official Store (AMO)</a></li>
+            <li><a href="/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/download/#dl-android">Android APK</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Security & Legal</h3>
+          <ul>
+            <li><a href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">Source Code (GitHub)</a></li>
+            <li><a href="/privacy.html">Privacy Policy</a></li>
+            <li><a href="/terms.html">Terms of Use</a></li>
+            <li><a href="/code-signing-policy.html">Code Signing Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KalderaShield · Apache-2.0 Open Source · Cookie-Free, Zero-Telemetry Website</span>
+        <span class="mono">KalderaShield v7.1.11 · Apache-2.0 · 12 Locales · Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

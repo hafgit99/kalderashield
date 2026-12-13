@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr" data-theme="dark" data-site-version="7.1.11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KalderaShield — Gestor de contraseñas local-first y postcuántico</title>
+  <meta name="description" content="Sin servidores en la nube, sin suscripción, cero telemetría. Gestor Apache-2.0 con Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768 y FIPS 204 ML-DSA-65.">
+  <meta name="keywords" content="gestor de contraseñas sin conexión, gestor local, postcuántico, código abierto, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, Passkeys, sin nube, Apache-2.0">
+  <meta name="author" content="KalderaShield">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://kalderashield.com/es/">
+  <link rel="alternate" hreflang="en" href="https://kalderashield.com/">
+  <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/">
+  <link rel="alternate" hreflang="de" href="https://kalderashield.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://kalderashield.com/fr/">
+  <link rel="alternate" hreflang="es" href="https://kalderashield.com/es/">
+  <link rel="alternate" hreflang="it" href="https://kalderashield.com/it/">
+  <link rel="alternate" hreflang="pt" href="https://kalderashield.com/pt/">
+  <link rel="alternate" hreflang="ru" href="https://kalderashield.com/ru/">
+  <link rel="alternate" hreflang="ja" href="https://kalderashield.com/ja/">
+  <link rel="alternate" hreflang="ko" href="https://kalderashield.com/ko/">
+  <link rel="alternate" hreflang="zh" href="https://kalderashield.com/zh/">
+  <link rel="alternate" hreflang="ar" href="https://kalderashield.com/ar/">
+  <link rel="alternate" hreflang="x-default" href="https://kalderashield.com/">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KalderaShield">
+  <meta property="og:url" content="https://kalderashield.com/es/">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:title" content="KalderaShield — Gestor de contraseñas local-first y postcuántico">
+  <meta property="og:description" content="Sin servidores en la nube, sin suscripción, cero telemetría. Gestor Apache-2.0 con Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768 y FIPS 204 ML-DSA-65.">
+  <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KalderaShield — Gestor de contraseñas local-first y postcuántico">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KalderaShield — Gestor de contraseñas local-first y postcuántico">
+  <meta name="twitter:description" content="Sin servidores en la nube, sin suscripción, cero telemetría. Gestor Apache-2.0 con Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768 y FIPS 204 ML-DSA-65.">
+  <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="KalderaShield — Gestor de contraseñas local-first y postcuántico">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kalderashield.com/#organization",
+      "name": "KalderaShield",
+      "url": "https://kalderashield.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kalderashield.com/assets/images/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/hafgit99/kalderashield",
+        "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+        "https://www.bestpractices.dev/en/projects/14390"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "security",
+        "email": "admin@kalderashield.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kalderashield.com/#website",
+      "url": "https://kalderashield.com/",
+      "name": "KalderaShield",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kalderashield.com/es/#webpage",
+      "url": "https://kalderashield.com/es/",
+      "name": "KalderaShield — Gestor de contraseñas local-first y postcuántico",
+      "description": "Sin servidores en la nube, sin suscripción, cero telemetría. Gestor Apache-2.0 con Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768 y FIPS 204 ML-DSA-65.",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://kalderashield.com/#website"
+      },
+      "about": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kalderashield.com/#software",
+      "name": "KalderaShield",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "Password Manager",
+      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "softwareVersion": "7.1.11",
+      "url": "https://kalderashield.com/es/",
+      "downloadUrl": "https://github.com/hafgit99/kalderashield/releases/latest",
+      "installUrl": "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isAccessibleForFree": true,
+      "inLanguage": "es",
+      "featureList": [
+        "Local-first offline SQLite OPFS encrypted vault",
+        "Argon2id (RFC 9106) 64 MiB native key derivation",
+        "AES-256-GCM AEAD with per-entry HKDF-SHA256 subkeys",
+        "NIST FIPS 203 ML-KEM-768 hybrid TLS 1.3 transport defense",
+        "NIST FIPS 204 ML-DSA-65 post-quantum release signature verification",
+        "Official Mozilla Add-ons (AMO) browser extension with PSL eTLD+1 anti-phishing",
+        "WebAuthn / FIDO2 Passkeys and RFC 6238 TOTP authenticator",
+        "24-word BIP-39 Emergency Recovery Kit and offline LAN/QR sync"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "Mira la bóveda local en acción",
+      "description": "Sin reproductores externos ni cookies — MP4 propio con 12 idiomas de subtítulos.",
+      "thumbnailUrl": "https://kalderashield.com/assets/images/video-poster.webp",
+      "contentUrl": "https://kalderashield.com/assets/video/kalderashield-promo.mp4",
+      "uploadDate": "2026-04-01T00:00:00Z",
+      "inLanguage": "es"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/es/" aria-label="KalderaShield Inicio">
+        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
+        <span>Kaldera<span class="brand-accent">Shield</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a class="nav-link" href="/es/urun/">Producto</a>
+        <a class="nav-link" href="/es/guvenlik/">Seguridad & PQ</a>
+        <a class="nav-link" href="/es/eklenti/">Extensión</a>
+        <a class="nav-link" href="/es/download/">Descargas</a>
+        <a class="nav-link" href="/es/sss/">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="pill-switch"
+          data-theme-toggle
+          data-label-dark="Oscuro"
+          data-label-light="Claro"
+          data-label-system="Sistema"
+          aria-label="Cambiar tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span data-theme-label>Oscuro</span>
+        </button>
+
+        <details class="lang-menu">
+          <summary class="pill-switch" aria-label="Elegir idioma">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>ES</span>
+          </summary>
+          <div class="lang-dropdown" role="menu" aria-label="Elegir idioma">
+            <a class="lang-option" href="/" hreflang="en" lang="en"><span>English</span><span class="lang-code">en</span></a>
+            <a class="lang-option" href="/tr/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">tr</span></a>
+            <a class="lang-option" href="/de/" hreflang="de" lang="de"><span>Deutsch</span><span class="lang-code">de</span></a>
+            <a class="lang-option" href="/fr/" hreflang="fr" lang="fr"><span>Français</span><span class="lang-code">fr</span></a>
+            <a class="lang-option" href="/es/" hreflang="es" lang="es" aria-current="true"><span>Español</span><span class="lang-code">es</span></a>
+            <a class="lang-option" href="/it/" hreflang="it" lang="it"><span>Italiano</span><span class="lang-code">it</span></a>
+            <a class="lang-option" href="/pt/" hreflang="pt" lang="pt"><span>Português</span><span class="lang-code">pt</span></a>
+            <a class="lang-option" href="/ru/" hreflang="ru" lang="ru"><span>Русский</span><span class="lang-code">ru</span></a>
+            <a class="lang-option" href="/ja/" hreflang="ja" lang="ja"><span>日本語</span><span class="lang-code">ja</span></a>
+            <a class="lang-option" href="/ko/" hreflang="ko" lang="ko"><span>한국어</span><span class="lang-code">ko</span></a>
+            <a class="lang-option" href="/zh/" hreflang="zh" lang="zh"><span>中文</span><span class="lang-code">zh</span></a>
+            <a class="lang-option" href="/ar/" hreflang="ar" lang="ar"><span>العربية</span><span class="lang-code">ar</span></a>
+          </div>
+        </details>
+
+        <a class="btn btn-primary btn-sm" href="/es/download/">Descargar v7.1.11</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow eyebrow-pq">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>v7.1.11 · Postcuántico NIST FIPS 203 & 204</span>
+            </div>
+
+            <h1>
+              Tus contraseñas nunca salen de tu dispositivo.<br>
+              <span class="gradient-text">Preparado hoy para la era cuántica del mañana.</span>
+            </h1>
+
+            <p class="lead">Gestor de código abierto Apache-2.0 sin cuentas en la nube ni telemetría. Bóveda Argon2id + AES-256-GCM con TLS híbrido ML-KEM-768 y firmas ML-DSA-65.</p>
+
+            <div class="btn-row">
+              <a
+                id="hero-primary-cta"
+                class="btn btn-primary btn-lg"
+                href="/es/download/"
+                data-os-windows="Descargar para Windows"
+                data-href-windows="/es/download/#dl-windows"
+                data-os-linux="Descargar para Linux"
+                data-href-linux="/es/download/#dl-linux"
+                data-os-android="Descargar APK Android"
+                data-href-android="/es/download/#dl-android"
+                data-os-macos="Ver versiones (v7.1.11)"
+                data-href-macos="/es/download/">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span data-cta-text>Descargar gratis (v7.1.11)</span>
+              </a>
+
+              <a class="btn btn-secondary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="4"/>
+                  <path d="M9 12l2 2 4-4"/>
+                </svg>
+                <span>Tienda Firefox (AMO)</span>
+              </a>
+
+              <a class="btn btn-ghost btn-lg" href="/es/guvenlik/"><span>Ver criptografía</span></a>
+            </div>
+
+            <ul class="hero-meta-strip">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Código abierto Apache-2.0</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>0 % Nube / 0 % Telemetría</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Windows · Linux · Android · Navegadores</span></li>
+            </ul>
+          </div>
+
+          <div class="hero-visual">
+            <div class="floating-chip floating-chip-top float-slow" aria-hidden="true">
+              <div class="chip-icon chip-icon-pq">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <span class="chip-label">ML-KEM-768 + ML-DSA-65</span>
+                <span class="chip-sub">NIST FIPS 203 & 204 Activo</span>
+              </div>
+            </div>
+
+            <div class="device-frame">
+              <div class="device-topbar">
+                <div class="device-dots" aria-hidden="true">
+                  <span class="device-dot device-dot-r"></span>
+                  <span class="device-dot device-dot-y"></span>
+                  <span class="device-dot device-dot-g"></span>
+                </div>
+                <div class="device-title">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>kalderashield://local-vault.db · AES-256-GCM</span>
+                </div>
+                <span class="mono faint">v7.1.11</span>
+              </div>
+              <div class="device-screen">
+                <img src="/assets/images/app-vault.webp" alt="KalderaShield Vault UI" width="1280" height="800" fetchpriority="high">
+              </div>
+            </div>
+
+            <div class="floating-chip floating-chip-bottom float-delayed" aria-hidden="true">
+              <div class="chip-icon chip-icon-accent">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+              </div>
+              <div>
+                <span class="chip-label">0 B/s Tráfico Nube</span>
+                <span class="chip-sub">Air-Gapped · Solo OPFS local</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-ribbon reveal">
+          <div class="metric-card"><span class="metric-val metric-val-accent" data-count="2611">2,611</span><span class="metric-label">Pruebas unitarias automáticas (277 archivos) + 118 tests Rust</span></div>
+          <div class="metric-card"><span class="metric-val" data-count="90" data-prefix="≥" data-suffix="%">≥90%</span><span class="metric-label">Cobertura CI obligatoria (≥80 % ramas + 37 pruebas fuzz)</span></div>
+          <div class="metric-card"><span class="metric-val metric-val-pq" data-count="12">12</span><span class="metric-label">Idiomas totalmente traducidos (1.328 claves)</span></div>
+          <div class="metric-card"><span class="metric-val metric-val-accent" data-count="0">0</span><span class="metric-label">Cuentas en la nube, rastreadores, cookies o telemetría</span></div>
+        </div>
+
+        <div class="trust-badges reveal">
+          <a class="trust-pill" href="https://www.bestpractices.dev/en/projects/14390" target="_blank" rel="noopener noreferrer"><span>OpenSSF Best Practices #14390</span></a>
+          <a class="trust-pill" href="https://github.com/hafgit99/kalderashield/security/code-scanning" target="_blank" rel="noopener noreferrer"><span>CodeQL + OpenSSF Scorecard</span></a>
+          <span class="trust-pill"><span>NIST FIPS 203 &amp; FIPS 204</span></span>
+          <a class="trust-pill trust-pill-warn" href="#transparency"><span>Transparencia: Aún no se ha completado una auditoría independiente externa</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="showcase">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Vitrina interactiva</span>
+          <h2>Explora cada capa de seguridad en la interfaz real</h2>
+          <p class="lead">Haz clic en cualquier captura para ampliarla en pantalla completa.</p>
+        </div>
+
+        <div class="showcase-tabs reveal" role="tablist">
+          <button type="button" class="showcase-tab" role="tab" id="tab-vault" aria-selected="true" aria-controls="panel-vault" tabindex="0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Bóveda</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-extension" aria-selected="false" aria-controls="panel-extension" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20"/></svg>
+            <span>Extensión</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-passkey" aria-selected="false" aria-controls="panel-passkey" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg>
+            <span>Passkeys & 2FA</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Seguridad & PQ</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-generator" aria-selected="false" aria-controls="panel-generator" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+            <span>Generador</span>
+          </button>
+          <button type="button" class="showcase-tab" role="tab" id="tab-backup" aria-selected="false" aria-controls="panel-backup" tabindex="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Copias y Recuperación</span>
+          </button>
+        </div>
+
+        <div class="showcase-stage reveal" role="tabpanel" id="panel-vault" aria-labelledby="tab-vault">
+          <div class="showcase-media">
+            <img src="/assets/images/app-vault.webp" alt="KalderaShield Bóveda" width="1280" height="800" loading="lazy">
+          </div>
+          <div class="showcase-info">
+            <span class="bento-tag">SQLite OPFS local · Clave por registro</span>
+            <h3>Bóveda AES-256-GCM con aislamiento HKDF</h3>
+            <p class="muted">Accesos, tarjetas y notas se cifran exclusivamente en tu dispositivo.</p>
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Búsqueda local instantánea, carpetas y etiquetas</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Borrado automático de memoria al bloquear</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Importación sin conexión desde Bitwarden, 1Password y KeePassXC</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-stage" role="tabpanel" id="panel-extension" aria-labelledby="tab-extension" hidden>
+          <div class="showcase-dual">
+            <div class="showcase-media">
+              <img src="/assets/images/ext-popup-1280x800.png" alt="KalderaShield Extensión Popup" width="1280" height="800" loading="lazy">
+            </div>
+            <div class="showcase-thumbs">
+              <div class="showcase-thumb-card">
+                <img src="/assets/images/ext-popup-1280x800.png" alt="KalderaShield Popup Autofill" width="1280" height="800" loading="lazy">
+                <div class="showcase-thumb-cap">Popup · Autofill</div>
+              </div>
+              <div class="showcase-thumb-card">
+                <img src="/assets/images/ext-generator-1280x800.png" alt="KalderaShield Extension Generator" width="1280" height="800" loading="lazy">
+                <div class="showcase-thumb-cap">Generator · CSPRNG</div>
+              </div>
+            </div>
+          </div>
+          <div class="showcase-info">
+            <span class="bento-tag">Oficial en Mozilla AMO · Native Messaging</span>
+            <h3>Autocompletado protegido contra phishing</h3>
+            <p class="muted">Se conecta localmente con tu app de escritorio mediante Native Messaging cifrado.</p>
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Instalación en un clic y actualizaciones automáticas en Firefox AMO</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Protección Public Suffix List (eTLD+1)</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Chrome Web Store en revisión; ZIP para Chromium/Edge listo</span>
+              </li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Tienda Firefox (AMO)</a>
+              <a class="btn btn-secondary btn-sm" href="/es/eklenti/">Extensión</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-stage" role="tabpanel" id="panel-passkey" aria-labelledby="tab-passkey" hidden>
+          <div class="showcase-media">
+            <img src="/assets/images/app-passkey.webp" alt="KalderaShield Passkeys & 2FA" width="1280" height="800" loading="lazy">
+          </div>
+          <div class="showcase-info">
+            <span class="bento-tag">WebAuthn / FIDO2 · RFC 6238 TOTP</span>
+            <h3>Passkeys sin contraseña y 2FA integrado</h3>
+            <p class="muted">YubiKey, Windows Hello, Android Credential Manager y TOTP incluidos gratis.</p>
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Proveedor de Passkeys del sistema en Android 14+</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Escaneo QR y códigos TOTP de 6/8 dígitos</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Modo Duress de emergencia</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-stage" role="tabpanel" id="panel-security" aria-labelledby="tab-security" hidden>
+          <div class="showcase-media">
+            <img src="/assets/images/app-security.webp" alt="KalderaShield Seguridad & PQ" width="1280" height="800" loading="lazy">
+          </div>
+          <div class="showcase-info">
+            <span class="bento-tag bento-tag-pq">NIST FIPS 203 & 204 · Estado en vivo</span>
+            <h3>Centro de seguridad y estado postcuántico</h3>
+            <p class="muted">Supervisa el TLS 1.3 híbrido (X25519MLKEM768) y la verificación ML-DSA-65 (.pqsig).</p>
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Auditoría local de contraseñas débiles o repetidas</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Comprobación HIBP k-Anonimato opcional</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Defensa ante «Harvest Now, Decrypt Later»</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-stage" role="tabpanel" id="panel-generator" aria-labelledby="tab-generator" hidden>
+          <div class="showcase-media">
+            <img src="/assets/images/app-generator.webp" alt="KalderaShield Generador" width="1280" height="800" loading="lazy">
+          </div>
+          <div class="showcase-info">
+            <span class="bento-tag">CSPRNG · Diceware · Entropía real</span>
+            <h3>Contraseñas impredecibles y frases Diceware</h3>
+            <p class="muted">Genera secretos de 128+ bits con el generador criptográfico del sistema.</p>
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Filtro de caracteres ambiguos</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Limpieza automática del portapapeles</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Historial cifrado localmente</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="showcase-stage" role="tabpanel" id="panel-backup" aria-labelledby="tab-backup" hidden>
+          <div class="showcase-media">
+            <img src="/assets/images/app-backup.webp" alt="KalderaShield Copias y Recuperación" width="1280" height="800" loading="lazy">
+          </div>
+          <div class="showcase-info">
+            <span class="bento-tag">BIP-39 24 palabras · Sync QR y LAN</span>
+            <h3>Sincroniza sin depender de nubes externas</h3>
+            <p class="muted">Transfiere por LAN local, QR cifrado o copias .ksbackup autenticadas.</p>
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Kit de recuperación BIP-39 de 24 palabras</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>WebDAV / S3 / Nextcloud propio opcional</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span>Copias verificadas por integridad</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Ingeniería defensiva</span>
+          <h2>Superficie de ataque mínima por diseño</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-span-7 reveal">
+            <div>
+              <span class="bento-tag">Anti-Phishing · Public Suffix List (eTLD+1)</span>
+              <h3>Detiene dominios falsos al instante</h3>
+              <p>Verifica el dominio raíz real (eTLD+1) y HTTPS antes de autocompletar.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="domain-guard-demo">
+                <div class="domain-row domain-row-ok"><span>https://accounts.github.com/login</span><span class="status-badge status-ok">eTLD+1 VÁLIDO</span></div>
+                <div class="domain-row domain-row-block"><span>https://github.com.verify-account.net</span><span class="status-badge status-block">PHISHING BLOQUEADO</span></div>
+                <div class="domain-row domain-row-block"><span>http://paypa1-security.example/signin</span><span class="status-badge status-block">SIN HTTPS</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-5 reveal">
+            <div>
+              <span class="bento-tag">Tienda oficial · Native Messaging</span>
+              <h3>Publicado en Mozilla Add-ons (AMO)</h3>
+              <p>Firmado por Mozilla con actualizaciones automáticas y nueva interfaz popup/generador.</p>
+            </div>
+            <div class="ext-gallery-pair">
+              <div class="bento-media-wrap">
+                <img src="/assets/images/ext-popup-1280x800.png" alt="KalderaShield Extension Popup" width="1280" height="800" loading="lazy">
+              </div>
+              <div class="bento-media-wrap">
+                <img src="/assets/images/ext-generator-1280x800.png" alt="KalderaShield Extension Generator" width="1280" height="800" loading="lazy">
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4 reveal">
+            <div>
+              <span class="bento-tag">Cero Nube · Air-Gap</span>
+              <h3>Máxima velocidad sin internet</h3>
+              <p>Desbloquear, buscar y generar TOTP nunca contactan un servidor.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="airgap-meter">
+                <div><span class="airgap-num">0 B/s</span><div class="faint mono mt-sm">Tráfico saliente de bóveda</div></div>
+                <div class="airgap-bars" aria-hidden="true"><span class="airgap-bar"></span><span class="airgap-bar"></span><span class="airgap-bar"></span><span class="airgap-bar"></span><span class="airgap-bar"></span><span class="airgap-bar"></span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4 reveal">
+            <div>
+              <span class="bento-tag">BIP-39 · 256 bits</span>
+              <h3>Kit de recuperación de 24 palabras</h3>
+              <p>Recupera tu bóveda sin conexión incluso si olvidas tu contraseña maestra.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="bip39-grid">
+                <div class="bip39-word"><span>01</span>kaldera</div>
+                <div class="bip39-word"><span>02</span>granite</div>
+                <div class="bip39-word"><span>03</span>lattice</div>
+                <div class="bip39-word"><span>04</span>quartz</div>
+                <div class="bip39-word"><span>05</span>bastion</div>
+                <div class="bip39-word"><span>06</span>zenith</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="bento-card bento-span-4 reveal">
+            <div>
+              <span class="bento-tag bento-tag-pq">Seguridad hardware</span>
+              <h3>AndroidKeyStore y FLAG_SECURE</h3>
+              <p>Almacén hardware, bloqueo de capturas y APKs multi-ABI firmados.</p>
+            </div>
+            <div class="bento-visual">
+              <div class="stack-sm">
+                <div class="domain-row domain-row-ok"><span class="mono">AndroidKeyStore</span><span class="status-badge status-ok">ACTIVE</span></div>
+                <div class="domain-row"><span class="mono">Screen Capture</span><span class="status-badge status-pq">FLAG_SECURE</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="architecture">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow eyebrow-pq">Arquitectura criptográfica y PQ</span>
+          <h2>Doble canal: Bóveda local + Transporte y firma postcuántica</h2>
+          <p class="lead">Argon2id + HKDF + AES-256-GCM unidos a NIST FIPS 203 (ML-KEM-768) y FIPS 204 (ML-DSA-65).</p>
+        </div>
+
+        <div class="diagram-shell reveal">
+          <div class="diagram-legend">
+            <div><strong>Flujo criptográfico en vivo</strong><span class="faint"> — Las claves viven en RAM local y se limpian al bloquear</span></div>
+            <div class="legend-pills">
+              <span class="legend-pill"><span class="legend-dot legend-dot-vault"></span>Bóveda local (AES-256-GCM)</span>
+              <span class="legend-pill"><span class="legend-dot legend-dot-pq"></span>Postcuántico (FIPS 203 & 204)</span>
+              <span class="legend-pill"><span class="legend-dot legend-dot-verify"></span>Cadena de suministro</span>
+            </div>
+          </div>
+
+          <svg class="crypto-svg" viewBox="0 0 1120 420" role="img" aria-label="KalderaShield Cryptography &amp; Post-Quantum Architecture">
+            <defs>
+              <marker id="arrow-v-es" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2dd4bf"/></marker>
+              <marker id="arrow-p-es" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#818cf8"/></marker>
+            </defs>
+            <text x="20" y="34" class="svg-badge-text">LAYER A · LOCAL VAULT ENCRYPTION (AES-256-GCM · 0 B/s CLOUD)</text>
+            <path d="M 244 114 L 306 114" class="svg-track"/><path d="M 244 114 L 306 114" class="svg-pulse-vault" marker-end="url(#arrow-v-es)"/>
+            <path d="M 526 114 L 588 114" class="svg-track"/><path d="M 526 114 L 588 114" class="svg-pulse-vault" marker-end="url(#arrow-v-es)"/>
+            <path d="M 808 114 L 870 114" class="svg-track"/><path d="M 808 114 L 870 114" class="svg-pulse-vault" marker-end="url(#arrow-v-es)"/>
+            <g><rect x="20" y="56" width="224" height="116" rx="14" class="svg-node"/><text x="38" y="84" class="svg-badge-text">01 · INPUT</text><text x="38" y="110" class="svg-title">Master Key + Salt</text><text x="38" y="132" class="svg-sub">YubiKey / BIP-39</text><text x="38" y="150" class="svg-sub">Local RAM Only</text></g>
+            <g><rect x="308" y="56" width="218" height="116" rx="14" class="svg-node-accent"/><text x="326" y="84" class="svg-badge-text">02 · KDF</text><text x="326" y="110" class="svg-title">Argon2id (RFC 9106)</text><text x="326" y="132" class="svg-sub">64 MiB · 4 iter</text><text x="326" y="150" class="svg-sub">2 lanes (Native)</text></g>
+            <g><rect x="590" y="56" width="218" height="116" rx="14" class="svg-node"/><text x="608" y="84" class="svg-badge-text">03 · ISOLATION</text><text x="608" y="110" class="svg-title">HKDF-SHA256</text><text x="608" y="132" class="svg-sub">Per-Entry Subkey</text><text x="608" y="150" class="svg-sub">96-bit CSPRNG Nonce</text></g>
+            <g><rect x="872" y="56" width="228" height="116" rx="14" class="svg-node-accent"/><text x="890" y="84" class="svg-badge-text">04 · AEAD STORE</text><text x="890" y="110" class="svg-title">AES-256-GCM</text><text x="890" y="132" class="svg-sub">Local SQLite OPFS</text><text x="890" y="150" class="svg-sub">AAD Integrity Tag</text></g>
+            <line x1="20" y1="212" x2="1100" y2="212" stroke="rgba(148,163,184,0.18)" stroke-dasharray="6 6"/>
+            <text x="20" y="248" class="svg-badge-pq">LAYER B · POST-QUANTUM TRANSPORT &amp; RELEASE SIGNING (v7.1.9+)</text>
+            <path d="M 350 326 L 418 326" class="svg-track"/><path d="M 350 326 L 418 326" class="svg-pulse-pq" marker-end="url(#arrow-p-es)"/>
+            <path d="M 730 326 L 798 326" class="svg-track"/><path d="M 730 326 L 798 326" class="svg-pulse-pq" marker-end="url(#arrow-p-es)"/>
+            <g><rect x="20" y="268" width="330" height="118" rx="14" class="svg-node-pq"/><text x="38" y="296" class="svg-badge-pq">NIST FIPS 203 · TLS 1.3</text><text x="38" y="322" class="svg-title">X25519MLKEM768 Hybrid</text><text x="38" y="344" class="svg-sub">rustls + aws-lc-rs</text><text x="38" y="362" class="svg-sub">secp256r1MLKEM768</text></g>
+            <g><rect x="420" y="268" width="310" height="118" rx="14" class="svg-node-pq"/><text x="438" y="296" class="svg-badge-pq">NIST FIPS 204 · SIGNATURE</text><text x="438" y="322" class="svg-title">ML-DSA-65 (.pqsig)</text><text x="438" y="344" class="svg-sub">SHA256SUMS + Manifest</text><text x="438" y="362" class="svg-sub">src-tauri/src/pq_sig.rs</text></g>
+            <g><rect x="800" y="268" width="300" height="118" rx="14" class="svg-node"/><text x="818" y="296" class="svg-badge-text">SUPPLY CHAIN</text><text x="818" y="322" class="svg-title">Cosign + SLSA + .sig</text><text x="818" y="344" class="svg-sub">GitHub OIDC Keyless</text><text x="818" y="362" class="svg-sub">Dual Classical + PQ</text></g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="crypto-lab-section">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Laboratorio criptográfico</span>
+          <h2>Comprueba cómo Argon2id frena la fuerza bruta</h2>
+          <p class="lead">100 % local en tu navegador, cero peticiones de red.</p>
+        </div>
+
+        <div
+          id="crypto-lab"
+          class="lab-shell reveal"
+          data-str-weak="Débil"
+          data-str-fair="Media"
+          data-str-strong="Fuerte"
+          data-str-fortress="Fortaleza criptográfica"
+          data-unit-instant="&lt; 1 s"
+          data-unit-sec="s"
+          data-unit-min="min"
+          data-unit-hr="h"
+          data-unit-day="días"
+          data-unit-yr="años"
+          data-unit-kyr="mil años"
+          data-unit-myr="M años"
+          data-unit-byr="MM años"
+          data-unit-bits="bits">
+          <div>
+            <label for="lab-password-input" class="bento-tag">Escribe un ejemplo o genera con CSPRNG</label>
+            <div class="lab-input-wrap">
+              <input id="lab-password-input" class="lab-input" type="text" value="kaldera-granite-lattice-quartz-42" autocomplete="off" spellcheck="false" aria-label="Escribe un ejemplo o genera con CSPRNG">
+              <button type="button" id="lab-toggle-vis" class="btn btn-secondary btn-sm" data-label-show="Mostrar" data-label-hide="Ocultar">Ocultar</button>
+            </div>
+            <p class="lab-warning" role="note">Escribe una contraseña de ejemplo. Nunca pegues una contraseña real en un sitio web, ni siquiera en este.</p>
+            <div class="lab-presets">
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-preset="16">16 car.</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-preset="20">20 car.</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-preset="24">24 car.</button>
+              <button type="button" class="btn btn-pq btn-sm" data-gen-preset="diceware">Diceware 5 palabras</button>
+            </div>
+            <div class="lab-metrics">
+              <div class="lab-stat"><span class="lab-stat-k">Entropía</span><span class="lab-stat-v" id="lab-entropy-val">—</span></div>
+              <div class="lab-stat"><span class="lab-stat-k">Conjunto</span><span class="lab-stat-v" id="lab-pool-val">—</span></div>
+              <div class="lab-stat"><span class="lab-stat-k">Fuerza</span><span class="lab-stat-v" id="lab-strength-val">—</span></div>
+            </div>
+            <p class="lab-entropy-note" id="lab-entropy-note" hidden>Límite superior: supone que cada carácter se eligió al azar. Una contraseña que se te ocurra es más débil que esta cifra.</p>
+          </div>
+
+          <div class="lab-chart-panel">
+            <div><h3>Comparativa frente a clúster GPU sin conexión</h3><p class="lab-note mt-sm">Modelo 8× RTX 4090 (50 % del espacio de claves).</p></div>
+            <div class="stack-md">
+              <div class="lab-bar-row">
+                <div class="lab-bar-head"><span class="lab-bar-name">KalderaShield · Argon2id (64 MiB, 4 iter)</span><span class="lab-bar-time" id="lab-time-argon">—</span></div>
+                <svg class="lab-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" x="0" y="0" width="100" height="10" rx="5"/><rect id="lab-bar-argon" class="bar-fill-argon" x="0" y="0" width="96" height="10" rx="5"/></svg>
+              </div>
+              <div class="lab-bar-row">
+                <div class="lab-bar-head"><span class="lab-bar-name">PBKDF2-HMAC-SHA256 (600,000 iter)</span><span class="lab-bar-time" id="lab-time-pbkdf">—</span></div>
+                <svg class="lab-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" x="0" y="0" width="100" height="10" rx="5"/><rect id="lab-bar-pbkdf" class="bar-fill-pbkdf" x="0" y="0" width="70" height="10" rx="5"/></svg>
+              </div>
+              <div class="lab-bar-row">
+                <div class="lab-bar-head"><span class="lab-bar-name">SHA-256 sin sal</span><span class="lab-bar-time" id="lab-time-sha">—</span></div>
+                <svg class="lab-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" x="0" y="0" width="100" height="10" rx="5"/><rect id="lab-bar-sha" class="bar-fill-sha" x="0" y="0" width="38" height="10" rx="5"/></svg>
+              </div>
+            </div>
+            <p class="lab-note">Nota: Nunca introduzcas tu contraseña maestra real en una web.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="comparison">
+      <div class="wrap stack-lg">
+        <div class="reveal">
+          <div class="section-head"><span class="eyebrow eyebrow-pq">Especificación técnica</span><h2>Matriz criptográfica y postcuántica</h2></div>
+          <div class="table-card"><div class="table-scroll">
+            <table class="rich-table">
+              <thead><tr><th>Capa</th><th>Algoritmo / Estándar</th><th>Parámetros</th><th>Amenaza mitigada</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">KDF</th><td><span class="algo-pill">Argon2id</span> · RFC 9106</td><td class="mono">64 MiB · 4 iter · 2 lanes (Native)</td><td>GPU / ASIC brute-force defense</td></tr>
+                <tr><th scope="row">AEAD</th><td><span class="algo-pill">AES-256-GCM</span> + HKDF-SHA256</td><td class="mono">256-bit key · 96-bit nonce · AAD</td><td>Per-entry confidentiality &amp; integrity</td></tr>
+                <tr><th scope="row">Hybrid TLS 1.3</th><td><span class="algo-pill algo-pill-pq">ML-KEM-768</span> · NIST FIPS 203</td><td class="mono">X25519MLKEM768 · secp256r1MLKEM768</td><td>Harvest Now, Decrypt Later defense</td></tr>
+                <tr><th scope="row">Release Signing</th><td><span class="algo-pill algo-pill-pq">ML-DSA-65</span> · NIST FIPS 204</td><td class="mono">.pqsig binary &amp; manifest verification</td><td>Quantum-resistant authenticity</td></tr>
+                <tr><th scope="row">Supply Chain</th><td><span class="algo-pill">Cosign OIDC</span> + Tauri Ed25519</td><td class="mono">SHA256SUMS.txt · .sigstore.json · .sig</td><td>Keyless provenance attestation</td></tr>
+                <tr><th scope="row">Recovery &amp; 2FA</th><td><span class="algo-pill">BIP-39</span> + WebAuthn + TOTP</td><td class="mono">24 words (256-bit) · RFC 6238</td><td>Offline vault recovery &amp; hardware MFA</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+        </div>
+
+        <div class="reveal">
+          <div class="section-head"><span class="eyebrow">Comparación arquitectónica</span><h2>Qué hace diferente a KalderaShield</h2></div>
+          <div class="table-card"><div class="table-scroll">
+            <table class="rich-table">
+              <thead><tr><th>Característica</th><th class="col-ks">KalderaShield</th><th>SaaS en la nube</th><th>Escritorio clásico</th></tr></thead>
+              <tbody>
+                  <tr>
+                    <th scope="row">Cuenta en la nube obligatoria</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">No (100 % local)</span></td>
+                    <td><span class="cell-badge cell-no">Obligatoria</span></td>
+                    <td><span class="cell-badge cell-partial">No</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Postcuántico NIST FIPS 203/204</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">ML-KEM-768 + ML-DSA-65</span></td>
+                    <td><span class="cell-badge cell-no">Solo TLS perimetral</span></td>
+                    <td><span class="cell-badge cell-partial">No</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Argon2id + HKDF por entrada</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Sí (64 MiB nativo)</span></td>
+                    <td><span class="cell-badge cell-no">Varía</span></td>
+                    <td><span class="cell-badge cell-partial">Clave de archivo</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Extensión + Protección PSL</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Firefox AMO oficial + Bridge</span></td>
+                    <td><span class="cell-badge cell-no">Sí</span></td>
+                    <td><span class="cell-badge cell-partial">Terceros</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Passkeys / WebAuthn + TOTP</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Incluido gratis</span></td>
+                    <td><span class="cell-badge cell-no">Suele ser de pago</span></td>
+                    <td><span class="cell-badge cell-partial">Parcial</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Cero telemetría y cookies</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Verificable 0 %</span></td>
+                    <td><span class="cell-badge cell-no">Datos de uso</span></td>
+                    <td><span class="cell-badge cell-partial">Sí</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Sync QR y LAN sin nube</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Integrado</span></td>
+                    <td><span class="cell-badge cell-no">Depende de la nube</span></td>
+                    <td><span class="cell-badge cell-partial">Copia manual</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Recuperación BIP-39 24 palabras</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Sí</span></td>
+                    <td><span class="cell-badge cell-no">Restablecimiento cuenta</span></td>
+                    <td><span class="cell-badge cell-partial">Raro</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Licencia abierta y precio</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Apache-2.0 · Gratis siempre</span></td>
+                    <td><span class="cell-badge cell-no">Suscripción</span></td>
+                    <td><span class="cell-badge cell-partial">Código abierto</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Auditoría externa independiente</th>
+                    <td class="col-ks"><span class="cell-badge cell-partial">Aún no realizada (abierta)</span></td>
+                    <td><span class="cell-badge cell-no">Normalmente sí</span></td>
+                    <td><span class="cell-badge cell-partial">Varía</span></td>
+                  </tr>
+              </tbody>
+            </table>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <div class="wrap">
+        <div class="section-head section-head-center reveal">
+          <span class="eyebrow">KalderaShield en 90 segundos</span>
+          <h2>Mira la bóveda local en acción</h2>
+          <p class="lead">Sin reproductores externos ni cookies — MP4 propio con 12 idiomas de subtítulos.</p>
+        </div>
+        <div class="video-frame reveal">
+          <video class="video-el" controls preload="metadata" playsinline poster="/assets/images/video-poster.webp">
+            <source src="/assets/video/kalderashield-promo.mp4" type="video/mp4">
+            <track kind="subtitles" src="/assets/video/subs/en.vtt" srclang="en" label="English">
+            <track kind="subtitles" src="/assets/video/subs/tr.vtt" srclang="tr" label="Türkçe">
+            <track kind="subtitles" src="/assets/video/subs/de.vtt" srclang="de" label="Deutsch">
+            <track kind="subtitles" src="/assets/video/subs/fr.vtt" srclang="fr" label="Français">
+            <track kind="subtitles" src="/assets/video/subs/es.vtt" srclang="es" label="Español" default>
+            <track kind="subtitles" src="/assets/video/subs/it.vtt" srclang="it" label="Italiano">
+            <track kind="subtitles" src="/assets/video/subs/pt.vtt" srclang="pt" label="Português">
+            <track kind="subtitles" src="/assets/video/subs/ru.vtt" srclang="ru" label="Русский">
+            <track kind="subtitles" src="/assets/video/subs/ja.vtt" srclang="ja" label="日本語">
+            <track kind="subtitles" src="/assets/video/subs/ko.vtt" srclang="ko" label="한국어">
+            <track kind="subtitles" src="/assets/video/subs/zh.vtt" srclang="zh" label="中文">
+            <track kind="subtitles" src="/assets/video/subs/ar.vtt" srclang="ar" label="العربية">
+          </video>
+          <div class="video-meta"><span>MP4 autoalojado · Cero iframes o rastreadores</span><span class="mono">12 WebVTT Tracks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="downloads">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Centro de descargas</span>
+          <h2>Paquetes verificables para cada plataforma (v7.1.11)</h2>
+          <p class="lead">Publicados con SHA256SUMS.txt, ML-DSA-65 (.pqsig) y Cosign.</p>
+        </div>
+
+        <div class="hub-grid">
+          <article class="hub-card hub-card-featured reveal">
+            <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
+            <a class="btn btn-primary btn-sm" href="/es/download/#dl-linux">Descargas</a>
+          </article>
+          <article class="hub-card reveal">
+            <div><span class="status-badge status-pq">NSIS · MSI · PORTABLE</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm"><strong>Aviso transparente de firma:</strong> Los instaladores de Windows aún no tienen firma Authenticode (SmartScreen puede avisar). Verifica con <code>SHA256SUMS.txt</code> + <code>.pqsig</code>.</div></div>
+            <a class="btn btn-secondary btn-sm" href="/es/download/#dl-windows">Descargas</a>
+          </article>
+          <article class="hub-card hub-card-featured reveal">
+            <div><span class="status-badge status-ok">OFFICIAL STORE</span><h3 class="mt-md">Firefox AMO + Android APK</h3><p class="muted mt-sm">Mozilla Add-ons v7.1.12.0 &amp; Signed Multi-ABI Android APKs.</p></div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Tienda Firefox (AMO)</a>
+              <a class="btn btn-secondary btn-sm" href="/es/download/#dl-android">Android APK</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="terminal-card reveal">
+          <div class="terminal-head">
+            <span>verify-release.sh · SHA-256 + ML-DSA-65 (.pqsig)</span>
+            <button type="button" class="terminal-copy" data-copy-target="verify-cmd" data-copied-label="¡Copiado!">Copiar</button>
+          </div>
+          <pre id="verify-cmd" class="terminal-code" data-copy-raw="curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt
+curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.pqsig
+sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt
+<span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.pqsig
+<span class="t-prompt">$</span> sha256sum -c --ignore-missing SHA256SUMS.txt</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="transparency">
+      <div class="wrap stack-lg">
+        <div class="audit-banner reveal">
+          <div>
+            <span class="eyebrow eyebrow-warn">Transparencia radical</span>
+            <h2>Confianza basada en pruebas verificables</h2>
+            <p class="muted mt-md">Aún no existe una auditoría externa completada; el modelo de amenazas, código fuente, 2.611 pruebas y política de firma son totalmente públicos.</p>
+            <div class="btn-row mt-md">
+              <a class="btn btn-secondary btn-sm" href="/es/code-signing-policy.html">Política de firmas</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+            </div>
+          </div>
+          <ul class="audit-checklist">
+            <li><svg class="audit-icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>2,611 unit + 118 Rust + 37 fuzz tests</span></li>
+            <li><svg class="audit-icon-pq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>NIST FIPS 203 ML-KEM-768 + FIPS 204 ML-DSA-65</span></li>
+            <li><svg class="audit-icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Apache-2.0 · OpenSSF Best Practices #14390</span></li>
+            <li><svg class="audit-icon-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Transparencia: Aún no se ha completado una auditoría independiente externa</span></li>
+          </ul>
+        </div>
+
+        <div class="cta-card reveal">
+          <span class="eyebrow">Gratis · Código abierto Apache-2.0</span>
+          <h2>Recupera el control de tu identidad digital</h2>
+          <p class="lead">Configura tu bóveda local en minutos, sin cuentas ni telemetría.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-lg" href="/es/download/">Descargar gratis (v7.1.11)</a>
+            <a class="btn btn-secondary btn-lg" href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">Ver en GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/es/">
+            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
+            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          </a>
+          <p class="footer-brand-desc">Gestor de contraseñas local-first, de código abierto y listo para la era postcuántica bajo licencia Apache-2.0.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Producto</h3>
+          <ul>
+            <li><a href="/es/urun/">Características</a></li>
+            <li><a href="/es/guvenlik/">Seguridad & PQ</a></li>
+            <li><a href="/es/eklenti/">Extensión de navegador</a></li>
+            <li><a href="/es/sss/">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Descargas</h3>
+          <ul>
+            <li><a href="/es/download/">Centro de descargas</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Tienda oficial Firefox (AMO)</a></li>
+            <li><a href="/es/download/#dl-linux">Linux y Windows</a></li>
+            <li><a href="/es/download/#dl-android">APK de Android</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Seguridad y Legal</h3>
+          <ul>
+            <li><a href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">Código fuente (GitHub)</a></li>
+            <li><a href="/es/privacy.html">Privacidad</a></li>
+            <li><a href="/es/terms.html">Términos (Apache-2.0)</a></li>
+            <li><a href="/es/code-signing-policy.html">Política de firmas</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KalderaShield · Código abierto Apache-2.0 · Web sin cookies ni telemetría</span>
+        <span class="mono">KalderaShield v7.1.11 · Apache-2.0 · 12 Locales · Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/crypto-lab.js" defer></script>
+</body>
+</html>

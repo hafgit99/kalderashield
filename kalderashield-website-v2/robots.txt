@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# The site is a set of static pages: the homepage, the download page, the
+# generated product/security/platform pages and the legal documents. The
+# sitemap lists every indexable URL; nothing else exists to crawl.
+
+# Without this line a crawler has to guess where the sitemap lives. The host
+# comes from site.config.json, and check-placeholders.cjs fails the build if this
+# line and that file ever disagree.
+Sitemap: https://kalderashield.com/sitemap.xml

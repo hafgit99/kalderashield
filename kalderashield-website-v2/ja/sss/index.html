@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr" data-theme="dark" data-site-version="7.1.11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>よくある質問 (FAQ) — KalderaShield</title>
+  <meta name="description" content="ローカル設計・耐量子暗号・Windows 署名・Apache-2.0 に関する回答。">
+  <meta name="keywords" content="オフライン パスワードマネージャー, ローカル パスワード管理, 耐量子暗号, オープンソース, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, パスキー, Apache-2.0">
+  <meta name="author" content="KalderaShield">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://kalderashield.com/ja/sss/">
+  <link rel="alternate" hreflang="en" href="https://kalderashield.com/sss/">
+  <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/sss/">
+  <link rel="alternate" hreflang="de" href="https://kalderashield.com/de/sss/">
+  <link rel="alternate" hreflang="fr" href="https://kalderashield.com/fr/sss/">
+  <link rel="alternate" hreflang="es" href="https://kalderashield.com/es/sss/">
+  <link rel="alternate" hreflang="it" href="https://kalderashield.com/it/sss/">
+  <link rel="alternate" hreflang="pt" href="https://kalderashield.com/pt/sss/">
+  <link rel="alternate" hreflang="ru" href="https://kalderashield.com/ru/sss/">
+  <link rel="alternate" hreflang="ja" href="https://kalderashield.com/ja/sss/">
+  <link rel="alternate" hreflang="ko" href="https://kalderashield.com/ko/sss/">
+  <link rel="alternate" hreflang="zh" href="https://kalderashield.com/zh/sss/">
+  <link rel="alternate" hreflang="ar" href="https://kalderashield.com/ar/sss/">
+  <link rel="alternate" hreflang="x-default" href="https://kalderashield.com/sss/">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KalderaShield">
+  <meta property="og:url" content="https://kalderashield.com/ja/sss/">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:title" content="よくある質問 (FAQ) — KalderaShield">
+  <meta property="og:description" content="ローカル設計・耐量子暗号・Windows 署名・Apache-2.0 に関する回答。">
+  <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="よくある質問 (FAQ) — KalderaShield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="よくある質問 (FAQ) — KalderaShield">
+  <meta name="twitter:description" content="ローカル設計・耐量子暗号・Windows 署名・Apache-2.0 に関する回答。">
+  <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="よくある質問 (FAQ) — KalderaShield">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kalderashield.com/#organization",
+      "name": "KalderaShield",
+      "url": "https://kalderashield.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kalderashield.com/assets/images/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/hafgit99/kalderashield",
+        "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+        "https://www.bestpractices.dev/en/projects/14390"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "security",
+        "email": "admin@kalderashield.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kalderashield.com/#website",
+      "url": "https://kalderashield.com/",
+      "name": "KalderaShield",
+      "inLanguage": "ja",
+      "publisher": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kalderashield.com/ja/sss/#webpage",
+      "url": "https://kalderashield.com/ja/sss/",
+      "name": "よくある質問 (FAQ) — KalderaShield",
+      "description": "ローカル設計・耐量子暗号・Windows 署名・Apache-2.0 に関する回答。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://kalderashield.com/#website"
+      },
+      "about": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://kalderashield.com/ja/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "よくある質問 (FAQ)",
+          "item": "https://kalderashield.com/ja/sss/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "inLanguage": "ja",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "クラウドアカウント必須",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不要 (100% ローカル) — クラウドアカウント不要・テレメトリゼロの Apache-2.0 オープンソース パスワードマネージャー。Argon2id + AES-256-GCM 保管庫と ML-KEM-768 / ML-DSA-65 耐量子保護を統合。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "NIST FIPS 203/204 耐量子",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Argon2id + HKDF + AES-256-GCM に NIST FIPS 203 (ML-KEM-768) と FIPS 204 (ML-DSA-65) を統合。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Windows SmartScreen & Authenticode",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "署名の正直な開示： Windows 版は現在 Authenticode 未署名です（SmartScreen 警告が出る場合があります）。実行前に SHA256SUMS.txt と .pqsig で検証してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "第三者独立監査",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "透明性：独立第三者セキュリティ監査は未実施です. 独立第三者監査は未完了です。脅威モデル・ソースコード・2,611 件のテスト・署名ポリシーを全面公開しています。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ブラウザ拡張 + PSL 保護",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "デスクトップ保管庫と暗号化 Native Messaging でローカル連携し、ブラウザには秘密情報を保存しません。 Firefox Add-ons (AMO) からワンクリック導入・自動更新 · Public Suffix List (eTLD+1) による偽サイト遮断 · Chrome ストア審査中・Chromium/Edge ZIP 提供中"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "エアギャップ QR & LAN 同期",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "LAN 同期・暗号化 QR・認証付き .ksbackup で安全に移行できます。 24 単語 BIP-39 緊急復旧キット · 任意の自前 WebDAV / S3 / Nextcloud 同期 · 整合性検証付きスナップショット"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "オープンソース & 価格",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apache-2.0 ライセンスのローカル優先・耐量子対応・ゼロテレメトリ オープンソース パスワードマネージャー。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/ja/" aria-label="KalderaShield ホーム">
+        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
+        <span>Kaldera<span class="brand-accent">Shield</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="メインナビゲーション">
+        <a class="nav-link" href="/ja/urun/">製品</a>
+        <a class="nav-link" href="/ja/guvenlik/">セキュリティ</a>
+        <a class="nav-link" href="/ja/eklenti/">拡張機能</a>
+        <a class="nav-link" href="/ja/download/">ダウンロード</a>
+        <a class="nav-link" href="/ja/sss/" aria-current="page">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="pill-switch"
+          data-theme-toggle
+          data-label-dark="ダーク"
+          data-label-light="ライト"
+          data-label-system="システム"
+          aria-label="テーマ切替">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span data-theme-label>ダーク</span>
+        </button>
+
+        <details class="lang-menu">
+          <summary class="pill-switch" aria-label="言語を選択">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>JA</span>
+          </summary>
+          <div class="lang-dropdown" role="menu" aria-label="言語を選択">
+            <a class="lang-option" href="/sss/" hreflang="en" lang="en"><span>English</span><span class="lang-code">en</span></a>
+            <a class="lang-option" href="/tr/sss/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">tr</span></a>
+            <a class="lang-option" href="/de/sss/" hreflang="de" lang="de"><span>Deutsch</span><span class="lang-code">de</span></a>
+            <a class="lang-option" href="/fr/sss/" hreflang="fr" lang="fr"><span>Français</span><span class="lang-code">fr</span></a>
+            <a class="lang-option" href="/es/sss/" hreflang="es" lang="es"><span>Español</span><span class="lang-code">es</span></a>
+            <a class="lang-option" href="/it/sss/" hreflang="it" lang="it"><span>Italiano</span><span class="lang-code">it</span></a>
+            <a class="lang-option" href="/pt/sss/" hreflang="pt" lang="pt"><span>Português</span><span class="lang-code">pt</span></a>
+            <a class="lang-option" href="/ru/sss/" hreflang="ru" lang="ru"><span>Русский</span><span class="lang-code">ru</span></a>
+            <a class="lang-option" href="/ja/sss/" hreflang="ja" lang="ja" aria-current="true"><span>日本語</span><span class="lang-code">ja</span></a>
+            <a class="lang-option" href="/ko/sss/" hreflang="ko" lang="ko"><span>한국어</span><span class="lang-code">ko</span></a>
+            <a class="lang-option" href="/zh/sss/" hreflang="zh" lang="zh"><span>中文</span><span class="lang-code">zh</span></a>
+            <a class="lang-option" href="/ar/sss/" hreflang="ar" lang="ar"><span>العربية</span><span class="lang-code">ar</span></a>
+          </div>
+        </details>
+
+        <a class="btn btn-primary btn-sm" href="/ja/download/">v7.1.11 入手</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="メニューを開く">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/ja/">ホーム</a>
+          <span>/</span>
+          <span>FAQ</span>
+        </nav>
+        <div class="section-head">
+          <span class="eyebrow">FAQ · v7.1.11</span>
+          <h1>セキュリティと導入に関する明確な回答</h1>
+          <p class="lead">オフライン運用・コード署名・拡張機能・BIP-39 復旧の詳細。</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-band"><div class="wrap"><div class="faq-list reveal">
+          <details class="faq-item" open>
+            <summary>クラウドアカウント必須</summary>
+            <div class="faq-answer">不要 (100% ローカル) — クラウドアカウント不要・テレメトリゼロの Apache-2.0 オープンソース パスワードマネージャー。Argon2id + AES-256-GCM 保管庫と ML-KEM-768 / ML-DSA-65 耐量子保護を統合。</div>
+          </details>
+          <details class="faq-item">
+            <summary>NIST FIPS 203/204 耐量子</summary>
+            <div class="faq-answer">Argon2id + HKDF + AES-256-GCM に NIST FIPS 203 (ML-KEM-768) と FIPS 204 (ML-DSA-65) を統合。</div>
+          </details>
+          <details class="faq-item">
+            <summary>Windows SmartScreen & Authenticode</summary>
+            <div class="faq-answer">署名の正直な開示： Windows 版は現在 Authenticode 未署名です（SmartScreen 警告が出る場合があります）。実行前に SHA256SUMS.txt と .pqsig で検証してください。</div>
+          </details>
+          <details class="faq-item">
+            <summary>第三者独立監査</summary>
+            <div class="faq-answer">透明性：独立第三者セキュリティ監査は未実施です. 独立第三者監査は未完了です。脅威モデル・ソースコード・2,611 件のテスト・署名ポリシーを全面公開しています。</div>
+          </details>
+          <details class="faq-item">
+            <summary>ブラウザ拡張 + PSL 保護</summary>
+            <div class="faq-answer">デスクトップ保管庫と暗号化 Native Messaging でローカル連携し、ブラウザには秘密情報を保存しません。 Firefox Add-ons (AMO) からワンクリック導入・自動更新 · Public Suffix List (eTLD+1) による偽サイト遮断 · Chrome ストア審査中・Chromium/Edge ZIP 提供中</div>
+          </details>
+          <details class="faq-item">
+            <summary>エアギャップ QR & LAN 同期</summary>
+            <div class="faq-answer">LAN 同期・暗号化 QR・認証付き .ksbackup で安全に移行できます。 24 単語 BIP-39 緊急復旧キット · 任意の自前 WebDAV / S3 / Nextcloud 同期 · 整合性検証付きスナップショット</div>
+          </details>
+          <details class="faq-item">
+            <summary>オープンソース & 価格</summary>
+            <div class="faq-answer">Apache-2.0 ライセンスのローカル優先・耐量子対応・ゼロテレメトリ オープンソース パスワードマネージャー。</div>
+          </details>
+    </div></div></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/ja/">
+            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
+            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          </a>
+          <p class="footer-brand-desc">Apache-2.0 ライセンスのローカル優先・耐量子対応・ゼロテレメトリ オープンソース パスワードマネージャー。</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>製品</h3>
+          <ul>
+            <li><a href="/ja/urun/">製品機能</a></li>
+            <li><a href="/ja/guvenlik/">セキュリティ & PQ</a></li>
+            <li><a href="/ja/eklenti/">ブラウザ拡張機能</a></li>
+            <li><a href="/ja/sss/">よくある質問</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>ダウンロード</h3>
+          <ul>
+            <li><a href="/ja/download/">ダウンロード (v7.1.11)</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 公式ストア (AMO)</a></li>
+            <li><a href="/ja/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/ja/download/#dl-android">Android APK</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>セキュリティ・法務</h3>
+          <ul>
+            <li><a href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">ソースコード (GitHub)</a></li>
+            <li><a href="/ja/privacy.html">プライバシーポリシー</a></li>
+            <li><a href="/ja/terms.html">利用規約 (Apache-2.0)</a></li>
+            <li><a href="/ja/code-signing-policy.html">コード署名ポリシー</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KalderaShield · Apache-2.0 オープンソース · Cookie なし・テレメトリゼロ</span>
+        <span class="mono">KalderaShield v7.1.11 · Apache-2.0 · 12 Locales · Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+</body>
+</html>

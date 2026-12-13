@@ -1,0 +1,23 @@
+{
+  "domain": "kalderashield.com",
+  "brand": "KalderaShield",
+  "repository": "hafgit99/kalderashield",
+  "release": {
+    "desktop": "7.1.11",
+    "extension": "7.1.12.0"
+  },
+  "claims": {
+    "tests": 2611,
+    "testFiles": 277,
+    "rustTests": 118,
+    "fuzzTests": 37,
+    "lineCoverage": 90
+  },
+  "email": {
+    "admin": "admin@kalderashield.com",
+    "security": "admin@kalderashield.com"
+  },
+  "legal": {
+    "governingLaw": "Türkiye Cumhuriyeti"
+  }
+}

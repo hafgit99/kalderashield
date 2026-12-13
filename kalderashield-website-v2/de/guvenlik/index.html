@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="de" dir="ltr" data-theme="dark" data-site-version="7.1.11">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sicherheit &amp; Post-Quanten — KalderaShield</title>
+  <meta name="description" content="Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65 und Audit-Status.">
+  <meta name="keywords" content="Offline Passwortmanager, lokaler Passwortmanager, Post-Quanten Passwortmanager, Open Source Passwortmanager, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, Passkey Manager, ohne Cloud, Apache-2.0">
+  <meta name="author" content="KalderaShield">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#07090f">
+  <link rel="canonical" href="https://kalderashield.com/de/guvenlik/">
+  <link rel="alternate" hreflang="en" href="https://kalderashield.com/guvenlik/">
+  <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/guvenlik/">
+  <link rel="alternate" hreflang="de" href="https://kalderashield.com/de/guvenlik/">
+  <link rel="alternate" hreflang="fr" href="https://kalderashield.com/fr/guvenlik/">
+  <link rel="alternate" hreflang="es" href="https://kalderashield.com/es/guvenlik/">
+  <link rel="alternate" hreflang="it" href="https://kalderashield.com/it/guvenlik/">
+  <link rel="alternate" hreflang="pt" href="https://kalderashield.com/pt/guvenlik/">
+  <link rel="alternate" hreflang="ru" href="https://kalderashield.com/ru/guvenlik/">
+  <link rel="alternate" hreflang="ja" href="https://kalderashield.com/ja/guvenlik/">
+  <link rel="alternate" hreflang="ko" href="https://kalderashield.com/ko/guvenlik/">
+  <link rel="alternate" hreflang="zh" href="https://kalderashield.com/zh/guvenlik/">
+  <link rel="alternate" hreflang="ar" href="https://kalderashield.com/ar/guvenlik/">
+  <link rel="alternate" hreflang="x-default" href="https://kalderashield.com/guvenlik/">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KalderaShield">
+  <meta property="og:url" content="https://kalderashield.com/de/guvenlik/">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="tr_TR">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="ar_SA">
+  <meta property="og:title" content="Sicherheit &amp; Post-Quanten — KalderaShield">
+  <meta property="og:description" content="Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65 und Audit-Status.">
+  <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sicherheit &amp; Post-Quanten — KalderaShield">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sicherheit &amp; Post-Quanten — KalderaShield">
+  <meta name="twitter:description" content="Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65 und Audit-Status.">
+  <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.png">
+  <meta name="twitter:image:alt" content="Sicherheit &amp; Post-Quanten — KalderaShield">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://kalderashield.com/#organization",
+      "name": "KalderaShield",
+      "url": "https://kalderashield.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kalderashield.com/assets/images/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/hafgit99/kalderashield",
+        "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+        "https://www.bestpractices.dev/en/projects/14390"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "security",
+        "email": "admin@kalderashield.com"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kalderashield.com/#website",
+      "url": "https://kalderashield.com/",
+      "name": "KalderaShield",
+      "inLanguage": "de",
+      "publisher": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kalderashield.com/de/guvenlik/#webpage",
+      "url": "https://kalderashield.com/de/guvenlik/",
+      "name": "Sicherheit & Post-Quanten — KalderaShield",
+      "description": "Argon2id, AES-256-GCM, NIST FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65 und Audit-Status.",
+      "inLanguage": "de",
+      "isPartOf": {
+        "@id": "https://kalderashield.com/#website"
+      },
+      "about": {
+        "@id": "https://kalderashield.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Startseite",
+          "item": "https://kalderashield.com/de/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sicherheit & Post-Quanten",
+          "item": "https://kalderashield.com/de/guvenlik/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/de/" aria-label="KalderaShield Startseite">
+        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
+        <span>Kaldera<span class="brand-accent">Shield</span></span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
+        <a class="nav-link" href="/de/urun/">Produkt</a>
+        <a class="nav-link" href="/de/guvenlik/" aria-current="page">Sicherheit & PQ</a>
+        <a class="nav-link" href="/de/eklenti/">Erweiterung</a>
+        <a class="nav-link" href="/de/download/">Downloads</a>
+        <a class="nav-link" href="/de/sss/">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <button
+          type="button"
+          class="pill-switch"
+          data-theme-toggle
+          data-label-dark="Dunkel"
+          data-label-light="Hell"
+          data-label-system="System"
+          aria-label="Design wechseln">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <span data-theme-label>Dunkel</span>
+        </button>
+
+        <details class="lang-menu">
+          <summary class="pill-switch" aria-label="Sprache wählen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span>DE</span>
+          </summary>
+          <div class="lang-dropdown" role="menu" aria-label="Sprache wählen">
+            <a class="lang-option" href="/guvenlik/" hreflang="en" lang="en"><span>English</span><span class="lang-code">en</span></a>
+            <a class="lang-option" href="/tr/guvenlik/" hreflang="tr" lang="tr"><span>Türkçe</span><span class="lang-code">tr</span></a>
+            <a class="lang-option" href="/de/guvenlik/" hreflang="de" lang="de" aria-current="true"><span>Deutsch</span><span class="lang-code">de</span></a>
+            <a class="lang-option" href="/fr/guvenlik/" hreflang="fr" lang="fr"><span>Français</span><span class="lang-code">fr</span></a>
+            <a class="lang-option" href="/es/guvenlik/" hreflang="es" lang="es"><span>Español</span><span class="lang-code">es</span></a>
+            <a class="lang-option" href="/it/guvenlik/" hreflang="it" lang="it"><span>Italiano</span><span class="lang-code">it</span></a>
+            <a class="lang-option" href="/pt/guvenlik/" hreflang="pt" lang="pt"><span>Português</span><span class="lang-code">pt</span></a>
+            <a class="lang-option" href="/ru/guvenlik/" hreflang="ru" lang="ru"><span>Русский</span><span class="lang-code">ru</span></a>
+            <a class="lang-option" href="/ja/guvenlik/" hreflang="ja" lang="ja"><span>日本語</span><span class="lang-code">ja</span></a>
+            <a class="lang-option" href="/ko/guvenlik/" hreflang="ko" lang="ko"><span>한국어</span><span class="lang-code">ko</span></a>
+            <a class="lang-option" href="/zh/guvenlik/" hreflang="zh" lang="zh"><span>中文</span><span class="lang-code">zh</span></a>
+            <a class="lang-option" href="/ar/guvenlik/" hreflang="ar" lang="ar"><span>العربية</span><span class="lang-code">ar</span></a>
+          </div>
+        </details>
+
+        <a class="btn btn-primary btn-sm" href="/de/download/">v7.1.11 laden</a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          data-nav-toggle
+          aria-controls="site-nav"
+          aria-expanded="false"
+          aria-label="Menü öffnen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/de/">Startseite</a>
+          <span>/</span>
+          <span>Sicherheit & PQ</span>
+        </nav>
+        <div class="section-head">
+          <span class="eyebrow">NIST FIPS 203 & 204 · Apache-2.0</span>
+          <h1>Prüfbare Kryptografie & Post-Quanten-Schutz</h1>
+          <p class="lead">Offene Standards (RFC 9106 Argon2id, AES-256-GCM, NIST FIPS 203/204) und transparenter Quellcode.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section-band">
+      <div class="wrap">
+        <div class="hub-grid reveal">
+          <article class="hub-card hub-card-featured">
+            <div><span class="bento-tag bento-tag-pq">NIST FIPS 203 · TLS 1.3</span><h3 class="mt-sm">ML-KEM-768 Hybrid TLS</h3><p class="muted mt-sm"><code>src-tauri/src/pq_tls.rs</code> · <code>X25519MLKEM768</code> + <code>secp256r1MLKEM768</code> via <code>rustls</code> &amp; <code>aws-lc-rs</code>.</p></div>
+            <span class="hub-meta">Harvest Now, Decrypt Later Defense</span>
+          </article>
+          <article class="hub-card hub-card-featured">
+            <div><span class="bento-tag bento-tag-pq">NIST FIPS 204 · SIGNING</span><h3 class="mt-sm">ML-DSA-65 (.pqsig)</h3><p class="muted mt-sm"><code>src-tauri/src/pq_sig.rs</code> verifies release checksums and update manifests alongside Ed25519 &amp; Cosign.</p></div>
+            <span class="hub-meta">Dual Classical + PQ Verification</span>
+          </article>
+          <article class="hub-card">
+            <div><span class="bento-tag">RFC 9106 · AEAD</span><h3 class="mt-sm">Argon2id + AES-256-GCM</h3><p class="muted mt-sm">Native <code>64 MiB / 4 iter / 2 lanes</code> KDF + per-entry <code>HKDF-SHA256</code> derived 256-bit AEAD keys.</p></div>
+            <span class="hub-meta">0 B/s Cloud Vault Traffic</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="crypto-lab-section">
+      <div class="wrap">
+        <div class="section-head reveal"><span class="eyebrow">Interaktives Krypto-Labor</span><h2>Testen Sie Argon2id gegen Offline-Brute-Force live</h2><p class="lead">Läuft 100 % lokal im Browser ohne Netzwerkanfragen.</p></div>
+        <div
+          id="crypto-lab"
+          class="lab-shell reveal"
+          data-str-weak="Schwach" data-str-fair="Mittel" data-str-strong="Stark" data-str-fortress="Kryptografische Festung"
+          data-unit-instant="&lt; 1 s" data-unit-sec="Sek." data-unit-min="Min." data-unit-hr="Std."
+          data-unit-day="Tage" data-unit-yr="J." data-unit-kyr="Tsd. J." data-unit-myr="Mio. J." data-unit-byr="Mrd. J." data-unit-bits="Bit">
+          <div>
+            <label for="lab-password-input" class="bento-tag">Beispielpasswort eingeben oder per CSPRNG erzeugen</label>
+            <div class="lab-input-wrap">
+              <input id="lab-password-input" class="lab-input" type="text" value="obsidian-lattice-falcon-prism-73" autocomplete="off" spellcheck="false" aria-label="Beispielpasswort eingeben oder per CSPRNG erzeugen">
+              <button type="button" id="lab-toggle-vis" class="btn btn-secondary btn-sm" data-label-show="Zeigen" data-label-hide="Ausblenden">Ausblenden</button>
+            </div>
+            <div class="lab-presets">
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-preset="16">16 Zeichen</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-preset="20">20 Zeichen</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-gen-preset="24">24 Zeichen</button>
+              <button type="button" class="btn btn-pq btn-sm" data-gen-preset="diceware">5-Wort Diceware</button>
+            </div>
+            <div class="lab-metrics">
+              <div class="lab-stat"><span class="lab-stat-k">Entropie</span><span class="lab-stat-v" id="lab-entropy-val">—</span></div>
+              <div class="lab-stat"><span class="lab-stat-k">Zeichenpool</span><span class="lab-stat-v" id="lab-pool-val">—</span></div>
+              <div class="lab-stat"><span class="lab-stat-k">Stärke</span><span class="lab-stat-v" id="lab-strength-val">—</span></div>
+            </div>
+          </div>
+          <div class="lab-chart-panel">
+            <div><h3>Offline-GPU-Angriffsvergleich</h3><p class="lab-note mt-sm">8× RTX 4090 Offline-Cluster (50 % Schlüsselraum).</p></div>
+            <div class="stack-md">
+              <div class="lab-bar-row"><div class="lab-bar-head"><span class="lab-bar-name">KalderaShield · Argon2id (64 MiB, 4 iter)</span><span class="lab-bar-time" id="lab-time-argon">—</span></div><svg class="lab-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" x="0" y="0" width="100" height="10" rx="5"/><rect id="lab-bar-argon" class="bar-fill-argon" x="0" y="0" width="96" height="10" rx="5"/></svg></div>
+              <div class="lab-bar-row"><div class="lab-bar-head"><span class="lab-bar-name">PBKDF2-HMAC-SHA256 (600,000 iter)</span><span class="lab-bar-time" id="lab-time-pbkdf">—</span></div><svg class="lab-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" x="0" y="0" width="100" height="10" rx="5"/><rect id="lab-bar-pbkdf" class="bar-fill-pbkdf" x="0" y="0" width="70" height="10" rx="5"/></svg></div>
+              <div class="lab-bar-row"><div class="lab-bar-head"><span class="lab-bar-name">Schwaches / Ungesalzenes SHA-256</span><span class="lab-bar-time" id="lab-time-sha">—</span></div><svg class="lab-bar-svg" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" x="0" y="0" width="100" height="10" rx="5"/><rect id="lab-bar-sha" class="bar-fill-sha" x="0" y="0" width="38" height="10" rx="5"/></svg></div>
+            </div>
+            <p class="lab-note">Hinweis: Geben Sie niemals Ihr echtes Master-Passwort auf Websites ein.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <div class="wrap">
+        <div class="audit-banner reveal">
+          <div>
+            <span class="eyebrow eyebrow-warn">Radikale Transparenz</span>
+            <h2>Vertrauen durch Prüfbarkeit statt Werbeversprechen</h2>
+            <p class="muted mt-md">Noch kein abgeschlossenes externes Sicherheitsaudit; Bedrohungsmodell, Quellcode, 2.611 Tests und Signatur-Richtlinie sind vollständig öffentlich.</p>
+            <div class="btn-row mt-md">
+              <a class="btn btn-primary btn-sm" href="/de/code-signing-policy.html">Signatur-Richtlinie</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
+            </div>
+          </div>
+          <ul class="audit-checklist">
+            <li><svg class="audit-icon-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>2,611 unit + 118 Rust + 37 fuzz tests</span></li>
+            <li><svg class="audit-icon-pq" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>ML-KEM-768 + ML-DSA-65 (.pqsig)</span></li>
+            <li><svg class="audit-icon-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span>Transparenz: Noch kein externes 3rd-Party-Audit abgeschlossen</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/de/">
+            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
+            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          </a>
+          <p class="footer-brand-desc">Post-Quanten-fähiger, lokaler Open-Source-Passwortmanager ohne Telemetrie unter der Apache-2.0-Lizenz.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Produkt</h3>
+          <ul>
+            <li><a href="/de/urun/">Produktfunktionen</a></li>
+            <li><a href="/de/guvenlik/">Sicherheit & PQ</a></li>
+            <li><a href="/de/eklenti/">Browser-Erweiterung</a></li>
+            <li><a href="/de/sss/">Häufige Fragen</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Downloads</h3>
+          <ul>
+            <li><a href="/de/download/">Download-Center (v7.1.11)</a></li>
+            <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Offizieller Firefox-Store (AMO)</a></li>
+            <li><a href="/de/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/de/download/#dl-android">Android APK</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Sicherheit & Recht</h3>
+          <ul>
+            <li><a href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">Quellcode (GitHub)</a></li>
+            <li><a href="/de/privacy.html">Datenschutz</a></li>
+            <li><a href="/de/terms.html">Nutzungsbedingungen</a></li>
+            <li><a href="/de/code-signing-policy.html">Signatur-Richtlinie</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 KalderaShield · Apache-2.0 Open Source · Cookie-freie Website ohne Telemetrie</span>
+        <span class="mono">KalderaShield v7.1.11 · Apache-2.0 · 12 Locales · Strict CSP</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/crypto-lab.js" defer></script>
+</body>
+</html>

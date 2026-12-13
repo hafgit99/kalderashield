@@ -128,4 +128,5 @@ tests/viewport-*.png
 .sandbox/
 promo-video/
 kalderashield-website/assets/video/
+kalderashield-website-v2/assets/video/*.mp4
 PROFESYONEL_YAPI_DENETIM_RAPORU.md

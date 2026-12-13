@@ -1,0 +1,131 @@
+WEBVTT
+
+NOTE KalderaShield promo subtitles (Deutsch)
+
+1
+00:00:00.400 --> 00:00:02.000
+Jeder Passwortmanager
+
+2
+00:00:02.060 --> 00:00:05.078
+verlangt Vertrauen in den Server eines Fremden.
+
+3
+00:00:06.167 --> 00:00:08.095
+Aber deine Passwörter sollten nicht
+
+4
+00:00:08.155 --> 00:00:10.248
+auf dem Computer eines Fremden liegen.
+
+5
+00:00:10.308 --> 00:00:11.908
+Das ist KalderaShield.
+
+6
+00:00:12.467 --> 00:00:16.135
+Ein lokal-zuerst Passwortmanager, bei dem dein Tresor
+
+7
+00:00:16.195 --> 00:00:18.132
+niemals dein Gerät verlässt.
+
+8
+00:00:18.192 --> 00:00:19.853
+Kein Konto. Kein Server.
+
+9
+00:00:20.800 --> 00:00:23.374
+Jeder Eintrag wird auf deinem Gerät verschlüsselt
+
+10
+00:00:23.434 --> 00:00:26.481
+mit einem aus deinem Hauptpasswort abgeleiteten Schlüssel.
+
+11
+00:00:26.541 --> 00:00:29.378
+Dein Passwort wird nie auf die Festplatte geschrieben,
+
+12
+00:00:29.438 --> 00:00:31.038
+noch jemals übertragen.
+
+13
+00:00:31.533 --> 00:00:34.774
+Das Sicherheitsaudit bewertet deinen Tresor fortlaufend
+
+14
+00:00:34.834 --> 00:00:36.955
+und deckt schwache, wiederverwendete
+
+15
+00:00:37.015 --> 00:00:38.842
+und veraltete Zugangsdaten auf,
+
+16
+00:00:38.902 --> 00:00:40.502
+mit Klick-Reparatur.
+
+17
+00:00:40.967 --> 00:00:44.807
+Der Passwortgenerator erzeugt unknackbare Geheimnisse,
+
+18
+00:00:44.867 --> 00:00:46.467
+in Echtzeit bewertet.
+
+19
+00:00:47.367 --> 00:00:49.640
+Passkeys sind an dein Gerät gebunden.
+
+20
+00:00:49.700 --> 00:00:51.974
+Entsperre mit Windows Hello, Touch ID
+
+21
+00:00:52.034 --> 00:00:54.553
+oder einem Hardware-Sicherheitsschlüssel.
+
+22
+00:00:55.500 --> 00:00:57.665
+Versionierte, verschlüsselte Snapshots
+
+23
+00:00:57.725 --> 00:00:59.775
+lassen dich in der Zeit zurückreisen
+
+24
+00:00:59.835 --> 00:01:02.342
+und importieren aus anderen Passwortmanagern
+
+25
+00:01:02.402 --> 00:01:04.002
+mit einem Klick.
+
+26
+00:01:04.200 --> 00:01:05.887
+Und es ist Open Source.
+
+27
+00:01:05.947 --> 00:01:07.560
+Apache 2.0 lizenziert,
+
+28
+00:01:07.620 --> 00:01:09.893
+mit über zweitausend Unit-Tests
+
+29
+00:01:09.953 --> 00:01:11.553
+und zwölf Sprachen.
+
+30
+00:01:12.233 --> 00:01:14.275
+Deine Schlüssel. Dein Gerät.
+
+31
+00:01:14.335 --> 00:01:15.935
+Niemand sonst.
+
+32
+00:01:15.995 --> 00:01:17.599
+Hol dir KalderaShield.
