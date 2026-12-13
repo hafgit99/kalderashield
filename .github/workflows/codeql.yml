@@ -40,6 +40,13 @@ jobs:
           languages: javascript-typescript
           # security-extended: broader security query suite beyond the default set
           queries: security-extended
+          # In-source `// codeql[rule]` suppressions only take effect when the
+          # alert-suppression query runs alongside the analysis: that query is
+          # what writes the `suppressions` array into the SARIF, and the suite
+          # selectors do not pick up its `alert-suppression` kind on their own.
+          # Adding it here is what makes a documented false positive stay
+          # dismissed after the next scan instead of reappearing every week.
+          packs: codeql/javascript-queries:AlertSuppression.ql
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5

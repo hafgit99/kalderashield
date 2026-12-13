@@ -10,6 +10,28 @@ const { LOCALES, localePath } = require('../i18n/locales.cjs');
 const { config, formatCount } = require('../scripts/site-config.cjs');
 const LEGAL_CONTENT = require('../i18n/legal-content.json');
 
+/**
+ * Turns one of the localized rich-text strings (`winWarn` carries `<strong>`
+ * and `<code>`) into plain text for the FAQ answer and its JSON-LD twin.
+ *
+ * Removing tags with a single `replace` is the classic incomplete sanitiser:
+ * `<scr<script>ipt>` loses the inner match and leaves `<script>` behind. The
+ * loop repeats until a pass removes nothing, and the final escape makes any
+ * surviving angle bracket literal text rather than markup. The input is our own
+ * translation file, so this is defence in depth rather than a boundary check --
+ * but a sanitiser that is only correct because of where it is called is a
+ * sanitiser that breaks when it is called somewhere else.
+ */
+function stripHtmlTags(value) {
+  let current = String(value);
+  let previous;
+  do {
+    previous = current;
+    current = current.replace(/<[^>]*>/g, '');
+  } while (current !== previous);
+  return current.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
 function pageHero(loc, crumb, eyebrow, h1, lead, extraHtml = '') {
   return `    <section class="page-hero">
       <div class="hero-backdrop" aria-hidden="true"></div>
@@ -318,7 +340,7 @@ function renderSss(lang) {
   const faqs = [
     { q: h.compRows[0][0], a: `${h.compRows[0][1]} — ${h.lead}` },
     { q: h.compRows[1][0], a: `${h.archLead}` },
-    { q: 'Windows SmartScreen & Authenticode', a: h.winWarn.replace(/<[^>]+>/g, '') },
+    { q: 'Windows SmartScreen & Authenticode', a: stripHtmlTags(h.winWarn) },
     { q: h.compRows[9][0], a: `${h.auditPill}. ${h.transP}` },
     { q: h.compRows[3][0], a: `${h.tabPanels[1].p} ${h.tabPanels[1].pts.join(' · ')}` },
     { q: h.compRows[6][0], a: `${h.tabPanels[5].p} ${h.tabPanels[5].pts.join(' · ')}` },

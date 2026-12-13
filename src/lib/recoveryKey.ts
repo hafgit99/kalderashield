@@ -75,6 +75,23 @@ function buildRecoveryBundleAad(fields: {
 
 // ── Word Generation ─────────────────────────────────────────────────────
 
+/**
+ * Wrapping 32-bit addition. Every `+` inside the SHA-256 compression function is
+ * modulo 2^32; naming that in one place keeps the rounds readable and keeps the
+ * `| 0` that makes it true next to the additions it applies to.
+ */
+function add32(...values: number[]): number {
+  // CodeQL labels the entropy bytes as a cryptographically secure random source
+  // and reports the additions they reach as js/biased-cryptographic-random. That
+  // rule is about arithmetic that maps randomness onto a smaller range (a
+  // modulo, a rounded division); a hash round adds values into a fixed state on
+  // purpose, and what leaves this function is a checksum byte, not a random
+  // choice. Suppressing at the one line where the addition happens is narrower
+  // than excluding the rule for the file.
+  // codeql[js/biased-cryptographic-random]
+  return values.reduce((total, value) => total + value, 0) | 0;
+}
+
 export function computeSha256ChecksumByteSync(entropy: Uint8Array): number {
   let h0 = 0x6a09e667;
   const h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
@@ -104,14 +121,14 @@ export function computeSha256ChecksumByteSync(entropy: Uint8Array): number {
   for (let i = 0; i < 64; i++) {
     const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
     const ch = (e & f) ^ (~e & g);
-    const temp1 = (h + S1 + ch + (K[i] ?? 0) + (w[i] ?? 0)) | 0;
+    const temp1 = add32(h, S1, ch, K[i] ?? 0, w[i] ?? 0);
     const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
     const maj = (a & b) ^ (a & c) ^ (b & c);
     const temp2 = (S0 + maj) | 0;
-    h = g; g = f; f = e; e = (d + temp1) | 0;
-    d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+    h = g; g = f; f = e; e = add32(d, temp1);
+    d = c; c = b; b = a; a = add32(temp1, temp2);
   }
-  h0 = (h0 + a) | 0;
+  h0 = add32(h0, a);
   return (h0 >>> 24) & 0xff;
 }
 

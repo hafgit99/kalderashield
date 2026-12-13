@@ -212,6 +212,9 @@ describe('syncConfigStorage', () => {
 
     const envelope = JSON.parse(localStorage.getItem('KalderaShield_sync_config_v1')!);
     envelope.kdf.memoryKiB = 16384; // attacker tries to substitute a cheaper KDF profile
+    // Writing the tampered envelope back is the attack this test reproduces, and
+    // the "storage" is jsdom's in-memory object: nothing persists past the test.
+    // codeql[js/clear-text-storage-of-sensitive-data]
     localStorage.setItem('KalderaShield_sync_config_v1', JSON.stringify(envelope));
 
     await expect(loadSyncConfig('right-password')).rejects.toMatchObject({
@@ -227,6 +230,11 @@ describe('syncConfigStorage', () => {
       password: 'legacy-token',
     };
 
+    // The v1 envelope is the legacy format this migration exists to retire: a
+    // fixed-IV AES-GCM blob in localStorage, which the load path must upgrade.
+    // Seeding it is the precondition, not an oversight. Storage is jsdom's
+    // in-memory object.
+    // codeql[js/clear-text-storage-of-sensitive-data]
     localStorage.setItem('KalderaShield_sync_config_v1', await buildLegacyV1Envelope(config, 'master-password'));
 
     await expect(loadSyncConfig('master-password')).resolves.toEqual(config);
@@ -245,6 +253,9 @@ describe('syncConfigStorage', () => {
       username: 'alice',
       password: 'legacy-token',
     };
+    // Same legacy precondition as the upgrade test above, with a password the
+    // load path will reject. Storage is jsdom's in-memory object.
+    // codeql[js/clear-text-storage-of-sensitive-data]
     localStorage.setItem('KalderaShield_sync_config_v1', await buildLegacyV1Envelope(config, 'right-password'));
 
     await expect(loadSyncConfig('wrong-password')).rejects.toMatchObject({

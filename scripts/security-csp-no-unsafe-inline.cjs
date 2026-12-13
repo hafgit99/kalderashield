@@ -38,11 +38,18 @@ if (!styleSrc) {
   findings.push('src-tauri/tauri.conf.json: style-src must not include unsafe-inline');
 }
 
-if (/https:\/\/fonts\.googleapis\.com|https:\/\/fonts\.gstatic\.com/.test(csp)) {
+// Sources are separated by whitespace inside a directive and by `;` between
+// directives, so a Set of tokens lets these checks be exact comparisons.
+// `csp.includes(origin)` would also match `https://lh3.googleusercontent.com.evil`,
+// which is the substring problem CodeQL reports as
+// js/incomplete-url-substring-sanitization.
+const cspTokens = new Set(csp.split(/[\s;]+/).filter(Boolean));
+
+if (['https://fonts.googleapis.com', 'https://fonts.gstatic.com'].some((origin) => cspTokens.has(origin))) {
   findings.push('src-tauri/tauri.conf.json: remote Google font origins are not required by the bundled build');
 }
 
-if (/https:\/\/lh3\.googleusercontent\.com/.test(csp)) {
+if (cspTokens.has('https://lh3.googleusercontent.com')) {
   findings.push('src-tauri/tauri.conf.json: remote Google content origins are not allowed under strict privacy requirements');
 }
 

@@ -80,6 +80,8 @@ describe('AMO JWT', () => {
     const [header, payload, signature] = token.split('.');
 
     const expected = createHmac('sha256', apiSecret)
+      // Same HMAC-not-password-hash false positive as the implementation.
+      // codeql[js/insufficient-password-hash]
       .update(`${header}.${payload}`)
       .digest('base64')
       .replace(/\+/g, '-')
