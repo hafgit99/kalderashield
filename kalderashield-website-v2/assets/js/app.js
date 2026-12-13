@@ -386,11 +386,66 @@
       lbCounter.textContent = (currentIndex + 1) + ' / ' + zoomableImgs.length;
     }
 
+    /* Modal means modal to the keyboard too. The backdrop claims role="dialog"
+     * and aria-modal, so the page behind it is removed from the accessibility
+     * tree with `inert` while it is open, and Tab stays inside the dialog. The
+     * previous version restored focus on close but let Tab walk out of the
+     * dialog into the page underneath it. */
+    var pageRegions = Array.prototype.slice.call(document.body.children).filter(function (el) {
+      return el !== lbBackdrop;
+    });
+
+    function dialogFocusables() {
+      return Array.prototype.slice.call(
+        lbDialog.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+      );
+    }
+
+    function setPageInert(on) {
+      pageRegions.forEach(function (el) {
+        if (on) el.setAttribute('inert', '');
+        else el.removeAttribute('inert');
+      });
+    }
+
+    function onLightboxKeydown(ev) {
+      if (!lbBackdrop.classList.contains('is-open')) return;
+      if (ev.key === 'Escape') {
+        closeLightbox();
+        return;
+      }
+      if (ev.key === 'ArrowLeft') {
+        renderLightbox(currentIndex - 1);
+        return;
+      }
+      if (ev.key === 'ArrowRight') {
+        renderLightbox(currentIndex + 1);
+        return;
+      }
+      if (ev.key !== 'Tab') return;
+
+      var items = dialogFocusables();
+      if (items.length === 0) {
+        ev.preventDefault();
+        return;
+      }
+      var first = items[0];
+      var last = items[items.length - 1];
+      if (ev.shiftKey && document.activeElement === first) {
+        ev.preventDefault();
+        last.focus();
+      } else if (!ev.shiftKey && document.activeElement === last) {
+        ev.preventDefault();
+        first.focus();
+      }
+    }
+
     function openLightbox(index, opener) {
       triggerEl = opener || null;
       renderLightbox(index);
       lbBackdrop.classList.add('is-open');
       document.body.classList.add('lightbox-open');
+      setPageInert(true);
       lbClose.focus();
     }
 
@@ -398,6 +453,9 @@
       if (!lbBackdrop.classList.contains('is-open')) return;
       lbBackdrop.classList.remove('is-open');
       document.body.classList.remove('lightbox-open');
+      // Un-inert before restoring focus; a focused element inside an inert
+      // subtree cannot take focus.
+      setPageInert(false);
       if (triggerEl && typeof triggerEl.focus === 'function') {
         triggerEl.focus();
       }
@@ -435,11 +493,6 @@
       }
     });
 
-    document.addEventListener('keydown', function (ev) {
-      if (!lbBackdrop.classList.contains('is-open')) return;
-      if (ev.key === 'Escape') closeLightbox();
-      if (ev.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
-      if (ev.key === 'ArrowRight') renderLightbox(currentIndex + 1);
-    });
+    document.addEventListener('keydown', onLightboxKeydown);
   }
 })();

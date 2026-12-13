@@ -1,8 +1,8 @@
 # Security Disclosure Policy (RFC 9116)
 #
-# The addresses below come from site.config.json, which
-# scripts/check-placeholders.cjs verifies reaches this file. A domain change is
-# a one-file edit, and the gate fails if the two drift apart.
+# The addresses below come from site.config.json, and scripts/check-v2.cjs
+# fails when this file and that one drift apart, so a domain or mailbox change
+# is a one-file edit.
 
 Contact: mailto:admin@kalderashield.com
 Contact: https://github.com/hafgit99/kalderashield/security/advisories/new
