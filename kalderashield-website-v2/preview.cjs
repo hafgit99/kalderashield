@@ -45,6 +45,45 @@ const STRICT_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
 };
 
+/**
+ * Every servable path, resolved once at startup.
+ *
+ * The server used to turn `req.url` into a filesystem path and then check that
+ * the result stayed inside ROOT_DIR. That check is the kind of thing a future
+ * edit can weaken without a test noticing, and CodeQL refused to accept the
+ * `startsWith` guard as a sanitiser: the request string still reached `fs`.
+ *
+ * An index inverts the flow. `req.url` is only ever a *map key*; the values are
+ * paths discovered by walking the directory we already trust, so a request can
+ * select a file but can never compose one. It also makes traversal a plain
+ * miss (`/../../etc/passwd` normalises to `/etc/passwd`, which is not a key)
+ * rather than a check that has to be right.
+ *
+ * The index is a snapshot: this previews a build, and a build is generated
+ * before the server starts. Add a file and you restart the preview, which is
+ * what `npm run preview` already does.
+ */
+function buildFileIndex(directory) {
+  const index = new Map();
+
+  function walk(current) {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile()) {
+        const urlPath = '/' + path.relative(ROOT_DIR, full).split(path.sep).join('/');
+        index.set(urlPath, full);
+      }
+    }
+  }
+
+  walk(directory);
+  return index;
+}
+
+const FILE_INDEX = buildFileIndex(ROOT_DIR);
+
 function resolveFilePath(rawUrl) {
   let reqPath;
   try {
@@ -54,26 +93,8 @@ function resolveFilePath(rawUrl) {
   }
 
   const normalized = path.posix.normalize(reqPath);
-  const relative = normalized.replace(/^\/+/, '');
-  let candidate = path.resolve(ROOT_DIR, relative);
-
-  if (!candidate.startsWith(ROOT_DIR + path.sep) && candidate !== ROOT_DIR) {
-    return null;
-  }
-
-  try {
-    const stat = fs.statSync(candidate);
-    if (stat.isDirectory()) {
-      candidate = path.join(candidate, 'index.html');
-    }
-  } catch (_err) {
-    return null;
-  }
-
-  if (!fs.existsSync(candidate) || !fs.statSync(candidate).isFile()) {
-    return null;
-  }
-  return candidate;
+  const withIndex = normalized.endsWith('/') ? `${normalized}index.html` : `${normalized}/index.html`;
+  return FILE_INDEX.get(normalized) || FILE_INDEX.get(withIndex) || null;
 }
 
 const server = http.createServer((req, res) => {

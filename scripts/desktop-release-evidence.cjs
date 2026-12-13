@@ -217,11 +217,14 @@ function verifyEvidence() {
 
   for (const artifact of artifacts) {
     const artifactPath = resolveArtifactPath(artifact);
-    if (!fs.existsSync(artifactPath)) {
+    let stats;
+    try {
+      // exists-then-stat is a race with its own answer: stat once and treat the
+      // failure as missing.
+      stats = fs.statSync(artifactPath);
+    } catch {
       fail('Artifact listed in metadata.json is missing: ' + artifact.path);
     }
-
-    const stats = fs.statSync(artifactPath);
     if (artifact.type === 'file') {
       if (!stats.isFile()) fail('Artifact type mismatch, expected file: ' + artifact.path);
       if (/\.(?:xpi|zip)$/i.test(artifact.name) && archiveContainsForbiddenDebugArtifact(fs.readFileSync(artifactPath))) {

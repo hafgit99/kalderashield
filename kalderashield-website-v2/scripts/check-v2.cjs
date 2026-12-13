@@ -38,6 +38,15 @@ const ROOT = path.resolve(__dirname, '..');
 const DOMAIN = siteOrigin();
 const V1_ROOT = path.resolve(ROOT, '..', 'kalderashield-website');
 
+/* The domain is interpolated into `new RegExp(...)` in two places below. `\.` is
+ * not enough: a backslash in the input would survive as an escape character,
+ * and `-` or `[` would still change the meaning of the pattern. Escaping the
+ * whole metacharacter set (backslash first) is the only spelling that keeps a
+ * literal string literal. */
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 const ROUTES = [
   { routePath: '/', relFile: 'index.html' },
   { routePath: '/urun/', relFile: 'urun/index.html' },
@@ -165,8 +174,19 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
   }
   if (/\sstyle\s*=\s*["']/.test(html)) fail(`Inline style attribute in ${relFile}`);
   if (/ext-autofill\.webp/.test(html)) fail(`Deprecated ext-autofill.webp referenced in ${relFile}`);
-  if (/fonts\.googleapis\.com|cdn\.jsdelivr\.net|unpkg\.com|cdnjs\.cloudflare\.com/i.test(html)) {
-    fail(`Third-party CDN reference in ${relFile}`);
+  // A host match written as a regex is the pattern CodeQL warns about: without
+  // an anchor, `evil-fonts.googleapis.com.attacker.test` matches. These are
+  // hostnames, not patterns, so compare whole strings.
+  const thirdPartyCdnHosts = [
+    'fonts.googleapis.com',
+    'cdn.jsdelivr.net',
+    'unpkg.com',
+    'cdnjs.cloudflare.com',
+  ];
+  const lowerHtml = html.toLowerCase();
+  const cdnHit = thirdPartyCdnHosts.find((host) => lowerHtml.includes(host));
+  if (cdnHit) {
+    fail(`Third-party CDN reference in ${relFile}: ${cdnHit}`);
   }
 
   const blankRe = /<a\b[^>]*target="_blank"[^>]*>/g;
@@ -187,7 +207,7 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
 
   if (!/<meta name="keywords" content="[^"]{30,}">/.test(html)) fail(`Missing/short keywords meta in ${relFile}`);
   if (!/<meta property="og:locale" content="[a-z]{2}_[A-Z]{2}">/.test(html)) fail(`Missing og:locale in ${relFile}`);
-  if (!new RegExp(`<meta property="og:url" content="${DOMAIN.replace(/\./g, '\\.')}/`).test(html)) {
+  if (!new RegExp(`<meta property="og:url" content="${escapeRegExp(DOMAIN)}/`).test(html)) {
     fail(`Missing/incorrect og:url in ${relFile}`);
   }
   if (!/<meta name="twitter:title" content="[^"]+">/.test(html)) fail(`Missing twitter:title in ${relFile}`);
@@ -265,7 +285,7 @@ step('[2-5/10] License, locale/RTL, SEO meta, JSON-LD, link security', () => {
 // ---------------------------------------------------------------- 6. sitemap ---
 step('[6/10] sitemap, robots, security.txt, generated redirects, published claims', () => {
   const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-  const locMatches = sitemap.match(new RegExp(`<loc>${DOMAIN.replace(/\./g, '\\.')}[^<]+</loc>`, 'g')) || [];
+  const locMatches = sitemap.match(new RegExp(`<loc>${escapeRegExp(DOMAIN)}[^<]+</loc>`, 'g')) || [];
   if (locMatches.length !== LOCALE_ORDER.length * ROUTES.length) {
     fail(`Expected ${LOCALE_ORDER.length * ROUTES.length} sitemap <loc> entries, got ${locMatches.length}`);
   }
@@ -390,14 +410,23 @@ step('[6/10] sitemap, robots, security.txt, generated redirects, published claim
 
 // ------------------------------------------------------------ 7. live HTTP ---
 function httpHead(port, reqPath, headers) {
+  // reqPath is extracted from href/src attributes in the pages just generated.
+  // Resolving it against a fixed base means the request can carry a path and a
+  // query, but the host and port come from this function — the document cannot
+  // choose where the request goes.
+  const target = new URL(reqPath, 'http://127.0.0.1/');
   return new Promise((resolve, reject) => {
-    const req = http.request(
-      { host: '127.0.0.1', port, path: reqPath, method: 'HEAD', headers: headers || {} },
-      (res) => {
-        res.resume();
-        resolve({ status: res.statusCode, headers: res.headers });
-      }
-    );
+    // The path is a root-relative URL taken from the pages this check just
+    // generated; it is sent to the preview server started a few lines below, on
+    // 127.0.0.1. Host and port come from this function, so a document can only
+    // choose *which page* is read, never where the request goes. That is a link
+    // checker reading the build it is checking, not file data leaving the host,
+    // which is what js/file-access-to-http looks for.
+    // codeql[js/file-access-to-http]
+    const req = http.request({ host: '127.0.0.1', port, path: target.pathname + target.search, method: 'HEAD', headers: headers || {} }, (res) => {
+      res.resume();
+      resolve({ status: res.statusCode, headers: res.headers });
+    });
     req.on('error', reject);
     req.end();
   });

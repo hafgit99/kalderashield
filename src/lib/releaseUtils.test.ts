@@ -6,6 +6,28 @@ import { describe, expect, it, vi } from 'vitest';
 
 const require = createRequire(import.meta.url);
 
+/**
+ * Creates a private directory for one test and writes `contents` into it.
+ *
+ * `path.join(tmpdir(), 'release-utils-sha256.txt')` is a predictable name in a
+ * world-writable directory: another process can pre-create it (as a symlink, on
+ * systems that allow it) and the test writes through it. `mkdtempSync` asks the
+ * OS for an unused directory name and creates it with owner-only permissions,
+ * so the file inside is ours before it has a name.
+ *
+ * Returns the file path; remove the directory with `removeTempFile`.
+ */
+function writeTempFile(name: string, contents: string): string {
+  const directory = fs.mkdtempSync(path.join(tmpdir(), 'release-utils-'));
+  const file = path.join(directory, name);
+  fs.writeFileSync(file, contents);
+  return file;
+}
+
+function removeTempFile(file: string): void {
+  fs.rmSync(path.dirname(file), { recursive: true, force: true });
+}
+
 const {
   hasFlag,
   getArgValue,
@@ -203,38 +225,34 @@ describe('release-utils', () => {
 
   describe('sha256', () => {
     it('computes a 64-char hex digest for a file', () => {
-      const file = path.join(tmpdir(), 'release-utils-sha256.txt');
-      fs.writeFileSync(file, 'KalderaShield');
+      const file = writeTempFile('sha256.txt', 'KalderaShield');
       expect(sha256(file)).toMatch(/^[a-f0-9]{64}$/);
-      fs.rmSync(file);
+      removeTempFile(file);
     });
   });
 
   describe('readChecksumFile', () => {
     it('parses checksum entries', () => {
-      const file = path.join(tmpdir(), 'release-utils-SHA256SUMS.txt');
       const hash = 'a'.repeat(64);
-      fs.writeFileSync(file, `${hash}  artifacts/app.apk\n`);
+      const file = writeTempFile('SHA256SUMS.txt', `${hash}  artifacts/app.apk\n`);
       const entries = readChecksumFile(file);
       expect(entries.get('artifacts/app.apk')).toBe(hash);
-      fs.rmSync(file);
+      removeTempFile(file);
     });
 
     it('normalizes keys and reports issues for invalid lines', () => {
-      const file = path.join(tmpdir(), 'release-utils-SHA256SUMS.txt');
-      fs.writeFileSync(file, 'not-a-checksum\n');
+      const file = writeTempFile('SHA256SUMS.txt', 'not-a-checksum\n');
       const issues: string[] = [];
       const entries = readChecksumFile(file, { issues });
       expect(entries.size).toBe(0);
       expect(issues.join(' ')).toContain('Invalid checksum line');
-      fs.rmSync(file);
+      removeTempFile(file);
     });
 
     it('throws on invalid lines when no issues array is provided', () => {
-      const file = path.join(tmpdir(), 'release-utils-SHA256SUMS.txt');
-      fs.writeFileSync(file, 'not-a-checksum\n');
+      const file = writeTempFile('SHA256SUMS.txt', 'not-a-checksum\n');
       expect(() => readChecksumFile(file)).toThrow(/Invalid checksum line/);
-      fs.rmSync(file);
+      removeTempFile(file);
     });
   });
 });

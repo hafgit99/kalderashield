@@ -194,10 +194,11 @@ function base64url(buffer) {
  * algorithm the AMO API requires -- a verifier given an argon2/bcrypt digest
  * could not check the token at all. CodeQL's js/insufficient-password-hash
  * flags any credential-shaped value that reaches a fast hash, so the alert on
- * this function is a false positive; it is dismissed in the code scanning UI
- * with this rationale rather than "fixed" in a way that would break the
- * protocol. (An in-code `codeql[...]` marker was tried and is ignored by the
- * analysis version in use.)
+ * this function is a false positive. It is suppressed in place below.
+ *
+ * Suppression comments must be single-line and sit on the line directly above
+ * the alert; an earlier attempt put the marker in this block comment, where the
+ * analysis cannot see it. That is why the alert kept coming back.
  */
 function createAmoJwt(apiKey, apiSecret) {
   const header = base64url(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
@@ -209,6 +210,9 @@ function createAmoJwt(apiKey, apiSecret) {
     exp: now + 60,
   }));
   const signature = base64url(
+    // HS256 is a MAC, not password storage: the "password" the query sees is
+    // the JWT issuer that the protocol signs. A KDF digest could not verify it.
+    // codeql[js/insufficient-password-hash]
     crypto.createHmac('sha256', apiSecret).update(`${header}.${payload}`).digest(),
   );
   return `${header}.${payload}.${signature}`;
@@ -382,6 +386,12 @@ async function fetchAlreadySignedXpi(
   }
 
   fs.mkdirSync(path.dirname(destination), { recursive: true });
+  // Downloading an artifact and writing it is this function's entire job. The
+  // bytes are constrained before they reach the write: HTTPS, a mozilla.org /
+  // mozilla.net host, a ZIP magic number, and Mozilla's META-INF signature
+  // entries. CodeQL reports the raw network-to-file path; the checks are the
+  // answer, and they cannot be expressed in a way the query recognises.
+  // codeql[js/http-to-file-access]
   fs.writeFileSync(destination, bytes);
   console.log(`AMO-signed xpi retrieved (${bytes.length} bytes) and installed as ${path.basename(destination)}`);
   return { status: 'signed', fileStatus, bytes: bytes.length };

@@ -1,11 +1,11 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const {
   hasFlag,
   getArgValue,
   detectPlatform,
   readJsonSafe,
-  sha256,
   walk,
   directoryStats,
   formatBytes,
@@ -93,19 +93,38 @@ function verifyEvidence(metadata, artifacts, stats, signing) {
     const artifactPath = path.resolve(rootDir, artifact.path);
     const relativeToEvidence = path.relative(evidenceDir, artifactPath);
     if (relativeToEvidence.startsWith('..') || path.isAbsolute(relativeToEvidence)) { issues.push('Artifact path escapes evidence directory: ' + artifact.path); continue; }
-    if (!fs.existsSync(artifactPath)) { issues.push('Artifact is missing: ' + artifact.path); continue; }
-    const statsFs = fs.statSync(artifactPath);
+    let statsFs;
     if (artifact.type === 'file') {
-      if (!statsFs.isFile()) { issues.push('Artifact type mismatch, expected file: ' + artifact.path); continue; }
-      if (/\.(?:xpi|zip)$/i.test(artifact.name) && archiveContainsForbiddenDebugArtifact(fs.readFileSync(artifactPath))) issues.push('Archive contains a forbidden debug artifact: ' + artifact.name);
-      const actualHash = sha256(artifactPath);
+      let bytes;
+      try {
+        // One read is both the type check and the content: readFileSync throws
+        // EISDIR for a directory, so there is no "checked, then used" window for
+        // the file system to change between. It also halves the I/O -- the old
+        // path read the file twice, once for the archive scan and once to hash.
+        bytes = fs.readFileSync(artifactPath);
+      } catch (err) {
+        issues.push(
+          err && err.code === 'EISDIR'
+            ? 'Artifact type mismatch, expected file: ' + artifact.path
+            : 'Artifact is missing: ' + artifact.path,
+        );
+        continue;
+      }
+      if (/\.(?:xpi|zip)$/i.test(artifact.name) && archiveContainsForbiddenDebugArtifact(bytes)) issues.push('Archive contains a forbidden debug artifact: ' + artifact.name);
+      const actualHash = crypto.createHash('sha256').update(bytes).digest('hex');
       if (artifact.sha256 !== actualHash) issues.push('metadata.json sha256 mismatch for ' + artifact.name);
-      if (artifact.sizeBytes !== statsFs.size) issues.push('metadata.json size mismatch for ' + artifact.name);
+      if (artifact.sizeBytes !== bytes.length) issues.push('metadata.json size mismatch for ' + artifact.name);
       const checksumHash = checksumEntries.get(artifact.name);
       if (!checksumHash) issues.push('SHA256SUMS.txt is missing file artifact: ' + artifact.name);
       else if (checksumHash !== actualHash) issues.push('SHA256SUMS.txt sha256 mismatch for ' + artifact.name);
       fileArtifactNames.add(artifact.name);
     } else if (artifact.type === 'directory') {
+      try {
+        statsFs = fs.statSync(artifactPath);
+      } catch {
+        issues.push('Artifact is missing: ' + artifact.path);
+        continue;
+      }
       if (!statsFs.isDirectory()) { issues.push('Artifact type mismatch, expected directory: ' + artifact.path); continue; }
       const dirStats = directoryStats(artifactPath);
       if (artifact.fileCount !== dirStats.fileCount || artifact.sizeBytes !== dirStats.sizeBytes) issues.push('metadata.json directory stats mismatch for ' + artifact.name);
