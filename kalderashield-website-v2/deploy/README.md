@@ -41,11 +41,16 @@ Tercih edilen yol `rsync` (silinen dosyaları da temizler):
 ```bash
 rsync -avz --delete \
   --exclude '.well-known/acme-challenge/' \
+  --exclude 'scripts/' --exclude 'templates/' --exclude 'i18n/' --exclude 'README.md' \
   kalderashield-website-v2/ kullanici@SUNUCU:/var/www/kalderashield/
 ```
 
 `--delete` burada güvenli: hedef dizin yalnızca bu sitenin ağacını içerir.
 ACME challenge dizini hariç tutulur ki sertifika yenileme sırasında silinmesin.
+
+`deploy/` **bilerek** kopyalanır: nginx dosyaları sunucuda buradan alınır
+(`/var/www/kalderashield/deploy/nginx/`). Web'den erişilemez, çünkü config
+`/deploy/` için 404 döner.
 
 ### Promo video (takip edilmez)
 
@@ -96,48 +101,50 @@ durması bir sorun değil, sadece gereksiz yer kaplar.
 
 ## 3. nginx (bir kez)
 
-Belge kökü **`/var/www/kalderashield`** (`.com` yok). `root` satırı ve bu
-kılavuzdaki tüm yollar bu dizini gösterir; farklı bir dizin kullanıyorsan
-`kalderashield.com.conf` içindeki iki `root` satırını da güncelle.
+Bu sunucunun topolojisi standart değil: **443 portu nginx'e ait değil.** Önde
+TLS'i taşıyan bir katman var, nginx'e `127.0.0.1:8443` üzerinden PROXY protokolü
+ile bağlanıyor ve sertifikayı nginx sonlandırıyor. Bu yüzden config'deki
+`listen 127.0.0.1:8443 ... proxy_protocol` satırları **bilerek** böyle;
+`listen 443` yapılırsa site açılmaz (443 zaten dolu).
+
+Belge kökü **`/var/www/kalderashield`** (`.com` yok). Certbot'un webroot'u bu
+makinede `/var/www/certbot`; config onu koruyor.
 
 ### 3.0 Önce keşif (salt okunur)
 
-Uygulamadan önce sunucunun mevcut durumunu gör; hiçbiri değişiklik yapmaz:
-
 ```bash
 nginx -v
-ls -la /var/www/kalderashield | head
+ss -ltnp | grep -E ':(80|443|8443)\b'
 ls -l /etc/nginx/sites-enabled/
 sudo nginx -T | grep -n "server_name .*kalderashield"
-sudo nginx -T | grep -n "root .*kalderashield"
 sudo ls -l /etc/letsencrypt/live/kalderashield.com/
 ```
 
-Bu çıktı, hangi dosyanın hâlihazırda etkin olduğunu ve geri dönüş için neyi
-saklaman gerektiğini söyler.
+Bu çıktı, 443'ü kimin tuttuğunu ve geri dönüş için neyi saklaman gerektiğini
+söyler. `kalderashield.com` symlink'i zaten varsa yeni symlink gerekmez.
 
 ### 3.1 Uygula
 
+Dosyalar rsync ile `/var/www/kalderashield/deploy/nginx/` altına gelmiş olmalı.
+
 ```bash
-# 0) mevcut konfigürasyonun yedeği (geri dönüş için)
-sudo tar -czf /root/nginx-backup-$(date +%F).tar.gz /etc/nginx/sites-enabled /etc/nginx/sites-available /etc/nginx/snippets
+# 0) yedek — geri dönüş için
+sudo cp -a /etc/nginx/sites-available/kalderashield.com /root/kalderashield.com.nginx.bak
 
-sudo cp deploy/nginx/kalderashield.com.conf  /etc/nginx/sites-available/kalderashield.com
-sudo cp deploy/nginx/security-headers.conf   /etc/nginx/snippets/kalderashield-headers.conf
-sudo cp deploy/nginx/redirects.conf          /etc/nginx/snippets/kalderashield-v1-redirects.conf
-sudo ln -sf /etc/nginx/sites-available/kalderashield.com /etc/nginx/sites-enabled/kalderashield.com
-sudo rm -f /etc/nginx/sites-enabled/default
+# 1) yeni dosyalar
+sudo cp /var/www/kalderashield/deploy/nginx/kalderashield.com.conf /etc/nginx/sites-available/kalderashield.com
+sudo cp /var/www/kalderashield/deploy/nginx/security-headers.conf  /etc/nginx/snippets/kalderashield-headers.conf
+sudo cp /var/www/kalderashield/deploy/nginx/redirects.conf         /etc/nginx/snippets/kalderashield-v1-redirects.conf
 
-# 1) sadece test et — reload YOK
+# 2) sadece test — reload YOK
 sudo nginx -t
 ```
 
-`nginx -t` **"syntax is ok"** demeden devam etme. Hata verirse:
+`nginx -t` **"syntax is ok"** demeden reload etme. Hata verirse:
 
 ```bash
 # geri al
-sudo rm -f /etc/nginx/sites-enabled/kalderashield.com
-sudo tar -xzf /root/nginx-backup-$(date +%F).tar.gz -C /
+sudo cp -a /root/kalderashield.com.nginx.bak /etc/nginx/sites-available/kalderashield.com
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
@@ -159,6 +166,22 @@ curl -sI https://kalderashield.com/assets/css/base.css | grep -i cache-control
 
 Beklenen: güvenlik başlıkları görünür, www → 301 apex, eski URL'ler 301,
 `base.css` → `no-cache`.
+
+### 3.3 HSTS'i kalıcı yap
+
+`security-headers.conf` ilk yayında `max-age=300` gönderir: yanlış bir başlık
+beş dakikada düzelir, bir yılda düzelmez. Yukarıdaki kontroller geçtikten
+sonra repoda bu değeri `31536000` yap, dosyayı tekrar kopyala ve reload et:
+
+```bash
+sed -i 's/max-age=300/max-age=31536000/' kalderashield-website-v2/deploy/nginx/security-headers.conf
+sudo cp kalderashield-website-v2/deploy/nginx/security-headers.conf /etc/nginx/snippets/kalderashield-headers.conf
+sudo nginx -t && sudo systemctl reload nginx
+```
+
+`includeSubDomains` **kullanılmıyor**: `mail.` ve `hy.` alt alan adlarının
+sertifikaları ana adla eşleşmiyor; `includeSubDomains` onları da HTTPS'e
+zorlayıp iki servisi de kırardı.
 
 
 Sertifika (DNS `kalderashield.com` ve `www.kalderashield.com` bu sunucuya
