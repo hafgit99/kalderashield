@@ -79,7 +79,9 @@ scratch/
 aegisvault-website/
 
 # Self-hosted backup infra (kept local, excluded from GitHub remote)
-deploy/
+# Self-hosted backup infra (kept local). Root-only on purpose: a bare
+# `deploy/` also matches the website's nginx configuration directory.
+/deploy/
 
 # Local testing and debug configs
 args/

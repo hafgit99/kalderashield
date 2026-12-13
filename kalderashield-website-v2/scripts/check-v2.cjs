@@ -287,6 +287,30 @@ step('[6/10] sitemap, robots, security.txt, generated redirects, published claim
     fail('deploy/nginx/redirects.conf is out of date; run scripts/build-redirects.cjs');
   }
 
+  // The nginx configuration has to be in the repository, not merely on the
+  // author's disk. The first deployment went live without CSP, HSTS or the v1
+  // redirects because a bare `deploy/` rule in .gitignore matched this
+  // directory at any depth, so none of these files were ever committed --
+  // and every gate here reads the filesystem, which had them.
+  let tracked = null;
+  try {
+    tracked = execFileSync('git', ['ls-files', '--', 'deploy'], { cwd: ROOT, encoding: 'utf8' })
+      .split(/\r?\n/)
+      .filter(Boolean);
+  } catch {
+    console.log('  not a git checkout — deploy tracking check skipped');
+  }
+  if (tracked) {
+    for (const required of [
+      'deploy/nginx/kalderashield.com.conf',
+      'deploy/nginx/security-headers.conf',
+      'deploy/nginx/redirects.conf',
+      'deploy/README.md',
+    ]) {
+      if (!tracked.includes(required)) fail(`deploy file is not tracked by git: ${required}`);
+    }
+  }
+
   const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
   if (!llms.includes(`v${config.release.desktop}`)) {
     fail(`llms.txt does not name desktop v${config.release.desktop}`);

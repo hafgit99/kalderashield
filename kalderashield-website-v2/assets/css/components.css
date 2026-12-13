@@ -704,10 +704,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  flex-wrap: wrap;
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--bg-elevated);
   border: 1px solid var(--line);
+}
+
+/* The URL is one long token, so flex's default min-width:auto keeps the row at
+ * its full width and the badge ends up clipped by the card's overflow:hidden.
+ * Breaking the token lets the row fit and the badge stay visible. */
+.domain-row > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .domain-row-ok {
@@ -803,6 +812,14 @@
   background: var(--bg-elevated);
   border: 1px solid var(--line-strong);
   box-shadow: var(--shadow-lg);
+}
+
+/* The diagram is laid out in left-to-right coordinates (viewBox 0 0 1120 420)
+ * and its labels are English. In an RTL document the inherited direction makes
+ * `text-anchor="start"` anchor at the right edge, so every label is drawn to
+ * the left of its x and pushed out of the viewBox. Pin the SVG's direction. */
+[dir="rtl"] .crypto-svg {
+  direction: ltr;
 }
 
 .diagram-legend {
@@ -1060,10 +1077,18 @@
   border: 1px solid var(--line-strong);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  max-width: 100%;
 }
 
+/* The table has a 680px minimum so the columns stay readable; the container is
+ * what has to scroll. Grid and flex items default to min-width:auto, which
+ * would let the table widen the track and the page instead of scrolling here,
+ * so every ancestor that can be one is constrained (see .stack-lg and the
+ * 1024px block below). */
 .table-scroll {
   overflow-x: auto;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 .rich-table {
@@ -1710,9 +1735,13 @@ body.lightbox-open {
   .site-nav {
     display: none;
     position: absolute;
-    top: 70px;
+    /* 100% of the header, not a guessed 70px: the bar is 62-70px depending on
+       the viewport, and a hard-coded offset leaves the drawer floating. */
+    top: 100%;
     left: 0;
     right: 0;
+    max-height: calc(100dvh - 62px);
+    overflow-y: auto;
     background: var(--bg-elevated);
     border-bottom: 1px solid var(--line-strong);
     padding: 16px 20px 20px;
@@ -1737,7 +1766,10 @@ body.lightbox-open {
   .audit-banner,
   .feature-split,
   .doc-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr), not 1fr: a grid item's automatic minimum size is its
+       content, so a 680px table or a long terminal line would widen the track
+       and the page instead of scrolling inside its own box. */
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .feature-split-rev .feature-split-media {
@@ -1773,11 +1805,65 @@ body.lightbox-open {
   .footer-grid,
   .ext-gallery-pair,
   .showcase-thumbs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .floating-chip {
     position: static;
     margin-top: 12px;
+  }
+
+  /* Header at phone width. Brand (160px) plus theme + language + CTA + menu
+     button (334px) is 508px of fixed-width children in a 350px row, so the row
+     overflowed and the menu button sat off-screen. The CTA has a twin in the
+     drawer's nav, and the theme switch keeps its icon, so both fit. */
+  .header-inner {
+    min-height: 62px;
+    gap: 10px;
+  }
+
+  .header-controls {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .header-controls > .btn {
+    display: none;
+  }
+
+  .pill-switch [data-theme-label] {
+    display: none;
+  }
+
+  .pill-switch {
+    padding: 7px 9px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand {
+    font-size: 1rem;
+    gap: 8px;
+  }
+
+  .brand img {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* `.btn` is nowrap by design, and the OS-aware hero CTA is a long label
+     ("Download for Windows (v7.1.11)"): at 320px it is wider than the screen
+     and `.hero` clips it. Let that one wrap instead of overflowing. */
+  .btn-lg {
+    white-space: normal;
+    max-width: 100%;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    text-align: center;
+  }
+
+  .btn-row,
+  .cta-row {
+    flex-wrap: wrap;
   }
 }
