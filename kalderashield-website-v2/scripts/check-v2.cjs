@@ -47,6 +47,45 @@ function escapeRegExp(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/* Every local URL the build produced, keyed by the form a page can link to:
+ * `/assets/css/base.css` maps to itself, `/tr/urun/` and `/tr/urun` map to the
+ * directory form of `index.html`.
+ *
+ * Why a map instead of probing the strings found in the HTML: a link is a piece
+ * of file content, and handing that string to an HTTP client is, structurally,
+ * "file data in an outbound request" -- which is what js/file-access-to-http
+ * reports, correctly, because it cannot see that the destination is the preview
+ * server this script just started. Looking each link up is also the stronger
+ * check: a link to a path the build never produced fails here, by name, instead
+ * of surfacing as an HTTP 404 later. What reaches `http.request` is a value
+ * from this map (a directory listing), never a substring of a page.
+ */
+function buildSiteUrlMap() {
+  const map = new Map();
+
+  function walk(directory) {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      const full = path.join(directory, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile()) {
+        const urlPath = '/' + path.relative(ROOT, full).split(path.sep).join('/');
+        map.set(urlPath, urlPath);
+        if (urlPath.endsWith('/index.html')) {
+          const directoryUrl = urlPath.slice(0, -'index.html'.length);
+          map.set(directoryUrl, directoryUrl);
+          if (directoryUrl !== '/') map.set(directoryUrl.slice(0, -1), directoryUrl);
+        }
+      }
+    }
+  }
+
+  walk(ROOT);
+  return map;
+}
+
+const SITE_URLS = buildSiteUrlMap();
+
 const ROUTES = [
   { routePath: '/', relFile: 'index.html' },
   { routePath: '/urun/', relFile: 'urun/index.html' },
@@ -266,7 +305,16 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
   const attrRe = /\b(?:href|src|poster)="(\/[^"#?]*)"/g;
   let m;
   while ((m = attrRe.exec(html)) !== null) {
-    urlsToProbe.add(m[1]);
+    const linked = SITE_URLS.get(m[1]);
+    if (linked) {
+      urlsToProbe.add(linked);
+      continue;
+    }
+    // The promo video is untracked (repo policy: media bytes stay out of git),
+    // so a clean clone does not have it. The live step reports the skip and
+    // still probes the file when it is present.
+    if (m[1].startsWith('/assets/video/')) continue;
+    fail(`Link in ${relFile} points at a path the build did not produce: ${m[1]}`);
   }
 }
 
@@ -297,7 +345,10 @@ step('[6/10] sitemap, robots, security.txt, generated redirects, published claim
   const fontRe = /url\("\.\.\/fonts\/([^"]+)"\)/g;
   let fm;
   while ((fm = fontRe.exec(tokensCss)) !== null) {
-    urlsToProbe.add('/assets/fonts/' + fm[1]);
+    const fontUrl = '/assets/fonts/' + fm[1];
+    const linkedFont = SITE_URLS.get(fontUrl);
+    if (!linkedFont) fail(`tokens.css references a font the build does not contain: ${fontUrl}`);
+    else urlsToProbe.add(linkedFont);
   }
 
   const redirectsPath = path.join(ROOT, 'deploy/nginx/redirects.conf');
@@ -410,23 +461,16 @@ step('[6/10] sitemap, robots, security.txt, generated redirects, published claim
 
 // ------------------------------------------------------------ 7. live HTTP ---
 function httpHead(port, reqPath, headers) {
-  // reqPath is extracted from href/src attributes in the pages just generated.
-  // Resolving it against a fixed base means the request can carry a path and a
-  // query, but the host and port come from this function — the document cannot
-  // choose where the request goes.
+  // Every caller passes a path from SITE_URLS or a literal written here, and
+  // the host and port come from this function, so the request cannot be aimed
+  // anywhere but the preview server started below.
   const target = new URL(reqPath, 'http://127.0.0.1/');
   return new Promise((resolve, reject) => {
-    // The path is a root-relative URL taken from the pages this check just
-    // generated; it is sent to the preview server started a few lines below, on
-    // 127.0.0.1. Host and port come from this function, so a document can only
-    // choose *which page* is read, never where the request goes. That is a link
-    // checker reading the build it is checking, not file data leaving the host,
-    // which is what js/file-access-to-http looks for.
-    // codeql[js/file-access-to-http]
-    const req = http.request({ host: '127.0.0.1', port, path: target.pathname + target.search, method: 'HEAD', headers: headers || {} }, (res) => {
+    const onResponse = (res) => {
       res.resume();
       resolve({ status: res.statusCode, headers: res.headers });
-    });
+    };
+    const req = http.request({ host: '127.0.0.1', port, path: target.pathname + target.search, method: 'HEAD', headers: headers || {} }, onResponse);
     req.on('error', reject);
     req.end();
   });
