@@ -68,6 +68,7 @@
     "android:device:status": "node scripts/android-device-smoke.cjs status",
     "android:device:smoke": "node scripts/android-device-smoke.cjs smoke",
     "android:device:security": "node scripts/android-device-security.cjs",
+    "android:fastlane:verify": "node scripts/verify-fastlane-metadata.cjs",
     "ios:readiness": "node scripts/ios-readiness-check.cjs",
     "ios:readiness:strict": "node scripts/ios-readiness-check.cjs --strict",
     "ios:init": "tauri ios init",

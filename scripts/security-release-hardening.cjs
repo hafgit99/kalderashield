@@ -199,6 +199,9 @@ function scanSourceConfiguration() {
   if (!/isDebuggable\s*=\s*false/.test(releaseBlock)) fail(`${gradlePath}: release build must explicitly set isDebuggable=false`);
   if (!/isJniDebuggable\s*=\s*false/.test(releaseBlock)) fail(`${gradlePath}: release JNI build must explicitly set isJniDebuggable=false`);
   if (!/debugSymbolLevel\s*=\s*["']NONE["']/.test(releaseBlock)) fail(`${gradlePath}: release native debug symbol level must be NONE`);
+  if (!/dependenciesInfo\s*\{[\s\S]*?includeInApk\s*=\s*false[\s\S]*?includeInBundle\s*=\s*false[\s\S]*?\}/.test(gradle)) {
+    fail(`${gradlePath}: dependenciesInfo must disable includeInApk and includeInBundle for clean F-Droid/IzzyOnDroid builds`);
+  }
 
   const manifestPath = 'src-tauri/gen/android/app/src/main/AndroidManifest.xml';
   const manifest = readText(manifestPath);

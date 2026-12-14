@@ -1,0 +1,1 @@
+Offline-first open-source password & passkey vault with AES-256-GCM & Argon2id

@@ -101,6 +101,13 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    dependenciesInfo {
+        // Omit Google Play's encrypted DEPENDENCY_INFO_BLOCK (0x504b4453) from
+        // APK/AAB signing blocks so F-Droid and IzzyOnDroid binary scanners
+        // verify clean, reproducible builds with zero proprietary metadata blobs.
+        includeInApk = false
+        includeInBundle = false
+    }
 }
 
 rust {

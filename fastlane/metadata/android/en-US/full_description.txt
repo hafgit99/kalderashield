@@ -1,0 +1,24 @@
+KalderaShield is an Apache-2.0 open-source, offline-first password manager and passkey vault built for users who want full ownership of their credentials without cloud accounts, subscriptions, ads, or telemetry.
+
+Security & Cryptography:
+- Local-First Encrypted Vault: Every entry is isolated with HKDF-SHA256 subkeys and encrypted locally with AES-256-GCM inside an encrypted local database.
+- Strong Key Derivation: Native Argon2id (64 MiB memory cost, 3 iterations, parallelism 4) protects your master password and optional 256-bit Secret Key.
+- Post-Quantum Defense-in-Depth: Hybrid NIST FIPS 203 (ML-KEM-768) and FIPS 204 (ML-DSA-65) primitives for key encapsulation and signed updates.
+- Memory & Screen Hardening: Android FLAG_SECURE blocks screenshots, screen recordings, and task-switcher previews; OS cloud backup (allowBackup) is disabled.
+
+Android Features:
+- Native Android Autofill Service: Supports both fill and save flows with explicit user approval and domain/package verification.
+- Android Biometric Unlock: Uses hardware-backed Android Keystore AES-GCM key wrapping without storing plaintext secrets.
+- WebAuthn / FIDO2 Passkeys: Integrated with Android 14+ Credential Manager.
+- Built-in 2FA Authenticator: Offline RFC 6238 TOTP code generator with live countdown timers.
+- Password & Passphrase Generator: CSPRNG generator with live entropy analysis and strength scoring.
+- Security Audit: Local-only checks for weak, reused, stale, and compromised-pattern passwords.
+- Encrypted Attachments & Vault History: Store encrypted files and inspect local version history.
+- Offline Emergency Recovery & Sync: 24-word BIP-39 Recovery Kit, encrypted local backups, and optional peer-to-peer LAN/QR sync.
+
+Zero Cloud. Zero Trackers:
+- No account registration, no remote vault servers, no analytics, and no third-party tracking SDKs.
+- Available in 12 languages with clean mobile and tablet ergonomics.
+
+Source code, threat model, and verification docs: https://kalderashield.com
+Support & security contact: admin@kalderashield.com

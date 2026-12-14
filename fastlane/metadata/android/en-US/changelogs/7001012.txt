@@ -1,0 +1,4 @@
+- Published official Chrome Web Store and Firefox Add-ons (AMO) companion extensions for desktop vault pairing.
+- Added automatic desktop Native Messaging Host registration across Windows, Linux, and macOS.
+- Fixed live language synchronization in the browser extension popup and autofill overlays across all 12 locales.
+- Hardened Android release builds and verified unit and Rust security suites.

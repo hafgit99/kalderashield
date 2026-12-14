@@ -1,0 +1,1 @@
+AES-256-GCM, Argon2id ve Passkey destekli çevrimdışı açık kaynak şifre kasası

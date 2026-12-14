@@ -1,0 +1,4 @@
+- Masaüstü kasayla eşleşen resmi Chrome Web Store ve Firefox Add-ons (AMO) tarayıcı eklentileri yayınlandı.
+- Windows, Linux ve macOS için otomatik Native Messaging Host kaydı eklendi.
+- Tarayıcı eklentisi penceresi ve otomatik doldurma arayüzünde 12 dil için canlı dil senkronizasyonu düzeltildi.
+- Android sürüm derleme sertleştirmeleri ve güvenlik testleri doğrulandı.
