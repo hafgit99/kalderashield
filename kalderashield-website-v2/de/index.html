@@ -117,10 +117,10 @@
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Password Manager",
       "operatingSystem": "Windows 10, Windows 11, Linux, Android",
-      "softwareVersion": "7.1.11",
+      "softwareVersion": "7.1.12",
       "url": "https://kalderashield.com/de/",
       "downloadUrl": "https://github.com/hafgit99/kalderashield/releases/latest",
-      "installUrl": "https://addons.mozilla.org/firefox/addon/kalderashield-extension/",
+      "installUrl": "https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
       "inLanguage": "de",
@@ -130,7 +130,7 @@
         "AES-256-GCM AEAD with per-entry HKDF-SHA256 subkeys",
         "NIST FIPS 203 ML-KEM-768 hybrid TLS 1.3 transport defense",
         "NIST FIPS 204 ML-DSA-65 post-quantum release signature verification",
-        "Official Mozilla Add-ons (AMO) browser extension with PSL eTLD+1 anti-phishing",
+        "Official Chrome Web Store (Chrome, Brave, Edge) & Mozilla Add-ons (AMO) browser extensions with PSL eTLD+1 anti-phishing",
         "WebAuthn / FIDO2 Passkeys and RFC 6238 TOTP authenticator",
         "24-word BIP-39 Emergency Recovery Kit and offline LAN/QR sync"
       ],
@@ -266,15 +266,44 @@
                 <span data-cta-text>Kostenlos laden (v7.1.12)</span>
               </a>
 
-              <a class="btn btn-secondary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="4"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-                <span>Firefox Add-ons (AMO)</span>
-              </a>
-
               <a class="btn btn-ghost btn-lg" href="/de/guvenlik/"><span>Kryptografie ansehen</span></a>
+            </div>
+
+            <div class="hero-stores" aria-label="Offizielle Browser-Erweiterungen">
+              <span class="hero-stores-label">Offizielle Browser-Erweiterungen</span>
+              <div class="hero-store-grid">
+                <a class="store-chip" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">
+                  <span class="store-chip-icon store-chip-icon-chrome" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <circle cx="12" cy="12" r="3.5"/>
+                      <line x1="12" y1="8.5" x2="20.2" y2="8.5"/>
+                      <line x1="8.97" y1="13.75" x2="4.87" y2="6.65"/>
+                      <line x1="15.03" y1="13.75" x2="10.93" y2="20.85"/>
+                    </svg>
+                  </span>
+                  <span class="store-chip-text">
+                    <span class="store-chip-title">Chrome · Brave · Edge</span>
+                    <span class="store-chip-sub">Chrome Web Store</span>
+                  </span>
+                  <svg class="store-chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+
+                <a class="store-chip" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">
+                  <span class="store-chip-icon store-chip-icon-firefox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M16.2 7.8a6 6 0 1 0 1.4 6.2"/>
+                      <path d="M14.5 5.2c1.6 1.5 1.7 3.9-.2 5.1-1.1.7-2.4.5-3.2-.2"/>
+                    </svg>
+                  </span>
+                  <span class="store-chip-text">
+                    <span class="store-chip-title">Firefox</span>
+                    <span class="store-chip-sub">Offizieller Store (AMO)</span>
+                  </span>
+                  <svg class="store-chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+              </div>
             </div>
 
             <ul class="hero-meta-strip">
@@ -326,7 +355,7 @@
         </div>
 
         <div class="trust-ribbon reveal">
-          <div class="metric-card"><span class="metric-val metric-val-accent" data-count="2612">2,612</span><span class="metric-label">Automatisierte Unit-Tests (277 Dateien) + 118 Rust-Tests</span></div>
+          <div class="metric-card"><span class="metric-val metric-val-accent" data-count="2612">2,612</span><span class="metric-label">Automatisierte Unit-Tests (277 Dateien) + 123 Rust-Tests</span></div>
           <div class="metric-card"><span class="metric-val" data-count="90" data-prefix="≥" data-suffix="%">≥90%</span><span class="metric-label">CI-Zeilenabdeckung (≥80 % Branches + 37 Fuzz-Tests)</span></div>
           <div class="metric-card"><span class="metric-val metric-val-pq" data-count="12">12</span><span class="metric-label">Vollständig lokalisierte Sprachen (1.328 Schlüssel)</span></div>
           <div class="metric-card"><span class="metric-val metric-val-accent" data-count="0">0</span><span class="metric-label">Cloud-Konten, Tracker, Cookies oder Telemetrie</span></div>
@@ -418,13 +447,13 @@
             </div>
           </div>
           <div class="showcase-info">
-            <span class="bento-tag">Offiziell auf Mozilla AMO · Native Messaging</span>
+            <span class="bento-tag">Chrome Web Store & Firefox AMO · Native Messaging</span>
             <h3>Phishing-geschütztes Autofill ohne Browser-Speicher</h3>
             <p class="muted">Kommuniziert verschlüsselt per Native Messaging mit dem Desktop-Tresor.</p>
             <ul class="showcase-points">
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Ein-Klick-Installation & Auto-Updates über Firefox AMO</span>
+                <span>Ein-Klick-Installation & Auto-Updates für Chrome, Brave, Edge & Firefox</span>
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
@@ -432,7 +461,7 @@
               </li>
               <li>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-                <span>Offiziell im Chrome Web Store & auf Firefox AMO verfügbar</span>
+                <span>Automatische Native-Messaging-Registrierung beim Start</span>
               </li>
             </ul>
             <div class="btn-row">
@@ -570,9 +599,9 @@
 
           <article class="bento-card bento-span-5 reveal">
             <div>
-              <span class="bento-tag">Offizieller Store · Native Messaging</span>
-              <h3>Live auf Mozilla Add-ons (AMO)</h3>
-              <p>Von Mozilla signierte Erweiterung mit aktualisiertem Popup- und Generator-Design.</p>
+              <span class="bento-tag">Offizielle Stores · Native Messaging</span>
+              <h3>Live im Chrome Web Store & auf Firefox AMO</h3>
+              <p>Signierte Erweiterung mit Auto-Updates für Chrome, Brave, Edge und Firefox.</p>
             </div>
             <div class="ext-gallery-pair">
               <div class="bento-media-wrap">
@@ -581,6 +610,10 @@
               <div class="bento-media-wrap">
                 <img src="/assets/images/ext-generator-1280x800.png" alt="KalderaShield Extension Generator" width="1280" height="800" loading="lazy">
               </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox Add-ons (AMO)</a>
             </div>
           </article>
 
@@ -789,7 +822,7 @@
                   </tr>
                   <tr>
                     <th scope="row">Browser-Erweiterung + PSL</th>
-                    <td class="col-ks"><span class="cell-badge cell-yes">Offiziell Firefox AMO + Bridge</span></td>
+                    <td class="col-ks"><span class="cell-badge cell-yes">Chrome Web Store & Firefox AMO</span></td>
                     <td><span class="cell-badge cell-no">Ja</span></td>
                     <td><span class="cell-badge cell-partial">Drittanbieter</span></td>
                   </tr>
@@ -882,7 +915,7 @@
             <a class="btn btn-secondary btn-sm" href="/de/download/#dl-windows">Downloads</a>
           </article>
           <article class="hub-card hub-card-featured reveal">
-            <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v7.1.12.0 + Signed Multi-ABI Android APKs.</p></div>
+            <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Brave · Edge · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v7.1.12.0 + Signed Multi-ABI Android APKs.</p></div>
             <div class="btn-row">
               <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
               <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox Add-ons (AMO)</a>
@@ -911,7 +944,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
           <div>
             <span class="eyebrow eyebrow-warn">Radikale Transparenz</span>
             <h2>Vertrauen durch Prüfbarkeit statt Werbeversprechen</h2>
-            <p class="muted mt-md">Noch kein abgeschlossenes externes Sicherheitsaudit; Bedrohungsmodell, Quellcode, 2.611 Tests und Signatur-Richtlinie sind vollständig öffentlich.</p>
+            <p class="muted mt-md">Noch kein abgeschlossenes externes Sicherheitsaudit; Bedrohungsmodell, Quellcode, 2,612 Tests und Signatur-Richtlinie sind vollständig öffentlich.</p>
             <div class="btn-row mt-md">
               <a class="btn btn-secondary btn-sm" href="/de/code-signing-policy.html">Signatur-Richtlinie</a>
               <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">SECURITY.md</a>
@@ -963,6 +996,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
           <h3>Downloads</h3>
           <ul>
             <li><a href="/de/download/">Download-Center (v7.1.12)</a></li>
+            <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Offizieller Firefox-Store (AMO)</a></li>
             <li><a href="/de/download/#dl-linux">Linux & Windows</a></li>
             <li><a href="/de/download/#dl-android">Android APK</a></li>

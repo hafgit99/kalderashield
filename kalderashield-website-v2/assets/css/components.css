@@ -247,8 +247,8 @@
 /* ── Hero Section ────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  padding-top: clamp(56px, 7vw, 92px);
-  padding-bottom: clamp(56px, 6vw, 84px);
+  padding-top: clamp(36px, 4.5vw, 60px);
+  padding-bottom: clamp(48px, 5.5vw, 76px);
   overflow: hidden;
 }
 
@@ -274,16 +274,137 @@
 }
 
 .hero-copy .lead {
-  margin-top: 20px;
+  margin-top: 16px;
   max-width: 56ch;
 }
 
 .hero-copy .btn-row {
-  margin-top: 28px;
+  margin-top: 22px;
+}
+
+/* Browser Extension Official Store Strip (Hero) */
+.hero-stores {
+  margin-top: 14px;
+  display: grid;
+  gap: 7px;
+  max-width: 540px;
+}
+
+.hero-stores-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.hero-store-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.store-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.store-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-accent);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.store-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.store-chip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+}
+
+.store-chip-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.store-chip-icon-chrome {
+  background: var(--accent-soft);
+  border-color: var(--line-accent);
+  color: var(--accent);
+}
+
+.store-chip-icon-firefox {
+  background: var(--pq-soft);
+  border-color: var(--pq-line);
+  color: var(--pq-strong);
+}
+
+.store-chip-text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.store-chip-title {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-chip-sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.store-chip-arrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--text-faint);
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.store-chip:hover .store-chip-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+[dir="rtl"] .store-chip-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .store-chip:hover .store-chip-arrow {
+  transform: scaleX(-1) translate(2px, -2px);
 }
 
 .hero-meta-strip {
-  margin-top: 22px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
@@ -1837,6 +1958,12 @@ body.lightbox-open {
 
   .pill-switch {
     padding: 7px 9px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero-store-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
