@@ -208,8 +208,11 @@ function scanSourceConfiguration() {
   } else {
     const cargoConfig = readText(cargoConfigPath);
     for (const triple of ['aarch64-linux-android', 'x86_64-linux-android']) {
-      const targetRegex = new RegExp(`\\[target\\.${triple.replace(/-/g, '\\-')}\\][\\s\\S]*?max-page-size=16384`);
-      if (!targetRegex.test(cargoConfig)) {
+      const header = `[target.${triple}]`;
+      const start = cargoConfig.indexOf(header);
+      const nextSection = start >= 0 ? cargoConfig.indexOf('\n[', start + header.length) : -1;
+      const section = start >= 0 ? cargoConfig.slice(start, nextSection >= 0 ? nextSection : undefined) : '';
+      if (!section.includes('max-page-size=16384')) {
         fail(`${cargoConfigPath}: ${triple} must pass -Wl,-z,max-page-size=16384 for 16 KB Android page-size compliance`);
       }
     }
