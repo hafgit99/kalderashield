@@ -88,8 +88,9 @@ function renderHome(lang) {
       const extraBtns =
         i === 1
           ? `\n            <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
-              <a class="btn btn-secondary btn-sm" href="${extHref}">${loc.nav.eklenti}</a>
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
+              <a class="btn btn-ghost btn-sm" href="${extHref}">${loc.nav.eklenti}</a>
             </div>`
           : '';
 
@@ -558,10 +559,11 @@ ${tracksHtml}
             <a class="btn btn-secondary btn-sm" href="${dlHref}#dl-windows">${loc.nav.download}</a>
           </article>
           <article class="hub-card hub-card-featured reveal">
-            <div><span class="status-badge status-ok">OFFICIAL STORE</span><h3 class="mt-md">Firefox AMO + Android APK</h3><p class="muted mt-sm">Mozilla Add-ons v${config.release.extension} &amp; Signed Multi-ABI Android APKs.</p></div>
+            <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v${config.release.extension} + Signed Multi-ABI Android APKs.</p></div>
             <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
-              <a class="btn btn-secondary btn-sm" href="${dlHref}#dl-android">Android APK</a>
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
+              <a class="btn btn-ghost btn-sm" href="${dlHref}#dl-android">Android APK</a>
             </div>
           </article>
         </div>

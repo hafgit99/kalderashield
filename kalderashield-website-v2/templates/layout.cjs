@@ -36,6 +36,7 @@ function buildJsonLdGraph({ loc, routePath, canonicalUrl, title, description, br
       sameAs: [
         'https://github.com/hafgit99/kalderashield',
         'https://addons.mozilla.org/firefox/addon/kalderashield-extension/',
+        'https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk',
         'https://www.bestpractices.dev/en/projects/14390',
       ],
       contactPoint: {

@@ -2,6 +2,19 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.12.0 - Official Chrome Web Store & Firefox AMO Launch, Automatic Native Host Registration & Extension Language Sync
+
+### Added
+
+- **Automatic desktop Native Messaging Host registration (`src-tauri/src/native_host_register.rs`).** On desktop startup, KalderaShield now automatically writes and registers `com.kalderashield.desktop.json` using the running executable path (`std::env::current_exe()`) across Windows Registry (Chrome, Edge, Brave, Chromium, Firefox), Linux, and macOS — allowing official Chrome Web Store (`oaeaklikcpdikgdeopmfibjljpdhjbfk`) and Mozilla Add-ons (`kalderashield@hafgit99.com`) users to connect out of the box with zero manual setup (`2,612` unit tests across `277` files + `123` Rust tests).
+- **Official Chrome Web Store & Firefox Add-ons (AMO) listings published.** Published `KalderaShield 7.1.12.0` on both the Chrome Web Store and Mozilla Add-ons (AMO) with one-click installation and automatic browser updates, and updated `kalderashield.com` (all 12 locales) and `README.md` with direct store links.
+- **Deterministic Chrome/Edge sideload ZIP extension ID.** Embedded the official Chrome Web Store RSA-2048 public key (`key`) into GitHub Release sideload ZIPs (`scripts/chrome-zip.cjs`) so manual unpacked installs resolve to `oaeaklikcpdikgdeopmfibjljpdhjbfk` consistently across machines, while `--store` omits `key` for store uploads.
+
+### Fixed
+
+- **Extension popup-to-content live language sync.** Persisted extension locale selections via `chrome.storage.local` so in-page autofill dropdowns, phishing banners, and inline generators update immediately across all 12 languages instead of falling back to Turkish.
+- **Windows `windows-sys 0.101.0` build compatibility.** Added the `Win32_Graphics_Gdi` feature flag in `src-tauri/Cargo.toml` required for `WNDCLASSW` / `RegisterClassW`.
+
 ## 7.1.11.0 - Post-Quantum Security Visibility (App UI & Website) and Rust Security Dependency Update
 
 ### Added
