@@ -92,6 +92,12 @@ describe('updater', () => {
       expect(check).not.toHaveBeenCalled();
     });
 
+    it('reports unsupported when running inside a Microsoft Store MSIX package', async () => {
+      vi.mocked(invoke).mockResolvedValueOnce(true);
+      await expect(checkAppUpdate()).resolves.toEqual({ supported: false, hasUpdate: false });
+      expect(check).not.toHaveBeenCalled();
+    });
+
     it('reports no update when the endpoint has no newer release', async () => {
       vi.mocked(check).mockResolvedValueOnce(null);
       await expect(checkAppUpdate()).resolves.toEqual({ supported: true, hasUpdate: false });

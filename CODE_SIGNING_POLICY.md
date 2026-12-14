@@ -10,21 +10,11 @@ Public version of this document:
 
 ## Windows
 
-**Free code signing provided by [SignPath.io](https://signpath.io), certificate
-by [SignPath Foundation](https://signpath.org).**
+Status: **GitHub Releases installers are currently unsigned for Authenticode; Microsoft Store (MSIX) submission is in preparation.**
 
-Status: **ready to submit — all stated preconditions met.** KalderaShield is
-applying to the SignPath Foundation program and has met every stated
-precondition: Windows installers are published in the form that should be signed
-(`v7.1.12` and earlier releases), the project home page (`https://kalderashield.com`)
-is live, the monitored security contact (`admin@kalderashield.com`) is active,
-write-access GitHub accounts have MFA enabled, and this policy is linked from
-the home page, the download page, and the repository root in every language.
+On **2026-12-14**, SignPath Foundation reviewed KalderaShield's open-source code-signing application and deferred approval solely due to current public visibility thresholds (stars, forks, external contributors, and independent community references), inviting reapplication once adoption grows. Until a Windows Authenticode certificate is granted or reapplication succeeds, KalderaShield is preparing an official **Microsoft Store (MSIX)** distribution channel (signed by Microsoft Store infrastructure) while continuing to publish GitHub Releases installers with `SHA256SUMS.txt`, Tauri `.sig`, Sigstore Cosign `.sigstore.json`, and NIST FIPS 204 ML-DSA-65 `.pqsig` signatures.
 
-Nothing in this section should be read as a claim that a Windows artifact is
-currently Authenticode-signed. It is not signed. Until the first signed release
-actually ships, the honest statement is the one in "Current status" below, and
-this section is updated before, not after, that release.
+Nothing in this section should be read as a claim that any GitHub Releases Windows `.exe` or `.msi` artifact is currently Authenticode-signed. It is not signed. Until a signed Windows build actually ships, the honest statement is the one in "Current status" below, and this section is updated before, not after, that release.
 
 ### What will be signed
 

@@ -95,10 +95,27 @@ function describeUpdate(update: Update): AppUpdateInfo {
 }
 
 /**
+ * Returns true when running inside a store-managed package (e.g. Microsoft Store MSIX)
+ * where external self-updating is prohibited by store certification policy.
+ */
+async function isStoreManagedInstall(): Promise<boolean> {
+  try {
+    const result = await invoke<boolean>('is_store_managed_install');
+    return result === true;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Checks if a newer version of the desktop application is available on the update endpoint.
  */
 export async function checkAppUpdate(): Promise<CheckAppUpdateResult> {
   if (!isDesktopAppUpdaterSupported()) {
+    return { supported: false, hasUpdate: false };
+  }
+
+  if (await isStoreManagedInstall()) {
     return { supported: false, hasUpdate: false };
   }
 
@@ -145,6 +162,9 @@ export async function downloadAndApplyUpdate(
   try {
     let update = activeUpdateInstance;
     if (!update) {
+      if (await isStoreManagedInstall()) {
+        return { success: false, error: 'Updates are managed automatically by Microsoft Store.' };
+      }
       const checkResult = await check();
       if (!checkResult) {
         return { success: false, error: 'No update available to download.' };

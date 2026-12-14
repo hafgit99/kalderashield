@@ -136,6 +136,8 @@
     "android:lint": "cd src-tauri/gen/android && gradlew.bat :app:lintArmDebug --console=plain",
     "windows:msix-probe": "powershell -ExecutionPolicy Bypass -File scripts/msix-registry-probe.ps1",
     "windows:preview:package": "node scripts/windows-preview-package.cjs",
+    "package:msix": "node scripts/package-msix.cjs",
+    "package:msix:test": "node scripts/package-msix.cjs --sideload-test",
     "audit:doc-links": "node scripts/audit-doc-links.cjs",
     "audit:ignore-parity": "node scripts/audit-ignore-parity.cjs",
     "audit:prop-drilling": "node scripts/audit-prop-drilling.cjs"
