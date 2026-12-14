@@ -1,0 +1,6 @@
+{
+  "_comment": "Fill in the 3 values from Microsoft Partner Center -> Product Identity after reserving 'KalderaShield'. Never commit personal secrets here; these 3 fields are public package identity metadata.",
+  "identityName": "REPLACE_WITH_PARTNER_CENTER_IDENTITY_NAME",
+  "publisher": "CN=REPLACE_WITH_PARTNER_CENTER_PUBLISHER_ID",
+  "publisherDisplayName": "REPLACE_WITH_PARTNER_CENTER_DISPLAY_NAME"
+}

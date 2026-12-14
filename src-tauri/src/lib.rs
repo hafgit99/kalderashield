@@ -1256,6 +1256,21 @@ fn register_native_messaging_host(
     }
 }
 
+/// Returns `true` when KalderaShield is installed from a store-managed package
+/// (such as Microsoft Store MSIX) where updates are handled exclusively by the
+/// OS store rather than Tauri's external updater.
+#[tauri::command]
+fn is_store_managed_install() -> bool {
+    #[cfg(not(mobile))]
+    {
+        native_host_register::is_running_in_msix_package()
+    }
+    #[cfg(mobile)]
+    {
+        false
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
@@ -1293,10 +1308,16 @@ pub fn run() {
 
     let credential_session = credential_handler::CredentialSession::default();
     let builder = tauri::Builder::default();
-    let builder = builder
-        .plugin(tauri_plugin_updater::Builder::new().build())
-        .manage(state)
-        .manage(credential_session);
+    #[cfg(not(mobile))]
+    let store_managed = native_host_register::is_running_in_msix_package();
+    #[cfg(mobile)]
+    let store_managed = false;
+    let builder = if store_managed {
+        builder
+    } else {
+        builder.plugin(tauri_plugin_updater::Builder::new().build())
+    };
+    let builder = builder.manage(state).manage(credential_session);
 
     #[cfg(mobile)]
     let builder = builder.plugin(tauri_plugin_biometric::init());
@@ -1388,6 +1409,7 @@ pub fn run() {
             clear_extension_credentials,
             rotate_pairing_token,
             register_native_messaging_host,
+            is_store_managed_install,
             derive_argon2id_key,
             create_argon2id_hash,
             verify_argon2id_hash,

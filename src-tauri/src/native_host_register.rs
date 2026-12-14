@@ -74,6 +74,76 @@ pub fn chrome_origin_from_id(raw: &str) -> Option<String> {
     normalize_chrome_extension_id(raw).map(|id| format!("chrome-extension://{id}/"))
 }
 
+/// Returns `true` when `path` appears to live inside a Windows MSIX/Store
+/// `WindowsApps` package directory. Pure path inspection keeps this safe and
+/// unit-testable across all OSes without unsafe Win32 FFI.
+pub fn is_msix_packaged_executable(path: &Path) -> bool {
+    let raw = path.to_string_lossy().to_ascii_lowercase();
+    raw.contains("\\windowsapps\\") || raw.contains("/windowsapps/")
+}
+
+/// Returns `true` when the currently running KalderaShield binary is executing
+/// from an installed Windows MSIX / Microsoft Store package.
+#[cfg(not(mobile))]
+pub fn is_running_in_msix_package() -> bool {
+    #[cfg(target_os = "windows")]
+    {
+        std::env::current_exe()
+            .map(|p| is_msix_packaged_executable(&p))
+            .unwrap_or(false)
+    }
+    #[cfg(not(target_os = "windows"))]
+    {
+        false
+    }
+}
+
+/// Resolves the stable host executable path written into browser Native
+/// Messaging manifests.
+///
+/// Inside a Microsoft Store MSIX package, `current_exe()` points into a
+/// versioned read-only `C:\Program Files\WindowsApps\<PackageFullName>\` folder
+/// whose path changes on every Store update and has restricted ACLs for
+/// unpackaged browsers. Using the MSIX `AppExecutionAlias` under
+/// `%LOCALAPPDATA%\Microsoft\WindowsApps\kalderashield.exe` stays stable across
+/// updates and launches the packaged binary with the same package identity.
+pub fn resolve_native_host_executable(exe_path: &Path, local_app_data: Option<&str>) -> String {
+    if is_msix_packaged_executable(exe_path) {
+        if let Some(local) = local_app_data.filter(|v| !v.trim().is_empty()) {
+            let alias = Path::new(local)
+                .join("Microsoft")
+                .join("WindowsApps")
+                .join("kalderashield.exe");
+            return normalize_host_executable_path(&alias);
+        }
+    }
+    normalize_host_executable_path(exe_path)
+}
+
+/// Resolves the directory where browser Native Messaging JSON manifests are
+/// written.
+///
+/// Inside MSIX on Windows, writes under `%APPDATA%` / `%LOCALAPPDATA%` are
+/// redirected to a per-package virtualized `LocalCache` hive that unpackaged
+/// browsers (Chrome, Brave, Edge, Firefox) cannot see via the unvirtualized
+/// registry path. Placing the manifest JSONs under
+/// `%USERPROFILE%\.kalderashield\native-host` avoids AppData virtualization.
+#[cfg(not(mobile))]
+pub fn resolve_native_host_manifest_root(
+    exe_path: &Path,
+    app_data_dir: &Path,
+    user_profile: Option<&str>,
+) -> PathBuf {
+    if is_msix_packaged_executable(exe_path) {
+        if let Some(profile) = user_profile.filter(|v| !v.trim().is_empty()) {
+            return PathBuf::from(profile)
+                .join(".kalderashield")
+                .join("native-host");
+        }
+    }
+    app_data_dir.join("native-host")
+}
+
 /// Removes the Windows extended-length `\\?\` prefix that `fs::canonicalize`
 /// or `current_exe` may return, since Chromium native messaging rejects it.
 pub fn normalize_host_executable_path(path: &Path) -> String {
@@ -210,11 +280,14 @@ pub fn register_native_messaging_hosts(
 ) -> Result<NativeHostRegistrationReport, String> {
     let exe_path = std::env::current_exe()
         .map_err(|e| format!("Unable to resolve current executable path: {e}"))?;
-    let exe_str = normalize_host_executable_path(&exe_path);
+    let local_app_data = std::env::var("LOCALAPPDATA").ok();
+    let user_profile = std::env::var("USERPROFILE").ok();
+    let exe_str = resolve_native_host_executable(&exe_path, local_app_data.as_deref());
 
     let app_data_dir = crate::native_messaging::get_app_data_dir()
         .ok_or_else(|| "Unable to resolve KalderaShield application data directory".to_string())?;
-    let host_root = app_data_dir.join("native-host");
+    let host_root =
+        resolve_native_host_manifest_root(&exe_path, &app_data_dir, user_profile.as_deref());
     let chrome_manifest_path = host_root.join("chromium").join(format!("{HOST_NAME}.json"));
     let firefox_manifest_path = host_root.join("firefox").join(format!("{HOST_NAME}.json"));
 
@@ -405,5 +478,31 @@ mod tests {
         let manifest = build_firefox_host_manifest("/usr/bin/kalderashield");
         assert_eq!(manifest.name, HOST_NAME);
         assert_eq!(manifest.allowed_extensions, vec![FIREFOX_EXTENSION_ID]);
+    }
+
+    #[test]
+    fn resolves_msix_execution_alias_and_unvirtualized_manifest_root() {
+        let msix_exe = Path::new(
+            r"C:\Program Files\WindowsApps\KalderaShield_7.1.12.0_x64__abc123\kalderashield.exe",
+        );
+        assert!(is_msix_packaged_executable(msix_exe));
+        assert!(!is_msix_packaged_executable(Path::new(
+            r"C:\Program Files\KalderaShield\kalderashield.exe"
+        )));
+
+        let resolved_exe =
+            resolve_native_host_executable(msix_exe, Some(r"C:\Users\alice\AppData\Local"));
+        assert!(
+            resolved_exe.ends_with("WindowsApps\\kalderashield.exe")
+                || resolved_exe.ends_with("WindowsApps/kalderashield.exe")
+        );
+
+        let root = resolve_native_host_manifest_root(
+            msix_exe,
+            Path::new(r"C:\Users\alice\AppData\Roaming\KalderaShield"),
+            Some(r"C:\Users\alice"),
+        );
+        let root_str = root.to_string_lossy();
+        assert!(root_str.contains(".kalderashield") && root_str.ends_with("native-host"));
     }
 }

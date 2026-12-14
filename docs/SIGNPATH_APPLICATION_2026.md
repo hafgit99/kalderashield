@@ -3,12 +3,8 @@
 Copy-paste reference for the SignPath Foundation open-source code-signing
 application at <https://signpath.org/apply>.
 
-**Status: READY TO SUBMIT (2026-12-14).** All stated SignPath Foundation
-preconditions are satisfied in production (`kalderashield.com` live, 29 GitHub
-Releases including `v7.1.12` Windows installers, Code Signing Policy and Privacy
-Policy published in 12 languages and linked from the home page, download page,
-and repository root, `admin@kalderashield.com` monitored, GitHub MFA active).
-Nothing here is submitted automatically; sending the form is a manual step.
+**Status: SUBMITTED 2026-12-14 — DEFERRED ON PUBLIC VISIBILITY (ELIGIBLE TO REAPPLY).**
+SignPath Foundation reviewed the submission on `2026-12-14` and declined to issue a Foundation certificate at this time solely because the project does not yet meet their public visibility / community adoption threshold (GitHub stars, forks, contributors, independent external discussions). They explicitly encouraged reapplying once broader recognition is established. Active Windows signing track has pivoted to **Microsoft Store (MSIX)** — see [MICROSOFT_STORE_SUBMISSION_2026.md](MICROSOFT_STORE_SUBMISSION_2026.md).
 
 ## Preconditions — all met before submitting
 
