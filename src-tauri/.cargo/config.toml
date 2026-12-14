@@ -1,0 +1,13 @@
+# Android 15/16 (API 35/36) 16 KB memory page-size alignment for 64-bit native
+# shared libraries (required by Samsung Galaxy Store and Google Play Store).
+[target.aarch64-linux-android]
+rustflags = [
+  "-C", "link-arg=-Wl,-z,max-page-size=16384",
+  "-C", "link-arg=-Wl,-z,common-page-size=16384",
+]
+
+[target.x86_64-linux-android]
+rustflags = [
+  "-C", "link-arg=-Wl,-z,max-page-size=16384",
+  "-C", "link-arg=-Wl,-z,common-page-size=16384",
+]

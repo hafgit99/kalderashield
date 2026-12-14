@@ -142,6 +142,10 @@ function checkPrimaryImages() {
     if (dims.width < 320 || dims.height < 480) {
       errors.push(`${shot}: resolution ${dims.width}x${dims.height} is too small for store listing`);
     }
+    const aspect = Math.max(dims.width / dims.height, dims.height / dims.width);
+    if (aspect > 2.01) {
+      errors.push(`${shot}: aspect ratio ${aspect.toFixed(2)}:1 exceeds 2:1 store limit (use 9:16 e.g. 1080x1920)`);
+    }
     if (dims.bytes > LIMITS.maxImageBytes) {
       errors.push(`${shot}: ${(dims.bytes / 1024).toFixed(1)} KiB exceeds limit`);
     }
