@@ -10,7 +10,7 @@
 
 <br />
 
-[🌐 Website](https://kalderashield.com) • [📦 Latest Release (v7.1.11)](https://github.com/hafgit99/kalderashield/releases/latest) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
+[🌐 Website](https://kalderashield.com) • [📦 Latest Release (v7.1.12)](https://github.com/hafgit99/kalderashield/releases/latest) • [🌐 Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
 
 <br />
 
@@ -20,9 +20,9 @@
 
 <br />
 
-[![Release](https://img.shields.io/badge/Release-v7.1.11-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v7.1.12-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
-![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C611_Passed_(277_Files)-success?style=flat-square&logo=vitest)
+![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C612_Passed_(277_Files)-success?style=flat-square&logo=vitest)
 ![Fuzz Tests](https://img.shields.io/badge/Fuzz_Tests-37_Passed_(9_Files)-success?style=flat-square&logo=vitest)
 ![Coverage Gate](https://img.shields.io/badge/Coverage_Gate-%E2%89%A590%25_Lines_·_%E2%89%A580%25_Branches-brightgreen?style=flat-square&logo=vitest)
 ![Mutation Testing](https://img.shields.io/badge/Mutation_Testing-8_Stryker_Suites_·_90.8%25_Peak-blue?style=flat-square&logo=stryker)
@@ -55,7 +55,7 @@ Unlike cloud-dependent password managers exposed to server breaches and key-escr
 
 KalderaShield publishes its threat model, security architecture notes, reproducible CI quality gates, and an audit scope document prepared for an independent assessment. **As of December 2026, this repository does not publish a completed independent third-party security audit report.** The scope document is preparation material, not an audit result.
 
-Earlier numerical scores and closure counts in historical reports were maintainer self-assessments of older snapshots; they are not independent certifications or an external audit of `v7.1.11`. See [Security Review Status](docs/SECURITY_REVIEW_STATUS_2026.md), [Threat Model](docs/THREAT_MODEL.md), and the [External Audit Scope](docs/EXTERNAL_AUDIT_SCOPE_EN.md).
+Earlier numerical scores and closure counts in historical reports were maintainer self-assessments of older snapshots; they are not independent certifications or an external audit of `v7.1.12`. See [Security Review Status](docs/SECURITY_REVIEW_STATUS_2026.md), [Threat Model](docs/THREAT_MODEL.md), and the [External Audit Scope](docs/EXTERNAL_AUDIT_SCOPE_EN.md).
 
 What *is* independently verifiable right now is the engineering evidence below: every number in the [Test Metrics Summary](#test-metrics-summary) comes from reproducible commands run on every push and pull request in CI, and every release publishes CycloneDX SBOMs, Sigstore Cosign keyless signatures, SLSA build provenance attestations, and NIST FIPS 204 ML-DSA-65 post-quantum signatures.
 
@@ -77,8 +77,8 @@ What *is* independently verifiable right now is the engineering evidence below: 
 - **In-App Post-Quantum Visibility**: Users can inspect live Post-Quantum TLS, Release Signature, and Vault Cipher status directly inside the Cryptography Shield panel and Settings across all 12 languages.
 
 ### 🔌 Browser Extension Companion (Manifest V3)
-- **Official Mozilla Add-ons (AMO) Store**: Publicly listed on [Mozilla Add-ons](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) with one-click install, automatic updates, and `data_collection_permissions: none`. Chrome Web Store submission is in review; Chromium/Edge and Safari packages are also published on GitHub Releases.
-- **Encrypted Loopback IPC & Native Messaging**: Dynamically probes loopback TCP ports `49155..=49165` (with OS ephemeral fallback) over an `XChaCha20-Poly1305` HKDF session channel (`com.kalderashield.desktop`).
+- **Official Browser Stores (Chrome & Firefox)**: Publicly listed on both the [Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) and [Mozilla Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) with one-click install, automatic updates, and zero data collection. Edge and Safari packages are also published on GitHub Releases.
+- **Zero-Config Automatic Native Host Registration & Encrypted Loopback IPC**: Desktop startup automatically registers `com.kalderashield.desktop` for Chrome, Edge, Brave, Chromium, and Firefox (`src-tauri/src/native_host_register.rs`) and communicates over an `XChaCha20-Poly1305` HKDF loopback session channel (`49155..=49165`).
 - **Full Mozilla PSL eTLD+1 Domain Guard**: Embedded SHA-256-pinned Mozilla Public Suffix List (10,000+ rules including wildcard and exception semantics) prevents cross-site credential leaks and flags lookalike/homograph domains.
 - **Closed Shadow DOM Isolation & Inline Generator**: Autofill dropdowns, 16/20/24-character password generators, and phishing alerts render inside closed Shadow DOM boundaries to prevent host page JavaScript tampering.
 - **Live 12-Language Sync & Passkey Relay**: WebAuthn passkey relay (`MAIN`/`ISOLATED` world bridge) and instant popup-to-page language synchronization via `chrome.storage.local` across all 12 supported locales.
@@ -102,13 +102,13 @@ Full localization across **12 languages**, verified at **100% key parity (1,328 
 
 All published artifacts ship on [GitHub Releases](https://github.com/hafgit99/kalderashield/releases/latest) with `SHA256SUMS.txt`, Sigstore Cosign keyless bundles (`.sigstore.json`), NIST FIPS 204 ML-DSA-65 post-quantum signatures (`.pqsig`), SLSA build provenance attestations, and CycloneDX SBOMs (`npm-sbom.json`, `cargo-sbom.json`).
 
-| Platform | Published Artifacts (`v7.1.11`) | Security & Signing Status |
+| Platform | Published Artifacts (`v7.1.12`) | Security & Signing Status |
 |---|---|---|
 | **Linux Desktop** | `AppImage`, `DEB`, `RPM` (+ Tauri `.sig`, Cosign `.sigstore.json`, ML-DSA-65 `.pqsig`) | 🔒 Verified — PipeWire/D-Bus screen recording shield, Tauri + ML-DSA-65 updater verification |
 | **Windows Desktop** | `NSIS setup (.exe)`, `MSI (.msi)`, `Portable (.exe)` (+ Tauri `.sig`, Cosign, `.pqsig`, `SHA256SUMS.txt`) | ⚠️ **Unsigned for Authenticode** — SmartScreen will warn until code-signing certificate is granted (SignPath Foundation application prepared, not yet submitted). Always verify `SHA256SUMS.txt` & `.pqsig`. See [Code Signing Policy](CODE_SIGNING_POLICY.md) |
 | **macOS Desktop** | *Not yet published* — build-verified in CI, awaiting Apple Developer notarization | 🔒 Build-verified (Native WebExtension bridge, Secure Enclave PRF support implemented) |
 | **Android Mobile** | Signed APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`) + `android-latest.json` | 🔒 Signed & Verified — AndroidKeyStore, Credential Manager Passkeys, Autofill Service, `FLAG_SECURE` |
-| **Browser Extensions** | **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)** + signed `.xpi`, Chrome/Edge `.zip` *(Chrome Web Store in review)*, Safari WebExtension `.zip` | 🔒 Verified — Manifest V3, Closed Shadow DOM, 30s clipboard auto-clear, full Mozilla PSL eTLD+1 |
+| **Browser Extensions** | **[Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)**, **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)**, Edge & Safari `.zip` on GitHub Releases | 🔒 Verified — Manifest V3, Closed Shadow DOM, automatic desktop Native Messaging registration, full Mozilla PSL eTLD+1 |
 
 **Release fail-closed policy (Y-19):** Platform publishing and signing posture are enforced by `scripts/security-release-signing-gate.cjs` and `desktop:release:signing:report --require-signed`. Check the [releases page](https://github.com/hafgit99/kalderashield/releases) for the exact asset manifest of any version and follow the [Verification Guide](https://kalderashield.com/en/guvenlik/dogrulama/) to verify SHA-256, Cosign, and ML-DSA-65 `.pqsig` signatures.
 
@@ -126,11 +126,11 @@ Reproducible locally with `npm run typecheck`, `npm run test:unit`, `npm run tes
 |---|---|---|---|
 | **TypeScript Typecheck** | **`0 errors`** | ✅ 100% Clean | `tsc --noEmit` |
 | **ESLint** | **`0 errors, 54 warnings`** | ✅ 0 Errors (pre-existing React Hooks / type-import warnings) | ESLint 10 flat config |
-| **Unit & Integration Suite** | **`2,611 tests across 277 files`** | ✅ 100% Green | Vitest 5 / React Testing Library |
+| **Unit & Integration Suite** | **`2,612 tests across 277 files`** | ✅ 100% Green | Vitest 5 / React Testing Library |
 | **Property-Based Fuzz Tests** | **`37 tests across 9 files`** | ✅ 100% Green | `fast-check` v4 |
 | **End-to-End (E2E) Suites** | **Chromium CI smoke gate (`e2e-smoke`)** | ✅ Green (Firefox & WebKit runnable locally) | Playwright |
 | **Mutation Testing** | **`8 specialized Stryker suites · 90.84% peak`** | ✅ Measured & Gated | `@stryker-mutator/core` v10 |
-| **Rust Backend & PQ-Sig Tests** | **`118 unit tests` (`114` core + `4` `pq-sig`)** | ✅ 100% Green (`cargo clippy -D warnings` + `cargo deny`) | `cargo test` (Tauri 2) |
+| **Rust Backend & PQ-Sig Tests** | **`123 unit tests` (`119` core + `4` `pq-sig`)** | ✅ 100% Green (`cargo clippy -D warnings` + `cargo deny`) | `cargo test` (Tauri 2) |
 | **Coverage Thresholds (CI-enforced)** | **`≥90% Lines · ≥88% Stmts · ≥85% Funcs · ≥80% Branches`** | ✅ Enforced on every PR | Vitest V8 Coverage |
 | **App Localization Parity** | **`12 locales × 1,328 keys — 100% parity`** | ✅ PASS | `npm run i18n:audit` |
 | **Website Quality Gates** | **`289 static pages · 12 locales · 14 checks`** | ✅ PASS | `npm run site:check` |

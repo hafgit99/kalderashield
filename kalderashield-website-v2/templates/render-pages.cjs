@@ -125,10 +125,10 @@ function renderEklenti(lang) {
   const bodyHtml = `${pageHero(
     loc,
     loc.nav.eklenti,
-    `Mozilla AMO v${config.release.extension} · Manifest V3`,
+    `Chrome Web Store & Mozilla AMO v${config.release.extension} · Manifest V3`,
     p.h1,
     p.lead,
-    `\n          <div class="btn-row mt-md"><a class="btn btn-primary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a><a class="btn btn-secondary btn-lg" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">Chrome · Edge · Safari ZIP</a></div>`
+    `\n          <div class="btn-row mt-md"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a><a class="btn btn-secondary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a><a class="btn btn-ghost btn-lg" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">Edge · Safari ZIP</a></div>`
   )}
     <section class="section-band">
       <div class="wrap">
@@ -166,7 +166,7 @@ function renderEklenti(lang) {
             <thead><tr><th>Browser</th><th>Channel</th><th>Status</th><th>Link</th></tr></thead>
             <tbody>
               <tr><th scope="row">Mozilla Firefox</th><td>Mozilla Add-ons (AMO)</td><td><span class="cell-badge cell-yes">Live · Signed Auto-Updates</span></td><td><a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a></td></tr>
-              <tr><th scope="row">Chrome / Brave / Vivaldi</th><td>Chrome Web Store + GitHub ZIP</td><td><span class="cell-badge cell-partial">Store Review Pending · ZIP Ready</span></td><td><a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub ZIP</a></td></tr>
+              <tr><th scope="row">Chrome / Brave / Vivaldi</th><td>Chrome Web Store</td><td><span class="cell-badge cell-yes">Live · Official Store Auto-Updates</span></td><td><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></td></tr>
               <tr><th scope="row">Microsoft Edge</th><td>Chromium MV3 Bundle</td><td><span class="cell-badge cell-partial">Sideload Ready</span></td><td><a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub ZIP</a></td></tr>
               <tr><th scope="row">Apple Safari</th><td>Safari Web Extension</td><td><span class="cell-badge cell-partial">Bundle Ready (macOS)</span></td><td><a class="btn btn-ghost btn-sm" href="${localePath(loc.code, '/download/')}">${loc.nav.download}</a></td></tr>
             </tbody>
@@ -293,9 +293,9 @@ function renderDownload(lang) {
             <div><span class="status-badge status-ok">OFFICIAL STORE</span><h3 class="mt-md">Firefox Extension (AMO)</h3><p class="muted mt-sm">Mozilla-signed official store listing with automatic updates (v${config.release.extension}).</p></div>
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a><span class="hub-meta">addons.mozilla.org</span></div>
           </article>
-          <article class="hub-card reveal" id="dl-chromium">
-            <div><span class="status-badge status-pq">STORE IN REVIEW</span><h3 class="mt-md">Chrome · Brave · Edge · Safari</h3><p class="muted mt-sm">Chrome Web Store review in progress; packaged MV3 bundles ready on GitHub Releases.</p></div>
-            <div class="hub-links"><a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">Browser Bundles</a><span class="hub-meta">Manifest V3 · Native Messaging</span></div>
+          <article class="hub-card hub-card-featured reveal" id="dl-chromium">
+            <div><span class="status-badge status-ok">OFFICIAL STORE</span><h3 class="mt-md">Chrome · Brave · Edge · Safari</h3><p class="muted mt-sm">Live on the official Chrome Web Store (v${config.release.extension}) with automatic updates; Edge and Safari bundles on GitHub Releases.</p></div>
+            <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Install from Chrome Web Store</a><span class="hub-meta">chromewebstore.google.com · Manifest V3</span></div>
           </article>
           <article class="hub-card reveal" id="dl-macos">
             <div><span class="status-badge status-block">NOTARIZATION PENDING</span><h3 class="mt-md">macOS (Source Build)</h3><p class="muted mt-sm">Verified in CI; official DMG pending Apple notarization.</p></div>
