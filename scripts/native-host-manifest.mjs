@@ -14,6 +14,21 @@ export const FIREFOX_EXTENSION_ID = 'kalderashield@hafgit99.com';
 /** Primary signed Chrome Web Store extension ID. */
 export const PRIMARY_CHROME_EXTENSION_ID = 'oaeaklikcpdikgdeopmfibjljpdhjbfk';
 
+/**
+ * Public RSA-2048 key published by the Chrome Web Store for
+ * `PRIMARY_CHROME_EXTENSION_ID` (non-secret public key). Embedding this in
+ * sideloaded GitHub Release ZIPs ensures every unpacked install gets the same
+ * deterministic extension ID across all machines. Store upload zips omit `key`.
+ */
+export const CHROME_EXTENSION_PUBLIC_KEY =
+  'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2WYgzRF13LgY14ncw5NZ' +
+  'azR+lQn5uwZod5BLZx/Uk+d9zWW0o3w0ym0Be9mOgSTNkLL7/uNNJ3347UDnCsp3' +
+  '34y7AVBnmGIAsEiLLDs7h3ZKiIiYVruGahbag/NP94cob03Arv9szc7Cll98SDkK' +
+  'JBHBT29TEqQd/e/Tj1geGGJEwVEa4hFB9jVda3aBmKQq1MmIIYmfyEsPnzVREdZF' +
+  'J5d6etftFhDcy4obemqMzL0qRAEgQo07poC7tPNJfGDFWQWENpY5m4G8SAD5Ml8u' +
+  '9gvh2nHfhaEwgYe3t/FyvSMJL5p74KbyrJpLqujLZGGsQsXMvBCcXv1RdgGjpltt' +
+  'yQIDAQAB';
+
 /** Previously registered Chromium extension ID retained for smooth local migration. */
 export const LEGACY_CHROME_EXTENSION_ID = 'bfjfdbphbmdfinjddbbegnlclanbpnch';
 
