@@ -96,11 +96,18 @@ function findMakeAppx() {
 }
 
 function resolveExecutable(explicitPath) {
+  if (explicitPath) {
+    const resolved = path.resolve(explicitPath);
+    if (!fs.existsSync(resolved)) {
+      throw new Error(`Explicit --exe binary not found or inaccessible: ${resolved}`);
+    }
+    return resolved;
+  }
+
   const candidates = [
-    explicitPath ? path.resolve(explicitPath) : null,
-    path.join(ROOT, 'src-tauri', 'target', 'release', 'kalderashield.exe'),
     'C:\\kalderashield-target\\release\\kalderashield.exe',
-  ].filter(Boolean);
+    path.join(ROOT, 'src-tauri', 'target', 'release', 'kalderashield.exe'),
+  ];
 
   for (const candidate of candidates) {
     if (fs.existsSync(candidate)) return candidate;
