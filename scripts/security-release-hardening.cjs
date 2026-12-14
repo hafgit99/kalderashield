@@ -202,6 +202,18 @@ function scanSourceConfiguration() {
   if (!/dependenciesInfo\s*\{[\s\S]*?includeInApk\s*=\s*false[\s\S]*?includeInBundle\s*=\s*false[\s\S]*?\}/.test(gradle)) {
     fail(`${gradlePath}: dependenciesInfo must disable includeInApk and includeInBundle for clean F-Droid/IzzyOnDroid builds`);
   }
+  const cargoConfigPath = 'src-tauri/.cargo/config.toml';
+  if (!fs.existsSync(path.join(rootDir, cargoConfigPath))) {
+    fail(`${cargoConfigPath}: missing Android 16 KB page-size linker configuration`);
+  } else {
+    const cargoConfig = readText(cargoConfigPath);
+    for (const triple of ['aarch64-linux-android', 'x86_64-linux-android']) {
+      const targetRegex = new RegExp(`\\[target\\.${triple.replace(/-/g, '\\-')}\\][\\s\\S]*?max-page-size=16384`);
+      if (!targetRegex.test(cargoConfig)) {
+        fail(`${cargoConfigPath}: ${triple} must pass -Wl,-z,max-page-size=16384 for 16 KB Android page-size compliance`);
+      }
+    }
+  }
 
   const manifestPath = 'src-tauri/gen/android/app/src/main/AndroidManifest.xml';
   const manifest = readText(manifestPath);

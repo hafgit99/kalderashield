@@ -30,14 +30,16 @@ android {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
         applicationId = "com.kalderashield.desktop"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
     }
     splits {
         abi {
-            isEnable = true
-            isUniversalApk = true
+            // Android App Bundle (.aab) tasks manage ABI splits automatically and reject splits.abi.
+            val isBundleTask = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
+            isEnable = !isBundleTask
+            isUniversalApk = !isBundleTask
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64")
         }
