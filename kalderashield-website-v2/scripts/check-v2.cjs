@@ -197,6 +197,7 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
 
   if (/\bGPL\b|gpl-3\.0/i.test(html)) fail(`Stale GPL license reference in ${relFile}`);
   if (/security@kalderashield\.com/i.test(html)) fail(`Non-existent security@kalderashield.com in ${relFile}`);
+  if (/\/security\/code-scanning\b/i.test(html)) fail(`Maintainer-only /security/code-scanning URL (404 for public visitors) in ${relFile}`);
   if (!/Apache-2\.0|Apache License/i.test(html) && !is404) fail(`Missing Apache-2.0 reference in ${relFile}`);
 
   // A placeholder that survived to the output means a typo in its name.
