@@ -167,15 +167,14 @@ curl -sI https://kalderashield.com/assets/css/base.css | grep -i cache-control
 Beklenen: güvenlik başlıkları görünür, www → 301 apex, eski URL'ler 301,
 `base.css` → `no-cache`.
 
-### 3.3 HSTS'i kalıcı yap
+### 3.3 Kalıcı HSTS (1 yıl)
 
-`security-headers.conf` ilk yayında `max-age=300` gönderir: yanlış bir başlık
-beş dakikada düzelir, bir yılda düzelmez. Yukarıdaki kontroller geçtikten
-sonra repoda bu değeri `31536000` yap, dosyayı tekrar kopyala ve reload et:
+Canlı HTTPS ve yönlendirmeler doğrulandığı için `security-headers.conf` artık
+kalıcı `max-age=31536000` (1 yıl) değerini gönderir. Değişikliği sunucuya
+uygulamak için:
 
 ```bash
-sed -i 's/max-age=300/max-age=31536000/' kalderashield-website-v2/deploy/nginx/security-headers.conf
-sudo cp kalderashield-website-v2/deploy/nginx/security-headers.conf /etc/nginx/snippets/kalderashield-headers.conf
+sudo cp /var/www/kalderashield/deploy/nginx/security-headers.conf /etc/nginx/snippets/kalderashield-headers.conf
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
