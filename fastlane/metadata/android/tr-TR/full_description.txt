@@ -1,0 +1,24 @@
+KalderaShield; bulut hesabı, abonelik, reklam veya telemetri olmadan parolalarının ve geçiş anahtarlarının tam kontrolünü elinde tutmak isteyen kullanıcılar için geliştirilmiş, Apache-2.0 lisanslı, çevrimdışı öncelikli (offline-first) açık kaynak şifre yöneticisidir.
+
+Güvenlik ve Kriptografi:
+- Yerel Şifreli Kasa: Her kayıt HKDF-SHA256 alt anahtarlarıyla izole edilir ve yerel veritabanında AES-256-GCM ile şifrelenir.
+- Güçlü Anahtar Türetme: Yerel Argon2id (64 MiB bellek, 3 iterasyon, 4 paralellik) ana parolanızı ve isteğe bağlı 256-bit Gizli Anahtarınızı korur.
+- Kuantum Sonrası Derinlemesine Savunma: NIST FIPS 203 (ML-KEM-768) ve FIPS 204 (ML-DSA-65) hibrit kriptografi desteği.
+- Ekran ve Bellek Koruması: Android FLAG_SECURE ile ekran görüntüsü, ekran kaydı ve son uygulamalar önizlemesi engellenir; işletim sistemi bulut yedeği (allowBackup) kapalıdır.
+
+Android Özellikleri:
+- Yerel Android Otomatik Doldurma (Autofill): Alan adı/paket doğrulaması ve açık kullanıcı onayıyla hem doldurma hem kaydetme akışlarını destekler.
+- Biyometrik Kilit Açma: Donanım destekli Android Keystore AES-GCM anahtar sarmalama ile güvenli parmak izi/yüz tanıma kilidi.
+- WebAuthn / FIDO2 Passkeys: Android 14+ Credential Manager entegrasyonu.
+- Dahili 2FA Kimlik Doğrulayıcı: Çevrimdışı RFC 6238 TOTP kod üretici ve geri sayım sayacı.
+- Parola ve Parola Cümlesi Üretici: CSPRNG tabanlı canlı entropi ve güvenlik analizi.
+- Güvenlik Denetimi: Zayıf, tekrar kullanılan ve eski parolalar için tamamen yerel denetim.
+- Şifreli Ekler ve Kasa Geçmişi: Şifreli dosya ekleri ve yerel sürüm geçmişi.
+- Çevrimdışı Kurtarma ve Eşitleme: 24 kelimelik BIP-39 Acil Kurtarma Kiti, şifreli yerel yedekler ve isteğe bağlı LAN/QR eşitleme.
+
+Sıfır Bulut. Sıfır İzleyici:
+- Hesap zorunluluğu, uzak kasa sunucusu, analitik veya üçüncü taraf izleme SDK'sı yoktur.
+- 12 dil desteği ile telefon ve tablet uyumlu arayüz.
+
+Kaynak kodu ve doğrulama belgeleri: https://kalderashield.com
+İletişim ve güvenlik: admin@kalderashield.com
