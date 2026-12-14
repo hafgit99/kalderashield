@@ -283,7 +283,13 @@ function renderDownload(lang) {
           </article>
           <article class="hub-card reveal" id="dl-windows">
             <div><span class="status-badge status-pq">NSIS · MSI · PORTABLE</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm">${h.winWarn}</div></div>
-            <div class="hub-links"><a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a><span class="hub-meta">x64 · NSIS · MSI · Portable</span></div>
+            <div class="hub-links">
+              <div class="btn-row">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+                <a class="btn btn-ghost btn-sm" href="${localePath(loc.code, '/code-signing-policy.html')}">${loc.footerLinks.signing}</a>
+              </div>
+              <span class="hub-meta">x64 · NSIS · MSI · Portable</span>
+            </div>
           </article>
           <article class="hub-card reveal" id="dl-android">
             <div><span class="status-badge status-ok">SIGNED MULTI-ABI</span><h3 class="mt-md">Android Mobile</h3><p class="muted mt-sm">AndroidKeyStore, Credential Manager Passkeys &amp; <code>FLAG_SECURE</code>.</p></div>

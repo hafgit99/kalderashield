@@ -13,26 +13,27 @@ Public version of this document:
 **Free code signing provided by [SignPath.io](https://signpath.io), certificate
 by [SignPath Foundation](https://signpath.org).**
 
-Status: **application prepared, preconditions met.** KalderaShield is applying to
-the SignPath Foundation program and has met every stated precondition: Windows
-installers are published in the form that should be signed, the project page is
-live, and this policy is linked from the home page and the download page in
-every language. What remains is submitting the form, confirming multi-factor
-authentication on the accounts, and confirming that the security contact
-address is answered.
+Status: **ready to submit — all stated preconditions met.** KalderaShield is
+applying to the SignPath Foundation program and has met every stated
+precondition: Windows installers are published in the form that should be signed
+(`v7.1.12` and earlier releases), the project home page (`https://kalderashield.com`)
+is live, the monitored security contact (`admin@kalderashield.com`) is active,
+write-access GitHub accounts have MFA enabled, and this policy is linked from
+the home page, the download page, and the repository root in every language.
 
 Nothing in this section should be read as a claim that a Windows artifact is
-currently signed. It is not signed. Until the first signed release actually
-ships, the honest statement is the one in "Current status" below, and this
-section is updated before, not after, that release.
+currently Authenticode-signed. It is not signed. Until the first signed release
+actually ships, the honest statement is the one in "Current status" below, and
+this section is updated before, not after, that release.
 
 ### What will be signed
 
-- `KalderaShield_<version>_x64-setup.exe` — the NSIS installer
-- `KalderaShield_<version>_x64.msi` — the MSI package for managed deployment
-- `KalderaShield_<version>_x64-portable.exe` — the portable executable
+- `KalderaShield-<version>-windows-x64-setup.exe` — the NSIS installer
+- `KalderaShield-<version>-windows-x64.msi` — the MSI package for managed deployment
+- `KalderaShield-<version>-windows-x64-portable.exe` — the portable executable
+- Embedded `kalderashield.exe` application binary inside the installers above
 
-All three are built from this repository and published on the
+All binaries are built from this repository on GitHub Actions and published on the
 [releases page](https://github.com/hafgit99/kalderashield/releases). Artifacts
 not built from this repository are not signed with this project's certificate,
 and no third-party binary is re-signed under it.
@@ -259,15 +260,16 @@ platform is described as signed until it is.
 ## Linux
 
 Linux artifacts (`.deb`, `.rpm`, `.AppImage`) are published with detached
-signatures:
+signatures and supply-chain attestations:
 
-- `.deb` and `.rpm` — detached GPG signatures (`.sig`)
-- `.AppImage` — detached GPG signature (`.sig`)
-- SBOMs and browser-extension packages — Sigstore keyless signatures
-  (`.sigstore.json`)
+- `.deb`, `.rpm`, and `.AppImage` — Tauri minisign signatures (`.sig`),
+  Sigstore Cosign keyless signatures (`.sigstore.json`), and NIST FIPS 204
+  ML-DSA-65 post-quantum signatures (`.pqsig`)
+- CycloneDX SBOMs, `SHA256SUMS.txt`, and browser-extension packages — Sigstore
+  keyless signatures (`.sigstore.json`) and ML-DSA-65 signatures (`.pqsig`)
 
-The public keys are published in the release notes. Verification instructions
-are on <https://kalderashield.com/guvenlik/dogrulama/>.
+Verification instructions and public keys are published on
+<https://kalderashield.com/guvenlik/>.
 
 ## Android
 
@@ -279,38 +281,30 @@ separate from Authenticode and is unaffected by anything on this page.
 
 | Platform | Published | Signed | By whom |
 | --- | --- | --- | --- |
-| Linux | Yes | Yes | Detached GPG + Sigstore |
-| Android | Yes | Yes | Release keystore |
-| Browser extension | Yes | Yes | Sigstore keyless (store signatures for Chrome/Firefox) |
-| Desktop auto-updater manifest | Yes | Yes | Tauri minisign (see the updater section) |
-| Windows | **Preview only** | **No** | Application prepared; no decision pending |
-| macOS | No | No | Certificate not yet issued |
+| Linux | Yes | Yes | Tauri minisign + Sigstore Cosign + ML-DSA-65 |
+| Android | Yes | Yes | Release keystore + Sigstore Cosign + ML-DSA-65 |
+| Browser extension | Yes | Yes | Chrome Web Store & Mozilla Add-ons (AMO) store signatures + Cosign/ML-DSA-65 |
+| Desktop auto-updater manifest | Yes | Yes | Tauri minisign + Sigstore Cosign + ML-DSA-65 |
+| Windows | Yes (`latest`) | **No (Authenticode)** | Unsigned for Authenticode under explicit `ALLOW_UNSIGNED_PLATFORMS` opt-in; SHA-256 + Cosign + ML-DSA-65 published; SignPath Foundation application ready |
+| macOS | No | No | Apple Developer ID certificate not yet issued |
 
-Windows artifacts are published as an explicitly labelled **unsigned preview**,
-not as a normal release. That shape was chosen because of a stated precondition
-of the SignPath application: their terms require the project to have already
-released the software in the form that should be signed, so one release in that
-form had to exist before an application could be made at all. Five now do
-(v7.0.20 through v7.0.24), which is the precondition being satisfied — not a
-workaround, and not a channel that outlives signing.
+Windows installers (`KalderaShield-<version>-windows-x64-setup.exe`,
+`KalderaShield-<version>-windows-x64.msi`, and
+`KalderaShield-<version>-windows-x64-portable.exe`) are currently built by
+GitHub Actions (`release-desktop.yml`) and published in `latest` **without an
+Authenticode signature** solely because the repository variable
+`ALLOW_UNSIGNED_PLATFORMS` explicitly permits `windows` while no Authenticode
+certificate is configured. Every Windows artifact is still published with
+`SHA256SUMS.txt`, Tauri `.sig`, Sigstore Cosign `.sigstore.json`, and
+NIST FIPS 204 ML-DSA-65 `.pqsig` verification files, and users are explicitly
+warned about Windows SmartScreen on the home page, download page, and README.
 
-The fail-closed gate in `release-desktop.yml` is unchanged and still blocks any
-unsigned artifact from a normal release tag, and there is no workflow in
-`.github/workflows/` that can publish one. The preview is assembled and uploaded
-by hand, from the maintainer's machine through GitHub's own release form, marked
-as a pre-release — so it is visibly provisional, `latest` never points at it, and
-the next signed release replaces it.
-
-That route is deliberate rather than a workaround. The repository contains a
-security gate (`npm run security:release-signing`) that fails any workflow capable
-of turning an unsigned build into a published one, and its closing claim is that
-without the signing secrets a public desktop release is *impossible by design*.
-Adding an exception for a workflow would have made that claim false in exchange
-for a convenience. Keeping the upload in a browser keeps the guarantee intact. The
-gate is documented in
-[Code Signing & Artifact Signing Guide](docs/CODE_SIGNING_GUIDE_2026.md), and the
-step-by-step procedure is in
-[Plan: site, then the unsigned Windows preview](docs/WINDOWS_UNSIGNED_RELEASE_PLAN.md).
+When SignPath Foundation approves the application and HSM signing is integrated
+into `release-desktop.yml`, `ALLOW_UNSIGNED_PLATFORMS` will be cleared for
+Windows so that the fail-closed signing gate (`npm run security:release-signing`)
+blocks any future unsigned Windows release automatically. See
+[Code Signing & Artifact Signing Guide](docs/CODE_SIGNING_GUIDE_2026.md) for the
+full signing architecture.
 
 ## Reporting a problem
 
@@ -318,5 +312,5 @@ If you believe an artifact signed with a SignPath Foundation certificate
 violates this policy, report it to
 [support@signpath.io](mailto:support@signpath.io) with the artifact's hash and
 the reason. For anything else about these artifacts, use
-[security@kalderashield.com](mailto:security@kalderashield.com); the disclosure
+[admin@kalderashield.com](mailto:admin@kalderashield.com); the disclosure
 process is in [SECURITY.md](SECURITY.md).

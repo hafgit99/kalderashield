@@ -10,7 +10,7 @@
 
 <br />
 
-[🌐 Website](https://kalderashield.com) • [📦 Latest Release (v7.1.12)](https://github.com/hafgit99/kalderashield/releases/latest) • [🌐 Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
+[🌐 Website](https://kalderashield.com) • [📦 Latest Release (v7.1.12)](https://github.com/hafgit99/kalderashield/releases/latest) • [🌐 Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [✍️ Code Signing Policy](CODE_SIGNING_POLICY.md) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
 
 <br />
 

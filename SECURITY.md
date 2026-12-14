@@ -1,4 +1,4 @@
- Security Policy
+# Security Policy
 
 KalderaShield is a local-first, zero-knowledge password manager. Security is the product — if you believe you have found a vulnerability, we want to hear from you.
 
@@ -6,8 +6,8 @@ KalderaShield is a local-first, zero-knowledge password manager. Security is the
 
 | Version | Supported |
 | --- | --- |
-| 7.0.x | ✅ |
-| < 7.0 | ❌ |
+| 7.1.x | ✅ |
+| < 7.1 | ❌ |
 
 ## Reporting a Vulnerability
 
@@ -70,7 +70,7 @@ The current threat model is documented in [`docs/THREAT_MODEL.md`](docs/THREAT_M
 
 ## Build Verification
 
-Release artifacts are built through a gated local pipeline (`npm run release:local`): typecheck, Rust tests, `npm audit`, full unit suite, fuzz suite, extension build, Tauri bundle, hardening pass, and SHA-256 checksums. Verify downloads against the published `SHA256SUMS.txt`.
+Official release artifacts are built automatically on public GitHub-hosted runners via [`.github/workflows/release-desktop.yml`](.github/workflows/release-desktop.yml) with SHA-pinned third-party actions and read-only default token permissions. Every release publishes CycloneDX SBOMs, `SHA256SUMS.txt`, Sigstore Cosign keyless signatures (`.sigstore.json`), SLSA build provenance attestations, and NIST FIPS 204 ML-DSA-65 post-quantum signatures (`.pqsig`). See [`CODE_SIGNING_POLICY.md`](CODE_SIGNING_POLICY.md) (public copy: <https://kalderashield.com/code-signing-policy.html>) for platform-by-platform signing status, key custody, and team roles.
 
 ## Credits
 

@@ -215,7 +215,7 @@
           <span>代码签名政策</span>
         </nav>
         <div class="section-head">
-          <span class="eyebrow">最后更新：2026 年 10 月 · 提供 12 种语言。</span>
+          <span class="eyebrow">最后更新：2026 年 12 月 · 提供 12 种语言。</span>
           <h1>代码签名与校验政策</h1>
           <p class="lead">如实记录各平台发布产物的加密签名状态。</p>
         </div>
@@ -228,9 +228,9 @@
       <p>本页说明 KalderaShield 的哪些发布产物由谁签名、采用何种密钥保管方式，以及每份签名由谁负责批准。仓库中同一文档的源版本：<a href="https://github.com/hafgit99/kalderashield/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">CODE_SIGNING_POLICY.md</a></p>
 
       <h2>2. Windows</h2>
-      <p>Free code signing provided by SignPath.io, certificate by SignPath Foundation.</p>
+      <p>Free code signing provided by <a href="https://signpath.io" target="_blank" rel="noopener noreferrer">SignPath.io</a>, certificate by <a href="https://signpath.org" target="_blank" rel="noopener noreferrer">SignPath Foundation</a>.</p>
       <p><strong>状态：申请已准备，前置条件已满足。</strong>KalderaShield 正在申请 SignPath Foundation 项目，并已满足对方列出的全部前置条件：Windows 安装程序已以应被签名的形式发布，项目页面已上线，且本政策在首页和下载页都有链接。剩下的工作是提交表单、确认账号已启用多因素认证，以及确认安全联系邮箱有人回复。<strong>本节内容不表示任何 Windows 文件目前已签名</strong>——目前一个都没有签名，本段文字会在第一个签名版本发布之前更新，而不是之后。</p>
-      <p>将被签名的文件是 NSIS 安装程序（<code>KalderaShield_&lt;版本&gt;_x64-setup.exe</code>）、用于受管部署的 MSI 包（<code>KalderaShield_&lt;版本&gt;_x64.msi</code>）以及无需安装的便携可执行文件（<code>KalderaShield_&lt;版本&gt;_x64-portable.exe</code>）。三者均由本仓库构建，并在<a href="https://github.com/hafgit99/kalderashield/releases" target="_blank" rel="noopener noreferrer">发行页面</a>发布。凡非由本仓库构建的产物，一律不以本项目证书签名；也不会用该证书对任何第三方二进制文件重新签名。</p>
+      <p>将被签名的文件是 NSIS 安装程序（<code>KalderaShield-&lt;版本&gt;-windows-x64-setup.exe</code>）、用于受管部署的 MSI 包（<code>KalderaShield-&lt;版本&gt;-windows-x64.msi</code>）以及无需安装的便携可执行文件（<code>KalderaShield-&lt;版本&gt;-windows-x64-portable.exe</code>）。三者均由本仓库构建，并在<a href="https://github.com/hafgit99/kalderashield/releases" target="_blank" rel="noopener noreferrer">发行页面</a>发布。凡非由本仓库构建的产物，一律不以本项目证书签名；也不会用该证书对任何第三方二进制文件重新签名。</p>
       <p><strong>密钥保管：</strong>私钥在 SignPath 的 HSM 中生成并保存。本项目从不持有该密钥，从不导出，也绝不将其传递给构建运行器或开发人员机器。签名在 SignPath 一侧进行，响应的是本仓库 CI 提交并由人工批准的签名请求。</p>
       <p><strong>链条：</strong>推送版本标签 → GitHub Actions 构建这些文件（工作流是公开的，第三方 action 按 commit SHA 固定，令牌权限为只读）→ 构建将文件上传至 SignPath 并发起签名请求，但自身不签名 → 一位 Approver 批准或拒绝 → SignPath 使用 Foundation 证书签名 → 已签名文件与 <code>SHA256SUMS.txt</code> 一并发布。每个发行版都需要人工批准；不存在无人值守的签名路径，也不会新增。</p>
       <p>有效的 SignPath Foundation 签名意味着该二进制文件是可验证的自动化构建，源自本仓库在发行版所指明提交处的源代码。这<strong>并不</strong>意味着软件经过审计，也不构成对该应用的安全背书。本项目发布了威胁模型与质量门禁文档，但没有完成的独立第三方安全审计。</p>
@@ -255,10 +255,10 @@
 
       <h2>4. 隐私政策</h2>
       <p><strong>按 SignPath 要求的措辞：本程序不会将任何信息传输到其他联网系统，除非用户或安装、运行本程序的人明确提出要求。</strong></p>
-      <p><span>KalderaShield 是一款离线优先、零知识的密码管理器。保管库内容在设备上使用由主密码派生的密钥加密，绝不传输。它没有账户、没有同步服务、没有遥测、没有分析。Windows 二进制文件中除操作系统自身的组件外，不含任何网络客户端。完整文本见</span> <a href="/zh/privacy.html">隐私政策</a>. <span>影响用户的第三方组件行为记录在 LICENSE-3RD-PARTY.md 中。</span></p>
+      <p><span>KalderaShield 是一款离线优先、零知识的密码管理器。保管库内容在设备上使用由主密码派生的密钥加密，绝不传输。它没有账户、没有同步服务、没有遥测、没有分析。内置物理隔离（air-gap）网络策略默认阻止出站请求；仅有的可选网络功能为用户自行配置的同步服务器、版本更新检查，以及默认关闭的 Have I Been Pwned k-匿名泄露检查（仅在手动启用时发送 5 位 SHA-1 前缀）。完整文本见</span> <a href="/zh/privacy.html">隐私政策</a>. <span>影响用户的第三方组件行为记录在 LICENSE-3RD-PARTY.md 中。</span></p>
 
       <h2>5. 其他平台</h2>
-      <p><strong>macOS</strong> — 产物使用 Apple Developer ID 签名并由 Apple 公证。证书尚未签发，因此没有任何 macOS 产物已签名，也没有发布任何 macOS 产物。<strong>Linux</strong> — <code>.deb</code>、<code>.rpm</code>、<code>.AppImage</code> 以分离式 GPG 签名（<code>.sig</code>）发布；SBOM 与浏览器扩展包以无密钥 Sigstore 签名（<code>.sigstore.json</code>）发布。<strong>Android</strong> — 发行版 APK 使用保存在 GitHub Actions 机密中的发行密钥库签名；Android 签名与 Authenticode 相互独立。任何平台在真正签名之前，都不会被描述为已签名。</p>
+      <p><strong>macOS</strong> — 产物使用 Apple Developer ID 签名并由 Apple 公证。证书尚未签发，因此没有任何 macOS 产物已签名，也没有发布任何 macOS 产物。<strong>Linux</strong> — <code>.deb</code>、<code>.rpm</code>、<code>.AppImage</code> 以分离式 Tauri minisign 签名（<code>.sig</code>）发布；SBOM 与浏览器扩展包以无密钥 Sigstore 签名（<code>.sigstore.json</code>）发布。<strong>Android</strong> — 发行版 APK 使用保存在 GitHub Actions 机密中的发行密钥库签名；Android 签名与 Authenticode 相互独立。任何平台在真正签名之前，都不会被描述为已签名。</p>
       <p><strong>当前状态：</strong>Linux、Android 与浏览器扩展均已发布并签名。<strong>Windows 安装包与其他平台在同一版本（<code>latest</code>）中以未签名形式发布</strong>，无 Authenticode 签名。Windows SmartScreen 会提示警告（“更多信息”→“仍要运行”）。运行前请用 SHA256SUMS.txt 核验 SHA-256。SignPath Foundation 申请<strong>尚未提交</strong>。macOS 尚未发布（证书尚未取得）。</p>
       <p>Windows 产物仅在 <code>.github/workflows/</code> 中通过显式仓库变量 <code>ALLOW_UNSIGNED_PLATFORMS</code> 以无 Authenticode 签名方式包含在 <code>latest</code> 发布中；所有文件仍附带 SHA256SUMS.txt 与 minisign/Sigstore 验证文件。配置代码签名证书后，该例外将被移除。文档：<a href="https://github.com/hafgit99/kalderashield/blob/main/docs/CODE_SIGNING_GUIDE_2026.md" target="_blank" rel="noopener noreferrer">代码与产物签名指南</a>。</p>
 

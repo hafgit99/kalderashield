@@ -215,7 +215,7 @@
           <span>코드 서명 정책</span>
         </nav>
         <div class="section-head">
-          <span class="eyebrow">마지막 업데이트: 2026년 10월 · 12개 언어로 제공됩니다.</span>
+          <span class="eyebrow">마지막 업데이트: 2026년 12월 · 12개 언어로 제공됩니다.</span>
           <h1>코드 서명 및 검증 정책</h1>
           <p class="lead">모든 플랫폼 아티팩트의 정확한 서명 상태를 투명하게 공개합니다.</p>
         </div>
@@ -228,9 +228,9 @@
       <p>이 페이지는 KalderaShield의 어떤 릴리스 산출물이 누가 어떤 키 관리 방식으로 서명하는지, 그리고 각 서명에 대해 누가 승인 책임을 지는지를 밝힙니다. 저장소에 있는 같은 문서의 원본: <a href="https://github.com/hafgit99/kalderashield/blob/main/CODE_SIGNING_POLICY.md" target="_blank" rel="noopener noreferrer">CODE_SIGNING_POLICY.md</a></p>
 
       <h2>2. Windows</h2>
-      <p>Free code signing provided by SignPath.io, certificate by SignPath Foundation.</p>
+      <p>Free code signing provided by <a href="https://signpath.io" target="_blank" rel="noopener noreferrer">SignPath.io</a>, certificate by <a href="https://signpath.org" target="_blank" rel="noopener noreferrer">SignPath Foundation</a>.</p>
       <p><strong>상태: 신청 준비 완료, 사전 조건 충족.</strong>KalderaShield는 SignPath Foundation 프로그램에 신청할 준비를 하고 있으며, 상대가 명시한 사전 조건을 모두 충족했습니다. 서명될 형식의 Windows 설치 관리자가 이미 공개되어 있고, 프로젝트 페이지가 운영 중이며, 이 정책은 홈페이지와 다운로드 페이지에서 모두 링크되어 있습니다. 남은 일은 신청서 제출, 계정의 다중 인증 확인, 그리고 보안 연락처 주소에 회신이 있는지 확인하는 것입니다. <strong>이 절의 어떤 문장도 현재 Windows 산출물이 서명되어 있다는 뜻이 아닙니다</strong> — 현재 서명된 산출물은 하나도 없으며, 이 문단은 첫 서명 릴리스가 나온 뒤가 아니라 그 전에 갱신됩니다.</p>
-      <p>서명될 파일은 NSIS 설치 관리자(<code>KalderaShield_&lt;버전&gt;_x64-setup.exe</code>), 관리형 배포용 MSI 패키지(<code>KalderaShield_&lt;버전&gt;_x64.msi</code>), 그리고 설치가 필요 없는 휴대형 실행 파일(<code>KalderaShield_&lt;버전&gt;_x64-portable.exe</code>)입니다. 셋 다 이 저장소에서 빌드되어 <a href="https://github.com/hafgit99/kalderashield/releases" target="_blank" rel="noopener noreferrer">릴리스 페이지</a>에 게시됩니다. 이 저장소에서 빌드되지 않은 산출물은 이 프로젝트의 인증서로 서명되지 않으며, 제3자 바이너리를 이 인증서로 재서명하지도 않습니다.</p>
+      <p>서명될 파일은 NSIS 설치 관리자(<code>KalderaShield-&lt;버전&gt;-windows-x64-setup.exe</code>), 관리형 배포용 MSI 패키지(<code>KalderaShield-&lt;버전&gt;-windows-x64.msi</code>), 그리고 설치가 필요 없는 휴대형 실행 파일(<code>KalderaShield-&lt;버전&gt;-windows-x64-portable.exe</code>)입니다. 셋 다 이 저장소에서 빌드되어 <a href="https://github.com/hafgit99/kalderashield/releases" target="_blank" rel="noopener noreferrer">릴리스 페이지</a>에 게시됩니다. 이 저장소에서 빌드되지 않은 산출물은 이 프로젝트의 인증서로 서명되지 않으며, 제3자 바이너리를 이 인증서로 재서명하지도 않습니다.</p>
       <p><strong>키 관리:</strong> 개인 키는 SignPath의 HSM에서 생성되고 보관됩니다. 이 프로젝트는 그 키를 보유하지도, 내보내지도, 빌드 러너나 개발자 컴퓨터로 전달하지도 않습니다. 서명은 이 저장소의 CI가 제출하고 사람이 승인한 서명 요청에 따라 SignPath 측에서 이루어집니다.</p>
       <p><strong>쇄도:</strong> 버전 태그를 푸시함 → GitHub Actions가 파일을 빌드함(워크플로는 공개이고, 타사 액션은 커밋 SHA로 고정되어 있으며, 토큰 권한은 읽기 전용) → 빌드가 SignPath에 업로드하고 서명 요청을 열며, 서명하지는 않음 → 승인자가 승인 또는 거부 → SignPath가 Foundation 인증서로 서명 → 서명된 파일을 <code>SHA256SUMS.txt</code>와 함께 게시. 모든 릴리스에는 수동 승인이 필요하며, 무인 서명 경로는 없고 앞으로도 추가하지 않습니다.</p>
       <p>유효한 SignPath Foundation 서명은 해당 바이너리가 릴리스가 명시한 커밋 시점의 이 저장소 소스 코드로부터 검증 가능한 자동 빌드임을 뜻합니다. 이는 소프트웨어가 <strong>감사되었다는 뜻이 아니며</strong>, 애플리케이션에 대한 보안 보증도 아닙니다. 이 프로젝트는 위협 모델과 품질 게이트 문서를 공개하지만, 완료된 독립 제3자 보안 감사는 없습니다.</p>
@@ -255,10 +255,10 @@
 
       <h2>4. 개인정보 처리방침</h2>
       <p><strong>SignPath가 요구하는 표현 그대로: 이 프로그램은 사용자가, 또는 이를 설치하거나 운영하는 사람이 명시적으로 요청하지 않는 한 다른 네트워크 연결 시스템으로 어떤 정보도 전송하지 않습니다.</strong></p>
-      <p><span>KalderaShield는 오프라인 우선이며 제로 지식을 기반으로 한 비밀번호 관리자입니다. 보관함 내용은 기기 위에서 마스터 비밀번호에서 파생된 키로 암호화되며 절대 전송되지 않습니다. 계정도, 동기화 서비스도, 텔레메트리도, 분석도 없습니다. Windows 바이너리에는 운영 체제 자체의 구성요소를 제외한 어떤 네트워크 클라이언트도 들어 있지 않습니다. 전문:</span> <a href="/ko/privacy.html">개인정보 처리방침</a>. <span>사용자에게 영향을 미치는 타사 구성요소의 동작은 LICENSE-3RD-PARTY.md에 정리되어 있습니다.</span></p>
+      <p><span>KalderaShield는 오프라인 우선이며 제로 지식을 기반으로 한 비밀번호 관리자입니다. 보관함 내용은 기기 위에서 마스터 비밀번호에서 파생된 키로 암호화되며 절대 전송되지 않습니다. 계정도, 동기화 서비스도, 텔레메트리도, 분석도 없습니다. 내장 에어갭 네트워크 정책이 기본적으로 외부 요청을 차단하며, 선택적 네트워크 기능은 사용자가 직접 구성한 동기화 서버, 업데이트 확인, 기본 비활성화된 Have I Been Pwned k-익명성 유출 확인(활성화 시 SHA-1 앞 5자리만 전송)뿐입니다. 전문:</span> <a href="/ko/privacy.html">개인정보 처리방침</a>. <span>사용자에게 영향을 미치는 타사 구성요소의 동작은 LICENSE-3RD-PARTY.md에 정리되어 있습니다.</span></p>
 
       <h2>5. 다른 플랫폼</h2>
-      <p><strong>macOS</strong> — 산출물은 Apple Developer ID로 서명되고 Apple이 공증을 수행합니다. 인증서가 아직 발급되지 않았으므로 서명된 macOS 산출물은 없고, 게시된 것도 없습니다. <strong>Linux</strong> — <code>.deb</code>, <code>.rpm</code>, <code>.AppImage</code>은 분리된 GPG 서명(<code>.sig</code>)으로, SBOM과 브라우저 확장 패키지는 키 없는 Sigstore 서명(<code>.sigstore.json</code>)으로 게시됩니다. <strong>Android</strong> — 릴리스 APK는 GitHub Actions 시크릿에 보관된 릴리스 키 저장소로 서명되며, Android 서명은 Authenticode와 별개입니다. 실제로 서명되기 전까지 어떤 플랫폼도 서명되었다고 기술하지 않습니다.</p>
+      <p><strong>macOS</strong> — 산출물은 Apple Developer ID로 서명되고 Apple이 공증을 수행합니다. 인증서가 아직 발급되지 않았으므로 서명된 macOS 산출물은 없고, 게시된 것도 없습니다. <strong>Linux</strong> — <code>.deb</code>, <code>.rpm</code>, <code>.AppImage</code>은 분리된 Tauri minisign 서명(<code>.sig</code>)으로, SBOM과 브라우저 확장 패키지는 키 없는 Sigstore 서명(<code>.sigstore.json</code>)으로 게시됩니다. <strong>Android</strong> — 릴리스 APK는 GitHub Actions 시크릿에 보관된 릴리스 키 저장소로 서명되며, Android 서명은 Authenticode와 별개입니다. 실제로 서명되기 전까지 어떤 플랫폼도 서명되었다고 기술하지 않습니다.</p>
       <p><strong>현재 상태:</strong> Linux, Android 및 브라우저 확장 프로그램은 배포 및 서명되었습니다. <strong>Windows 설치 프로그램은 다른 플랫폼과 같은 릴리스(<code>latest</code>)에 서명 없이 배포</strong>되며 Authenticode 서명이 없습니다. Windows SmartScreen 경고가 표시됩니다("추가 정보" → "실행"). 실행 전 SHA256SUMS.txt로 SHA-256을 확인하세요. SignPath Foundation 신청은 <strong>아직 제출되지 않았습니다</strong>. macOS는 인증서 미발급으로 아직 배포되지 않았습니다.</p>
       <p>Windows 아티팩트는 <code>.github/workflows/</code>에서 명시적 저장소 변수 <code>ALLOW_UNSIGNED_PLATFORMS</code>를 통해서만 Authenticode 서명 없이 <code>latest</code>에 포함되며, 모든 파일은 SHA256SUMS.txt 및 minisign/Sigstore 검증 파일과 함께 제공됩니다. 인증서가 구성되면 이 예외는 제거됩니다. 문서: <a href="https://github.com/hafgit99/kalderashield/blob/main/docs/CODE_SIGNING_GUIDE_2026.md" target="_blank" rel="noopener noreferrer">코드 및 아티팩트 서명 가이드</a>.</p>
 
