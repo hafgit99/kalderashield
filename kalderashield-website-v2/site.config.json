@@ -7,9 +7,9 @@
     "extension": "7.1.12.0"
   },
   "claims": {
-    "tests": 2611,
+    "tests": 2612,
     "testFiles": 277,
-    "rustTests": 118,
+    "rustTests": 123,
     "fuzzTests": 37,
     "lineCoverage": 90
   },
