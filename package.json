@@ -193,19 +193,15 @@
     "vitest": "^5.0.3"
   },
   "overrides": {
-    "qs": "6.16.0",
+    "qs": "6.16.1",
     "adm-zip": "0.6.1",
-    "fast-uri": "3.1.8",
+    "fast-uri": "3.1.9",
     "shell-quote": "1.10.0",
-    "undici": "8.11.2",
+    "undici": "8.12.2",
+    "cross-spawn": "7.1.1",
+    "minimatch": "11.0.10",
     "ip-address": "10.7.2",
     "source-map-js": "1.2.2",
-    "http-cache-semantics": "4.3.0",
-    "minimatch@9": {
-      "brace-expansion": "2.1.7"
-    },
-    "minimatch@10": {
-      "brace-expansion": "5.0.12"
-    }
+    "http-cache-semantics": "4.3.0"
   }
 }
