@@ -128,7 +128,7 @@ function renderEklenti(lang) {
     `Chrome Web Store & Mozilla AMO v${config.release.extension} · Manifest V3`,
     p.h1,
     p.lead,
-    `\n          <div class="btn-row mt-md"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a><a class="btn btn-secondary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a><a class="btn btn-ghost btn-lg" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">Edge · Safari ZIP</a></div>`
+    `\n          <div class="btn-row mt-md"><a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">${h.ctaChrome}</a><a class="btn btn-secondary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a><a class="btn btn-ghost btn-lg" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">Offline ZIP · Safari</a></div>`
   )}
     <section class="section-band">
       <div class="wrap">
@@ -165,9 +165,9 @@ function renderEklenti(lang) {
           <table class="rich-table">
             <thead><tr><th>Browser</th><th>Channel</th><th>Status</th><th>Link</th></tr></thead>
             <tbody>
+              <tr><th scope="row">Chrome / Brave / Edge / Vivaldi</th><td>Chrome Web Store</td><td><span class="cell-badge cell-yes">Live · Official Store Auto-Updates</span></td><td><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">${h.ctaChrome}</a></td></tr>
               <tr><th scope="row">Mozilla Firefox</th><td>Mozilla Add-ons (AMO)</td><td><span class="cell-badge cell-yes">Live · Signed Auto-Updates</span></td><td><a class="btn btn-primary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a></td></tr>
-              <tr><th scope="row">Chrome / Brave / Vivaldi</th><td>Chrome Web Store</td><td><span class="cell-badge cell-yes">Live · Official Store Auto-Updates</span></td><td><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a></td></tr>
-              <tr><th scope="row">Microsoft Edge</th><td>Chromium MV3 Bundle</td><td><span class="cell-badge cell-partial">Sideload Ready</span></td><td><a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub ZIP</a></td></tr>
+              <tr><th scope="row">Chromium Offline / Sideload</th><td>GitHub Release ZIP (MV3)</td><td><span class="cell-badge cell-partial">Deterministic ID Bundle</span></td><td><a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub ZIP</a></td></tr>
               <tr><th scope="row">Apple Safari</th><td>Safari Web Extension</td><td><span class="cell-badge cell-partial">Bundle Ready (macOS)</span></td><td><a class="btn btn-ghost btn-sm" href="${localePath(loc.code, '/download/')}">${loc.nav.download}</a></td></tr>
             </tbody>
           </table>

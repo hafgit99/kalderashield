@@ -88,7 +88,7 @@ function renderHome(lang) {
       const extraBtns =
         i === 1
           ? `\n            <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">${h.ctaChrome}</a>
               <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
               <a class="btn btn-ghost btn-sm" href="${extHref}">${loc.nav.eklenti}</a>
             </div>`
@@ -133,10 +133,10 @@ ${ptsHtml}
       applicationCategory: 'SecurityApplication',
       applicationSubCategory: 'Password Manager',
       operatingSystem: 'Windows 10, Windows 11, Linux, Android',
-      softwareVersion: '7.1.11',
+      softwareVersion: config.release.desktop,
       url: `https://kalderashield.com${localePath(loc.code, '/')}`,
       downloadUrl: 'https://github.com/hafgit99/kalderashield/releases/latest',
-      installUrl: 'https://addons.mozilla.org/firefox/addon/kalderashield-extension/',
+      installUrl: 'https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       isAccessibleForFree: true,
       inLanguage: loc.code,
@@ -146,7 +146,7 @@ ${ptsHtml}
         'AES-256-GCM AEAD with per-entry HKDF-SHA256 subkeys',
         'NIST FIPS 203 ML-KEM-768 hybrid TLS 1.3 transport defense',
         'NIST FIPS 204 ML-DSA-65 post-quantum release signature verification',
-        'Official Mozilla Add-ons (AMO) browser extension with PSL eTLD+1 anti-phishing',
+        'Official Chrome Web Store (Chrome, Brave, Edge) & Mozilla Add-ons (AMO) browser extensions with PSL eTLD+1 anti-phishing',
         'WebAuthn / FIDO2 Passkeys and RFC 6238 TOTP authenticator',
         '24-word BIP-39 Emergency Recovery Kit and offline LAN/QR sync',
       ],
@@ -201,15 +201,44 @@ ${ptsHtml}
                 <span data-cta-text>${h.ctaPrimary}</span>
               </a>
 
-              <a class="btn btn-secondary btn-lg" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="3" width="18" height="18" rx="4"/>
-                  <path d="M9 12l2 2 4-4"/>
-                </svg>
-                <span>${h.ctaAmo}</span>
-              </a>
-
               <a class="btn btn-ghost btn-lg" href="${secHref}"><span>${h.ctaCrypto}</span></a>
+            </div>
+
+            <div class="hero-stores" aria-label="${h.heroStoresLabel}">
+              <span class="hero-stores-label">${h.heroStoresLabel}</span>
+              <div class="hero-store-grid">
+                <a class="store-chip" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">
+                  <span class="store-chip-icon store-chip-icon-chrome" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <circle cx="12" cy="12" r="3.5"/>
+                      <line x1="12" y1="8.5" x2="20.2" y2="8.5"/>
+                      <line x1="8.97" y1="13.75" x2="4.87" y2="6.65"/>
+                      <line x1="15.03" y1="13.75" x2="10.93" y2="20.85"/>
+                    </svg>
+                  </span>
+                  <span class="store-chip-text">
+                    <span class="store-chip-title">Chrome · Brave · Edge</span>
+                    <span class="store-chip-sub">${h.ctaChromeSub}</span>
+                  </span>
+                  <svg class="store-chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+
+                <a class="store-chip" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">
+                  <span class="store-chip-icon store-chip-icon-firefox" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M16.2 7.8a6 6 0 1 0 1.4 6.2"/>
+                      <path d="M14.5 5.2c1.6 1.5 1.7 3.9-.2 5.1-1.1.7-2.4.5-3.2-.2"/>
+                    </svg>
+                  </span>
+                  <span class="store-chip-text">
+                    <span class="store-chip-title">Firefox</span>
+                    <span class="store-chip-sub">${h.ctaAmoSub}</span>
+                  </span>
+                  <svg class="store-chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+              </div>
             </div>
 
             <ul class="hero-meta-strip">
@@ -328,6 +357,10 @@ ${panelsHtml}
               <div class="bento-media-wrap">
                 <img src="/assets/images/ext-generator-1280x800.png" alt="KalderaShield Extension Generator" width="1280" height="800" loading="lazy">
               </div>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">${h.ctaChrome}</a>
+              <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
             </div>
           </article>
 
@@ -559,9 +592,9 @@ ${tracksHtml}
             <a class="btn btn-secondary btn-sm" href="${dlHref}#dl-windows">${loc.nav.download}</a>
           </article>
           <article class="hub-card hub-card-featured reveal">
-            <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v${config.release.extension} + Signed Multi-ABI Android APKs.</p></div>
+            <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Brave · Edge · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v${config.release.extension} + Signed Multi-ABI Android APKs.</p></div>
             <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store</a>
+              <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">${h.ctaChrome}</a>
               <a class="btn btn-secondary btn-sm" href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${h.ctaAmo}</a>
               <a class="btn btn-ghost btn-sm" href="${dlHref}#dl-android">Android APK</a>
             </div>
