@@ -13,6 +13,7 @@ mod android_update;
 mod credential_handler;
 mod hibp;
 mod linux_security;
+mod native_host_register;
 mod native_messaging;
 mod pq_sig;
 mod pq_tls;
@@ -1240,6 +1241,21 @@ fn verify_argon2id_hash(mut password: String, encoded_hash: String) -> Result<bo
     Ok(verified)
 }
 
+#[tauri::command]
+fn register_native_messaging_host(
+    extra_chrome_extension_id: Option<String>,
+) -> Result<native_host_register::NativeHostRegistrationReport, String> {
+    #[cfg(not(mobile))]
+    {
+        native_host_register::register_native_messaging_hosts(extra_chrome_extension_id.as_deref())
+    }
+    #[cfg(mobile)]
+    {
+        let _ = extra_chrome_extension_id;
+        Err("Native messaging host registration is only available on desktop.".to_string())
+    }
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let args: Vec<String> = std::env::args().collect();
@@ -1338,6 +1354,12 @@ pub fn run() {
             // Populate in-process desktop secure storage cache
             secure_storage::init_desktop_secure_storage();
 
+            // Automatically register Native Messaging Host manifests for Chrome, Edge,
+            // Brave, Chromium, and Firefox so store & sideload extension users connect
+            // without running developer scripts.
+            #[cfg(not(mobile))]
+            native_host_register::ensure_registered_on_startup();
+
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -1365,6 +1387,7 @@ pub fn run() {
             resolve_extension_passkey_request,
             clear_extension_credentials,
             rotate_pairing_token,
+            register_native_messaging_host,
             derive_argon2id_key,
             create_argon2id_hash,
             verify_argon2id_hash,

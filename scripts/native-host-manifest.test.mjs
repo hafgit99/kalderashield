@@ -1,8 +1,10 @@
+import crypto from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import {
   buildAllowedOrigins,
   buildChromeHostManifest,
   buildFirefoxHostManifest,
+  CHROME_EXTENSION_PUBLIC_KEY,
   chromeOriginFromId,
   collectValidatedOriginsFromObjects,
   DEFAULT_CHROME_EXTENSION_IDS,
@@ -117,4 +119,15 @@ describe('chromeOriginFromId', () => {
   it('returns null for invalid IDs', () => {
     expect(chromeOriginFromId('!!')).toBeNull();
   });
-})
+});
+
+describe('CHROME_EXTENSION_PUBLIC_KEY', () => {
+  it('derives the exact official Chrome Web Store extension ID', () => {
+    const der = Buffer.from(CHROME_EXTENSION_PUBLIC_KEY, 'base64');
+    const hex = crypto.createHash('sha256').update(der).digest('hex').slice(0, 32);
+    const derivedId = [...hex]
+      .map((ch) => String.fromCharCode('a'.charCodeAt(0) + parseInt(ch, 16)))
+      .join('');
+    expect(derivedId).toBe(PRIMARY_CHROME_EXTENSION_ID);
+  });
+});

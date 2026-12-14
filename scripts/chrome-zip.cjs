@@ -15,8 +15,27 @@ if (typeof extensionVersion !== 'string' || !/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(ex
 
 const args = new Set(process.argv.slice(2));
 const skipBuild = args.has('--skip-build');
-const zipName = `kalderashield-chrome-v${extensionVersion}.zip`;
-const edgeZipName = `kalderashield-edge-v${extensionVersion}.zip`;
+const storePackage = args.has('--store');
+const zipName = storePackage
+  ? `kalderashield-chrome-store-v${extensionVersion}.zip`
+  : `kalderashield-chrome-v${extensionVersion}.zip`;
+const edgeZipName = storePackage
+  ? `kalderashield-edge-store-v${extensionVersion}.zip`
+  : `kalderashield-edge-v${extensionVersion}.zip`;
+
+/**
+ * Public RSA-2048 key published by Chrome Web Store for `oaeaklikcpdikgdeopmfibjljpdhjbfk`.
+ * Included ONLY in sideload/GitHub Release ZIPs so unpacked installs always resolve to the
+ * same stable extension ID on every machine; omitted when building `--store` uploads.
+ */
+const CHROME_EXTENSION_PUBLIC_KEY =
+  'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2WYgzRF13LgY14ncw5NZ' +
+  'azR+lQn5uwZod5BLZx/Uk+d9zWW0o3w0ym0Be9mOgSTNkLL7/uNNJ3347UDnCsp3' +
+  '34y7AVBnmGIAsEiLLDs7h3ZKiIiYVruGahbag/NP94cob03Arv9szc7Cll98SDkK' +
+  'JBHBT29TEqQd/e/Tj1geGGJEwVEa4hFB9jVda3aBmKQq1MmIIYmfyEsPnzVREdZF' +
+  'J5d6etftFhDcy4obemqMzL0qRAEgQo07poC7tPNJfGDFWQWENpY5m4G8SAD5Ml8u' +
+  '9gvh2nHfhaEwgYe3t/FyvSMJL5p74KbyrJpLqujLZGGsQsXMvBCcXv1RdgGjpltt' +
+  'yQIDAQAB';
 
 const excludedNames = new Set([
   'KalderaShield-host.bat',
@@ -102,6 +121,16 @@ function assertChromeManifest() {
   if (manifest.browser_specific_settings) {
     throw new Error('Chrome/Edge manifest must not contain browser_specific_settings (Firefox/Safari-only key).');
   }
+
+  if (storePackage) {
+    if (manifest.key) {
+      delete manifest.key;
+      fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+    }
+  } else {
+    manifest.key = CHROME_EXTENSION_PUBLIC_KEY;
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
+  }
 }
 
 function createZip(sourceDirectory, destinationZipPath) {
@@ -166,4 +195,4 @@ createZip(stagingDir, chromeZipPath);
 fs.copyFileSync(chromeZipPath, edgeZipPath);
 
 console.log(`\nChrome Web Store package ready: ${chromeZipPath}`);
-console.log(`Microsoft Edge Addons package ready: ${edgeZipPath}`);
+console.log(`Microsoft Edge Addons package ready: ${edgeZipPath}`);
