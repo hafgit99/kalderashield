@@ -1,0 +1,4 @@
+- Fixed long credential titles and URLs hiding header action buttons (Favorite, Edit, QR Share, Delete) across mobile and desktop layouts.
+- Fixed similar long-title overflow issues in Trash cards, Secure Share modal, and attachment cards.
+- Upgraded Android Gradle wrapper to 8.14.3 with pinned SHA-256 verification for clean F-Droid source builds.
+- Fixed unmount timer cleanup in Settings hooks and updated Rust/npm dependencies including rustls 0.23.49.
