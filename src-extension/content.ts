@@ -7,6 +7,7 @@ import {
 } from './i18n';
 import { extractRegistrableDomain, extractRegistrableDomainFromUrl, isSuspiciousIdnHostname } from './psl-utils';
 import { sanitizeCredentialTitle } from './titleSanitizer';
+import { fillTotpOnPage } from './totpAutofill';
 
 let activeLanguage: ExtensionLanguage = getPreferredLanguage();
 syncExtensionLanguageFromStorage((lang) => {
@@ -1087,20 +1088,7 @@ chrome.runtime.onMessage.addListener((message) => {
       showSecurityToast(translate('phishing.autofill.blocked', activeLanguage));
       return;
     }
-    const activeEl = document.activeElement as HTMLInputElement | null;
-    const otpInput =
-      (activeEl && activeEl.tagName === 'INPUT' ? activeEl : null) ||
-      (document.querySelector(
-        'input[autocomplete="one-time-code"], input[name*="otp" i], input[name*="totp" i], input[name*="2fa" i], input[id*="otp" i], input[id*="totp" i], input[placeholder*="code" i]',
-      ) as HTMLInputElement | null);
-    if (otpInput) {
-      otpInput.focus();
-      const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-      if (setter) setter.call(otpInput, message.code);
-      else otpInput.value = message.code;
-      otpInput.dispatchEvent(new Event('input', { bubbles: true }));
-      otpInput.dispatchEvent(new Event('change', { bubbles: true }));
-    }
+    fillTotpOnPage(document, message.code);
   } else if (message.action === 'fill_card' && message.card && typeof message.card === 'object') {
     if (activePhishingThreat) {
       showSecurityToast(translate('phishing.autofill.blocked', activeLanguage));

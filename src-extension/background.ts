@@ -373,7 +373,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       sendResponse({ status: 'blocked', reason: 'unauthorized' });
       return false;
     }
-    const code = typeof request.code === 'string' ? request.code.trim() : '';
+    const code = typeof request.code === 'string' ? request.code.replace(/[\s-]+/g, '').trim() : '';
     if (!code) {
       sendResponse({ status: 'blocked', reason: 'missing_code' });
       return false;

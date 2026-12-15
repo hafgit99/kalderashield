@@ -6,6 +6,7 @@ import {
   ExtensionLanguage,
 } from './i18n';
 import { extractRegistrableDomain, extractRegistrableDomainFromUrl, isSuspiciousIdnHostname } from './psl-utils';
+import { normalizeTotpCode } from './totpAutofill';
 
 // Interfaces for response credentials
 interface CredentialItem {
@@ -875,8 +876,9 @@ function renderItemsToList(items: CredentialItem[]) {
           { action: 'get_totp_code', id: item.id },
           (res: { code?: string; locked?: boolean; error?: string } | undefined) => {
             if (res?.code) {
-              copyToClipboardSecurely(res.code, true);
-              chrome.runtime.sendMessage({ action: 'autofill_totp', code: res.code });
+              const cleanCode = normalizeTotpCode(res.code);
+              copyToClipboardSecurely(cleanCode, true);
+              chrome.runtime.sendMessage({ action: 'autofill_totp', code: cleanCode });
             } else {
               showToast(translate('no.matching', activeLanguage));
             }
