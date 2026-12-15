@@ -6,13 +6,23 @@
  * @license SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { invoke } from '@tauri-apps/api/core';
 
 export function useSettingsExtensionToken() {
   const [tokenRotateStatus, setTokenRotateStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [tokenRotateMessage, setTokenRotateMessage] = useState<string | null>(null);
+  const resetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const handleRotateToken = async () => {
     if (!window.__TAURI_INTERNALS__) return;
@@ -22,7 +32,14 @@ export function useSettingsExtensionToken() {
       await invoke('rotate_pairing_token');
       setTokenRotateStatus('success');
       setTokenRotateMessage('Extension token rotated successfully. Reconnect the browser extension.');
-      setTimeout(() => { setTokenRotateStatus('idle'); setTokenRotateMessage(null); }, 6000);
+      if (resetTimerRef.current !== null) {
+        clearTimeout(resetTimerRef.current);
+      }
+      resetTimerRef.current = setTimeout(() => {
+        resetTimerRef.current = null;
+        setTokenRotateStatus('idle');
+        setTokenRotateMessage(null);
+      }, 6000);
     } catch (err: unknown) {
       setTokenRotateStatus('error');
       const message = err instanceof Error ? err.message : String(err);
