@@ -10,7 +10,7 @@
 
 <br />
 
-[🌐 Website](https://kalderashield.com) • [📦 Latest Release (v7.1.13)](https://github.com/hafgit99/kalderashield/releases/latest) • [🌐 Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [✍️ Code Signing Policy](CODE_SIGNING_POLICY.md) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
+[🌐 Website](https://kalderashield.com) • [🪟 Microsoft Store](https://apps.microsoft.com/detail/9P5HS0KS6JXH) • [📦 Latest Release (v7.1.13)](https://github.com/hafgit99/kalderashield/releases/latest) • [🌐 Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [✍️ Code Signing Policy](CODE_SIGNING_POLICY.md) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
 
 <br />
 
@@ -21,6 +21,7 @@
 <br />
 
 [![Release](https://img.shields.io/badge/Release-v7.1.13-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Live_·_Signed_MSIX-0078d4?style=flat-square)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C613_Passed_(277_Files)-success?style=flat-square&logo=vitest)
 ![Fuzz Tests](https://img.shields.io/badge/Fuzz_Tests-37_Passed_(9_Files)-success?style=flat-square&logo=vitest)
@@ -105,7 +106,7 @@ All published artifacts ship on [GitHub Releases](https://github.com/hafgit99/ka
 | Platform | Published Artifacts (`v7.1.13`) | Security & Signing Status |
 |---|---|---|
 | **Linux Desktop** | `AppImage`, `DEB`, `RPM` (+ Tauri `.sig`, Cosign `.sigstore.json`, ML-DSA-65 `.pqsig`) | 🔒 Verified — PipeWire/D-Bus screen recording shield, Tauri + ML-DSA-65 updater verification |
-| **Windows Desktop** | `NSIS setup (.exe)`, `MSI (.msi)`, `Portable (.exe)` (+ Tauri `.sig`, Cosign, `.pqsig`, `SHA256SUMS.txt`); Microsoft Store MSIX in certification | ⚠️ **GitHub installers unsigned for Authenticode** — SmartScreen warns on direct downloads (Microsoft Store MSIX submission under review). Always verify `SHA256SUMS.txt` & `.pqsig`. See [Code Signing Policy](CODE_SIGNING_POLICY.md) |
+| **Windows Desktop** | **[Microsoft Store (Signed MSIX)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)** (recommended) + GitHub `NSIS (.exe)`, `MSI (.msi)`, `Portable (.exe)` (+ Tauri `.sig`, Cosign, `.pqsig`, `SHA256SUMS.txt`) | 🔒 **Microsoft Store MSIX is signed by Microsoft (zero SmartScreen warning, automatic updates).** Direct GitHub `.exe`/`.msi` installers remain unsigned for Authenticode — verify with `SHA256SUMS.txt` & `.pqsig`. See [Code Signing Policy](CODE_SIGNING_POLICY.md) |
 | **macOS Desktop** | *Not yet published* — build-verified in CI, awaiting Apple Developer notarization | 🔒 Build-verified (Native WebExtension bridge, Secure Enclave PRF support implemented) |
 | **Android Mobile** | Signed APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`), signed `.aab`, + `android-latest.json` | 🔒 Signed & Verified — 16 KB aligned, API 36, zero `DEPENDENCY_INFO_BLOCK`, AndroidKeyStore, Passkeys, Autofill, `FLAG_SECURE` |
 | **Browser Extensions** | **[Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)**, **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)**, Edge & Safari `.zip` on GitHub Releases | 🔒 Verified — Manifest V3, Closed Shadow DOM, automatic desktop Native Messaging registration, full Mozilla PSL eTLD+1 |

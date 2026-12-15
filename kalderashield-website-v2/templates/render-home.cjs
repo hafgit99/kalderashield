@@ -135,8 +135,8 @@ ${ptsHtml}
       operatingSystem: 'Windows 10, Windows 11, Linux, Android',
       softwareVersion: config.release.desktop,
       url: `https://kalderashield.com${localePath(loc.code, '/')}`,
-      downloadUrl: 'https://github.com/hafgit99/kalderashield/releases/latest',
-      installUrl: 'https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk',
+      downloadUrl: 'https://apps.microsoft.com/detail/9P5HS0KS6JXH',
+      installUrl: 'https://apps.microsoft.com/detail/9P5HS0KS6JXH',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       isAccessibleForFree: true,
       inLanguage: loc.code,
@@ -207,6 +207,22 @@ ${ptsHtml}
             <div class="hero-stores" aria-label="${h.heroStoresLabel}">
               <span class="hero-stores-label">${h.heroStoresLabel}</span>
               <div class="hero-store-grid">
+                <a class="store-chip store-chip-ms" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">
+                  <span class="store-chip-icon store-chip-icon-ms" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="3" y="3" width="8.5" height="8.5" rx="1"/>
+                      <rect x="12.5" y="3" width="8.5" height="8.5" rx="1"/>
+                      <rect x="3" y="12.5" width="8.5" height="8.5" rx="1"/>
+                      <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="1"/>
+                    </svg>
+                  </span>
+                  <span class="store-chip-text">
+                    <span class="store-chip-title">Windows 10 / 11 · ${h.ctaMsStore}</span>
+                    <span class="store-chip-sub">${h.ctaMsStoreSub}</span>
+                  </span>
+                  <svg class="store-chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+
                 <a class="store-chip" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">
                   <span class="store-chip-icon store-chip-icon-chrome" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -588,9 +604,12 @@ ${tracksHtml}
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
             <a class="btn btn-primary btn-sm" href="${dlHref}#dl-linux">${loc.nav.download}</a>
           </article>
-          <article class="hub-card reveal">
-            <div><span class="status-badge status-pq">NSIS · MSI · PORTABLE</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm">${h.winWarn}</div></div>
-            <a class="btn btn-secondary btn-sm" href="${dlHref}#dl-windows">${loc.nav.download}</a>
+          <article class="hub-card hub-card-featured reveal">
+            <div><span class="status-badge status-ok">MICROSOFT STORE · SIGNED</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm">${h.winWarn}</div></div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">${h.ctaMsStore}</a>
+              <a class="btn btn-secondary btn-sm" href="${dlHref}#dl-windows">${loc.nav.download}</a>
+            </div>
           </article>
           <article class="hub-card hub-card-featured reveal">
             <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Brave · Edge · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v${config.release.extension} + Signed Multi-ABI Android APKs.</p></div>

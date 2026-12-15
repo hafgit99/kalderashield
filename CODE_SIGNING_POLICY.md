@@ -10,11 +10,12 @@ Public version of this document:
 
 ## Windows
 
-Status: **GitHub Releases installers are currently unsigned for Authenticode; Microsoft Store (MSIX) submission is in preparation.**
+Status: **Official Microsoft Store (MSIX) release is LIVE and signed by Microsoft (<https://apps.microsoft.com/detail/9P5HS0KS6JXH>); direct GitHub Releases `.exe`/`.msi` installers remain unsigned for Authenticode.**
 
-On **2026-12-14**, SignPath Foundation reviewed KalderaShield's open-source code-signing application and deferred approval solely due to current public visibility thresholds (stars, forks, external contributors, and independent community references), inviting reapplication once adoption grows. Until a Windows Authenticode certificate is granted or reapplication succeeds, KalderaShield is preparing an official **Microsoft Store (MSIX)** distribution channel (signed by Microsoft Store infrastructure) while continuing to publish GitHub Releases installers with `SHA256SUMS.txt`, Tauri `.sig`, Sigstore Cosign `.sigstore.json`, and NIST FIPS 204 ML-DSA-65 `.pqsig` signatures.
+- **Recommended (Microsoft-signed, zero SmartScreen warning):** Install KalderaShield from the **[Microsoft Store](https://apps.microsoft.com/detail/9P5HS0KS6JXH)** (`Store ID: 9P5HS0KS6JXH`, `PackageFamilyName: KalderaShield.KalderaShield`). Microsoft Store signs the certified MSIX package with Microsoft's Store code-signing infrastructure and delivers automatic updates without Windows SmartScreen prompts.
+- **Direct GitHub Releases installers (Authenticode-unsigned):** On **2026-12-14**, SignPath Foundation reviewed KalderaShield's open-source code-signing application and deferred approval solely due to current public visibility thresholds (stars, forks, external contributors, and independent community references), inviting reapplication once adoption grows. Until a Windows Authenticode certificate is granted for GitHub Releases, direct `.exe` and `.msi` installers continue to ship with `SHA256SUMS.txt`, Tauri `.sig`, Sigstore Cosign `.sigstore.json`, and NIST FIPS 204 ML-DSA-65 `.pqsig` signatures.
 
-Nothing in this section should be read as a claim that any GitHub Releases Windows `.exe` or `.msi` artifact is currently Authenticode-signed. It is not signed. Until a signed Windows build actually ships, the honest statement is the one in "Current status" below, and this section is updated before, not after, that release.
+Nothing in this section should be read as a claim that any direct GitHub Releases Windows `.exe` or `.msi` artifact is currently Authenticode-signed. Only the Microsoft Store MSIX package carries a Microsoft code signature; direct GitHub installers remain unsigned for Authenticode.
 
 ### What will be signed
 
@@ -275,7 +276,8 @@ separate from Authenticode and is unaffected by anything on this page.
 | Android | Yes | Yes | Release keystore + Sigstore Cosign + ML-DSA-65 |
 | Browser extension | Yes | Yes | Chrome Web Store & Mozilla Add-ons (AMO) store signatures + Cosign/ML-DSA-65 |
 | Desktop auto-updater manifest | Yes | Yes | Tauri minisign + Sigstore Cosign + ML-DSA-65 |
-| Windows | Yes (`latest`) | **No (Authenticode)** | Unsigned for Authenticode under explicit `ALLOW_UNSIGNED_PLATFORMS` opt-in; SHA-256 + Cosign + ML-DSA-65 published; SignPath Foundation application ready |
+| Windows (Microsoft Store) | Yes | **Yes** | Microsoft Store certification & code signing (<https://apps.microsoft.com/detail/9P5HS0KS6JXH>) |
+| Windows (GitHub direct `.exe`/`.msi`) | Yes (`latest`) | **No (Authenticode)** | Unsigned for Authenticode under explicit `ALLOW_UNSIGNED_PLATFORMS` opt-in; SHA-256 + Cosign + ML-DSA-65 published |
 | macOS | No | No | Apple Developer ID certificate not yet issued |
 
 Windows installers (`KalderaShield-<version>-windows-x64-setup.exe`,

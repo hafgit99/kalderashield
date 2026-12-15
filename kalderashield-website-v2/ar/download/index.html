@@ -132,8 +132,8 @@
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
       "operatingSystem": "Windows 10, Windows 11, Linux, Android",
-      "softwareVersion": "7.1.11",
-      "downloadUrl": "https://github.com/hafgit99/kalderashield/releases/latest",
+      "softwareVersion": "7.1.13",
+      "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "offers": {
         "@type": "Offer",
@@ -242,14 +242,15 @@
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, Debian/Ubuntu <code>.deb</code>, Fedora/RHEL <code>.rpm</code> · Tauri <code>.sig</code> + Cosign + ML-DSA-65 <code>.pqsig</code>.</p></div>
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a><span class="hub-meta">AppImage · DEB · RPM · install.sh</span></div>
           </article>
-          <article class="hub-card reveal" id="dl-windows">
-            <div><span class="status-badge status-pq">NSIS · MSI · PORTABLE</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm"><strong>إفصاح صادق حول التوقيع:</strong> حزم Windows غير موقّعة بشهادة Authenticode بعد (قد يظهر تنبيه SmartScreen). تحقق عبر <code>SHA256SUMS.txt</code> و<code>.pqsig</code> قبل التشغيل.</div></div>
+          <article class="hub-card hub-card-featured reveal" id="dl-windows">
+            <div><span class="status-badge status-ok">MICROSOFT STORE · SIGNED</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm"><strong>Microsoft Store (موصى به):</strong> موقّع من Microsoft بدون تنبيهات SmartScreen مع تحديثات تلقائية. ملفات GitHub المباشرة (<code>.exe</code>/<code>.msi</code>) غير موقّعة بـ Authenticode — تحقق عبر <code>SHA256SUMS.txt</code> و<code>.pqsig</code>.</div></div>
             <div class="hub-links">
               <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
                 <a class="btn btn-ghost btn-sm" href="/ar/code-signing-policy.html">سياسة توقيع الكود</a>
               </div>
-              <span class="hub-meta">x64 · NSIS · MSI · Portable</span>
+              <span class="hub-meta">Microsoft Store (Signed MSIX) · NSIS · MSI · Portable</span>
             </div>
           </article>
           <article class="hub-card reveal" id="dl-android">
@@ -312,6 +313,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
           <h3>التنزيلات</h3>
           <ul>
             <li><a href="/ar/download/">مركز التنزيل (v7.1.13)</a></li>
+            <li><a href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store (Windows)</a></li>
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">متجر Chrome (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">متجر Firefox الرسمي (AMO)</a></li>
             <li><a href="/ar/download/#dl-linux">Linux وWindows</a></li>

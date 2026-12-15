@@ -9,9 +9,10 @@ KalderaShield stores passwords, passkeys, TOTP 2FA codes, payment cards, secure 
 - **License:** Apache License, Version 2.0 (`Apache-2.0`)
 - **Repository:** https://github.com/hafgit99/kalderashield
 - **Website:** https://kalderashield.com/
+- **Official Microsoft Store (Windows 10/11):** https://apps.microsoft.com/detail/9P5HS0KS6JXH (Live, Microsoft-signed MSIX, zero SmartScreen warnings, automatic updates)
 - **Official Firefox Store (AMO):** https://addons.mozilla.org/firefox/addon/kalderashield-extension/
 - **Chrome Web Store:** https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk (Live v7.1.12.0; Edge and Safari bundles also on GitHub Releases)
-- **Platforms:** Linux (AppImage, DEB, RPM), Windows 10/11 (NSIS, MSI, Portable EXE; Microsoft Store MSIX in certification), Android (16 KB aligned, API 36 signed multi-ABI APK & AAB), Firefox/Chromium/Edge/Safari extensions. macOS builds are CI-verified and pending Apple notarization.
+- **Platforms:** Windows 10/11 (Microsoft Store signed MSIX + GitHub NSIS/MSI/Portable), Linux (AppImage, DEB, RPM), Android (16 KB aligned, API 36 signed multi-ABI APK & AAB), Firefox/Chromium/Edge/Safari extensions. macOS builds are CI-verified and pending Apple notarization.
 - **Languages:** 12 fully localized languages (`en`, `tr`, `de`, `fr`, `es`, `it`, `pt`, `ru`, `ja`, `ko`, `zh`, `ar` RTL).
 
 ## Cryptography & Post-Quantum Defense
@@ -26,7 +27,7 @@ KalderaShield stores passwords, passkeys, TOTP 2FA codes, payment cards, secure 
 - **Automated Testing:** 2,613 unit tests (277 files, Vitest 5), 124 Rust tests, 37 fuzz tests, >=90% CI line coverage and >=80% branch coverage.
 - **Security Standards:** OpenSSF Best Practices (#14390), OpenSSF Scorecard, GitHub CodeQL.
 - **Independent Audit Status:** No independent third-party security audit has been completed yet. Threat model (`docs/THREAT_MODEL.md`) and security policy (`SECURITY.md`) are publicly inspectable.
-- **Windows Signing Status:** GitHub Windows installers are not yet Authenticode-signed (Windows SmartScreen may prompt; Microsoft Store MSIX submission under certification). Users should verify downloads with `SHA256SUMS.txt`, `.pqsig`, and Cosign.
+- **Windows Signing Status:** The official Microsoft Store release (https://apps.microsoft.com/detail/9P5HS0KS6JXH) is signed by Microsoft with zero SmartScreen warnings. Direct GitHub Windows `.exe`/`.msi` installers are not yet Authenticode-signed (verify with `SHA256SUMS.txt`, `.pqsig`, and Cosign).
 
 ## Key Pages
 - Home (English Default): https://kalderashield.com/
