@@ -63,3 +63,42 @@ if (/^\d+\.\d+\.\d+(?:\.\d+)?$/.test(packageVersion || '')) {
 } else {
   fail('package.json version must use numeric release format');
 }
+
+// Tauri CLI refuses to build desktop/Android releases if @tauri-apps/api or
+// @tauri-apps/cli is on a different major.minor than the Rust `tauri` crate.
+// Check lockfiles directly so PR CI catches Dependabot drift before release day.
+function majorMinor(version) {
+  const match = String(version || '').match(/(\d+)\.(\d+)/);
+  return match ? `${match[1]}.${match[2]}` : null;
+}
+
+const packageLockPath = path.join(repoRoot, 'package-lock.json');
+const packageLock = fs.existsSync(packageLockPath) ? readJson(packageLockPath) : null;
+const rustTauriCrateVersion = readCargoLockPackageVersion(cargoLockPath, 'tauri');
+const npmTauriApiVersion =
+  packageLock?.packages?.['node_modules/@tauri-apps/api']?.version ||
+  packageJson?.dependencies?.['@tauri-apps/api'] ||
+  null;
+const npmTauriCliVersion =
+  packageLock?.packages?.['node_modules/@tauri-apps/cli']?.version ||
+  packageJson?.devDependencies?.['@tauri-apps/cli'] ||
+  null;
+
+const rustTauriMm = majorMinor(rustTauriCrateVersion);
+const apiTauriMm = majorMinor(npmTauriApiVersion);
+const cliTauriMm = majorMinor(npmTauriCliVersion);
+
+console.log('Tauri npm/Rust major.minor parity');
+console.log(`  Rust tauri crate: ${rustTauriCrateVersion || '<missing>'}`);
+console.log(`  @tauri-apps/api:  ${npmTauriApiVersion || '<missing>'}`);
+console.log(`  @tauri-apps/cli:  ${npmTauriCliVersion || '<missing>'}`);
+
+if (!rustTauriMm || !apiTauriMm || !cliTauriMm) {
+  fail('could not resolve Tauri versions from Cargo.lock and package-lock.json');
+}
+if (rustTauriMm !== apiTauriMm || rustTauriMm !== cliTauriMm) {
+  fail(
+    `Tauri major.minor mismatch: rust tauri=${rustTauriCrateVersion}, @tauri-apps/api=${npmTauriApiVersion}, @tauri-apps/cli=${npmTauriCliVersion}. Keep npm and Rust Tauri on the same major.minor.`,
+  );
+}
+pass(`Tauri npm/Rust major.minor parity matches (${rustTauriMm}.x)`);
