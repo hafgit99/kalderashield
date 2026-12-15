@@ -1,0 +1,4 @@
+- Enabled 16 KB memory page-size alignment for 64-bit Android native libraries and upgraded targetSdk to Android 16 (API 36).
+- Disabled Google Play encrypted DEPENDENCY_INFO_BLOCK in APK/AAB signing blocks for clean F-Droid verification.
+- Added signed Android App Bundle (.aab) builds alongside ABI-split APKs.
+- Updated Fastlane store metadata and resolved 20 upstream npm/Rust dependency advisories.

@@ -465,18 +465,36 @@ jobs:
           KALDERASHIELD_ANDROID_KEY_PASSWORD: ${{ secrets.KALDERASHIELD_ANDROID_KEY_PASSWORD }}
         run: npx tauri android build --apk
 
+      - name: Build Android release App Bundle (AAB for Google Play / AppGallery)
+        env:
+          KALDERASHIELD_ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/KalderaShield-release.keystore
+          KALDERASHIELD_ANDROID_KEY_ALIAS: ${{ secrets.KALDERASHIELD_ANDROID_KEY_ALIAS }}
+          KALDERASHIELD_ANDROID_KEYSTORE_PASSWORD: ${{ secrets.KALDERASHIELD_ANDROID_KEYSTORE_PASSWORD }}
+          KALDERASHIELD_ANDROID_KEY_PASSWORD: ${{ secrets.KALDERASHIELD_ANDROID_KEY_PASSWORD }}
+        run: npx tauri android build --aab
+
       - name: Collect Android release artifacts
         run: |
           mkdir -p release-local/android
           find src-tauri/gen/android/app/build/outputs/apk -type f -name '*.apk' \
             -exec cp {} release-local/android/ \;
-          count=$(find release-local/android -name '*.apk' | wc -l)
-          if [ "$count" -eq 0 ]; then
+          find src-tauri/gen/android/app/build/outputs/bundle -type f -name '*.aab' \
+            -exec cp {} release-local/android/ \;
+          apk_count=$(find release-local/android -name '*.apk' | wc -l)
+          aab_count=$(find release-local/android -name '*.aab' | wc -l)
+          if [ "$apk_count" -eq 0 ]; then
             echo "::error::No release APKs were produced"
             exit 1
           fi
-          echo "Collected ${count} APK(s):"
+          if [ "$aab_count" -eq 0 ]; then
+            echo "::error::No release AAB was produced"
+            exit 1
+          fi
+          echo "Collected ${apk_count} APK(s) and ${aab_count} AAB(s):"
           ls -la release-local/android/
+
+      - name: Verify Android 16 KB alignment and clean signing block
+        run: node scripts/verify-android-artifact-compliance.cjs --dir release-local/android --require-aab
 
       # The Android `versionCode` travels with the artifacts.
       #
