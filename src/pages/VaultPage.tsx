@@ -148,11 +148,10 @@ function VaultPage({
 }: VaultPageProps) {
   const [isFolderSidebarOpen, setIsFolderSidebarOpen] = useState(false);
   const [isDesktopFolderOpen, setIsDesktopFolderOpen] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
+    if (typeof window === 'undefined') return false;
     const stored = window.localStorage.getItem('KalderaShield_org_sidebar_open');
     if (stored === 'true') return true;
-    if (stored === 'false') return false;
-    return window.innerWidth >= 1536;
+    return false;
   });
 
   const handleToggleFolderSidebar = () => {

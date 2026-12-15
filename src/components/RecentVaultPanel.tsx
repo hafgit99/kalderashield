@@ -46,9 +46,9 @@ export default function RecentVaultPanel({
           </h3>
           <span className="text-[11px] text-on-surface-variant font-mono">{t('dashboard.recent.badge')}</span>
         </div>
-        <div className={maxItems > 3 ? 'grid grid-cols-1 md:grid-cols-2 gap-2.5' : 'space-y-2.5'}>
+        <div className="space-y-2.5">
           {items.length === 0 ? (
-            <p className="text-xs text-on-surface-variant/60 italic py-4 text-center md:col-span-2">{t('dashboard.recent.empty')}</p>
+            <p className="text-xs text-on-surface-variant/60 italic py-4 text-center">{t('dashboard.recent.empty')}</p>
           ) : (
             recentItems.map((item) => (
               <React.Fragment key={item.id}>

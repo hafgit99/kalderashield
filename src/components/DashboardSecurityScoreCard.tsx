@@ -93,32 +93,46 @@ export default function DashboardSecurityScoreCard({
       </div>
 
       <div className="flex flex-col sm:flex-row items-center gap-5 my-1 relative">
-        <div className="relative w-28 h-28 shrink-0">
-          <div className="absolute inset-2 rounded-full bg-brand-primary/10 blur-xl pointer-events-none" />
-          <svg className="w-full h-full transform -rotate-90 relative" viewBox="0 0 36 36" aria-hidden="true">
+        <div className="relative w-44 h-28 shrink-0 flex items-end justify-center">
+          <div className="absolute inset-x-4 bottom-2 h-16 rounded-full bg-brand-primary/14 blur-2xl pointer-events-none" />
+          <svg className="w-full h-full relative overflow-visible" viewBox="0 0 180 104" aria-hidden="true">
+            <defs>
+              <linearGradient id="kaldera-score-arc-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="var(--brand-primary)" />
+                <stop offset="50%" stopColor="var(--brand-secondary)" />
+                <stop offset="100%" stopColor="var(--brand-tertiary)" />
+              </linearGradient>
+            </defs>
             <path
-              className="text-surface-high stroke-current"
-              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              d="M 18 92 A 72 72 0 0 1 162 92"
               fill="none"
-              strokeWidth="3.2"
+              strokeWidth="12"
+              strokeLinecap="round"
+              className="text-surface-high stroke-current"
             />
             <path
-              className={`${getScoreTone(auditReport.score)} stroke-current transition-all duration-500`}
-              d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+              d="M 18 92 A 72 72 0 0 1 162 92"
               fill="none"
-              strokeDasharray={`${auditReport.score}, 100`}
+              stroke={auditReport.score >= AUDIT_CRITICAL_THRESHOLD ? 'url(#kaldera-score-arc-grad)' : 'var(--brand-error)'}
+              strokeWidth="12"
               strokeLinecap="round"
-              strokeWidth="3.2"
+              pathLength={100}
+              strokeDasharray={`${Math.max(0, Math.min(100, auditReport.score))} 100`}
+              className="transition-all duration-700"
             />
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center font-display">
-            <span className="text-2xl font-extrabold font-mono text-on-surface tabular-nums">{formatPercent(auditReport.score, language)}</span>
-            <span className="text-[9px] text-on-surface-variant/80 tracking-widest uppercase">{t('dashboard.score.power')}</span>
+          <div className="absolute bottom-2 inset-x-0 flex flex-col items-center justify-end font-display">
+            <span className={`text-3xl font-extrabold font-mono tabular-nums leading-none ${getScoreTone(auditReport.score)}`}>
+              {formatPercent(auditReport.score, language)}
+            </span>
+            <span className="text-[10px] text-on-surface-variant font-semibold tracking-widest uppercase mt-1">
+              {t('dashboard.score.power')}
+            </span>
           </div>
         </div>
 
         <div className="space-y-1.5 text-center sm:text-left min-w-0">
-          <h3 className="font-display font-extrabold text-base sm:text-lg text-on-surface tracking-tight">{t(getScoreTitleKey(auditReport.score))}</h3>
+          <h3 className="font-display font-extrabold text-lg text-on-surface tracking-tight">{t(getScoreTitleKey(auditReport.score))}</h3>
           <p className="text-on-surface-variant text-xs leading-relaxed">{t(getScoreDescriptionKey(auditReport.score))}</p>
         </div>
       </div>

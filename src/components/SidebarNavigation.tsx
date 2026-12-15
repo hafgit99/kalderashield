@@ -1,4 +1,4 @@
-import { Clock, HeartHandshake, KeyRound, Lock, Settings, ShieldCheck, Trash2 } from 'lucide-react';
+import { Clock, HeartHandshake, KeyRound, Lock, Plus, Settings, ShieldCheck, Trash2 } from 'lucide-react';
 
 import { useLanguage } from '../i18n/LanguageContext';
 import { APP_NAME } from '../lib/branding';
@@ -14,13 +14,14 @@ interface SidebarNavigationProps {
   trashCount: number;
   onTabChange: (tab: ActiveTab) => void;
   onLock: () => void;
+  onNewItem?: () => void;
 }
 
 function getNavButtonClass(activeTab: ActiveTab, tab: ActiveTab): string {
-  return `w-full flex items-center gap-3 px-3 py-2.5 rounded-lg border text-sm font-semibold transition-all focus:outline-none cursor-pointer ${
+  return `relative w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border text-sm font-semibold transition-all focus:outline-none cursor-pointer ${
     activeTab === tab
-      ? 'bg-brand-primary/10 text-brand-primary border-brand-primary/20'
-      : 'text-on-surface-variant border-transparent hover:bg-surface-high/80 hover:text-on-surface'
+      ? 'bg-brand-primary/12 text-brand-primary border-brand-primary/25 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:rounded-r-full before:bg-brand-primary'
+      : 'text-on-surface-variant border-transparent hover:bg-surface-high/70 hover:text-on-surface'
   }`;
 }
 
@@ -30,6 +31,7 @@ export default function SidebarNavigation({
   trashCount,
   onTabChange,
   onLock,
+  onNewItem,
 }: SidebarNavigationProps) {
   const { t } = useLanguage();
 
@@ -39,15 +41,27 @@ export default function SidebarNavigation({
         isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}
     >
-      <div className="mb-5 sm:mb-6 px-1.5 flex items-center gap-3 shrink-0">
-        <div className="w-9 h-9 rounded-lg bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center shadow-inner overflow-hidden shrink-0">
+      <div className="mb-4 px-1.5 flex items-center gap-3 shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/25 flex items-center justify-center shadow-inner overflow-hidden shrink-0">
           <img src={KalderaShieldLogo} alt="KalderaShield Logo" className="w-7 h-7 object-contain" />
         </div>
         <div className="min-w-0">
-          <h1 className="font-display text-[18px] font-bold text-on-surface leading-tight tracking-tight truncate">{APP_NAME}</h1>
-          <p className="text-[10px] text-on-surface-variant uppercase tracking-widest font-semibold truncate">{t('nav.localFirst')}</p>
+          <h1 className="font-display text-[18px] font-extrabold text-on-surface leading-tight tracking-tight truncate">{APP_NAME}</h1>
+          <p className="text-[10px] text-brand-primary/90 uppercase tracking-widest font-mono font-semibold truncate">{t('nav.localFirst')}</p>
         </div>
       </div>
+
+      {onNewItem && (
+        <button
+          type="button"
+          data-testid="sidebar-new-item-button"
+          onClick={onNewItem}
+          className="mb-4 w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand-primary text-brand-on-primary font-bold text-xs shadow-lg shadow-brand-primary/20 hover:brightness-110 active:scale-[0.98] transition-all cursor-pointer shrink-0"
+        >
+          <Plus className="w-4 h-4 stroke-[2.5]" />
+          <span className="truncate">{t('dashboard.quick.newItem.title')}</span>
+        </button>
+      )}
 
       <nav className="flex-1 min-h-0 space-y-1 overflow-y-auto scrollbar-hide pr-0.5">
         <button

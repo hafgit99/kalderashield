@@ -243,7 +243,7 @@ export function VaultWorkspaceContent({
   return (
     <>
       <section
-        className={`w-full min-w-0 max-w-full lg:max-w-[350px] xl:max-w-[380px] lg:w-[350px] xl:w-[380px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
+        className={`w-full min-w-0 max-w-full lg:max-w-[292px] xl:max-w-[308px] lg:w-[292px] xl:w-[308px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
           mobileActiveView === 'detail' ? 'hidden lg:flex' : 'flex'
         }`}
       >
@@ -587,7 +587,7 @@ export function VaultWorkspaceContent({
             onSecureShare={() => onSecureShare(selectedItem)}
           />
         ) : (
-          <div className="max-w-5xl mx-auto space-y-4 py-1 sm:py-3 animate-fade-in text-left">
+          <div className="max-w-6xl mx-auto space-y-4 py-1 sm:py-3 animate-fade-in text-left">
             <div className="lg:hidden sticky top-0 z-20 -mx-3 px-3 py-2 mb-1 bg-brand-bg/95 backdrop-blur border-b border-outline-variant/15 flex items-center justify-between">
               <button
                 type="button"
@@ -651,8 +651,8 @@ export function VaultWorkspaceContent({
               onOpenGenerator={onOpenGenerator}
             />
 
-            <div className="grid grid-cols-1 2xl:grid-cols-12 gap-4 items-stretch">
-              <div className="2xl:col-span-6 min-w-0">
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+              <div className="xl:col-span-6 min-w-0">
                 <RecentVaultPanel
                   items={activeItems}
                   copiedField={copiedField}
@@ -661,7 +661,7 @@ export function VaultWorkspaceContent({
                   maxItems={4}
                 />
               </div>
-              <div className="2xl:col-span-6 min-w-0">
+              <div className="xl:col-span-6 min-w-0">
                 <CryptoShieldPanel />
               </div>
             </div>

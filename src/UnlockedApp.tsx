@@ -524,6 +524,7 @@ export default function UnlockedApp({
           trashCount={trashItems.length}
           onTabChange={handleTabChange}
           onLock={handleLock}
+          onNewItem={handleTriggerNew}
         />
 
         <main className="lg:ml-[240px] ml-0 flex-1 flex flex-col min-h-0 min-w-0 max-w-full overflow-hidden bg-brand-bg">
