@@ -321,12 +321,18 @@ pub fn hybrid_pq_crypto_provider() -> CryptoProvider {
     #[allow(deprecated)]
     let mut provider = rustls::crypto::ring::default_provider();
     let mut kx_groups: Vec<&'static dyn SupportedKxGroup> =
-        Vec::with_capacity(provider.kx_groups.len() + 2);
+        Vec::with_capacity(provider.kx_groups.len() + 3);
     kx_groups.push(X25519MLKEM768);
     kx_groups.push(SECP256R1MLKEM768);
+    // Keep X25519 as the first classical group so rustls 0.23.49+'s
+    // `PostQuantumAndClassical` selector picks X25519 and reuses
+    // X25519MLKEM768's zero-cost `hybrid_component()` share instead of
+    // generating a separate SECP384R1 key exchange.
+    kx_groups.push(rustls::crypto::ring::kx_group::X25519);
     for group in provider.kx_groups {
         if group.name() != NamedGroup::X25519MLKEM768
             && group.name() != NamedGroup::secp256r1MLKEM768
+            && group.name() != NamedGroup::X25519
         {
             kx_groups.push(group);
         }
