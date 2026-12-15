@@ -10,7 +10,14 @@
 
 <br />
 
-[🌐 Website](https://kalderashield.com) • [🪟 Microsoft Store](https://apps.microsoft.com/detail/9P5HS0KS6JXH) • [📦 Latest Release (v7.1.13)](https://github.com/hafgit99/kalderashield/releases/latest) • [🌐 Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) • [🦊 Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) • [✍️ Code Signing Policy](CODE_SIGNING_POLICY.md) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md)
+[![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Windows_10_%2F_11_(Signed_MSIX)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Chrome_%C2%B7_Brave_%C2%B7_Edge-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)
+[![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Official_AMO_Signed-FF7139?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_Android_%C2%B7_v7.1.13-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
+
+<br />
+
+[🌐 Website](https://kalderashield.com) • [✍️ Code Signing Policy](CODE_SIGNING_POLICY.md) • [🛡️ Security Policy](SECURITY.md) • [📜 Changelog](CHANGELOG.md) • [🤝 Contributing](CONTRIBUTING.md)
 
 <br />
 
@@ -21,7 +28,6 @@
 <br />
 
 [![Release](https://img.shields.io/badge/Release-v7.1.13-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
-[![Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Live_·_Signed_MSIX-0078d4?style=flat-square)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C613_Passed_(277_Files)-success?style=flat-square&logo=vitest)
 ![Fuzz Tests](https://img.shields.io/badge/Fuzz_Tests-37_Passed_(9_Files)-success?style=flat-square&logo=vitest)
