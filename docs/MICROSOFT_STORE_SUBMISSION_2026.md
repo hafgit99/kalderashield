@@ -1,5 +1,9 @@
 # Microsoft Store (MSIX) Submission Guide — KalderaShield
 
+> **Status: LIVE & Microsoft-Signed (Certified 2026-12-15)**  
+> **Official Microsoft Store URL:** <https://apps.microsoft.com/detail/9P5HS0KS6JXH>  
+> **Store ID:** `9P5HS0KS6JXH` · **Package Identity:** `KalderaShield.KalderaShield`
+
 This guide documents the end-to-end Microsoft Store submission flow for **KalderaShield** (Windows 10/11 x64 MSIX). Microsoft signs MSIX packages submitted through Partner Center for free and distributes automatic updates natively via the Microsoft Store.
 
 ---

@@ -356,6 +356,17 @@
   color: var(--pq-strong);
 }
 
+.store-chip-ms {
+  grid-column: 1 / -1;
+  border-color: var(--line-accent);
+}
+
+.store-chip-icon-ms {
+  background: rgba(0, 120, 212, 0.14);
+  border-color: rgba(56, 189, 248, 0.34);
+  color: #38bdf8;
+}
+
 .store-chip-text {
   display: grid;
   gap: 1px;

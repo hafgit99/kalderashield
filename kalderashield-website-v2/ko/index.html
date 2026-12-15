@@ -119,8 +119,8 @@
       "operatingSystem": "Windows 10, Windows 11, Linux, Android",
       "softwareVersion": "7.1.13",
       "url": "https://kalderashield.com/ko/",
-      "downloadUrl": "https://github.com/hafgit99/kalderashield/releases/latest",
-      "installUrl": "https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk",
+      "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
+      "installUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "isAccessibleForFree": true,
       "inLanguage": "ko",
@@ -269,9 +269,25 @@
               <a class="btn btn-ghost btn-lg" href="/ko/guvenlik/"><span>암호화 살펴보기</span></a>
             </div>
 
-            <div class="hero-stores" aria-label="공식 브라우저 확장 프로그램">
-              <span class="hero-stores-label">공식 브라우저 확장 프로그램</span>
+            <div class="hero-stores" aria-label="공식 스토어 · Windows 및 브라우저">
+              <span class="hero-stores-label">공식 스토어 · Windows 및 브라우저</span>
               <div class="hero-store-grid">
+                <a class="store-chip store-chip-ms" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">
+                  <span class="store-chip-icon store-chip-icon-ms" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="3" y="3" width="8.5" height="8.5" rx="1"/>
+                      <rect x="12.5" y="3" width="8.5" height="8.5" rx="1"/>
+                      <rect x="3" y="12.5" width="8.5" height="8.5" rx="1"/>
+                      <rect x="12.5" y="12.5" width="8.5" height="8.5" rx="1"/>
+                    </svg>
+                  </span>
+                  <span class="store-chip-text">
+                    <span class="store-chip-title">Windows 10 / 11 · Microsoft Store</span>
+                    <span class="store-chip-sub">공식 Windows 앱 · 서명됨</span>
+                  </span>
+                  <svg class="store-chip-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+                </a>
+
                 <a class="store-chip" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">
                   <span class="store-chip-icon store-chip-icon-chrome" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -911,9 +927,12 @@
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
             <a class="btn btn-primary btn-sm" href="/ko/download/#dl-linux">다운로드</a>
           </article>
-          <article class="hub-card reveal">
-            <div><span class="status-badge status-pq">NSIS · MSI · PORTABLE</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm"><strong>서명 투명성 안내:</strong> Windows 설치 파일은 아직 Authenticode 서명이 없습니다(SmartScreen 경고 가능). 실행 전 <code>SHA256SUMS.txt</code> 및 <code>.pqsig</code>로 검증하세요.</div></div>
-            <a class="btn btn-secondary btn-sm" href="/ko/download/#dl-windows">다운로드</a>
+          <article class="hub-card hub-card-featured reveal">
+            <div><span class="status-badge status-ok">MICROSOFT STORE · SIGNED</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm"><strong>Microsoft Store(권장):</strong> Microsoft 공식 서명으로 SmartScreen 경고 없이 자동 업데이트됩니다. GitHub 직접 설치 파일(<code>.exe</code>/<code>.msi</code>)은 <code>SHA256SUMS.txt</code> 및 <code>.pqsig</code>로 검증하세요.</div></div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
+              <a class="btn btn-secondary btn-sm" href="/ko/download/#dl-windows">다운로드</a>
+            </div>
           </article>
           <article class="hub-card hub-card-featured reveal">
             <div><span class="status-badge status-ok">OFFICIAL STORES</span><h3 class="mt-md">Chrome · Brave · Edge · Firefox · Android</h3><p class="muted mt-sm">Chrome Web Store &amp; Mozilla Add-ons v7.1.12.0 + Signed Multi-ABI Android APKs.</p></div>
@@ -997,6 +1016,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
           <h3>다운로드</h3>
           <ul>
             <li><a href="/ko/download/">다운로드 센터 (v7.1.13)</a></li>
+            <li><a href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store (Windows)</a></li>
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome 웹 스토어 (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 공식 스토어 (AMO)</a></li>
             <li><a href="/ko/download/#dl-linux">Linux & Windows</a></li>

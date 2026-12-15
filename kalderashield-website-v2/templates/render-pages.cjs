@@ -281,14 +281,15 @@ function renderDownload(lang) {
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, Debian/Ubuntu <code>.deb</code>, Fedora/RHEL <code>.rpm</code> · Tauri <code>.sig</code> + Cosign + ML-DSA-65 <code>.pqsig</code>.</p></div>
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a><span class="hub-meta">AppImage · DEB · RPM · install.sh</span></div>
           </article>
-          <article class="hub-card reveal" id="dl-windows">
-            <div><span class="status-badge status-pq">NSIS · MSI · PORTABLE</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm">${h.winWarn}</div></div>
+          <article class="hub-card hub-card-featured reveal" id="dl-windows">
+            <div><span class="status-badge status-ok">MICROSOFT STORE · SIGNED</span><h3 class="mt-md">Windows 10 / 11</h3><div class="warn-note mt-sm">${h.winWarn}</div></div>
             <div class="hub-links">
               <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">${h.ctaMsStore}</a>
                 <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/latest" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
                 <a class="btn btn-ghost btn-sm" href="${localePath(loc.code, '/code-signing-policy.html')}">${loc.footerLinks.signing}</a>
               </div>
-              <span class="hub-meta">x64 · NSIS · MSI · Portable</span>
+              <span class="hub-meta">Microsoft Store (Signed MSIX) · NSIS · MSI · Portable</span>
             </div>
           </article>
           <article class="hub-card reveal" id="dl-android">
@@ -330,8 +331,8 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
     name: 'KalderaShield',
     applicationCategory: 'SecurityApplication',
     operatingSystem: 'Windows 10, Windows 11, Linux, Android',
-    softwareVersion: '7.1.11',
-    downloadUrl: 'https://github.com/hafgit99/kalderashield/releases/latest',
+    softwareVersion: config.release.desktop,
+    downloadUrl: 'https://apps.microsoft.com/detail/9P5HS0KS6JXH',
     license: 'https://www.apache.org/licenses/LICENSE-2.0',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   };

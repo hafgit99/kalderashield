@@ -312,6 +312,7 @@ ${bodyHtml}
           <h3>${loc.footerCols.downloads}</h3>
           <ul>
             <li><a href="${localePath(loc.code, '/download/')}">${loc.footerLinks.download}</a></li>
+            <li><a href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store (Windows)</a></li>
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">${loc.footerLinks.chrome}</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">${loc.footerLinks.amo}</a></li>
             <li><a href="${localePath(loc.code, '/download/')}#dl-linux">${loc.footerLinks.linuxWin}</a></li>
