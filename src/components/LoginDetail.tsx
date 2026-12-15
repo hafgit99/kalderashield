@@ -76,20 +76,20 @@ export default function LoginDetail({
   if (item.category !== 'login') return null;
 
   return (
-    <div className="space-y-4">
-      <div className="glass-panel p-5 rounded-xl">
-        <label className="block text-[10px] font-bold tracking-wider text-on-surface-variant uppercase mb-2">
+    <div className="space-y-3.5">
+      <div className="surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl space-y-2">
+        <label className="block text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">
           {t('loginDetail.username')}
         </label>
-        <div className="flex items-center justify-between">
-          <span data-testid="login-username-value" className="font-bold text-base text-on-surface break-all">{item.username}</span>
+        <div className="flex items-center justify-between gap-2 bg-surface-lowest/90 border border-outline-variant/15 rounded-xl px-3.5 py-2.5">
+          <span data-testid="login-username-value" className="font-mono font-semibold text-sm sm:text-base text-on-surface break-all">{item.username}</span>
           <button
             data-testid="login-username-copy-button"
             onClick={() => onCopyText(item.username, 'username')}
-            className={`p-1.5 rounded-lg cursor-pointer shrink-0 ml-2 transition-all duration-300 focus:outline-none ${
+            className={`p-2 rounded-lg cursor-pointer shrink-0 transition-all duration-300 border focus:outline-none ${
               copiedField === 'username'
-                ? 'ring-2 ring-emerald-400/50 bg-emerald-500/15 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.35)] scale-105'
-                : 'text-on-surface-variant hover:text-brand-primary hover:bg-surface-high/60'
+                ? 'border-brand-tertiary/40 bg-brand-tertiary/15 text-brand-tertiary scale-105'
+                : 'border-outline-variant/20 bg-surface-high/70 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/35 hover:bg-brand-primary/10'
             }`}
             title={t('loginDetail.copy')}
           >
@@ -102,23 +102,23 @@ export default function LoginDetail({
         </div>
       </div>
 
-      <div className="glass-panel p-5 rounded-xl">
-        <label className="block text-[10px] font-bold tracking-wider text-on-surface-variant uppercase mb-2">
+      <div className="surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl space-y-2">
+        <label className="block text-[10px] font-bold tracking-widest text-on-surface-variant uppercase">
           {t('loginDetail.password')}
         </label>
-        <div className="flex items-center justify-between">
-          <span data-testid="login-password-value" className="font-mono text-base tracking-wider break-all text-on-surface select-all">
+        <div className="flex items-center justify-between gap-2 bg-surface-lowest/90 border border-outline-variant/15 rounded-xl px-3.5 py-2.5">
+          <span data-testid="login-password-value" className="font-mono text-sm sm:text-base tracking-wider break-all text-on-surface select-all">
             {isPasswordRevealed
               ? item.password
                 ? <ColoredPassword password={item.password} />
                 : t('loginDetail.emptyPassword')
               : '••••••••••••••••'}
           </span>
-          <div className="flex items-center gap-2 shrink-0 ml-2">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               data-testid="login-password-reveal-button"
               onClick={onTogglePasswordReveal}
-              className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-surface-high/60 rounded-lg cursor-pointer"
+              className="p-2 rounded-lg border border-outline-variant/20 bg-surface-high/70 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/35 hover:bg-brand-primary/10 transition-all focus:outline-none cursor-pointer"
               title={isPasswordRevealed ? t('loginDetail.hide') : t('loginDetail.show')}
             >
               {isPasswordRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -126,10 +126,10 @@ export default function LoginDetail({
             <button
               data-testid="login-password-copy-button"
               onClick={() => onCopyText(item.password || '', 'password')}
-              className={`p-1.5 rounded-lg cursor-pointer transition-all duration-300 focus:outline-none ${
+              className={`p-2 rounded-lg cursor-pointer transition-all duration-300 border focus:outline-none ${
                 copiedField === 'password'
-                  ? 'ring-2 ring-emerald-400/50 bg-emerald-500/15 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.35)] scale-105'
-                  : 'text-on-surface-variant hover:text-brand-primary hover:bg-surface-high/60'
+                  ? 'border-brand-tertiary/40 bg-brand-tertiary/15 text-brand-tertiary scale-105'
+                  : 'border-outline-variant/20 bg-surface-high/70 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/35 hover:bg-brand-primary/10'
               }`}
               title={t('loginDetail.copy')}
             >
@@ -143,12 +143,17 @@ export default function LoginDetail({
         </div>
       </div>
 
-      <div className="glass-panel p-5 rounded-xl">
-        <label className="block text-[10px] font-bold tracking-wider text-on-surface-variant uppercase mb-2 flex justify-between">
+      <div className="surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl space-y-2.5">
+        <label className="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase flex items-center justify-between gap-2">
           <span>{t('loginDetail.totp')}</span>
-          {item.totpSecret && <span className="text-brand-primary font-mono lowercase">{t('loginDetail.mfaActive')}</span>}
+          {item.totpSecret && (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-tertiary/10 border border-brand-tertiary/20 text-brand-tertiary font-mono lowercase text-[10px]">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-tertiary animate-pulse" />
+              {t('loginDetail.mfaActive')}
+            </span>
+          )}
         </label>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3 bg-surface-lowest/90 border border-outline-variant/15 rounded-xl px-4 py-3">
           {item.totpSecret ? (
             hasTotpValidationError ? (
               <div className="text-xs text-brand-secondary py-1 text-left leading-relaxed">
@@ -157,7 +162,7 @@ export default function LoginDetail({
             ) : (
               <>
                 <div className="flex flex-col">
-                  <span className="font-mono text-xl md:text-2xl font-bold text-brand-primary tracking-widest tabular-nums">
+                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-brand-primary tracking-[0.2em] tabular-nums">
                     {totpCode}
                   </span>
                   {totpCountdown <= 5 && nextTotpCode && (
@@ -169,16 +174,16 @@ export default function LoginDetail({
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <TotpCountdownRing secondsLeft={totpCountdown} totalDuration={totpPeriod} />
                   <button
                     type="button"
                     data-testid="login-totp-copy-button"
                     onClick={() => onCopyText(totpCode.replace(' ', ''), 'totp')}
-                    className={`p-1.5 rounded-lg cursor-pointer transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 ${
+                    className={`p-2 rounded-lg cursor-pointer transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 ${
                       copiedField === 'totp'
-                        ? 'ring-2 ring-brand-tertiary/50 bg-brand-tertiary/15 text-brand-tertiary scale-105'
-                        : 'text-on-surface-variant hover:text-brand-primary hover:bg-surface-high/60'
+                        ? 'border-brand-tertiary/40 bg-brand-tertiary/15 text-brand-tertiary scale-105'
+                        : 'border-outline-variant/20 bg-surface-high/70 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/35 hover:bg-brand-primary/10'
                     }`}
                     title={t('loginDetail.copyTotp')}
                   >

@@ -123,7 +123,7 @@ vi.mock('../lib/attachments', () => ({
   deleteAttachment: vi.fn(async () => {}),
 }));
 
-function renderSettings(section: 'general' | 'security' | 'backup' | 'sync' | 'advanced' | 'all' = 'all') {
+function renderSettings(section: 'general' | 'security' | 'recovery' | 'backup' | 'sync' | 'advanced' | 'all' = 'all') {
   const props = {
     autoLockDuration: 60,
     onAutoLockDurationChange: vi.fn(),
@@ -139,7 +139,7 @@ function renderSettings(section: 'general' | 'security' | 'backup' | 'sync' | 'a
   return { ...view, props };
 }
 
-function renderSettingsWithLanguage(language: 'en' | 'zh', section: 'general' | 'security' | 'backup' | 'sync' | 'advanced' | 'all' = 'all') {
+function renderSettingsWithLanguage(language: 'en' | 'zh', section: 'general' | 'security' | 'recovery' | 'backup' | 'sync' | 'advanced' | 'all' = 'all') {
   window.localStorage.setItem(languageStorageKey, language);
 
   const props = {
@@ -1499,6 +1499,10 @@ describe('SettingsPanel import interaction states', () => {
     expect(screen.getByTestId('language-settings-card')).toBeTruthy();
     expect(screen.queryByTestId('plain-export-button')).toBeNull();
     expect(screen.queryByTestId('wa-sqlite-migration-button')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('settings-tab-recovery'));
+    expect(screen.getByTestId('settings-tab-recovery').getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByTestId('settings-emergency-kit-card')).toBeTruthy();
 
     fireEvent.click(screen.getByTestId('settings-tab-backup'));
     expect(screen.getByTestId('settings-tab-backup').getAttribute('aria-selected')).toBe('true');

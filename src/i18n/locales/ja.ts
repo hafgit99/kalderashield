@@ -1341,4 +1341,5 @@ export const ja = {
   'settings.pqc.layerPasskeyTitle': "WebAuthn / パスキーの適用範囲",
   'settings.pqc.layerPasskeyDesc': "パスキーは現行の W3C WebAuthn 仕様に基づき ES256 / Ed25519 を使用しており、標準化に合わせて更新されます。",
   'settings.nav.backup': "バックアップとインポート",
+  'settings.nav.recovery': "リカバリとアクセス",
 } as const;

@@ -1341,4 +1341,5 @@ export const pt = {
   'settings.pqc.layerPasskeyTitle': "Escopo de WebAuthn / Passkey",
   'settings.pqc.layerPasskeyDesc': "As passkeys usam assinaturas clássicas ES256 / Ed25519 conforme o padrão W3C WebAuthn atual até a adoção de PQ pelos navegadores.",
   'settings.nav.backup': "Backup e Importação",
+  'settings.nav.recovery': "Recuperação e acesso",
 } as const;

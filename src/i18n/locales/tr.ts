@@ -1346,4 +1346,5 @@ export const tr = {
   'settings.pqc.layerPasskeyTitle': "WebAuthn / Passkey Kapsam Notu",
   'settings.pqc.layerPasskeyDesc': "Passkey kayıtları güncel W3C WebAuthn standardı gereği klasik ES256 / Ed25519 imzalarını kullanır; tarayıcı standardı güncellendikçe yükseltilecektir.",
   'settings.nav.backup': "Yedekleme ve Aktarım",
+  'settings.nav.recovery': "Kurtarma ve Erişim",
 } as const;

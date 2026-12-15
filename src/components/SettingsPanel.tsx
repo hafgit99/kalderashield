@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { Cloud, Database, Lock, Settings, Sliders, Wrench } from 'lucide-react';
+import { Cloud, Database, KeyRound, Lock, Settings, Sliders, Wrench } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { isAndroidAutofillSupported } from '../lib/androidAutofill';
 import { subscribeDesktopSecureStorage } from '../lib/secureStorage';
@@ -60,8 +60,8 @@ export default function SettingsPanel({
   // the tab it was clicked from, so Settings -> Terms lands on the terms rather
   // than on whichever one was read last.
   const [legalTab, setLegalTab] = useState<LegalTermsTab | null>(null);
-  const [activeSection, setActiveSection] = useState<'all' | 'general' | 'security' | 'backup' | 'sync' | 'advanced'>('general');
-  const showSection = (section: 'general' | 'security' | 'backup' | 'sync' | 'advanced') =>
+  const [activeSection, setActiveSection] = useState<'all' | 'general' | 'security' | 'recovery' | 'backup' | 'sync' | 'advanced'>('general');
+  const showSection = (section: 'general' | 'security' | 'recovery' | 'backup' | 'sync' | 'advanced') =>
     activeSection === 'all' || activeSection === section;
 
   /* Whether the emergency kit has anything to recover on this platform.
@@ -222,6 +222,7 @@ export default function SettingsPanel({
           {([
             { id: 'general', icon: Sliders, label: t('settings.theme.title') },
             { id: 'security', icon: Lock, label: t('nav.audit') },
+            { id: 'recovery', icon: KeyRound, label: t('settings.nav.recovery') },
             { id: 'backup', icon: Database, label: t('settings.nav.backup') },
             { id: 'sync', icon: Cloud, label: t('settings.sync.title') },
             { id: 'advanced', icon: Wrench, label: t('nav.systemHealth') },
@@ -314,7 +315,11 @@ export default function SettingsPanel({
 
               {/* Post-Quantum Cryptography (PQC) Protection Summary */}
               <SettingsPostQuantumCard />
+            </div>
+          )}
 
+          {showSection('recovery') && (
+            <div className="space-y-4 sm:space-y-5 animate-fade-in">
               {(requiresSecretKey || canRememberSecretKey) && (
                 <SettingsEmergencyKitCard
                   emergencySecretKey={emergencySecretKey}

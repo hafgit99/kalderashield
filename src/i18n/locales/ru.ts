@@ -1341,4 +1341,5 @@ export const ru = {
   'settings.pqc.layerPasskeyTitle': "Примечание о WebAuthn / Passkey",
   'settings.pqc.layerPasskeyDesc': "Passkey используют классические подписи ES256 / Ed25519 по текущему стандарту W3C WebAuthn и обновятся вместе с браузерами.",
   'settings.nav.backup': "Резервное копирование",
+  'settings.nav.recovery': "Восстановление и доступ",
 } as const;

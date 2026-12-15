@@ -56,7 +56,7 @@ export default function CardDetail({
         />
       </div>
 
-      <div className="glass-panel p-5 rounded-xl">
+      <div className="surface-panel surface-panel-highlight p-5 rounded-2xl">
         <label className="block text-[10px] font-bold tracking-wider text-on-surface-variant uppercase mb-2">
           {t('cardDetail.cardholder')}
         </label>
@@ -65,7 +65,7 @@ export default function CardDetail({
           <button
             data-testid="card-cardholder-copy-button"
             onClick={() => onCopyText(item.cardholderName || '', 'cardholderName')}
-            className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-[#1a1c1a]/50 rounded-lg cursor-pointer ml-2 shrink-0"
+            className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-surface-high/60 rounded-lg cursor-pointer ml-2 shrink-0"
             title={t('cardDetail.copy')}
           >
             {copiedField === 'cardholderName' ? (
@@ -77,7 +77,7 @@ export default function CardDetail({
         </div>
       </div>
 
-      <div className="glass-panel p-5 rounded-xl">
+      <div className="surface-panel surface-panel-highlight p-5 rounded-2xl">
         <label className="block text-[10px] font-bold tracking-wider text-on-surface-variant uppercase mb-2">
           {t('cardDetail.cardNumber')}
         </label>
@@ -89,7 +89,7 @@ export default function CardDetail({
             <button
               data-testid="card-number-reveal-button"
               onClick={() => onToggleReveal('cardNumber')}
-              className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-[#1a1c1a]/50 rounded-lg cursor-pointer"
+              className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-surface-high/60 rounded-lg cursor-pointer"
               title={isCardNumberRevealed ? t('cardDetail.hide') : t('cardDetail.show')}
             >
               {isCardNumberRevealed ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -97,7 +97,7 @@ export default function CardDetail({
             <button
               data-testid="card-number-copy-button"
               onClick={() => onCopyText(item.cardNumber || '', 'cardNumber')}
-              className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-[#1a1c1a]/50 rounded-lg cursor-pointer"
+              className="text-on-surface-variant hover:text-brand-primary transition-colors focus:outline-none p-1.5 hover:bg-surface-high/60 rounded-lg cursor-pointer"
               title={t('cardDetail.copy')}
             >
               {copiedField === 'cardNumber' ? (

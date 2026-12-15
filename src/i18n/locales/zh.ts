@@ -1346,4 +1346,5 @@ export const zh = {
   'settings.pqc.layerPasskeyTitle': "WebAuthn / 通行密钥范围说明",
   'settings.pqc.layerPasskeyDesc': "通行密钥按现行 W3C WebAuthn 规范使用经典 ES256 / Ed25519 签名，将在浏览器支持后量子标准后同步升级。",
   'settings.nav.backup': "备份与导入",
+  'settings.nav.recovery': "恢复与访问",
 } as const;

@@ -1341,4 +1341,5 @@ export const ar = {
   'settings.pqc.layerPasskeyTitle': "نطاق WebAuthn / مفاتيح المرور",
   'settings.pqc.layerPasskeyDesc': "تستخدم مفاتيح المرور توقيعات ES256 / Ed25519 وفق معيار W3C WebAuthn الحالي وسيتم ترقيتها مع اعتماد المتصفحات لمعيار ما بعد الكم.",
   'settings.nav.backup': "النسخ الاحتياطي والاستيراد",
+  'settings.nav.recovery': "الاسترداد والوصول",
 } as const;
