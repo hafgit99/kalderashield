@@ -29,7 +29,7 @@
 
 [![Release](https://img.shields.io/badge/Release-v7.1.13-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
-![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C613_Passed_(277_Files)-success?style=flat-square&logo=vitest)
+![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C619_Passed_(278_Files)-success?style=flat-square&logo=vitest)
 ![Fuzz Tests](https://img.shields.io/badge/Fuzz_Tests-37_Passed_(9_Files)-success?style=flat-square&logo=vitest)
 ![Coverage Gate](https://img.shields.io/badge/Coverage_Gate-%E2%89%A590%25_Lines_·_%E2%89%A580%25_Branches-brightgreen?style=flat-square&logo=vitest)
 ![Mutation Testing](https://img.shields.io/badge/Mutation_Testing-8_Stryker_Suites_·_90.8%25_Peak-blue?style=flat-square&logo=stryker)
@@ -133,7 +133,7 @@ Reproducible locally with `npm run typecheck`, `npm run test:unit`, `npm run tes
 |---|---|---|---|
 | **TypeScript Typecheck** | **`0 errors`** | ✅ 100% Clean | `tsc --noEmit` |
 | **ESLint** | **`0 errors, 54 warnings`** | ✅ 0 Errors (pre-existing React Hooks / type-import warnings) | ESLint 10 flat config |
-| **Unit & Integration Suite** | **`2,613 tests across 277 files`** | ✅ 100% Green | Vitest 5 / React Testing Library |
+| **Unit & Integration Suite** | **`2,619 tests across 278 files`** | ✅ 100% Green | Vitest 5 / React Testing Library |
 | **Property-Based Fuzz Tests** | **`37 tests across 9 files`** | ✅ 100% Green | `fast-check` v4 |
 | **End-to-End (E2E) Suites** | **Chromium CI smoke gate (`e2e-smoke`)** | ✅ Green (Firefox & WebKit runnable locally) | Playwright |
 | **Mutation Testing** | **`8 specialized Stryker suites · 90.84% peak`** | ✅ Measured & Gated | `@stryker-mutator/core` v10 |

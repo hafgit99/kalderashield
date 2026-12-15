@@ -48,16 +48,17 @@ export default function VaultItemAttachmentCard({ item, onDownload }: VaultItemA
         {attachmentList.map((att, idx) => (
           <div
             key={att.id}
-            className="flex items-center justify-between p-3.5 bg-surface-lowest rounded-xl border border-outline-variant/15 hover:border-brand-primary/25 transition-all"
+            className="flex items-center justify-between gap-2 p-3.5 bg-surface-lowest rounded-xl border border-outline-variant/15 hover:border-brand-primary/25 transition-all min-w-0"
           >
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
               <div className="w-9 h-9 rounded-lg bg-brand-primary/10 flex items-center justify-center text-brand-primary shrink-0 border border-brand-primary/15">
                 <File className="w-4.5 h-4.5" />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <p
                   data-testid={idx === 0 ? 'vault-item-attachment-name' : undefined}
                   className="font-bold text-xs text-on-surface truncate pr-2"
+                  title={att.name}
                 >
                   {att.name}
                 </p>

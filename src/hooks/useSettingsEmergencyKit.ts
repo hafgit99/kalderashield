@@ -6,7 +6,7 @@
  * @license SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useLanguage } from '../i18n/LanguageContext';
 import { saveEmergencyKit, saveEmergencyKitPdf } from '../lib/emergencyKit';
@@ -18,6 +18,16 @@ export function useSettingsEmergencyKit() {
   const [emergencySecretKey, setEmergencySecretKey] = useState('');
   const [emergencyKitSuccess, setEmergencyKitSuccess] = useState<string | null>(null);
   const [emergencyKitError, setEmergencyKitError] = useState<string | null>(null);
+  const successTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current !== null) {
+        clearTimeout(successTimerRef.current);
+        successTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const runEmergencyKitDownload = async (saver: (secretKey: string) => Promise<boolean>) => {
     setEmergencyKitSuccess(null);
@@ -41,7 +51,13 @@ export function useSettingsEmergencyKit() {
       if (!saved) return;
       setEmergencySecretKey('');
       setEmergencyKitSuccess(t('settings.emergencyKit.success'));
-      setTimeout(() => setEmergencyKitSuccess(null), 5000);
+      if (successTimerRef.current !== null) {
+        clearTimeout(successTimerRef.current);
+      }
+      successTimerRef.current = setTimeout(() => {
+        successTimerRef.current = null;
+        setEmergencyKitSuccess(null);
+      }, 5000);
     } catch (err: unknown) {
       const message = (err instanceof Error && err.message.trim()) ? err.message : t('settings.export.defaultSaveError');
       setEmergencyKitError(`${t('settings.emergencyKit.errorPrefix')}: ${message}`);

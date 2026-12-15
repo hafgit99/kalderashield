@@ -83,4 +83,20 @@ describe('TrashItemCard', () => {
     expect(screen.getByTitle('Restore to Vault')).toBeTruthy();
     expect(screen.getByTitle('Delete Permanently')).toBeTruthy();
   });
+
+  it('truncates very long titles without pushing out the remaining-days badge', () => {
+    const longTitle = 'VeryLongUnbrokenTrashEntryTitle'.repeat(8);
+    render(
+      <TrashItemCard
+        item={{ ...trashItem, title: longTitle }}
+        onRestore={vi.fn()}
+        onDeletePermanently={vi.fn()}
+      />,
+    );
+
+    const heading = screen.getByText(longTitle);
+    expect(heading.className).toContain('truncate');
+    expect(heading.getAttribute('title')).toBe(longTitle);
+    expect(heading.closest('div.flex.items-center.gap-3.min-w-0.flex-1')).toBeTruthy();
+  });
 });

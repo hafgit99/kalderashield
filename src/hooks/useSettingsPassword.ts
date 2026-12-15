@@ -7,7 +7,7 @@
  * @license SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useLanguage } from '../i18n/LanguageContext';
 import { changeMasterPassword, verifyMasterPassword } from '../lib/storage';
@@ -24,6 +24,16 @@ export function useSettingsPassword({ onDatabaseChanged }: UseSettingsPasswordOp
   const [confirmPassword, setConfirmPassword] = useState('');
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [passwordSuccess, setPasswordSuccess] = useState<boolean>(false);
+  const successTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (successTimerRef.current !== null) {
+        clearTimeout(successTimerRef.current);
+        successTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,7 +74,13 @@ export function useSettingsPassword({ onDatabaseChanged }: UseSettingsPasswordOp
     setNewPassword('');
     setConfirmPassword('');
     setPasswordSuccess(true);
-    setTimeout(() => setPasswordSuccess(false), 4000);
+    if (successTimerRef.current !== null) {
+      clearTimeout(successTimerRef.current);
+    }
+    successTimerRef.current = setTimeout(() => {
+      successTimerRef.current = null;
+      setPasswordSuccess(false);
+    }, 4000);
   };
 
   return {

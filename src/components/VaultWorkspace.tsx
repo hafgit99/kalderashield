@@ -557,7 +557,7 @@ export function VaultWorkspaceContent({
       </section>
 
       <section
-        className={`flex-1 min-h-0 p-3 sm:p-4 lg:p-6 overflow-y-auto scrollbar-hide bg-brand-bg safe-bottom ${
+        className={`flex-1 min-w-0 min-h-0 p-3 sm:p-4 lg:p-6 overflow-y-auto overflow-x-hidden scrollbar-hide bg-brand-bg safe-bottom ${
           mobileActiveView === 'list' ? 'hidden lg:block' : 'block'
         }`}
       >
