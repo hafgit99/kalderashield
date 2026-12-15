@@ -178,5 +178,15 @@ fn main() {
         root.unwrap_or_default()
     );
 
+    let target_os = env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
+    let target_arch = env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
+    if target_os == "android" && (target_arch == "aarch64" || target_arch == "x86_64") {
+        // Android 15/16 (API 35/36) requires 16 KB ELF PT_LOAD alignment on
+        // 64-bit native shared libraries. Emitting via build.rs guarantees
+        // Tauri's mobile RUSTFLAGS overrides cannot drop these linker flags.
+        println!("cargo:rustc-link-arg=-Wl,-z,max-page-size=16384");
+        println!("cargo:rustc-link-arg=-Wl,-z,common-page-size=16384");
+    }
+
     tauri_build::build()
 }

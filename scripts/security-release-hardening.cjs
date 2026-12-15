@@ -202,6 +202,12 @@ function scanSourceConfiguration() {
   if (!/dependenciesInfo\s*\{[\s\S]*?includeInApk\s*=\s*false[\s\S]*?includeInBundle\s*=\s*false[\s\S]*?\}/.test(gradle)) {
     fail(`${gradlePath}: dependenciesInfo must disable includeInApk and includeInBundle for clean F-Droid/IzzyOnDroid builds`);
   }
+  if (!/useLegacyPackaging\s*=\s*false/.test(gradle)) {
+    fail(`${gradlePath}: packaging.jniLibs.useLegacyPackaging must be false to preserve 16 KB APK alignment`);
+  }
+  if (!rustBuild.includes('max-page-size=16384') || !rustBuild.includes('cargo:rustc-link-arg=')) {
+    fail('src-tauri/build.rs: must emit cargo:rustc-link-arg=-Wl,-z,max-page-size=16384 for 64-bit Android 16 KB page-size compliance');
+  }
   const cargoConfigPath = 'src-tauri/.cargo/config.toml';
   if (!fs.existsSync(path.join(rootDir, cargoConfigPath))) {
     fail(`${cargoConfigPath}: missing Android 16 KB page-size linker configuration`);

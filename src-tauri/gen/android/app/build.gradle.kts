@@ -103,6 +103,12 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    packaging {
+        jniLibs {
+            // Keep uncompressed 16 KB ZIP-aligned native libraries for Android 15/16.
+            useLegacyPackaging = false
+        }
+    }
     dependenciesInfo {
         // Omit Google Play's encrypted DEPENDENCY_INFO_BLOCK (0x504b4453) from
         // APK/AAB signing blocks so F-Droid and IzzyOnDroid binary scanners
