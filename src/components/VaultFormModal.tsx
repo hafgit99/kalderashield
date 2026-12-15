@@ -460,22 +460,19 @@ export default function VaultFormModal({
 
   return (
     <Modal open={isOpen} onClose={onClose} zIndex={100} className="safe-modal">
-      <div className="w-full max-w-2xl max-h-[calc(100dvh-56px)] sm:max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] bg-surface-container border border-outline-variant/30 rounded-2xl overflow-hidden custom-shadow relative flex flex-col">
-        
-        {/* Header styling streak */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary" />
+      <div className="w-full max-w-2xl max-h-[calc(100dvh-56px)] sm:max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] surface-panel surface-panel-highlight rounded-2xl overflow-hidden custom-shadow relative flex flex-col">
 
         {/* Form Modal Header */}
-        <div className="flex justify-between items-center px-4 sm:px-6 py-3 sm:py-5 border-b border-outline-variant/10 bg-surface-container/95 shrink-0">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-brand-primary">
+        <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-outline-variant/15 bg-surface-lowest/60 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-brand-primary/15 border border-brand-primary/25 flex items-center justify-center text-brand-primary shrink-0">
               <Layers className="w-4.5 h-4.5" />
             </div>
-            <div>
-              <h3 className="font-display font-bold text-base text-on-surface">
+            <div className="min-w-0">
+              <h3 className="font-display font-extrabold text-base text-on-surface tracking-tight truncate">
                 {editingItem ? t('vaultForm.title.edit') : t('vaultForm.title.create')}
               </h3>
-              <p className="hidden sm:block text-[10px] text-on-surface-variant leading-relaxed">{t('vaultForm.subtitle')}</p>
+              <p className="hidden sm:block text-[11px] text-on-surface-variant leading-relaxed truncate">{t('vaultForm.subtitle')}</p>
             </div>
           </div>
           <button
@@ -501,7 +498,8 @@ export default function VaultFormModal({
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto scrollbar-hide p-4 sm:p-6 space-y-4 sm:space-y-6">
+        <form onSubmit={handleSubmit} className="flex-1 min-h-0 flex flex-col">
+          <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide p-4 sm:p-6 space-y-4 sm:space-y-6">
 
           <VaultFormGeneralFields
             title={title}
@@ -608,9 +606,10 @@ export default function VaultFormModal({
             onRemoveExistingAttachment={handleRemoveExistingAttachment}
             onDownloadExistingAttachment={handleDownloadExistingAttachment}
           />
+          </div>
 
           {/* Footer Action buttons row */}
-          <div className="sticky bottom-0 z-10 flex justify-end gap-3 pt-3 sm:pt-4 border-t border-outline-variant/15 bg-surface-container/95 backdrop-blur-md p-4 sm:p-6 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 safe-bottom">
+          <div className="shrink-0 flex justify-end gap-3 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-outline-variant/15 bg-surface-lowest/95 backdrop-blur-md safe-bottom">
             <Button
               type="button"
               onClick={onClose}

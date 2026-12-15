@@ -28,24 +28,31 @@ export default function TrashWorkspace({
   return (
     <div
       data-testid="trash-workspace"
-      className="flex-1 overflow-y-auto scrollbar-hide max-w-5xl mx-auto w-full space-y-4 sm:space-y-6 animate-fade-in pb-6"
+      className="flex-1 overflow-y-auto scrollbar-hide max-w-6xl mx-auto w-full space-y-4 sm:space-y-5 animate-fade-in pb-6"
     >
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 border-b border-outline-variant/10 pb-4 sm:pb-6">
-        <div>
-          <h1 className="font-display text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-3">
-            <Trash2 className="w-6 h-6 sm:w-7 sm:h-7 text-red-500" />
-            <span>{t('trash.workspace.title')}</span>
-          </h1>
-          <p className="hidden sm:block text-on-surface-variant text-xs mt-1">
-            {t('trash.workspace.description')}
-          </p>
+      <div className="surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-brand-error/12 border border-brand-error/25 flex items-center justify-center text-brand-error shrink-0">
+            <Trash2 className="w-5 h-5" />
+          </div>
+          <div>
+            <h1 className="font-display text-xl font-extrabold text-on-surface tracking-tight flex items-center gap-2.5">
+              <span>{t('trash.workspace.title')}</span>
+              <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-surface-high border border-outline-variant/20 text-on-surface-variant tabular-nums">
+                {items.length}
+              </span>
+            </h1>
+            <p className="hidden sm:block text-on-surface-variant text-xs mt-0.5">
+              {t('trash.workspace.description')}
+            </p>
+          </div>
         </div>
 
         {items.length > 0 && (
           <button
             data-testid="empty-trash-button"
             onClick={onEmptyTrash}
-            className="flex items-center justify-center gap-2 px-4 py-2 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-red-400 rounded-xl font-bold text-xs transition-colors cursor-pointer"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-error/12 hover:bg-brand-error/20 border border-brand-error/30 text-brand-error rounded-xl font-bold text-xs transition-colors cursor-pointer shrink-0"
           >
             <Trash2 className="w-4 h-4" />
             <span>{t('trash.workspace.emptyTrash')}</span>

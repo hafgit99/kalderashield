@@ -346,6 +346,9 @@ test('navigates across primary workspaces and returns to the vault', async ({ pa
 
   await page.getByTestId('nav-settings-button').click();
   await expect(page.getByTestId('settings-workspace')).toBeVisible();
+  await expect(page.getByTestId('settings-tab-general')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.getByTestId('theme-settings-card')).toBeVisible();
+  await page.getByTestId('settings-tab-backup').click();
   await expect(page.getByTestId('plain-export-button')).toBeVisible();
 
   await page.getByTestId('nav-trash-button').click();

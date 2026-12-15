@@ -123,7 +123,7 @@ vi.mock('../lib/attachments', () => ({
   deleteAttachment: vi.fn(async () => {}),
 }));
 
-function renderSettings() {
+function renderSettings(section: 'general' | 'security' | 'backup' | 'advanced' | 'all' = 'all') {
   const props = {
     autoLockDuration: 60,
     onAutoLockDurationChange: vi.fn(),
@@ -132,11 +132,14 @@ function renderSettings() {
   };
 
   const view = render(<SettingsPanel {...props} />);
+  if (section !== 'general') {
+    fireEvent.click(screen.getByTestId(`settings-tab-${section}`));
+  }
 
   return { ...view, props };
 }
 
-function renderSettingsWithLanguage(language: 'en' | 'zh') {
+function renderSettingsWithLanguage(language: 'en' | 'zh', section: 'general' | 'security' | 'backup' | 'advanced' | 'all' = 'all') {
   window.localStorage.setItem(languageStorageKey, language);
 
   const props = {
@@ -151,6 +154,9 @@ function renderSettingsWithLanguage(language: 'en' | 'zh') {
       <SettingsPanel {...props} />
     </LanguageProvider>,
   );
+  if (section !== 'general') {
+    fireEvent.click(screen.getByTestId(`settings-tab-${section}`));
+  }
 
   return { ...view, props };
 }
@@ -1483,6 +1489,24 @@ describe('SettingsPanel import interaction states', () => {
         ]),
       );
     });
+  });
+
+  it('defaults to the focused General tab to prevent endless vertical scrolling and switches sections on click', () => {
+    renderSettings('general');
+
+    expect(screen.getByTestId('settings-tab-general').getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByTestId('theme-settings-card')).toBeTruthy();
+    expect(screen.getByTestId('language-settings-card')).toBeTruthy();
+    expect(screen.queryByTestId('plain-export-button')).toBeNull();
+    expect(screen.queryByTestId('wa-sqlite-migration-button')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('settings-tab-backup'));
+    expect(screen.getByTestId('settings-tab-backup').getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByTestId('plain-export-button')).toBeTruthy();
+    expect(screen.queryByTestId('theme-settings-card')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('settings-tab-advanced'));
+    expect(screen.getByTestId('wa-sqlite-migration-button')).toBeTruthy();
   });
 });
 

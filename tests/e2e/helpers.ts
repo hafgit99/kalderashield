@@ -75,6 +75,8 @@ export async function createLoginItem(
 
 export async function openSettings(page: Page) {
   await page.getByTestId('nav-settings-button').click();
+  await expect(page.getByTestId('settings-workspace')).toBeVisible();
+  await page.getByTestId('settings-tab-all').click();
   await expect(page.getByTestId('plain-export-button')).toBeVisible();
 }
 

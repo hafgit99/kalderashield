@@ -64,6 +64,7 @@ test('keeps mobile item creation and settings controls reachable', async ({ page
   await openMobileNavigation(page);
   await page.getByTestId('nav-settings-button').click();
   await expect(page.getByTestId('settings-workspace')).toBeVisible();
+  await page.getByTestId('settings-tab-security').click();
   await page.getByTestId('settings-emergency-kit-card').scrollIntoViewIfNeeded();
   await expect(page.getByTestId('settings-emergency-kit-download-button')).toBeVisible();
 });
