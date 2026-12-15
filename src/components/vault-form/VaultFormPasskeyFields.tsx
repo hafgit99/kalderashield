@@ -86,6 +86,7 @@ export function VaultFormPasskeyFields({
         <div className="relative">
           <KeyRound className="w-4 h-4 absolute left-3 top-3.5 text-on-surface-variant/40" />
           <textarea
+            data-testid="vault-item-passkey-private-input"
             rows={2}
             value={passkeyPrivateExponent}
             onChange={(e) => onPasskeyPrivateExponentChange(e.target.value)}

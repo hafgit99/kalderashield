@@ -94,7 +94,7 @@ export function PasskeyManager({
   };
 
   return (
-    <div className="glass-panel p-4 sm:p-6 rounded-2xl md:col-span-1 space-y-4" id="passkey-manager">
+    <div className="surface-panel surface-panel-highlight p-4 sm:p-6 rounded-2xl md:col-span-1 space-y-4" id="passkey-manager">
       <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2 border-b border-outline-variant/10 pb-2">
         <Fingerprint className="w-4 h-4 text-brand-primary" />
         <span>{t('passkey.tab.title')}</span>
@@ -197,7 +197,7 @@ export function PasskeyManager({
           records.map((record) => (
             <div
               key={record.credentialId}
-              className="border border-outline-variant/15 rounded-lg p-3 bg-[#0d0f0d] space-y-2"
+              className="border border-outline-variant/15 rounded-xl p-3 bg-surface-lowest space-y-2"
               data-testid="passkey-record"
               data-credential-id={record.credentialId}
             >

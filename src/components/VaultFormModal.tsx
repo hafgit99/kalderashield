@@ -580,7 +580,7 @@ export default function VaultFormModal({
           )}
 
           {/* Secure Notes + 250MB Embedded File Encryption */}
-          <div className={category === 'secure_note' ? 'space-y-4' : 'grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch'}>
+          <div className={category === 'secure_note' ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-4 items-stretch' : 'grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch'}>
             <VaultFormNoteFields
               category={category}
               notes={notes}
