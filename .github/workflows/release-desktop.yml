@@ -668,7 +668,7 @@ jobs:
         run: npm ci
 
       - name: Install cargo-cyclonedx
-        uses: taiki-e/install-action@6b1983e84476c97f6b18dcdbcd440e2c7b9cb579 # v2.9.4 (SHA-pinned)
+        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.9.4 (SHA-pinned)
         with:
           tool: cargo-cyclonedx
 
