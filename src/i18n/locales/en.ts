@@ -1345,4 +1345,5 @@ export const en = {
   'settings.pqc.layerSigDesc': "Release manifests are verified fail-closed with a pinned 1,952-byte ML-DSA-65 (FIPS 204) verifying key alongside classical Ed25519.",
   'settings.pqc.layerPasskeyTitle': "WebAuthn / Passkey Scope Note",
   'settings.pqc.layerPasskeyDesc': "Passkeys use classical ES256 / Ed25519 signatures per the current W3C WebAuthn specification and will upgrade as browsers adopt PQ WebAuthn.",
+  'settings.nav.backup': "Backup & Import",
 } as const;

@@ -1340,4 +1340,5 @@ export const ru = {
   'settings.pqc.layerSigDesc': "Манифесты релизов проверяются в режиме fail-closed встроенным 1952-байтным ключом ML-DSA-65 (FIPS 204) вместе с Ed25519.",
   'settings.pqc.layerPasskeyTitle': "Примечание о WebAuthn / Passkey",
   'settings.pqc.layerPasskeyDesc': "Passkey используют классические подписи ES256 / Ed25519 по текущему стандарту W3C WebAuthn и обновятся вместе с браузерами.",
+  'settings.nav.backup': "Резервное копирование",
 } as const;

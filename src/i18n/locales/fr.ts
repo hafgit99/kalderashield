@@ -1342,4 +1342,5 @@ export const fr = {
   'settings.pqc.layerSigDesc': "Les manifestes de version sont vérifiés en mode fail-closed par ML-DSA-65 (FIPS 204, 1 952 octets) et Ed25519.",
   'settings.pqc.layerPasskeyTitle': "Portée WebAuthn / Passkey",
   'settings.pqc.layerPasskeyDesc': "Les passkeys utilisent ES256 / Ed25519 selon la spécification W3C WebAuthn actuelle et évolueront avec les navigateurs.",
+  'settings.nav.backup': "Sauvegarde & Import",
 } as const;

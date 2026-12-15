@@ -43,55 +43,62 @@ export const SettingsSyncSection = memo(function SettingsSyncSection() {
   const syncTestSucceeded = syncTestResult === t('settings.sync.test.success');
 
   return (
-    <div className="p-4 sm:p-6 bg-surface-low/80 border border-outline-variant/10 rounded-2xl space-y-5" id="sync-section">
-      <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2 border-b border-outline-variant/10 pb-2">
-        <Cloud className="w-4 h-4 text-brand-primary" />
-        <span>{t('settings.sync.title')}</span>
-      </h3>
-      <p className="text-xs text-on-surface-variant leading-relaxed">{t('settings.sync.description')}</p>
+    <div className="surface-panel surface-panel-highlight p-5 sm:p-6 rounded-2xl space-y-5" id="sync-section">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant/15 pb-3">
+        <div className="space-y-1">
+          <h3 className="font-display font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2">
+            <Cloud className="w-4 h-4 text-brand-primary" />
+            <span>{t('settings.sync.title')}</span>
+          </h3>
+          <p className="text-xs text-on-surface-variant leading-relaxed">{t('settings.sync.description')}</p>
+        </div>
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-tertiary/10 border border-brand-tertiary/20 text-[10px] font-mono font-semibold text-brand-tertiary shrink-0">
+          E2EE · AES-256-GCM
+        </span>
+      </div>
 
       {/* Provider Selector */}
-      <div className="space-y-2">
-        <label className="block text-xs font-semibold text-on-surface-variant uppercase tracking-wider">
+      <div className="space-y-2.5">
+        <label className="block text-[11px] font-bold text-on-surface-variant uppercase tracking-wider">
           {t('settings.sync.provider.label')}
         </label>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <button
             type="button"
             onClick={() => setSyncProvider('disabled')}
-            className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+            className={`py-3 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border transition-all cursor-pointer ${
               syncProvider === 'disabled'
-                ? 'border-brand-primary bg-brand-primary/10 text-brand-primary'
-                : 'border-outline-variant/20 bg-surface-lowest text-on-surface-variant hover:text-on-surface'
+                ? 'border-brand-primary bg-brand-primary/15 text-brand-primary shadow-sm'
+                : 'border-outline-variant/20 bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:border-outline-variant/40'
             }`}
           >
-            <CloudOff className="w-3.5 h-3.5" />
+            <CloudOff className="w-4 h-4 shrink-0" />
             <span>{t('settings.sync.provider.disabledShort')}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSyncProvider('webdav')}
-            className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+            className={`py-3 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border transition-all cursor-pointer ${
               syncProvider === 'webdav'
-                ? 'border-brand-primary bg-brand-primary/10 text-brand-primary'
-                : 'border-outline-variant/20 bg-surface-lowest text-on-surface-variant hover:text-on-surface'
+                ? 'border-brand-primary bg-brand-primary/15 text-brand-primary shadow-sm'
+                : 'border-outline-variant/20 bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:border-outline-variant/40'
             }`}
           >
-            <Server className="w-3.5 h-3.5" />
+            <Server className="w-4 h-4 shrink-0" />
             <span>WebDAV / Nextcloud</span>
           </button>
 
           <button
             type="button"
             onClick={() => setSyncProvider('s3')}
-            className={`py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border transition-all cursor-pointer ${
+            className={`py-3 px-3.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-2 border transition-all cursor-pointer ${
               syncProvider === 's3'
-                ? 'border-brand-primary bg-brand-primary/10 text-brand-primary'
-                : 'border-outline-variant/20 bg-surface-lowest text-on-surface-variant hover:text-on-surface'
+                ? 'border-brand-primary bg-brand-primary/15 text-brand-primary shadow-sm'
+                : 'border-outline-variant/20 bg-surface-lowest text-on-surface-variant hover:text-on-surface hover:border-outline-variant/40'
             }`}
           >
-            <Database className="w-3.5 h-3.5" />
+            <Database className="w-4 h-4 shrink-0" />
             <span>S3 / MinIO / R2</span>
           </button>
         </div>

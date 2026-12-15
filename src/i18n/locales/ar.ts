@@ -1340,4 +1340,5 @@ export const ar = {
   'settings.pqc.layerSigDesc': "يتم التحقق من بيانات الإصدار بشكل صارم بمفتاح ML-DSA-65 (FIPS 204، 1,952 بايت) المدمج إلى جانب Ed25519.",
   'settings.pqc.layerPasskeyTitle': "نطاق WebAuthn / مفاتيح المرور",
   'settings.pqc.layerPasskeyDesc': "تستخدم مفاتيح المرور توقيعات ES256 / Ed25519 وفق معيار W3C WebAuthn الحالي وسيتم ترقيتها مع اعتماد المتصفحات لمعيار ما بعد الكم.",
+  'settings.nav.backup': "النسخ الاحتياطي والاستيراد",
 } as const;

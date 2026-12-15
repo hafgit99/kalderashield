@@ -1345,4 +1345,5 @@ export const tr = {
   'settings.pqc.layerSigDesc': "Sürüm manifestoları gömülü 1.952 baytlık ML-DSA-65 (FIPS 204) anahtarı ve Ed25519 ile çift katmanlı doğrulanır.",
   'settings.pqc.layerPasskeyTitle': "WebAuthn / Passkey Kapsam Notu",
   'settings.pqc.layerPasskeyDesc': "Passkey kayıtları güncel W3C WebAuthn standardı gereği klasik ES256 / Ed25519 imzalarını kullanır; tarayıcı standardı güncellendikçe yükseltilecektir.",
+  'settings.nav.backup': "Yedekleme ve Aktarım",
 } as const;

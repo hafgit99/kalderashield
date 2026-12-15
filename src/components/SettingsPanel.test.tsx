@@ -48,7 +48,7 @@ const invoke = vi.fn();
 // M10 Dilim 2: sync state moved behind SyncSettingsProvider; the panel test
 // supplies a stable mock so the section renders inertly.
 vi.mock('./settings/SettingsSyncSection', () => ({
-  SettingsSyncSection: () => null,
+  SettingsSyncSection: () => <div data-testid="mock-settings-sync-section" />,
 }));
 
 vi.mock('@tauri-apps/api/core', () => ({
@@ -123,7 +123,7 @@ vi.mock('../lib/attachments', () => ({
   deleteAttachment: vi.fn(async () => {}),
 }));
 
-function renderSettings(section: 'general' | 'security' | 'backup' | 'advanced' | 'all' = 'all') {
+function renderSettings(section: 'general' | 'security' | 'backup' | 'sync' | 'advanced' | 'all' = 'all') {
   const props = {
     autoLockDuration: 60,
     onAutoLockDurationChange: vi.fn(),
@@ -139,7 +139,7 @@ function renderSettings(section: 'general' | 'security' | 'backup' | 'advanced' 
   return { ...view, props };
 }
 
-function renderSettingsWithLanguage(language: 'en' | 'zh', section: 'general' | 'security' | 'backup' | 'advanced' | 'all' = 'all') {
+function renderSettingsWithLanguage(language: 'en' | 'zh', section: 'general' | 'security' | 'backup' | 'sync' | 'advanced' | 'all' = 'all') {
   window.localStorage.setItem(languageStorageKey, language);
 
   const props = {
@@ -1504,6 +1504,11 @@ describe('SettingsPanel import interaction states', () => {
     expect(screen.getByTestId('settings-tab-backup').getAttribute('aria-selected')).toBe('true');
     expect(screen.getByTestId('plain-export-button')).toBeTruthy();
     expect(screen.queryByTestId('theme-settings-card')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('settings-tab-sync'));
+    expect(screen.getByTestId('settings-tab-sync').getAttribute('aria-selected')).toBe('true');
+    expect(screen.getByTestId('mock-settings-sync-section')).toBeTruthy();
+    expect(screen.queryByTestId('plain-export-button')).toBeNull();
 
     fireEvent.click(screen.getByTestId('settings-tab-advanced'));
     expect(screen.getByTestId('wa-sqlite-migration-button')).toBeTruthy();
