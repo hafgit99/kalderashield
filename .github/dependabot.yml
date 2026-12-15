@@ -51,6 +51,15 @@ updates:
           - "ip-address"
           - "minimatch"
           - "brace-expansion"
+    ignore:
+      # Tauri CLI refuses to build desktop/Android releases when @tauri-apps/api
+      # or @tauri-apps/cli is on a different major.minor than the Rust `tauri`
+      # crate in src-tauri/Cargo.lock. Upgrade npm and Rust Tauri minor versions
+      # together deliberately.
+      - dependency-name: "@tauri-apps/api"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "@tauri-apps/cli"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
 
   - package-ecosystem: "cargo"
     directory: "/src-tauri"

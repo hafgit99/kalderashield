@@ -554,6 +554,9 @@ jobs:
       - name: 'Security: release signing gate (Y-19)'
         run: npm run security:release-signing
 
+      - name: 'Desktop & Tauri npm/Rust version parity'
+        run: npm run desktop:release:version:check
+
       # Y-16 / O-6: the Rust IPC boundary and the TypeScript Argon2id layer are
       # two implementations of one policy. If they drift, a parameter the desktop
       # side refuses could still be honoured by the WASM path, and nothing else
