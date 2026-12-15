@@ -5,38 +5,40 @@
  * Single source of truth for Web App, Desktop (Tauri), and WebExtensions
  */
 
-:root {
+:root,
+html.palette-orange,
+body.palette-orange {
   /* ==========================================================================
-     1. DEFAULT THEME: EMERALD (DARK MODE — MUTED SAGE / FOREST)
+     1. DEFAULT THEME: CALDERA FORGE (DARK — VOLCANIC OBSIDIAN & MOLTEN EMBER)
      ========================================================================== */
-  --surface-lowest: #0e100f;
-  --surface-low: #161917;
-  --brand-bg: #121413;
-  --surface-container: #1c201e;
-  --surface-high: #252a27;
-  --surface-highest: #2f3532;
-  --outline-variant: #3b423e;
+  --surface-lowest: #090a0c;
+  --surface-low: #111419;
+  --brand-bg: #0c0e11;
+  --surface-container: #161a21;
+  --surface-high: #1e242d;
+  --surface-highest: #272f3b;
+  --outline-variant: #343e4c;
 
-  --brand-primary: #4ea885;
-  --brand-on-primary: #071711;
-  --brand-secondary: #7aa2cf;
-  --brand-on-secondary: #0f2136;
-  --brand-tertiary: #7cb9a0;
-  --brand-on-tertiary: #0a241a;
-  --brand-error: #e08585;
+  --brand-primary: #ff6b2b;
+  --brand-on-primary: #140702;
+  --brand-secondary: #f59e0b;
+  --brand-on-secondary: #1f1302;
+  --brand-tertiary: #2dd4bf;
+  --brand-on-tertiary: #041f1c;
+  --brand-error: #f87171;
   --brand-on-error: #450a0a;
 
-  --on-surface: #e4e7e5;
-  --on-surface-variant: #9ba39e;
+  --on-surface: #f1f5f9;
+  --on-surface-variant: #94a3b8;
 
   /* Glassmorphism & Elevation */
-  --glass-bg: rgba(22, 25, 23, 0.8);
+  --glass-bg: rgba(17, 20, 25, 0.84);
   --glass-border: rgba(255, 255, 255, 0.08);
-  --surface-panel-bg: rgba(18, 20, 19, 0.9);
-  --surface-card-bg: rgba(26, 30, 28, 0.74);
-  --surface-border: rgba(255, 255, 255, 0.08);
-  --shadow-color: rgba(0, 0, 0, 0.28);
-  --shadow-elevation: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --surface-panel-bg: rgba(15, 18, 23, 0.92);
+  --surface-card-bg: rgba(22, 26, 33, 0.78);
+  --surface-border: rgba(255, 107, 43, 0.14);
+  --shadow-color: rgba(0, 0, 0, 0.38);
+  --shadow-elevation: 0 16px 40px rgba(0, 0, 0, 0.5);
 
   /* Radius Scales */
   --radius-xs: 4px;
@@ -46,6 +48,40 @@
   --radius-xl: 16px;
   --radius-2xl: 20px;
   --radius-full: 9999px;
+}
+
+/* ==========================================================================
+   1B. PALETTE: OBSIDIAN EMERALD (DARK — REFINED CARBON & SAGE EMERALD)
+   ========================================================================== */
+html.palette-emerald,
+body.palette-emerald {
+  --surface-lowest: #0a0d0c;
+  --surface-low: #121715;
+  --brand-bg: #0c100e;
+  --surface-container: #171d1b;
+  --surface-high: #1f2724;
+  --surface-highest: #29332f;
+  --outline-variant: #36433e;
+
+  --brand-primary: #4ea885;
+  --brand-on-primary: #061710;
+  --brand-secondary: #6ea8d8;
+  --brand-on-secondary: #0c1e33;
+  --brand-tertiary: #34d399;
+  --brand-on-tertiary: #062117;
+  --brand-error: #f87171;
+  --brand-on-error: #450a0a;
+
+  --on-surface: #e8eeeb;
+  --on-surface-variant: #94a39c;
+
+  --glass-bg: rgba(18, 23, 21, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --surface-panel-bg: rgba(16, 20, 18, 0.92);
+  --surface-card-bg: rgba(23, 29, 27, 0.78);
+  --surface-border: rgba(78, 168, 133, 0.14);
+  --shadow-color: rgba(0, 0, 0, 0.34);
+  --shadow-elevation: 0 14px 36px rgba(0, 0, 0, 0.46);
 }
 
 /* ==========================================================================
@@ -111,35 +147,8 @@ body.palette-purple {
 }
 
 /* ==========================================================================
-   4. PALETTE: AMBER ORANGE / CALDERA EMBER (DARK — MUTED COPPER)
+   4. PALETTE: CALDERA FORGE (DEFINED AS DEFAULT ABOVE IN :root / .palette-orange)
    ========================================================================== */
-html.palette-orange,
-body.palette-orange {
-  --surface-lowest: #120e0c;
-  --surface-low: #1c1613;
-  --brand-bg: #16120f;
-  --surface-container: #261f1a;
-  --surface-high: #312822;
-  --surface-highest: #3d322a;
-  --outline-variant: #4f4036;
-  --brand-primary: #d98a54;
-  --brand-on-primary: #291204;
-  --brand-secondary: #d9b262;
-  --brand-on-secondary: #2e2006;
-  --brand-tertiary: #7cb9a0;
-  --brand-on-tertiary: #0a241a;
-  --brand-error: #e08585;
-  --brand-on-error: #450a0a;
-  --on-surface: #f2ece7;
-  --on-surface-variant: #b0a49b;
-
-  --glass-bg: rgba(28, 22, 19, 0.8);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --surface-panel-bg: rgba(22, 18, 15, 0.9);
-  --surface-card-bg: rgba(38, 31, 26, 0.74);
-  --surface-border: rgba(217, 138, 84, 0.12);
-  --shadow-color: rgba(0, 0, 0, 0.32);
-}
 
 /* ==========================================================================
    5. PALETTE: CRIMSON RED (DARK — MUTED ROSE)
@@ -175,20 +184,21 @@ body.palette-red {
 /* ==========================================================================
    6. LIGHT MODE — CLEAN HIGH-CONTRAST SURFACES (ALL 5 PALETTES)
    ========================================================================== */
-html.light {
+html.light,
+html.light.palette-orange {
   --surface-lowest: #ffffff;
-  --surface-low: #f1f5f3;
-  --brand-bg: #f6f8f7;
+  --surface-low: #faf4ef;
+  --brand-bg: #fcf8f5;
   --surface-container: #ffffff;
-  --surface-high: #e8eeeb;
-  --surface-highest: #dce4e0;
-  --outline-variant: #94a39c;
+  --surface-high: #f2e7dd;
+  --surface-highest: #e8d8ca;
+  --outline-variant: #b39f90;
 
-  --brand-primary: #059669;
+  --brand-primary: #ea580c;
   --brand-on-primary: #ffffff;
-  --brand-secondary: #2563eb;
+  --brand-secondary: #d97706;
   --brand-on-secondary: #ffffff;
-  --brand-tertiary: #047857;
+  --brand-tertiary: #0d9488;
   --brand-on-tertiary: #ffffff;
   --brand-error: #dc2626;
   --brand-on-error: #ffffff;
@@ -200,9 +210,22 @@ html.light {
   --glass-border: rgba(15, 23, 42, 0.1);
   --surface-panel-bg: rgba(255, 255, 255, 0.94);
   --surface-card-bg: rgba(255, 255, 255, 0.86);
-  --surface-border: rgba(15, 23, 42, 0.1);
+  --surface-border: rgba(234, 88, 12, 0.15);
   --shadow-color: rgba(15, 23, 42, 0.08);
   --shadow-elevation: 0 12px 32px rgba(15, 23, 42, 0.1);
+}
+
+html.light.palette-emerald {
+  --surface-low: #f1f5f3;
+  --brand-bg: #f6f8f7;
+  --surface-high: #e8eeeb;
+  --surface-highest: #dce4e0;
+  --outline-variant: #94a39c;
+  --brand-primary: #059669;
+  --brand-on-primary: #ffffff;
+  --brand-secondary: #2563eb;
+  --brand-tertiary: #047857;
+  --surface-border: rgba(5, 150, 105, 0.15);
 }
 
 html.light.palette-blue {
@@ -229,17 +252,7 @@ html.light.palette-purple {
   --surface-border: rgba(124, 58, 237, 0.15);
 }
 
-html.light.palette-orange {
-  --surface-low: #faf4ef;
-  --brand-bg: #fcf8f5;
-  --surface-high: #f2e7dd;
-  --surface-highest: #e8d8ca;
-  --outline-variant: #b39f90;
-  --brand-primary: #ea580c;
-  --brand-on-primary: #ffffff;
-  --brand-secondary: #d97706;
-  --surface-border: rgba(234, 88, 12, 0.15);
-}
+/* Caldera Forge light mode is defined above on html.light, html.light.palette-orange */
 
 html.light.palette-red {
   --surface-low: #faf1f2;

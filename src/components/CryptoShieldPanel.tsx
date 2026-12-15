@@ -73,49 +73,66 @@ export default function CryptoShieldPanel({ compact = false }: CryptoShieldPanel
   }
 
   return (
-    <div className="surface-panel rounded-xl p-5 flex flex-col justify-between gap-4">
-      <div>
-        <div className="flex items-center justify-between border-b border-outline-variant/15 pb-3 mb-3">
-          <h3 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
-            <Fingerprint className="w-4 h-4 text-brand-primary" />
+    <div className="surface-panel surface-panel-highlight rounded-2xl p-5 flex flex-col justify-between gap-4 h-full">
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between border-b border-outline-variant/15 pb-3 gap-2">
+          <h3 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface flex items-center gap-2 min-w-0">
+            <Fingerprint className="w-4 h-4 text-brand-primary shrink-0" />
             <span>{t('dashboard.crypto.title')}</span>
           </h3>
-          <span className="text-[11px] text-on-surface-variant font-mono">{t('dashboard.crypto.statusActive')}</span>
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-brand-tertiary font-mono shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-tertiary animate-pulse" />
+            <span>{t('dashboard.crypto.statusActive')}</span>
+          </span>
         </div>
-        <div className="space-y-3 text-xs text-on-surface-variant leading-relaxed">
-          <div className="flex items-center justify-between border-b border-outline-variant/10 pb-2">
-            <span className="font-semibold text-on-surface">{t('dashboard.crypto.engine')}</span>
-            <span className="font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2.5 py-0.5 rounded border border-brand-primary/25 font-bold">
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-on-surface-variant">
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+              {t('dashboard.crypto.engine')}
+            </span>
+            <span className="inline-block max-w-full truncate font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-md border border-brand-primary/25 font-bold">
               {t('dashboard.crypto.engineValue')}
             </span>
           </div>
-          <div className="flex items-center justify-between border-b border-outline-variant/10 pb-2">
-            <span className="font-semibold text-on-surface">{t('dashboard.crypto.clientSecurity')}</span>
-            <span className="font-mono text-[11px] text-brand-tertiary bg-brand-tertiary/10 px-2.5 py-0.5 rounded border border-brand-tertiary/25 font-bold">
+
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+              {t('dashboard.crypto.clientSecurity')}
+            </span>
+            <span className="inline-block max-w-full truncate font-mono text-[11px] text-brand-tertiary bg-brand-tertiary/10 px-2 py-0.5 rounded-md border border-brand-tertiary/25 font-bold">
               {t('dashboard.crypto.clientSecurityValue')}
             </span>
           </div>
-          <div className="flex items-center justify-between border-b border-outline-variant/10 pb-2">
-            <span className="font-semibold text-on-surface">{t('dashboard.crypto.hashDepth')}</span>
-            <span className="font-mono text-[11px] text-brand-secondary bg-brand-secondary/10 px-2.5 py-0.5 rounded border border-brand-secondary/25 font-bold">
+
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+              {t('dashboard.crypto.hashDepth')}
+            </span>
+            <span className="inline-block max-w-full truncate font-mono text-[11px] text-brand-secondary bg-brand-secondary/10 px-2 py-0.5 rounded-md border border-brand-secondary/25 font-bold">
               {t('dashboard.crypto.hashDepthValue')}
             </span>
           </div>
-          <div className="flex items-center justify-between border-b border-outline-variant/10 pb-2">
-            <span className="font-semibold text-on-surface">{t('dashboard.crypto.pqLabel')}</span>
+
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+              {t('dashboard.crypto.pqLabel')}
+            </span>
             <span
               data-testid="crypto-pq-value"
-              className="font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2.5 py-0.5 rounded border border-brand-primary/25 font-bold"
+              className="inline-block max-w-full truncate font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-md border border-brand-primary/25 font-bold"
+              title={t('dashboard.crypto.pqValue')}
             >
               {t('dashboard.crypto.pqValue')}
             </span>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="font-semibold text-on-surface">{t('dashboard.crypto.securityStatus')}</span>
-            <span className="font-mono text-[11px] text-brand-tertiary font-bold bg-brand-tertiary/10 px-2.5 py-0.5 rounded border border-brand-tertiary/25 uppercase tracking-wider">
-              {t('dashboard.crypto.securityStatusValue')}
-            </span>
-          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/10 text-xs">
+          <span className="font-semibold text-on-surface">{t('dashboard.crypto.securityStatus')}</span>
+          <span className="font-mono text-[11px] text-brand-tertiary font-bold bg-brand-tertiary/10 px-2.5 py-1 rounded-md border border-brand-tertiary/25 uppercase tracking-wider">
+            {t('dashboard.crypto.securityStatusValue')}
+          </span>
         </div>
         {degradationAlert}
       </div>

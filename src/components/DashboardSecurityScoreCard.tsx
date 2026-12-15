@@ -36,32 +36,32 @@ export default function DashboardSecurityScoreCard({
   const { language, t } = useLanguage();
 
   const metricsContent = (
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-3.5 border-t border-outline-variant/15 text-center">
-      <div className="space-y-0.5">
-        <p className="text-[11px] text-on-surface-variant truncate">{t('dashboard.score.savedItems')}</p>
-        <p className="text-sm font-bold text-on-surface font-mono tabular-nums">{activeItemCount}</p>
+    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-3.5 border-t border-outline-variant/15 text-center">
+      <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 px-2 py-2.5 space-y-0.5">
+        <p className="text-[10px] text-on-surface-variant truncate">{t('dashboard.score.savedItems')}</p>
+        <p className="text-sm font-extrabold text-on-surface font-mono tabular-nums">{activeItemCount}</p>
       </div>
-      <div className="space-y-0.5 border-l border-outline-variant/15">
-        <p className="text-[11px] text-on-surface-variant truncate">{t('dashboard.score.weakPasswords')}</p>
-        <p className={`text-sm font-bold font-mono tabular-nums ${auditReport.weakCount > 0 ? 'text-brand-error' : 'text-brand-tertiary'}`}>
+      <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 px-2 py-2.5 space-y-0.5">
+        <p className="text-[10px] text-on-surface-variant truncate">{t('dashboard.score.weakPasswords')}</p>
+        <p className={`text-sm font-extrabold font-mono tabular-nums ${auditReport.weakCount > 0 ? 'text-brand-error' : 'text-brand-tertiary'}`}>
           {auditReport.weakCount}
         </p>
       </div>
-      <div className="space-y-0.5 border-l border-outline-variant/15 font-mono">
-        <p className="text-[11px] text-on-surface-variant font-sans truncate">{t('dashboard.score.reusedPasswords')}</p>
-        <p className={`text-sm font-bold tabular-nums ${auditReport.reusedCount > 0 ? 'text-brand-secondary' : 'text-brand-tertiary'}`}>
+      <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 px-2 py-2.5 space-y-0.5 font-mono">
+        <p className="text-[10px] text-on-surface-variant font-sans truncate">{t('dashboard.score.reusedPasswords')}</p>
+        <p className={`text-sm font-extrabold tabular-nums ${auditReport.reusedCount > 0 ? 'text-brand-secondary' : 'text-brand-tertiary'}`}>
           {auditReport.reusedCount}
         </p>
       </div>
-      <div className="space-y-0.5 border-l border-outline-variant/15 font-mono">
-        <p className="text-[11px] text-on-surface-variant font-sans truncate">{t('dashboard.score.oldPasswords')}</p>
-        <p className={`text-sm font-bold tabular-nums ${(auditReport.oldPasswordCount ?? 0) > 0 ? 'text-brand-secondary' : 'text-brand-tertiary'}`}>
+      <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 px-2 py-2.5 space-y-0.5 font-mono">
+        <p className="text-[10px] text-on-surface-variant font-sans truncate">{t('dashboard.score.oldPasswords')}</p>
+        <p className={`text-sm font-extrabold tabular-nums ${(auditReport.oldPasswordCount ?? 0) > 0 ? 'text-brand-secondary' : 'text-brand-tertiary'}`}>
           {auditReport.oldPasswordCount ?? 0}
         </p>
       </div>
-      <div className="space-y-0.5 border-l border-outline-variant/15 font-mono col-span-2 sm:col-span-1">
-        <p className="text-[11px] text-on-surface-variant font-sans truncate">{t('dashboard.score.missingTotp')}</p>
-        <p className={`text-sm font-bold tabular-nums ${(auditReport.missingTotpCount ?? 0) > 0 ? 'text-brand-secondary' : 'text-brand-tertiary'}`}>
+      <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 px-2 py-2.5 space-y-0.5 font-mono col-span-2 sm:col-span-1">
+        <p className="text-[10px] text-on-surface-variant font-sans truncate">{t('dashboard.score.missingTotp')}</p>
+        <p className={`text-sm font-extrabold tabular-nums ${(auditReport.missingTotpCount ?? 0) > 0 ? 'text-brand-secondary' : 'text-brand-tertiary'}`}>
           {auditReport.missingTotpCount ?? 0}
         </p>
       </div>
@@ -69,9 +69,11 @@ export default function DashboardSecurityScoreCard({
   );
 
   return (
-    <div className="md:col-span-7 surface-panel rounded-xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden group hover:border-brand-primary/20 transition-all">
-      <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold tracking-wider text-brand-tertiary uppercase flex items-center gap-1.5 bg-brand-tertiary/10 px-2.5 py-1 rounded-md w-fit">
+    <div className="md:col-span-7 surface-panel surface-panel-highlight rounded-2xl p-5 flex flex-col justify-between gap-4 relative overflow-hidden group hover:border-brand-primary/30 transition-all">
+      <div className="pointer-events-none absolute -top-20 -left-20 w-52 h-52 rounded-full bg-brand-primary/8 blur-3xl" />
+
+      <div className="flex items-center justify-between gap-2 relative">
+        <span className="text-[11px] font-bold tracking-wider text-brand-tertiary uppercase flex items-center gap-1.5 bg-brand-tertiary/10 border border-brand-tertiary/20 px-2.5 py-1 rounded-lg w-fit">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>{t('dashboard.score.label')}</span>
         </span>
@@ -90,9 +92,10 @@ export default function DashboardSecurityScoreCard({
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center gap-5 my-1">
-        <div className="relative w-24 h-24 shrink-0">
-          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+      <div className="flex flex-col sm:flex-row items-center gap-5 my-1 relative">
+        <div className="relative w-28 h-28 shrink-0">
+          <div className="absolute inset-2 rounded-full bg-brand-primary/10 blur-xl pointer-events-none" />
+          <svg className="w-full h-full transform -rotate-90 relative" viewBox="0 0 36 36" aria-hidden="true">
             <path
               className="text-surface-high stroke-current"
               d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
@@ -109,13 +112,13 @@ export default function DashboardSecurityScoreCard({
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center font-display">
-            <span className="text-xl font-bold font-mono text-on-surface tabular-nums">{formatPercent(auditReport.score, language)}</span>
-            <span className="text-[9px] text-on-surface-variant/75 tracking-widest uppercase">{t('dashboard.score.power')}</span>
+            <span className="text-2xl font-extrabold font-mono text-on-surface tabular-nums">{formatPercent(auditReport.score, language)}</span>
+            <span className="text-[9px] text-on-surface-variant/80 tracking-widest uppercase">{t('dashboard.score.power')}</span>
           </div>
         </div>
 
-        <div className="space-y-1.5 text-center sm:text-left">
-          <h3 className="font-display font-bold text-base text-on-surface">{t(getScoreTitleKey(auditReport.score))}</h3>
+        <div className="space-y-1.5 text-center sm:text-left min-w-0">
+          <h3 className="font-display font-extrabold text-base sm:text-lg text-on-surface tracking-tight">{t(getScoreTitleKey(auditReport.score))}</h3>
           <p className="text-on-surface-variant text-xs leading-relaxed">{t(getScoreDescriptionKey(auditReport.score))}</p>
         </div>
       </div>
@@ -125,7 +128,7 @@ export default function DashboardSecurityScoreCard({
           type="button"
           data-testid="dashboard-score-metrics-button"
           onClick={onOpenAudit}
-          className="w-full text-left rounded-lg hover:bg-surface-high/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40"
+          className="w-full text-left rounded-xl hover:brightness-110 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40"
           title={t('nav.audit')}
         >
           {metricsContent}

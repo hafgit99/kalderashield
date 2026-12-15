@@ -25,7 +25,7 @@ function readStoredMode(): ThemeMode {
 
 function readStoredPalette(): ThemePalette {
   const saved = localStorage.getItem(THEME_PALETTE_KEY);
-  return VALID_PALETTES.includes(saved as ThemePalette) ? (saved as ThemePalette) : 'emerald';
+  return VALID_PALETTES.includes(saved as ThemePalette) ? (saved as ThemePalette) : 'orange';
 }
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -62,7 +62,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
 const defaultThemeContext: ThemeContextType = {
   themeMode: 'dark',
-  themePalette: 'emerald',
+  themePalette: 'orange',
   setThemeMode: () => {},
   setThemePalette: () => {},
 };

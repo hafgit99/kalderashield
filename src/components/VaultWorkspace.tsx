@@ -20,6 +20,7 @@ import KalderaShieldGuardReport from './KalderaShieldGuardReport';
 import CryptoShieldPanel from './CryptoShieldPanel';
 import DashboardCategoryStats from './DashboardCategoryStats';
 import DashboardHeader from './DashboardHeader';
+import DashboardLiveAuthenticator from './DashboardLiveAuthenticator';
 import DashboardQuickActions from './DashboardQuickActions';
 import DashboardSecurityScoreCard from './DashboardSecurityScoreCard';
 import RecentVaultPanel from './RecentVaultPanel';
@@ -635,25 +636,39 @@ export function VaultWorkspaceContent({
               />
             </div>
 
+            <DashboardLiveAuthenticator
+              items={activeItems}
+              totpCountdown={totpCountdown}
+              copiedField={copiedField}
+              onSelect={onSelectItem}
+              onCopyText={onCopyText}
+              maxItems={3}
+            />
+
             <DashboardQuickActions
               onNewItem={onNewItem}
               onOpenAudit={onOpenAudit}
               onOpenGenerator={onOpenGenerator}
             />
 
-            <RecentVaultPanel
-              items={activeItems}
-              copiedField={copiedField}
-              onSelect={onSelectItem}
-              onCopyText={onCopyText}
-              maxItems={6}
-            />
+            <div className="grid grid-cols-1 2xl:grid-cols-12 gap-4 items-stretch">
+              <div className="2xl:col-span-6 min-w-0">
+                <RecentVaultPanel
+                  items={activeItems}
+                  copiedField={copiedField}
+                  onSelect={onSelectItem}
+                  onCopyText={onCopyText}
+                  maxItems={4}
+                />
+              </div>
+              <div className="2xl:col-span-6 min-w-0">
+                <CryptoShieldPanel />
+              </div>
+            </div>
 
             {auditReport.score < AUDIT_EXCELLENT_THRESHOLD && (
               <KalderaShieldGuardReport auditReport={auditReport} onOpenAudit={onOpenAudit} />
             )}
-
-            <CryptoShieldPanel compact />
           </div>
         )}
       </section>

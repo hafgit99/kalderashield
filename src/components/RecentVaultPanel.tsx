@@ -37,10 +37,10 @@ export default function RecentVaultPanel({
   }, [items, maxItems]);
 
   return (
-    <div className="surface-panel rounded-xl p-4 sm:p-5 flex flex-col justify-between gap-3">
+    <div className="surface-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3 h-full">
       <div>
         <div className="flex items-center justify-between border-b border-outline-variant/15 pb-2.5 mb-3">
-          <h3 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface-variant flex items-center gap-2">
+          <h3 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface flex items-center gap-2">
             <Clock className="w-4 h-4 text-brand-primary" />
             <span>{t('dashboard.recent.title')}</span>
           </h3>

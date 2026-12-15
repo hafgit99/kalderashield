@@ -31,7 +31,7 @@ afterEach(() => {
 });
 
 describe('ThemeProvider', () => {
-  it('defaults to dark mode with emerald palette', () => {
+  it('defaults to dark mode with caldera forge (orange) palette', () => {
     render(
       <ThemeProvider>
         <ThemeProbe />
@@ -39,9 +39,9 @@ describe('ThemeProvider', () => {
     );
 
     expect(screen.getByTestId('mode').textContent).toBe('dark');
-    expect(screen.getByTestId('palette').textContent).toBe('emerald');
+    expect(screen.getByTestId('palette').textContent).toBe('orange');
     expect(document.documentElement.classList.contains('dark')).toBe(true);
-    expect(document.documentElement.classList.contains('palette-emerald')).toBe(true);
+    expect(document.documentElement.classList.contains('palette-orange')).toBe(true);
   });
 
   it('honors the setThemeMode parameter and persists it', () => {
