@@ -6,6 +6,7 @@ import {
   ExtensionLanguage,
 } from './i18n';
 import { extractRegistrableDomain, extractRegistrableDomainFromUrl, isSuspiciousIdnHostname } from './psl-utils';
+import { sanitizeCredentialTitle } from './titleSanitizer';
 
 let activeLanguage: ExtensionLanguage = getPreferredLanguage();
 syncExtensionLanguageFromStorage((lang) => {
@@ -2053,7 +2054,7 @@ function showSavePromptBanner(
         action: 'update_existing_credential',
         credential: {
           id: activeTarget.id,
-          title: activeTarget.title || cred.title || document.title || window.location.hostname,
+          title: activeTarget.title || sanitizeCredentialTitle(cred.title || document.title, window.location.hostname),
           username: activeTarget.username || cred.username || '',
           password: cred.password || '',
           url: cred.url || activeTarget.url || window.location.href,
@@ -2077,7 +2078,7 @@ function showSavePromptBanner(
       chrome.runtime.sendMessage({
         action: 'save_new_credential',
         credential: {
-          title: cred.title || document.title || window.location.hostname,
+          title: sanitizeCredentialTitle(cred.title || document.title, window.location.hostname),
           username: cred.username || '',
           password: cred.password || '',
           url: cred.url || window.location.href,
@@ -2099,7 +2100,7 @@ function showSavePromptBanner(
       chrome.runtime.sendMessage({
         action: 'save_new_credential',
         credential: {
-          title: cred.title || document.title || window.location.hostname,
+          title: sanitizeCredentialTitle(cred.title || document.title, window.location.hostname),
           username: cred.username || '',
           password: cred.password || '',
           url: cred.url || window.location.href,
@@ -2346,7 +2347,7 @@ function updateDraftCredential(inputEl: HTMLInputElement) {
   chrome.runtime.sendMessage({
     action: 'update_draft_credential',
     credential: {
-      title: document.title || window.location.hostname,
+      title: sanitizeCredentialTitle(document.title, window.location.hostname),
       username: username || lastActiveUsername,
       password: password,
       url: window.location.href
@@ -2411,7 +2412,7 @@ function handleFormSubmit(formOrEl?: HTMLElement | null) {
   chrome.runtime.sendMessage({
     action: 'set_pending_credential',
     credential: {
-      title: document.title || window.location.hostname,
+      title: sanitizeCredentialTitle(document.title, window.location.hostname),
       username: username,
       password: password,
       url: window.location.href

@@ -142,4 +142,37 @@ describe('VaultItemDetailHeader', () => {
     expect(screen.getByTestId('header-http-insecure-badge')).toBeTruthy();
     expect(screen.getByText('Güvensiz Bağlantı (HTTP)')).toBeTruthy();
   });
+
+  it('prevents long titles and URLs from shrinking or hiding header action buttons', () => {
+    const longTitle = 'A'.repeat(220);
+    const longUrl = `https://subdomain.example.com/${'segment-'.repeat(30)}login`;
+    const onDelete = vi.fn();
+    const onEdit = vi.fn();
+
+    render(
+      <VaultItemDetailHeader
+        item={{ ...item, title: longTitle, url: longUrl }}
+        copiedField={null}
+        onToggleFavorite={vi.fn()}
+        onEdit={onEdit}
+        onCopyText={vi.fn()}
+        onDelete={onDelete}
+        onSecureShare={vi.fn()}
+      />,
+    );
+
+    const titleEl = screen.getByText(longTitle);
+    expect(titleEl.className).toContain('truncate');
+    expect(titleEl.getAttribute('title')).toBe(longTitle);
+
+    const identityWrapper = titleEl.closest('div.flex-1.min-w-0.overflow-hidden');
+    expect(identityWrapper).toBeTruthy();
+
+    const actionsBar = screen.getByTestId('vault-item-detail-actions');
+    expect(actionsBar.className).toContain('shrink-0');
+    expect(actionsBar.querySelectorAll('button').length).toBe(5);
+
+    fireEvent.click(screen.getByTestId('delete-vault-item-button'));
+    expect(onDelete).toHaveBeenCalledWith('item-1');
+  });
 });

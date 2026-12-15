@@ -91,23 +91,23 @@ export default function ShareModal({ isOpen, onClose, item }: ShareModalProps) {
         <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary" />
 
         {/* Header */}
-        <div className="flex justify-between items-center px-5 py-4 border-b border-outline-variant/15 bg-surface-low">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-brand-primary">
+        <div className="flex justify-between items-center gap-2 px-5 py-4 border-b border-outline-variant/15 bg-surface-low min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-brand-primary">
               <QrCode className="w-4.5 h-4.5" />
             </div>
-            <div>
-              <h3 className="font-display font-bold text-sm text-on-surface">
+            <div className="min-w-0 flex-1">
+              <h3 className="font-display font-bold text-sm text-on-surface truncate">
                 {t('share.title')}
               </h3>
-              <p className="text-[10px] text-on-surface-variant font-medium">
+              <p className="text-[10px] text-on-surface-variant font-medium truncate" title={item.title}>
                 {item.title}
               </p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-md hover:bg-surface-high text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer focus:outline-none"
+            className="p-1.5 shrink-0 rounded-md hover:bg-surface-high text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer focus:outline-none"
           >
             <X className="w-4.5 h-4.5" />
           </button>

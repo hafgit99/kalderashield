@@ -28,8 +28,8 @@ export default function VaultItemDetailHeader({
   const logoUrl = getLogoForPlatform(item.title, item.url);
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-outline-variant/10 animate-fade-in">
-      <div className="flex items-center gap-3 sm:gap-5 min-w-0">
+    <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-outline-variant/10 animate-fade-in w-full min-w-0 max-w-full">
+      <div className="flex items-center gap-3 sm:gap-5 flex-1 min-w-0 overflow-hidden">
         <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-surface-high flex items-center justify-center border border-outline-variant/30 custom-shadow overflow-hidden shrink-0">
           {logoUrl ? (
             <img
@@ -44,9 +44,9 @@ export default function VaultItemDetailHeader({
             </span>
           )}
         </div>
-        <div className="min-w-0">
+        <div className="flex-1 min-w-0">
           <h1 className="font-display text-xl sm:text-2xl font-bold text-on-surface flex items-center gap-2 min-w-0">
-            <span className="truncate">{item.title}</span>
+            <span className="truncate" title={item.title}>{item.title}</span>
             {item.favorite && <Heart className="w-5 h-5 fill-red-500 text-red-500 shrink-0" />}
           </h1>
           {item.url && (
@@ -56,9 +56,10 @@ export default function VaultItemDetailHeader({
                 href={/^https?:\/\//i.test(item.url) ? item.url : `https://${item.url}`}
                 target="_blank"
                 rel="noreferrer noopener"
+                title={item.url}
               >
                 <span className="truncate">{item.url}</span>
-                <ExternalLink className="w-3.5 h-3.5" />
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" />
               </a>
               {isUnsecureHttpUrl(item.url) && (
                 <span
@@ -75,13 +76,16 @@ export default function VaultItemDetailHeader({
         </div>
       </div>
 
-      <div className="flex gap-2 sm:gap-2.5 overflow-x-auto scrollbar-hide pb-0.5">
+      <div
+        data-testid="vault-item-detail-actions"
+        className="flex items-center gap-2 sm:gap-2.5 shrink-0 flex-wrap sm:flex-nowrap pb-0.5"
+      >
         <button
           data-testid="toggle-favorite-button"
           onClick={() => {
             void onToggleFavorite(item);
           }}
-          className={`p-2.5 rounded-lg transition-all cursor-pointer border border-outline-variant/10 bg-surface-high hover:bg-[#202220] ${
+          className={`p-2.5 rounded-lg shrink-0 transition-all cursor-pointer border border-outline-variant/10 bg-surface-high hover:bg-[#202220] ${
             item.favorite ? 'text-red-500' : 'text-on-surface-variant hover:text-red-400'
           }`}
           title={item.favorite ? t('detail.header.removeFavorite') : t('detail.header.addFavorite')}
@@ -90,7 +94,7 @@ export default function VaultItemDetailHeader({
         </button>
         <button
           onClick={onEdit}
-          className="p-2.5 rounded-lg bg-surface-high text-on-surface-variant hover:text-brand-primary hover:bg-[#202220] transition-all cursor-pointer border border-outline-variant/10"
+          className="p-2.5 rounded-lg shrink-0 bg-surface-high text-on-surface-variant hover:text-brand-primary hover:bg-[#202220] transition-all cursor-pointer border border-outline-variant/10"
           title={t('detail.header.edit')}
         >
           <Edit className="w-4.5 h-4.5" />
@@ -98,14 +102,14 @@ export default function VaultItemDetailHeader({
         <button
           data-testid="secure-share-button"
           onClick={onSecureShare}
-          className="p-2.5 rounded-lg bg-surface-high text-on-surface-variant hover:text-brand-primary hover:bg-[#202220] transition-all cursor-pointer border border-outline-variant/10"
+          className="p-2.5 rounded-lg shrink-0 bg-surface-high text-on-surface-variant hover:text-brand-primary hover:bg-[#202220] transition-all cursor-pointer border border-outline-variant/10"
           title={t('detail.header.secureShare', 'Secure Share / Güvenli Paylaş')}
         >
           <QrCode className="w-4.5 h-4.5" />
         </button>
         <button
           onClick={() => onCopyText(JSON.stringify(item, null, 2), 'item_export')}
-          className="p-2.5 rounded-lg bg-surface-high text-on-surface-variant hover:text-brand-primary hover:bg-[#202220] transition-all cursor-pointer border border-outline-variant/10"
+          className="p-2.5 rounded-lg shrink-0 bg-surface-high text-on-surface-variant hover:text-brand-primary hover:bg-[#202220] transition-all cursor-pointer border border-outline-variant/10"
           title={t('detail.header.copyJson')}
         >
           {copiedField === 'item_export' ? (
@@ -117,7 +121,7 @@ export default function VaultItemDetailHeader({
         <button
           data-testid="delete-vault-item-button"
           onClick={() => onDelete(item.id)}
-          className="p-2.5 rounded-lg bg-surface-high text-brand-error hover:bg-brand-error/15 hover:text-brand-error transition-all cursor-pointer border border-outline-variant/10"
+          className="p-2.5 rounded-lg shrink-0 bg-surface-high text-brand-error hover:bg-brand-error/15 hover:text-brand-error transition-all cursor-pointer border border-outline-variant/10"
           title={t('detail.header.delete')}
         >
           <Trash2 className="w-4.5 h-4.5" />
