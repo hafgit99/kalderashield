@@ -1,0 +1,4 @@
+- Uzun kayıt başlıkları ve URL'lerin üst çubuktaki Favori, Düzenle, QR Paylaş ve Sil butonlarını gizlemesi sorunu giderildi.
+- Çöp kutusu, Güvenli Paylaş penceresi ve dosya eki kartlarındaki uzun metin taşmaları düzeltildi.
+- Temiz F-Droid kaynak derlemesi için Android Gradle wrapper 8.14.3 sürümüne yükseltilip SHA-256 ile sabitlendi.
+- Ayarlar kancalarında zamanlayıcı temizliği yapıldı ve Rust/npm bağımlılıkları güncellendi.

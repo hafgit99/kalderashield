@@ -2,6 +2,20 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.14.0 - Long-Title Overflow Fixes, Extension Title Sanitizer, Verified Gradle 8.14.3 Wrapper & Microsoft Store Launch
+
+### Fixed
+
+- **Prevented long entry titles and URLs from pushing or hiding header action buttons (`VaultItemDetailHeader`, `VaultWorkspace`, `VaultItemDetailPanel`, `TrashItemCard`, `ShareModal`, `VaultItemAttachmentCard`).** Enforced `flex-1 min-w-0` + `overflow-x-hidden` on identity/detail containers and `shrink-0` on action toolbars across Desktop (Windows/Linux/macOS), Android APK/AAB, and Web so Favorite, Edit, Secure Share (QR), Copy JSON, Delete, and modal close controls always remain visible and clickable (`2,619` unit tests across `278` files + `124` Rust tests).
+- **Browser extension auto-saved title sanitizer (`src-extension/titleSanitizer.ts`, `src-extension/content.ts`).** Normalized whitespace, stripped leading unread counters (such as `(12) ` or `[99+] `), fell back cleanly to hostname without `www.`, and capped auto-captured webpage titles at 64 characters on word boundaries before saving new credentials.
+- **Settings hook timer cleanup on unmount (`useSettingsPassword`, `useSettingsEmergencyKit`, `useSettingsExtensionToken`).** Tracked and cleared status-banner reset timers on unmount to avoid post-unmount React state updates.
+- **Hybrid PQ TLS 1.3 `rustls 0.23.49` compatibility (`src-tauri/src/pq_tls.rs`).** Ordered classical `X25519` first so `PostQuantumAndClassical` reuses the zero-cost `X25519MLKEM768` hybrid component cleanly.
+
+### Security & Distribution
+
+- **Verified Android Gradle 8.14.3 wrapper (`src-tauri/gen/android/gradle/wrapper/`).** Upgraded `gradle-wrapper.jar` to official Gradle 8.14.3 and pinned `distributionSha256Sum` (`bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531`) for supply-chain integrity and clean F-Droid verification.
+- **Official Microsoft Store release (`9P5HS0KS6JXH`).** Published Microsoft-signed Windows 10/11 MSIX (`https://apps.microsoft.com/detail/9P5HS0KS6JXH`) and added Store badges across `kalderashield.com` (12 locales) and `README.md`.
+
 ## 7.1.13.0 - Android 16 KB Alignment, API 36 Target, Signed AAB Pipeline, F-Droid Clean Builds & Windows MSIX Support
 
 ### Added

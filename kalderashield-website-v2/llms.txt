@@ -5,13 +5,13 @@
 KalderaShield stores passwords, passkeys, TOTP 2FA codes, payment cards, secure notes, and encrypted attachments exclusively on the user's device with zero mandatory cloud accounts, zero subscriptions, and zero telemetry.
 
 ## Core Facts (Verified)
-- **Latest Release:** v7.1.13 (Desktop & Mobile) / v7.1.12.0 (Browser Extension)
+- **Latest Release:** v7.1.14 (Desktop & Mobile) / v7.1.14.0 (Browser Extension)
 - **License:** Apache License, Version 2.0 (`Apache-2.0`)
 - **Repository:** https://github.com/hafgit99/kalderashield
 - **Website:** https://kalderashield.com/
 - **Official Microsoft Store (Windows 10/11):** https://apps.microsoft.com/detail/9P5HS0KS6JXH (Live, Microsoft-signed MSIX, zero SmartScreen warnings, automatic updates)
 - **Official Firefox Store (AMO):** https://addons.mozilla.org/firefox/addon/kalderashield-extension/
-- **Chrome Web Store:** https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk (Live v7.1.12.0; Edge and Safari bundles also on GitHub Releases)
+- **Chrome Web Store:** https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk (Live; Edge and Safari bundles also on GitHub Releases)
 - **Platforms:** Windows 10/11 (Microsoft Store signed MSIX + GitHub NSIS/MSI/Portable), Linux (AppImage, DEB, RPM), Android (16 KB aligned, API 36 signed multi-ABI APK & AAB), Firefox/Chromium/Edge/Safari extensions. macOS builds are CI-verified and pending Apple notarization.
 - **Languages:** 12 fully localized languages (`en`, `tr`, `de`, `fr`, `es`, `it`, `pt`, `ru`, `ja`, `ko`, `zh`, `ar` RTL).
 

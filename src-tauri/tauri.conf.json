@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "KalderaShield",
-  "version": "7.1.13",
+  "version": "7.1.14",
   "identifier": "com.kalderashield.desktop",
   "build": {
     "frontendDist": "../dist",
