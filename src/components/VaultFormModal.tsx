@@ -460,7 +460,7 @@ export default function VaultFormModal({
 
   return (
     <Modal open={isOpen} onClose={onClose} zIndex={100} className="safe-modal">
-      <div className="w-full max-w-2xl max-h-[calc(100dvh-56px)] sm:max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] surface-panel surface-panel-highlight rounded-2xl overflow-hidden custom-shadow relative flex flex-col">
+      <div className="w-full max-w-3xl max-h-[calc(100dvh-56px)] sm:max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] surface-panel surface-panel-highlight rounded-2xl overflow-hidden custom-shadow relative flex flex-col">
 
         {/* Form Modal Header */}
         <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-outline-variant/15 bg-surface-lowest/60 shrink-0">
@@ -499,7 +499,7 @@ export default function VaultFormModal({
         )}
 
         <form onSubmit={handleSubmit} className="flex-1 min-h-0 flex flex-col">
-          <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide p-4 sm:p-6 space-y-4 sm:space-y-6">
+          <div className="flex-1 min-h-0 overflow-y-auto scrollbar-hide p-4 sm:p-5 space-y-3.5 sm:space-y-4">
 
           <VaultFormGeneralFields
             title={title}
@@ -579,32 +579,33 @@ export default function VaultFormModal({
             />
           )}
 
-          {/* Secure Notes Section */}
-          <VaultFormNoteFields
-            category={category}
-            notes={notes}
-            onNotesChange={setNotes}
-          />
+          {/* Secure Notes + 250MB Embedded File Encryption */}
+          <div className={category === 'secure_note' ? 'space-y-4' : 'grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch'}>
+            <VaultFormNoteFields
+              category={category}
+              notes={notes}
+              onNotesChange={setNotes}
+            />
+
+            <VaultFormAttachmentSection
+              isUploading={isUploading}
+              uploadProgress={uploadProgress}
+              existingAttachment={existingAttachment}
+              selectedFile={selectedFile}
+              fileInputRef={fileInputRef}
+              onFileChange={handleFileChange}
+              onDrop={handleDrop}
+              onDragOver={handleDragOver}
+              onRemoveSelectedFile={handleRemoveSelectedFile}
+              onRemoveExistingAttachment={handleRemoveExistingAttachment}
+              onDownloadExistingAttachment={handleDownloadExistingAttachment}
+            />
+          </div>
 
           {/* Custom Fields Section */}
           <VaultFormCustomFieldsSection
             fields={customFields}
             onChange={setCustomFields}
-          />
-
-          {/* 250MB Embedded File Encryption Section */}
-          <VaultFormAttachmentSection
-            isUploading={isUploading}
-            uploadProgress={uploadProgress}
-            existingAttachment={existingAttachment}
-            selectedFile={selectedFile}
-            fileInputRef={fileInputRef}
-            onFileChange={handleFileChange}
-            onDrop={handleDrop}
-            onDragOver={handleDragOver}
-            onRemoveSelectedFile={handleRemoveSelectedFile}
-            onRemoveExistingAttachment={handleRemoveExistingAttachment}
-            onDownloadExistingAttachment={handleDownloadExistingAttachment}
           />
           </div>
 

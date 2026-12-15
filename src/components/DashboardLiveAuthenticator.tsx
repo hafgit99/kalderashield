@@ -75,7 +75,7 @@ export default function DashboardLiveAuthenticator({
           <span className="w-2 h-2 rounded-full bg-brand-tertiary animate-pulse shrink-0" />
           <h3 className="font-display text-xs font-bold uppercase tracking-wider text-on-surface flex items-center gap-1.5 truncate">
             <ShieldCheck className="w-4 h-4 text-brand-primary shrink-0" />
-            <span className="truncate">{t('vault.smart.has2fa')} · TOTP</span>
+            <span className="truncate">{t('loginDetail.totp')}</span>
           </h3>
         </div>
         <span className="text-[11px] font-mono text-on-surface-variant shrink-0 tabular-nums">
