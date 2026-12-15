@@ -2,6 +2,18 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.1.13.0 - Android 16 KB Alignment, API 36 Target, Signed AAB Pipeline, F-Droid Clean Builds & Windows MSIX Support
+
+### Added
+
+- **Android 16 KB memory page-size alignment & API 36 target (`src-tauri/.cargo/config.toml`, `src-tauri/gen/android/app/build.gradle.kts`).** Linked 64-bit Android native shared libraries (`aarch64-linux-android`, `x86_64-linux-android`) with `-Wl,-z,max-page-size=16384`, upgraded `targetSdk` to `36`, guarded `splits.abi` for Android App Bundle compatibility, and added signed `.aab` builds plus automated post-build 16 KB & clean signing block verification (`scripts/verify-android-artifact-compliance.cjs`) to `.github/workflows/release-desktop.yml`.
+- **Clean F-Droid / FOSS APK signing blocks & Fastlane Android metadata (`fastlane/metadata/android/`).** Disabled Google Play's encrypted `DEPENDENCY_INFO_BLOCK` (`dependenciesInfo { includeInApk = false; includeInBundle = false }`), added EN/TR Fastlane listings, `1080×1920` (9:16) mobile screenshots, and `npm run android:fastlane:verify`.
+- **Windows Microsoft Store (MSIX) runtime & packaging support (`packaging/msix/`, `scripts/package-msix.cjs`).** Added MSIX package detection (`is_store_managed_install`), `AppExecutionAlias` Native Messaging host resolution for Store-packaged browsers, and Store Policy 10.2.7 updater guard (`2,613` unit tests across `277` files + `124` Rust tests).
+
+### Security
+
+- **Dependency vulnerability remediation & Scorecard hardening.** Resolved 19 npm OSV advisories (`0` npm vulnerabilities) and upgraded `rustix` `1.1.4 -> 1.1.6` (`RUSTSEC-2026-0486`), plus enforced top-level `permissions: contents: read` on reusable desktop workflows.
+
 ## 7.1.12.0 - Official Chrome Web Store & Firefox AMO Launch, Automatic Native Host Registration & Extension Language Sync
 
 ### Added

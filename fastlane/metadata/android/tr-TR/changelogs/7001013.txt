@@ -1,0 +1,4 @@
+- 64-bit Android yerel kütüphaneleri için 16 KB bellek sayfası hizalaması etkinleştirildi ve targetSdk Android 16 (API 36) seviyesine yükseltildi.
+- Temiz F-Droid doğrulaması için APK/AAB imza bloklarından şifreli Google DEPENDENCY_INFO_BLOCK kaldırıldı.
+- ABI bölmeli APK'ların yanına imzalı Android App Bundle (.aab) üretimi eklendi.
+- Fastlane mağaza meta verileri güncellendi ve 20 bağımlılık güvenlik uyarısı giderildi.
