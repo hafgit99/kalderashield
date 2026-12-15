@@ -16,6 +16,7 @@ describe('extension popup UI hygiene and structure', () => {
       'autoSubmitBtn',
       'autoSubmitText',
       'langSelect',
+      'paletteToggle',
       'themeToggle',
       'phishingBanner',
       'phishingText',
@@ -51,5 +52,7 @@ describe('extension popup UI hygiene and structure', () => {
     expect(popupHtml).toContain('class="controls-bar"');
     expect(stylesCss).toMatch(/\.controls-bar\s*\{[\s\S]*grid-template-columns:\s*1fr\s+1fr/);
     expect(stylesCss).toMatch(/\[dir="rtl"\]/);
+    expect(stylesCss).toContain('--ext-accent: #ff6b2b');
+    expect(stylesCss).toContain('body.palette-emerald');
   });
 });
