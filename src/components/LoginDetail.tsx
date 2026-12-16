@@ -147,7 +147,7 @@ export default function LoginDetail({
         <label className="text-[10px] font-bold tracking-widest text-on-surface-variant uppercase flex items-center justify-between gap-2">
           <span>{t('loginDetail.totp')}</span>
           {item.totpSecret && (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-tertiary/10 border border-brand-tertiary/20 text-brand-tertiary font-mono lowercase text-[10px]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-tertiary/10 border border-brand-tertiary/20 text-brand-tertiary font-mono lowercase text-[10px] whitespace-nowrap shrink-0">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-tertiary animate-pulse" />
               {t('loginDetail.mfaActive')}
             </span>
@@ -162,7 +162,7 @@ export default function LoginDetail({
             ) : (
               <>
                 <div className="flex flex-col">
-                  <span className="font-mono text-2xl sm:text-3xl font-extrabold text-brand-primary tracking-[0.2em] tabular-nums">
+                  <span className="font-mono text-xl sm:text-3xl font-extrabold text-brand-primary tracking-[0.12em] sm:tracking-[0.2em] whitespace-nowrap tabular-nums">
                     {totpCode}
                   </span>
                   {totpCountdown <= 5 && nextTotpCode && (
