@@ -87,40 +87,40 @@ export default function CryptoShieldPanel({ compact = false }: CryptoShieldPanel
         </div>
 
         <div className="grid grid-cols-2 gap-2 sm:gap-2.5 text-xs text-on-surface-variant">
-          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-2.5 sm:p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant leading-tight">
               {t('dashboard.crypto.engine')}
             </span>
-            <span className="inline-block max-w-full truncate font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-md border border-brand-primary/25 font-bold">
+            <span className="inline-block max-w-full break-words leading-snug font-mono text-[10px] sm:text-[11px] text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-md border border-brand-primary/25 font-bold">
               {t('dashboard.crypto.engineValue')}
             </span>
           </div>
 
-          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-2.5 sm:p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant leading-tight">
               {t('dashboard.crypto.clientSecurity')}
             </span>
-            <span className="inline-block max-w-full truncate font-mono text-[11px] text-brand-tertiary bg-brand-tertiary/10 px-2 py-0.5 rounded-md border border-brand-tertiary/25 font-bold">
+            <span className="inline-block max-w-full break-words leading-snug font-mono text-[10px] sm:text-[11px] text-brand-tertiary bg-brand-tertiary/10 px-2 py-0.5 rounded-md border border-brand-tertiary/25 font-bold">
               {t('dashboard.crypto.clientSecurityValue')}
             </span>
           </div>
 
-          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-2.5 sm:p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant leading-tight">
               {t('dashboard.crypto.hashDepth')}
             </span>
-            <span className="inline-block max-w-full truncate font-mono text-[11px] text-brand-secondary bg-brand-secondary/10 px-2 py-0.5 rounded-md border border-brand-secondary/25 font-bold">
+            <span className="inline-block max-w-full break-words leading-snug font-mono text-[10px] sm:text-[11px] text-brand-secondary bg-brand-secondary/10 px-2 py-0.5 rounded-md border border-brand-secondary/25 font-bold">
               {t('dashboard.crypto.hashDepthValue')}
             </span>
           </div>
 
-          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
-            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
+          <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-2.5 sm:p-3 space-y-1.5 min-w-0">
+            <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant leading-tight">
               {t('dashboard.crypto.pqLabel')}
             </span>
             <span
               data-testid="crypto-pq-value"
-              className="inline-block max-w-full truncate font-mono text-[11px] text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-md border border-brand-primary/25 font-bold"
+              className="inline-block max-w-full break-words leading-snug font-mono text-[10px] sm:text-[11px] text-brand-primary bg-brand-primary/10 px-2 py-0.5 rounded-md border border-brand-primary/25 font-bold"
               title={t('dashboard.crypto.pqValue')}
             >
               {t('dashboard.crypto.pqValue')}
@@ -130,7 +130,7 @@ export default function CryptoShieldPanel({ compact = false }: CryptoShieldPanel
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-outline-variant/10 text-xs">
           <span className="font-semibold text-on-surface">{t('dashboard.crypto.securityStatus')}</span>
-          <span className="font-mono text-[11px] text-brand-tertiary font-bold bg-brand-tertiary/10 px-2.5 py-1 rounded-md border border-brand-tertiary/25 uppercase tracking-wider">
+          <span className="font-mono text-[11px] text-brand-tertiary font-bold bg-brand-tertiary/10 px-2.5 py-1 rounded-md border border-brand-tertiary/25 tracking-wide">
             {t('dashboard.crypto.securityStatusValue')}
           </span>
         </div>
