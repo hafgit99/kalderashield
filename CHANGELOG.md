@@ -2,6 +2,20 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.0.0 - Caldera Forge & Obsidian Emerald Dual-Theme Bento UI Redesign, Mobile Studio & Extension 2FA Autofill Overhaul
+
+### Added
+
+- **Caldera Forge (default) + Obsidian Emerald dual-theme Bento Glass UI across Desktop, Mobile, Web, and Browser Extension.** Introduced a cohesive dark/light design system with 1-click palette switching (`Caldera` / `Emerald`) right in the Dashboard header and Extension popup, preserving strict CSP compliance (`zero unsafe-inline` / zero JSX `style={}`).
+- **Redesigned 2-column Tabbed Settings Studio (`SettingsPanel`).** Replaced the long single-column scroll with 7 dedicated tabs (`General`, `Security`, `Passkey Management`, `Recovery & Access`, `Backup & Export`, `Cloud Sync (E2EE)`, `Danger Zone`) plus an `All` view, cleanly localized across all 12 supported languages (`1,330/1,330` keys, 100% parity).
+- **Dashboard Live 2FA Authenticator & Bento Overview.** Added live TOTP cards with circular countdown rings directly on the Dashboard, upgraded the Security Audit workspace (`SecurityAudit`), Password Generator (`PasswordGenerator`), Trash workspace (`TrashWorkspace`), Donation panel (`DonationPanel`), and all 5 item category forms/details (`Login`, `Card`, `Passkey`, `Identity`, `Secure Note`).
+- **Redesigned Browser Extension Popup & In-Page Autofill Popover (`src-extension/`).** Upgraded Chrome, Firefox, Edge, and Safari popups plus the webpage inline password dropdown and inline password generator to Caldera Forge with crisp SVG icons and zero-overflow layouts.
+
+### Fixed
+
+- **Extension 2FA / TOTP Autofill accuracy (`src-extension/totpAutofill.ts`).** Prevented 2FA codes from ever being typed into focused login/email/password/search/CVV/postal inputs; added automatic whitespace stripping (`482 910` -> `482910`), split 4-8 box OTP support, hidden decoy skipping, Turkish label heuristics, and open Shadow DOM traversal (`52/52` extension tests).
+- **Mobile ergonomics (`390×844` Android/WebView).** Compacted onboarding lock screen so the primary CTA fits above the fold, converted the mobile vault category filter to a symmetrical 3×2 Bento grid, widened mobile TopBar search, added bottom FAB clearance (`pb-24`), and eliminated label truncation on Security Audit and Crypto Shield cards.
+
 ## 7.1.14.0 - Long-Title Overflow Fixes, Extension Title Sanitizer, Verified Gradle 8.14.3 Wrapper & Microsoft Store Launch
 
 ### Fixed

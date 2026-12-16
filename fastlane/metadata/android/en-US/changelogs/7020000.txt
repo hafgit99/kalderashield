@@ -1,0 +1,5 @@
+v7.2.0:
+- New Caldera Forge (default) & Obsidian Emerald dual-theme Bento Glass UI with 1-click theme switcher.
+- Redesigned 7-tab Settings Studio, Bento Security Audit, Live 2FA Dashboard cards, and upgraded all 5 item forms & details.
+- Mobile UX overhaul: above-the-fold onboarding, 3x2 category grid, wider search bar, and elevated Bento vault cards.
+- Browser extension popup & in-page autofill redesign + smart 2FA OTP autofill fix (never fills login/email fields; supports split OTP boxes).
