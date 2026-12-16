@@ -605,23 +605,20 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                 </div>
 
                 {/* Right Form Sanctuary (7 columns on desktop, full width on mobile) */}
-                <div className="lg:col-span-7 p-5 sm:p-8 lg:p-9 flex flex-col justify-center">
+                <div className="lg:col-span-7 p-4 sm:p-8 lg:p-9 flex flex-col justify-center">
                   {/* Mobile-only compact header */}
-                  <div className="flex flex-col items-center text-center mb-5 lg:hidden">
-                    <div className="w-14 h-14 rounded-2xl bg-brand-primary/10 border border-brand-primary/25 flex items-center justify-center mb-3 shadow-md shadow-brand-primary/15 overflow-hidden">
-                      <img src={KalderaShieldLogo} alt="KalderaShield Logo" className="w-11 h-11 object-contain" />
-                    </div>
-                    <h1 className="font-display text-2xl font-extrabold text-on-surface leading-tight tracking-tight">
+                  <div className="flex flex-col items-center text-center mb-3 sm:mb-5 lg:hidden">
+                    <h1 className="font-display text-lg sm:text-2xl font-extrabold text-on-surface leading-tight tracking-tight">
                       {isSetup ? t('lock.panel.unlockTitle') : t('lock.panel.setupTitle')}
                     </h1>
-                    <p className="text-xs text-on-surface-variant mt-1.5 leading-relaxed max-w-xs">
+                    <p className="text-[11px] sm:text-xs text-on-surface-variant mt-1 leading-snug max-w-xs">
                       {isSetup
                         ? t('lock.panel.unlockDescription')
                         : `${APP_NAME} ${t('lock.panel.setupDescriptionSuffix')}`}
                     </p>
                   </div>
 
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
                   {integrityWarning && (
                   <div
                     data-testid="asset-integrity-warning"
@@ -702,7 +699,7 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                         data-bwignore="true"
                         data-kalderashield-ignore="true"
                         data-form-type="other"
-                        className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/50 rounded-xl pl-4 pr-11 py-3 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/20 focus:outline-none transition-all duration-300 text-center tracking-widest text-lg font-mono"
+                        className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/50 rounded-xl pl-4 pr-11 py-2.5 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/20 focus:outline-none transition-all duration-300 text-center tracking-widest text-base sm:text-lg font-mono"
                         placeholder="••••••••"
                         required
                         autoFocus
@@ -761,7 +758,7 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                           data-bwignore="true"
                           data-kalderashield-ignore="true"
                           data-form-type="other"
-                          className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/50 rounded-xl pl-4 pr-11 py-3 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/20 focus:outline-none transition-all duration-300 text-center tracking-widest text-lg font-mono"
+                          className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/50 rounded-xl pl-4 pr-11 py-2.5 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/20 focus:outline-none transition-all duration-300 text-center tracking-widest text-base sm:text-lg font-mono"
                           placeholder="••••••••"
                           required
                         />
@@ -841,7 +838,7 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                     type="submit"
                     disabled={isSubmitting || (isSetup && isLockedOut)}
                     aria-busy={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2.5 bg-brand-primary text-brand-on-primary py-3.5 sm:py-4 rounded-xl font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-lg shadow-brand-primary/10 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    className="w-full flex items-center justify-center gap-2.5 bg-brand-primary text-brand-on-primary py-3 sm:py-4 rounded-xl font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-lg shadow-brand-primary/10 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                   >
                     {isSubmitting ? (
                       <>

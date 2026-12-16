@@ -15,22 +15,22 @@ export function LockScreenHeader() {
   const { themePalette, setThemePalette } = useTheme();
 
   return (
-    <header className="w-full flex flex-wrap items-center justify-between gap-3 py-2 sm:py-3 z-50 shrink-0">
-      <div className="flex items-center gap-2.5 min-w-0">
-        <div className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/25 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-          <img src={KalderaShieldLogo} alt="KalderaShield Logo" className="w-7 h-7 object-contain" />
+    <header className="w-full flex items-center justify-between gap-2 py-1.5 sm:py-3 z-50 shrink-0">
+      <div className="flex items-center gap-2 min-w-0">
+        <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/25 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
+          <img src={KalderaShieldLogo} alt="KalderaShield Logo" className="w-6 h-6 sm:w-7 sm:h-7 object-contain" />
         </div>
         <div className="min-w-0">
-          <span className="block font-display text-base font-extrabold tracking-tight text-on-surface leading-none truncate">
+          <span className="block font-display text-sm sm:text-base font-extrabold tracking-tight text-on-surface leading-none truncate">
             {APP_NAME}
           </span>
-          <span className="block text-[9px] font-mono font-semibold text-brand-primary/90 tracking-widest uppercase mt-0.5 truncate">
+          <span className="hidden sm:block text-[9px] font-mono font-semibold text-brand-primary/90 tracking-widest uppercase mt-0.5 truncate">
             {t('nav.localFirst')}
           </span>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-end gap-2">
+      <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
         <div
           role="group"
           aria-label={t('settings.theme.paletteLabel')}
@@ -74,13 +74,13 @@ export function LockScreenHeader() {
           <span>{t('lock.badge.offline', '%100 Çevrimdışı')}</span>
         </div>
 
-        <div className="flex items-center gap-2 bg-surface-low/80 backdrop-blur-md rounded-xl px-3 py-1.5 border border-outline-variant/20">
-          <Languages className="w-4 h-4 text-brand-primary" />
+        <div className="flex items-center gap-1.5 bg-surface-low/80 backdrop-blur-md rounded-xl px-2 sm:px-3 py-1 sm:py-1.5 border border-outline-variant/20">
+          <Languages className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand-primary shrink-0" />
           <select
             data-testid="lock-language-select"
             value={language}
             onChange={(e) => setLanguage(e.target.value as LanguageCode)}
-            className="bg-transparent text-xs font-bold text-on-surface focus:outline-none cursor-pointer pr-1"
+            className="bg-transparent text-[11px] sm:text-xs font-bold text-on-surface focus:outline-none cursor-pointer pr-0.5 sm:pr-1"
           >
             {supportedLanguages.map((code) => (
               <option key={code} value={code} className="bg-surface-lowest text-on-surface">

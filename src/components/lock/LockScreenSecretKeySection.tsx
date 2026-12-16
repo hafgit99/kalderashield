@@ -60,7 +60,7 @@ export function LockScreenSecretKeySection({
   return (
     <div
       data-testid="lock-secret-key-card"
-      className="rounded-xl bg-surface-lowest/90 border border-outline-variant/25 p-3.5 space-y-2.5 text-left"
+      className="rounded-xl bg-surface-lowest/90 border border-outline-variant/25 p-2.5 sm:p-3.5 space-y-2 sm:space-y-2.5 text-left"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">

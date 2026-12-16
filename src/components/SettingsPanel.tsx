@@ -217,7 +217,7 @@ export default function SettingsPanel({
           role="tablist"
           aria-label={t('settings.title')}
           data-testid="settings-section-tabs"
-          className="w-full lg:w-[254px] shrink-0 lg:sticky lg:top-4 surface-panel rounded-2xl p-2 flex flex-row lg:flex-col gap-1 overflow-x-auto lg:overflow-x-visible scrollbar-hide"
+          className="w-full lg:w-[254px] shrink-0 lg:sticky lg:top-4 surface-panel rounded-2xl p-2 grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-col gap-1.5 lg:gap-1"
         >
           {([
             { id: 'general', icon: Sliders, label: t('settings.theme.title') },
