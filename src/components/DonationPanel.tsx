@@ -110,7 +110,7 @@ export default function DonationPanel({ copiedField, onCopyText }: DonationPanel
       data-testid="donation-panel"
       className="mx-auto w-full max-w-6xl space-y-4 sm:space-y-6 pb-6"
     >
-      <div className="surface-panel p-4 sm:p-6 lg:p-7">
+      <div className="surface-panel surface-panel-highlight rounded-2xl p-5 sm:p-6 lg:p-7">
         <div className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex max-w-3xl items-start gap-4">
             <div className="icon-tile h-10 w-10 sm:h-12 sm:w-12 shrink-0 text-brand-primary">
@@ -152,7 +152,7 @@ export default function DonationPanel({ copiedField, onCopyText }: DonationPanel
             <article
               key={wallet.id}
               data-testid={`donation-wallet-${wallet.id}`}
-              className="surface-card surface-card-hover rounded-lg p-3 sm:p-4"
+              className="surface-panel surface-card-hover rounded-2xl p-4 sm:p-5 hover:border-brand-primary/30"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
@@ -208,7 +208,7 @@ export default function DonationPanel({ copiedField, onCopyText }: DonationPanel
         })}
       </div>
 
-      <div className="surface-panel p-4 sm:p-5">
+      <div className="surface-panel rounded-2xl p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-brand-tertiary" />
           <p className="text-sm leading-6 text-on-surface-variant">

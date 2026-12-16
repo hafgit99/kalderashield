@@ -18,9 +18,9 @@ export function SettingsLanguageCard({ language, onLanguageChange }: SettingsLan
   return (
     <section
       data-testid="language-settings-card"
-      className="glass-panel p-4 sm:p-6 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 items-center border border-outline-variant/10"
+      className="glass-panel p-4 sm:p-6 rounded-2xl flex flex-col justify-between gap-4 border border-outline-variant/10 h-full"
     >
-      <div className="md:col-span-2 space-y-1.5">
+      <div className="space-y-1.5">
         <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2">
           <Settings className="w-4 h-4 text-brand-primary" />
           <span>{t('settings.language.title')}</span>
@@ -31,14 +31,14 @@ export function SettingsLanguageCard({ language, onLanguageChange }: SettingsLan
       </div>
 
       <label className="space-y-1.5">
-        <span className="block text-[10px] font-bold text-on-surface-variant/85 uppercase">
+        <span className="block text-[10px] font-bold text-on-surface-variant/85 uppercase tracking-wider">
           {t('settings.language.label')}
         </span>
         <select
           data-testid="language-select"
           value={language}
           onChange={(event) => onLanguageChange(event.target.value as LanguageCode)}
-          className="w-full bg-surface-lowest border border-outline-variant/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/20 text-on-surface"
+          className="w-full bg-surface-lowest border border-outline-variant/20 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-primary/20 text-on-surface"
         >
           {supportedLanguages.map((code) => (
             <option key={code} value={code}>

@@ -1,0 +1,5 @@
+v7.2.0:
+- Yeni Caldera Forge (varsayilan) ve Obsidian Emerald cift temali Bento Glass arayuzu, tek tikla tema degisimi.
+- 7 sekmeli Ayarlar Studyosu, yeni Guvenlik Analizi, canli 2FA Kontrol Paneli ve 5 kayit turu icin yenilenen formlar.
+- Mobil iyilestirmeler: tek ekrana sigan kayit akisi, 3x2 kategori izgarasi, genis arama cubugu ve Bento sifre kartlari.
+- Tarayici eklentisi + sayfa ici doldurma yenilendi; akilli 2FA/OTP doldurma duzeltmesi eklendi.

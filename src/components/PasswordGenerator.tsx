@@ -270,19 +270,18 @@ export default function PasswordGenerator({ onCopyText, copiedField }: PasswordG
       </div>
 
       {/* Password display panel */}
-      <div className="glass-panel p-4 sm:p-6 rounded-2xl relative overflow-hidden" id="password-display-card">
-        <div className="absolute top-0 left-0 w-1 h-full bg-brand-primary"></div>
+      <div className="surface-panel surface-panel-highlight p-5 sm:p-6 rounded-2xl relative overflow-hidden" id="password-display-card">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
           <div
             data-testid="password-generator-output"
-            className="font-mono text-sm md:text-lg break-all tracking-wide text-on-surface select-all bg-surface-lowest/60 p-3.5 sm:p-4 rounded-xl border border-outline-variant/15 flex-1 min-h-[54px] flex items-center"
+            className="font-mono text-base md:text-xl font-bold break-all tracking-wider text-on-surface select-all bg-surface-lowest/85 p-4 sm:p-5 rounded-xl border border-outline-variant/20 flex-1 min-h-[60px] flex items-center"
           >
             {password ? <ColoredPassword password={password} /> : t('passwordGenerator.empty')}
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 shrink-0">
             <button
               onClick={() => handleGenerate(true)}
-              className="p-3.5 rounded-xl bg-surface-container hover:bg-surface-high text-on-surface transition-colors border border-outline-variant/10 flex items-center justify-center cursor-pointer"
+              className="p-3.5 sm:p-4 rounded-xl bg-surface-high/90 hover:bg-surface-highest text-on-surface transition-colors border border-outline-variant/20 flex items-center justify-center cursor-pointer"
               title={t('passwordGenerator.refresh')}
               id="refresh-password-btn"
               data-testid="password-generator-refresh-button"
@@ -291,10 +290,10 @@ export default function PasswordGenerator({ onCopyText, copiedField }: PasswordG
             </button>
             <button
               onClick={handleCopy}
-              className={`flex-1 sm:flex-none justify-center px-4 sm:px-6 py-3.5 rounded-xl font-bold flex items-center gap-2 transition-all cursor-pointer ${
+              className={`flex-1 sm:flex-none justify-center px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl font-bold flex items-center gap-2 transition-all cursor-pointer ${
                 copied
-                  ? 'bg-brand-tertiary text-brand-on-tertiary'
-                  : 'bg-brand-primary text-brand-on-primary shadow-lg shadow-brand-primary/10 hover:brightness-110'
+                  ? 'bg-brand-tertiary text-brand-on-tertiary shadow-lg shadow-brand-tertiary/20'
+                  : 'bg-brand-primary text-brand-on-primary shadow-lg shadow-brand-primary/20 hover:brightness-110'
               }`}
               id="copy-password-btn"
               data-testid="password-generator-copy-button"
@@ -368,7 +367,7 @@ export default function PasswordGenerator({ onCopyText, copiedField }: PasswordG
               max="64"
               value={options.length}
               onChange={(e) => setOptions({ ...options, length: parseInt(e.target.value) })}
-              className="w-full h-1.5 bg-surface-low rounded-lg appearance-none cursor-pointer accent-brand-primary"
+              className="w-full h-2 bg-surface-high border border-outline-variant/25 rounded-full appearance-none cursor-pointer accent-brand-primary"
             />
             <div className="flex justify-between text-[11px] text-on-surface-variant/40 font-mono">
               <span>6 {t('passwordGenerator.characters')}</span>
@@ -498,7 +497,7 @@ export default function PasswordGenerator({ onCopyText, copiedField }: PasswordG
               max="10"
               value={dicewareOptions.wordCount}
               onChange={(e) => setDicewareOptions({ ...dicewareOptions, wordCount: parseInt(e.target.value) })}
-              className="w-full h-1.5 bg-surface-low rounded-lg appearance-none cursor-pointer accent-brand-tertiary"
+              className="w-full h-2 bg-surface-high border border-outline-variant/25 rounded-full appearance-none cursor-pointer accent-brand-tertiary"
             />
             <div className="flex justify-between text-[11px] text-on-surface-variant/40 font-mono">
               <span>{t('passwordGenerator.wordsEasy')}</span>

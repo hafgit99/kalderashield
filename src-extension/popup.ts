@@ -6,6 +6,7 @@ import {
   ExtensionLanguage,
 } from './i18n';
 import { extractRegistrableDomain, extractRegistrableDomainFromUrl, isSuspiciousIdnHostname } from './psl-utils';
+import { normalizeTotpCode } from './totpAutofill';
 
 // Interfaces for response credentials
 interface CredentialItem {
@@ -33,6 +34,7 @@ const searchClearBtn = document.getElementById('searchClearBtn') as HTMLButtonEl
 const phishingBanner = document.getElementById('phishingBanner') as HTMLDivElement;
 const phishingText = document.getElementById('phishingText') as HTMLSpanElement;
 const langSelect = document.getElementById('langSelect') as HTMLSelectElement;
+const paletteToggle = document.getElementById('paletteToggle') as HTMLButtonElement | null;
 const themeToggle = document.getElementById('themeToggle') as HTMLButtonElement;
 const toast = document.getElementById('toast') as HTMLDivElement;
 const toastMessage = document.getElementById('toastMessage') as HTMLSpanElement | null;
@@ -221,18 +223,44 @@ focusAppBtn.addEventListener('click', () => {
   chrome.runtime.sendMessage({ action: 'focus_window' });
 });
 
-// Initialize theme
+// Initialize theme (dark/light) & palette (Caldera Forge default / Obsidian Emerald)
 const storedTheme = localStorage.getItem('KalderaShield-extension-theme');
-const currentTheme = storedTheme === 'light' ? 'light' : 'dark';
-document.body.className = currentTheme;
-themeToggle.setAttribute('aria-pressed', String(currentTheme === 'light'));
+let currentTheme: 'dark' | 'light' = storedTheme === 'light' ? 'light' : 'dark';
+const storedPalette = localStorage.getItem('KalderaShield-extension-palette');
+let currentPalette: 'caldera' | 'emerald' = storedPalette === 'emerald' ? 'emerald' : 'caldera';
+
+function applyAppearanceClasses() {
+  document.body.classList.remove('dark', 'light', 'palette-caldera', 'palette-emerald');
+  document.body.classList.add(currentTheme, `palette-${currentPalette}`);
+  themeToggle.setAttribute('aria-pressed', String(currentTheme === 'light'));
+  if (paletteToggle) {
+    paletteToggle.setAttribute('aria-pressed', String(currentPalette === 'emerald'));
+    paletteToggle.title = currentPalette === 'caldera'
+      ? 'Caldera Forge → Obsidian Emerald'
+      : 'Obsidian Emerald → Caldera Forge';
+  }
+}
+
+applyAppearanceClasses();
 
 themeToggle.addEventListener('click', () => {
-  const newTheme = document.body.className === 'dark' ? 'light' : 'dark';
-  document.body.className = newTheme;
-  localStorage.setItem('KalderaShield-extension-theme', newTheme);
-  themeToggle.setAttribute('aria-pressed', String(newTheme === 'light'));
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('KalderaShield-extension-theme', currentTheme);
+  applyAppearanceClasses();
 });
+
+if (paletteToggle) {
+  paletteToggle.addEventListener('click', () => {
+    currentPalette = currentPalette === 'caldera' ? 'emerald' : 'caldera';
+    localStorage.setItem('KalderaShield-extension-palette', currentPalette);
+    try {
+      chrome.storage?.local?.set({ extensionPalette: currentPalette });
+    } catch {
+      // Ignore outside extension context
+    }
+    applyAppearanceClasses();
+  });
+}
 
 // Toast Helper
 let toastTimer: ReturnType<typeof setTimeout> | null = null;
@@ -848,8 +876,9 @@ function renderItemsToList(items: CredentialItem[]) {
           { action: 'get_totp_code', id: item.id },
           (res: { code?: string; locked?: boolean; error?: string } | undefined) => {
             if (res?.code) {
-              copyToClipboardSecurely(res.code, true);
-              chrome.runtime.sendMessage({ action: 'autofill_totp', code: res.code });
+              const cleanCode = normalizeTotpCode(res.code);
+              copyToClipboardSecurely(cleanCode, true);
+              chrome.runtime.sendMessage({ action: 'autofill_totp', code: cleanCode });
             } else {
               showToast(translate('no.matching', activeLanguage));
             }

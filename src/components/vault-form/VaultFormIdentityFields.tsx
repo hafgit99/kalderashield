@@ -48,6 +48,7 @@ export function VaultFormIdentityFields({
           <div className="relative">
             <Lock className="w-4 h-4 absolute left-3 top-3.5 text-on-surface-variant/40" />
             <input
+              data-testid="vault-item-idnumber-input"
               type="text"
               value={idNumber}
               onChange={(e) => onIdNumberChange(e.target.value)}
@@ -64,6 +65,7 @@ export function VaultFormIdentityFields({
           <div className="relative">
             <User className="w-4 h-4 absolute left-3 top-3.5 text-on-surface-variant/40" />
             <input
+              data-testid="vault-item-idfullname-input"
               type="text"
               value={idFullName}
               onChange={(e) => onIdFullNameChange(e.target.value)}
@@ -82,10 +84,11 @@ export function VaultFormIdentityFields({
           <div className="relative">
             <Calendar className="w-4 h-4 absolute left-3 top-3.5 text-on-surface-variant/40" />
             <input
+              data-testid="vault-item-idbirth-input"
               type="date"
               value={idBirthDate}
               onChange={(e) => onIdBirthDateChange(e.target.value)}
-              className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/20 rounded-xl pl-9 pr-4 py-2 px-2 text-sm focus:ring-1 focus:ring-brand-primary/30 focus:outline-none text-on-surface"
+              className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/20 rounded-xl pl-9 pr-3 py-2.5 text-sm focus:ring-1 focus:ring-brand-primary/30 focus:outline-none text-on-surface"
             />
           </div>
         </div>
@@ -97,10 +100,11 @@ export function VaultFormIdentityFields({
           <div className="relative">
             <Calendar className="w-4 h-4 absolute left-3 top-3.5 text-on-surface-variant/40" />
             <input
+              data-testid="vault-item-idexpiry-input"
               type="date"
               value={idExpiryDate}
               onChange={(e) => onIdExpiryDateChange(e.target.value)}
-              className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/20 rounded-xl pl-9 pr-4 py-2 px-2 text-sm focus:ring-1 focus:ring-brand-primary/30 focus:outline-none text-on-surface"
+              className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/20 rounded-xl pl-9 pr-3 py-2.5 text-sm focus:ring-1 focus:ring-brand-primary/30 focus:outline-none text-on-surface"
             />
           </div>
         </div>
@@ -110,9 +114,10 @@ export function VaultFormIdentityFields({
             {t('vaultForm.identity.gender')}
           </label>
           <select
+            data-testid="vault-item-idgender-select"
             value={idGender}
             onChange={(e) => onIdGenderChange(e.target.value)}
-            className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/20 rounded-xl px-3 py-2 text-sm focus:ring-1 focus:ring-brand-primary/30 focus:outline-none text-on-surface"
+            className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/20 rounded-xl px-3 py-2.5 text-sm focus:ring-1 focus:ring-brand-primary/30 focus:outline-none text-on-surface"
           >
             <option value="Male">{t('vaultForm.identity.genderMale')}</option>
             <option value="Female">{t('vaultForm.identity.genderFemale')}</option>

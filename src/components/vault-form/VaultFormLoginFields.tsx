@@ -210,6 +210,7 @@ export function VaultFormLoginFields({
         <div className="relative">
           <KeyRound className="w-4 h-4 absolute left-3 top-3.5 text-on-surface-variant/40" />
           <input
+            data-testid="vault-item-totp-input"
             type="text"
             value={totpSecret}
             onChange={(e) => handleTotpInputChange(e.target.value)}

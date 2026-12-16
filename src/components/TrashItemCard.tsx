@@ -18,7 +18,7 @@ export default function TrashItemCard({ item, onRestore, onDeletePermanently }: 
   return (
     <div
       data-testid="trash-list-item"
-      className="bg-[#161816] hover:bg-[#1a1c1a] border border-outline-variant/15 hover:border-outline-variant/25 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:scale-[1.01]"
+      className="surface-panel surface-panel-highlight hover:border-brand-primary/30 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all"
     >
       <div className="flex items-start justify-between gap-3 min-w-0">
         <div className="flex items-center gap-3 min-w-0 flex-1">

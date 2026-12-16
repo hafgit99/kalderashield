@@ -13,10 +13,10 @@ export function SettingsThemeCard() {
   ];
 
   const palettes: { key: ThemePalette; colorClass: string; nameKey: TranslationKey }[] = [
+    { key: 'orange', colorClass: 'bg-[#ff6b2b] border-orange-300', nameKey: 'settings.theme.paletteOrange' },
     { key: 'emerald', colorClass: 'bg-emerald-500 border-emerald-400', nameKey: 'settings.theme.paletteEmerald' },
     { key: 'blue', colorClass: 'bg-sky-500 border-sky-400', nameKey: 'settings.theme.paletteBlue' },
     { key: 'purple', colorClass: 'bg-purple-500 border-purple-400', nameKey: 'settings.theme.palettePurple' },
-    { key: 'orange', colorClass: 'bg-orange-500 border-orange-400', nameKey: 'settings.theme.paletteOrange' },
     { key: 'red', colorClass: 'bg-red-500 border-red-400', nameKey: 'settings.theme.paletteRed' },
   ];
 

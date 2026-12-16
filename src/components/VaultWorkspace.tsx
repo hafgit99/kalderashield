@@ -1,5 +1,5 @@
 import { useCallback, useState, useEffect, useRef, useReducer, memo } from 'react';
-import { AlignJustify, ArrowLeft, CreditCard, FileText, Fingerprint, Heart, KeyRound, Layers, LayoutDashboard, Lock, Plus, Rows, Search, Smartphone, User, X } from 'lucide-react';
+import { AlignJustify, ArrowLeft, ChevronRight, CreditCard, FileText, Fingerprint, Heart, KeyRound, Layers, LayoutDashboard, Lock, Plus, Rows, Search, Smartphone, User, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 import type { VaultCategoryFilter } from '../hooks/useVaultFilters';
@@ -20,6 +20,7 @@ import KalderaShieldGuardReport from './KalderaShieldGuardReport';
 import CryptoShieldPanel from './CryptoShieldPanel';
 import DashboardCategoryStats from './DashboardCategoryStats';
 import DashboardHeader from './DashboardHeader';
+import DashboardLiveAuthenticator from './DashboardLiveAuthenticator';
 import DashboardQuickActions from './DashboardQuickActions';
 import DashboardSecurityScoreCard from './DashboardSecurityScoreCard';
 import RecentVaultPanel from './RecentVaultPanel';
@@ -242,7 +243,7 @@ export function VaultWorkspaceContent({
   return (
     <>
       <section
-        className={`w-full min-w-0 max-w-full lg:max-w-[350px] xl:max-w-[380px] lg:w-[350px] xl:w-[380px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
+        className={`w-full min-w-0 max-w-full lg:max-w-[292px] xl:max-w-[308px] lg:w-[292px] xl:w-[308px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
           mobileActiveView === 'detail' ? 'hidden lg:flex' : 'flex'
         }`}
       >
@@ -254,7 +255,7 @@ export function VaultWorkspaceContent({
           onClear={bulkSelection.clear}
           onApply={onApplyBulkAction}
         />
-        <div className="p-4 sm:p-5 pb-2 space-y-3 shrink-0">
+        <div className="p-3.5 sm:p-5 pb-2 space-y-2.5 sm:space-y-3 shrink-0">
           <h2 className="font-display text-lg font-bold text-on-surface flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -299,16 +300,16 @@ export function VaultWorkspaceContent({
             </div>
           </h2>
 
-          <div className="flex bg-surface-low p-1 rounded-lg border border-outline-variant/15 text-xs">
+          <div className="flex bg-surface-lowest/90 p-1 rounded-xl border border-outline-variant/20 text-xs">
             <button
               data-testid="vault-filter-all"
               onClick={() => {
                 onSetFavoritesOnly(false);
                 resetVisibleCount();
               }}
-              className={`flex-1 py-1.5 rounded-md font-bold transition-all text-center cursor-pointer ${
+              className={`flex-1 py-1.5 rounded-lg font-bold transition-all text-center cursor-pointer ${
                 !filterFavoritesOnly
-                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/20'
+                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/30 shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -320,9 +321,9 @@ export function VaultWorkspaceContent({
                 onSetFavoritesOnly(true);
                 resetVisibleCount();
               }}
-              className={`flex-1 py-1.5 rounded-md font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`flex-1 py-1.5 rounded-lg font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer ${
                 filterFavoritesOnly
-                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/20'
+                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/30 shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -331,8 +332,8 @@ export function VaultWorkspaceContent({
             </button>
           </div>
 
-          {/* Category Filter Chips */}
-          <div className="flex flex-wrap gap-1.5 pb-0.5 -mx-1 px-1">
+          {/* Category Filter Chips (3x2 balanced Bento grid on mobile, wrap on desktop) */}
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 pb-0.5">
             {([
               { key: 'all' as VaultCategoryFilter, icon: <Layers className="w-3 h-3" />, label: t('detail.category.all', 'Tümü'), count: activeItems.length },
               { key: 'login' as VaultCategoryFilter, icon: <KeyRound className="w-3 h-3" />, label: t('detail.category.login'), count: loginCount },
@@ -378,18 +379,20 @@ export function VaultWorkspaceContent({
                       }
                     }
                   }}
-                  className={`shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer whitespace-nowrap ${
+                  className={`min-w-0 flex items-center justify-between sm:justify-start gap-1 px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                     selectedCategory === cat.key
-                      ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/25'
+                      ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/30 shadow-sm'
                       : isDragOver
                         ? 'bg-brand-primary/20 text-brand-primary border-brand-primary ring-2 ring-brand-primary/40'
-                        : 'bg-transparent text-on-surface-variant/70 border-outline-variant/10 hover:text-on-surface hover:bg-surface-low/60'
+                        : 'bg-surface-low/70 sm:bg-transparent text-on-surface-variant/80 border-outline-variant/15 hover:text-on-surface hover:bg-surface-low'
                   }`}
                 >
-                  {cat.icon}
-                  <span>{cat.label}</span>
-                  <span className={`ml-0.5 font-mono text-[9px] ${
-                    selectedCategory === cat.key ? 'text-brand-primary/70' : 'text-on-surface-variant/40'
+                  <span className="flex items-center gap-1 min-w-0">
+                    <span className="shrink-0">{cat.icon}</span>
+                    <span className="truncate">{cat.label}</span>
+                  </span>
+                  <span className={`ml-0.5 font-mono text-[9px] shrink-0 tabular-nums ${
+                    selectedCategory === cat.key ? 'text-brand-primary/80' : 'text-on-surface-variant/50'
                   }`}>{cat.count}</span>
                 </button>
               );
@@ -454,27 +457,28 @@ export function VaultWorkspaceContent({
             type="button"
             data-testid="vault-dashboard-card"
             onClick={onSelectDashboard}
-            className={`group w-full p-3 rounded-lg border flex items-center gap-3 text-left cursor-pointer transition-all focus:outline-none focus:ring-1 focus:ring-brand-primary/40 ${
+            className={`group w-full p-3 rounded-xl border flex items-center gap-3 text-left cursor-pointer transition-all focus:outline-none focus:ring-1 focus:ring-brand-primary/40 ${
               selectedItem === null
-                ? 'border-brand-primary/20 bg-brand-primary/10'
-                : 'border-outline-variant/10 hover:border-brand-primary/10 hover:bg-surface-low/70'
+                ? 'surface-panel surface-panel-highlight border-brand-primary/30 bg-brand-primary/10'
+                : 'surface-card surface-card-hover border-outline-variant/15 hover:border-brand-primary/25'
             }`}
           >
-            <div className="icon-tile bg-brand-primary/10 text-brand-primary shrink-0 select-none">
+            <div className="icon-tile bg-brand-primary/15 border border-brand-primary/20 text-brand-primary shrink-0 select-none">
               <LayoutDashboard className="w-4.5 h-4.5 text-brand-primary group-hover:rotate-6 transition-transform" />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-display font-bold text-xs text-brand-primary tracking-wider uppercase flex items-center gap-1.5">
-                <span>{t('vaultList.dashboardTitle')}</span>
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <h3 className="font-display font-bold text-xs text-brand-primary tracking-wide flex items-center gap-1.5">
+                <span className="truncate">{t('vaultList.dashboardTitle')}</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-tertiary animate-pulse shrink-0"></span>
               </h3>
-              <p className="text-[10px] text-on-surface-variant font-mono truncate">{t('vaultList.dashboardDescription')}</p>
+              <p className="text-[11px] text-on-surface-variant truncate mt-0.5">{t('vaultList.dashboardDescription')}</p>
             </div>
+            <ChevronRight className="w-4 h-4 text-on-surface-variant/60 group-hover:text-brand-primary group-hover:translate-x-0.5 transition-all shrink-0" />
           </button>
         </div>
 
         <div
-          className="flex-1 overflow-y-auto overflow-x-hidden p-3 pt-0 space-y-1.5 scrollbar-hide min-w-0 max-w-full"
+          className="flex-1 overflow-y-auto overflow-x-hidden p-3 pt-0 pb-24 lg:pb-3 space-y-2 scrollbar-hide min-w-0 max-w-full"
         >
           {displayedItems.length === 0 ? (
             <div
@@ -586,25 +590,25 @@ export function VaultWorkspaceContent({
             onSecureShare={() => onSecureShare(selectedItem)}
           />
         ) : (
-          <div className="max-w-5xl mx-auto space-y-4 py-1 sm:py-3 animate-fade-in text-left">
-            <div className="lg:hidden sticky top-0 z-20 -mx-3 px-3 py-2 mb-1 bg-brand-bg/95 backdrop-blur border-b border-outline-variant/15 flex items-center justify-between">
+          <div className="max-w-6xl mx-auto space-y-4 py-1 sm:py-3 pb-24 lg:pb-4 animate-fade-in text-left">
+            <div className="lg:hidden sticky top-0 z-20 -mx-3 px-3 py-2 mb-1 bg-brand-bg/95 backdrop-blur-md border-b border-outline-variant/15 flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={onBackToList}
-                className="flex items-center gap-2 text-xs font-bold bg-surface-low hover:bg-surface-high border border-outline-variant/20 px-3 py-2 rounded-lg text-on-surface hover:text-brand-primary active:scale-95 transition-all cursor-pointer"
+                className="flex items-center gap-2 text-xs font-bold bg-surface-low hover:bg-surface-high border border-outline-variant/20 px-3 py-2 rounded-xl text-on-surface hover:text-brand-primary active:scale-95 transition-all cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4 text-brand-primary" strokeWidth={2.5} />
                 <span>{t('detail.mobile.back')}</span>
               </button>
-              <div className="flex items-center gap-2">
-                <span className="w-9 h-9 rounded-lg bg-brand-primary/10 border border-brand-primary/15 flex items-center justify-center text-brand-primary">
+              <div className="flex items-center gap-2 shrink-0">
+                <span className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center text-brand-primary">
                   <LayoutDashboard className="w-4 h-4" />
                 </span>
                 <button
                   type="button"
                   data-testid="mobile-dashboard-lock-button"
                   onClick={onLock}
-                  className="w-9 h-9 rounded-lg bg-brand-error/10 border border-brand-error/25 flex items-center justify-center text-brand-error hover:bg-brand-error/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40 active:scale-95 transition-all cursor-pointer"
+                  className="w-9 h-9 rounded-xl bg-brand-error/10 border border-brand-error/25 flex items-center justify-center text-brand-error hover:bg-brand-error/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40 active:scale-95 transition-all cursor-pointer shrink-0"
                   title={t('nav.lockVault')}
                   aria-label={t('nav.lockVault')}
                 >
@@ -635,25 +639,39 @@ export function VaultWorkspaceContent({
               />
             </div>
 
+            <DashboardLiveAuthenticator
+              items={activeItems}
+              totpCountdown={totpCountdown}
+              copiedField={copiedField}
+              onSelect={onSelectItem}
+              onCopyText={onCopyText}
+              maxItems={3}
+            />
+
             <DashboardQuickActions
               onNewItem={onNewItem}
               onOpenAudit={onOpenAudit}
               onOpenGenerator={onOpenGenerator}
             />
 
-            <RecentVaultPanel
-              items={activeItems}
-              copiedField={copiedField}
-              onSelect={onSelectItem}
-              onCopyText={onCopyText}
-              maxItems={6}
-            />
+            <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch">
+              <div className="xl:col-span-6 min-w-0">
+                <RecentVaultPanel
+                  items={activeItems}
+                  copiedField={copiedField}
+                  onSelect={onSelectItem}
+                  onCopyText={onCopyText}
+                  maxItems={4}
+                />
+              </div>
+              <div className="xl:col-span-6 min-w-0">
+                <CryptoShieldPanel />
+              </div>
+            </div>
 
             {auditReport.score < AUDIT_EXCELLENT_THRESHOLD && (
               <KalderaShieldGuardReport auditReport={auditReport} onOpenAudit={onOpenAudit} />
             )}
-
-            <CryptoShieldPanel compact />
           </div>
         )}
       </section>

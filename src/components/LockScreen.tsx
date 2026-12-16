@@ -10,16 +10,14 @@ import {
   Fingerprint, 
   Eye, 
   EyeOff, 
-  Trash2,
-  KeyRound, 
-  Download, 
   RotateCcw, 
   Smartphone, 
   HelpCircle,
   ArrowUpSquare,
   ShieldCheck,
   Cpu,
-  GlobeLock
+  GlobeLock,
+  Check
 } from 'lucide-react';
 import {
   forgetRememberedAccountSecretKey,
@@ -61,7 +59,6 @@ import { LockScreenVaultRecovery } from './lock/LockScreenVaultRecovery';
 import type { LegalTermsTab } from './lock/LegalTermsModal';
 import { LegalTermsModal } from './lock/LegalTermsModal';
 import { PasswordStrengthMeter } from './common/PasswordStrengthMeter';
-import type { TranslationKey } from '../i18n/translations';
 
 import {
   recordFailedUnlockAttempt,
@@ -451,30 +448,30 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
     }
   };
 
-  const features: Array<{
-    icon: React.ReactNode;
-    titleKey: TranslationKey;
-    descKey: TranslationKey;
-  }> = [
+  const passwordValid = !isSetup && password.length > 0 && validateMasterPassword(password);
+  const confirmStepDone = passwordValid && confirmPassword.length > 0 && password === confirmPassword;
+  const secretKeyStepDone =
+    confirmStepDone && (!offersSecretKeyAtSetup || isAccountSecretKeyFormatValid(secretKey));
+  const readyStepDone = secretKeyStepDone && termsAccepted;
+
+  const onboardingSteps = [
     {
-      icon: <ShieldAlert className="w-6 h-6 text-brand-primary" />,
-      titleKey: 'lock.feature.zeroKnowledge.title',
-      descKey: 'lock.feature.zeroKnowledge.description',
+      num: '01',
+      label: t('lock.field.newMasterPassword'),
+      done: passwordValid,
+      active: !passwordValid,
     },
     {
-      icon: <KeyRound className="w-6 h-6 text-brand-secondary" />,
-      titleKey: 'lock.feature.crypto.title',
-      descKey: 'lock.feature.crypto.description',
+      num: '02',
+      label: offersSecretKeyAtSetup ? t('lock.secret.title') : t('lock.field.confirmPassword'),
+      done: secretKeyStepDone,
+      active: passwordValid && !secretKeyStepDone,
     },
     {
-      icon: <Download className="w-6 h-6 text-brand-tertiary" />,
-      titleKey: 'lock.feature.localControl.title',
-      descKey: 'lock.feature.localControl.description',
-    },
-    {
-      icon: <Trash2 className="w-6 h-6 text-brand-primary" />,
-      titleKey: 'lock.feature.trash.title',
-      descKey: 'lock.feature.trash.description',
+      num: '03',
+      label: t('lock.action.setup'),
+      done: readyStepDone,
+      active: secretKeyStepDone && !readyStepDone,
     },
   ];
 
@@ -483,118 +480,145 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
       data-testid="lock-screen-scroll-container"
       className="lock-screen-scroll bg-brand-bg text-on-surface selection:bg-brand-primary/30 selection:text-white relative touch-pan-y"
     >
-      {/* Background ambient lighting & grid — pinned to viewport so they never block scrolling or cause overflow */}
+      {/* Background atmospheric volcanic/emerald aura & precision geometric lattice */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-1/4 -left-48 w-96 h-96 bg-brand-primary/10 rounded-full blur-[128px]" />
-        <div className="absolute bottom-1/4 -right-48 w-96 h-96 bg-brand-secondary/10 rounded-full blur-[128px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[780px] h-[520px] bg-brand-primary/10 rounded-full blur-[150px]" />
+        <div className="absolute bottom-0 right-1/4 w-[420px] h-[360px] bg-brand-tertiary/8 rounded-full blur-[140px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40" />
       </div>
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10 sm:py-6 min-h-full flex flex-col">
-        {/* Top bar with Language Switcher */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10 sm:py-5 min-h-full flex flex-col">
+        {/* Top bar: Brand mark on left, Quick Theme + Offline + Language on right */}
         <LockScreenHeader />
 
-        {/* Main Content: Split Grid on Desktop. Using my-auto centers when short and scrolls cleanly from top when taller than viewport (e.g. large Android font scale). */}
-        <div className="w-full my-auto py-2 sm:py-4 lg:py-0">
-          <div className="w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Panel — Brand Showcase (Desktop only: 7 columns on desktop) */}
-            <div className="hidden lg:flex lg:col-span-7 flex-col justify-center h-full py-4 space-y-7 animate-fade-in text-left pr-4">
-              <div className="space-y-4">
-                {/* Brand Logo and Title */}
-                <div className="flex items-center gap-4 mb-2">
-                  <div className="w-16 h-16 rounded-2xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center shadow-[0_0_30px_rgba(52,211,153,0.12)] overflow-hidden group">
-                    <img src={KalderaShieldLogo} alt="KalderaShield Logo" className="w-14 h-14 object-contain group-hover:scale-105 transition-transform duration-300" />
-                  </div>
-                  <div>
-                    <h2 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">
-                      {APP_NAME}
-                    </h2>
-                    <span className="text-xs font-mono font-bold text-brand-primary/90 tracking-widest uppercase">
-                      {t('nav.localFirst')}
-                    </span>
+        {/* Center Hero Glass Console (Concept B Caldera Forge / Concept A Obsidian Emerald) */}
+        <div className="w-full my-auto py-4 sm:py-6 flex items-center justify-center">
+          <div className="relative w-full max-w-[960px] mx-auto">
+            {/* Ambient Glow Halo behind Console */}
+            <div className="absolute -inset-2 bg-gradient-to-br from-brand-primary/18 via-brand-secondary/8 to-brand-tertiary/14 rounded-[28px] blur-2xl opacity-55 -z-10 pointer-events-none" />
+
+            <div
+              className={`w-full surface-panel surface-panel-highlight rounded-3xl overflow-hidden relative z-10 transition-all duration-300 ${
+                isShaking ? 'animate-shake border-red-500/50 ring-2 ring-red-500/20' : ''
+              }`}
+            >
+              {/* Top Horizontal 3-Step Onboarding Progress Rail */}
+              {!isSetup && (
+                <div
+                  data-testid="lock-onboarding-stepper"
+                  className="px-5 sm:px-10 py-4 border-b border-outline-variant/15 bg-surface-lowest/45"
+                >
+                  <div className="flex items-center justify-between gap-2 sm:gap-4 max-w-2xl mx-auto">
+                    {onboardingSteps.map((step, idx) => (
+                      <React.Fragment key={step.num}>
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold border transition-all shrink-0 ${
+                              step.done
+                                ? 'bg-brand-tertiary/20 border-brand-tertiary text-brand-tertiary'
+                                : step.active
+                                  ? 'bg-brand-primary/20 border-brand-primary text-brand-primary shadow-sm shadow-brand-primary/40 ring-4 ring-brand-primary/15'
+                                  : 'bg-surface-high/60 border-outline-variant/30 text-on-surface-variant'
+                            }`}
+                          >
+                            {step.done ? <Check className="w-3.5 h-3.5" /> : step.num}
+                          </span>
+                          <span
+                            className={`text-[11px] sm:text-xs font-semibold truncate ${
+                              step.done
+                                ? 'text-brand-tertiary'
+                                : step.active
+                                  ? 'text-on-surface'
+                                  : 'text-on-surface-variant/70'
+                            }`}
+                          >
+                            {step.label}
+                          </span>
+                        </div>
+                        {idx < onboardingSteps.length - 1 && (
+                          <div className="flex-1 h-px bg-outline-variant/25 min-w-[16px]" />
+                        )}
+                      </React.Fragment>
+                    ))}
                   </div>
                 </div>
+              )}
 
-                {/* Hero Title & Description */}
-                <h3 className="font-display text-2xl xl:text-3xl font-extrabold text-on-surface leading-tight tracking-tight">
-                  {isSetup ? t('lock.panel.unlockTitle') : t('lock.panel.setupTitle')}
-                </h3>
-                <p className="text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-xl">
-                  {isSetup
-                    ? t('lock.panel.unlockDescription')
-                    : `${APP_NAME} ${t('lock.panel.setupDescriptionSuffix')}`}
-                </p>
+              {/* Split 2-Column Console Interior */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {/* Left Brand & Emblem Sanctuary (5 columns on desktop) */}
+                <div className="hidden lg:flex lg:col-span-5 flex-col items-center justify-center text-center p-8 xl:p-10 lg:border-r border-outline-variant/15 relative overflow-hidden bg-surface-lowest/35">
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                    <div className="w-64 h-64 rounded-full bg-brand-primary/14 blur-[80px]" />
+                  </div>
 
-                {/* Security Badges */}
-                <div className="flex flex-wrap gap-2.5 pt-1">
-                  {[
-                    { icon: '🛡️', label: 'AES-256-GCM' },
-                    { icon: '🧠', label: 'Argon2id KDF' },
-                    { icon: '🔒', label: isSetup ? 'Offline-First' : 'Zero-Knowledge' },
-                  ].map((badge) => (
-                    <span
-                      key={badge.label}
-                      className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-brand-primary/10 border border-brand-primary/20 text-xs font-bold text-brand-primary font-mono tracking-wider uppercase shadow-sm"
-                    >
-                      <span>{badge.icon}</span>
-                      {badge.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Feature Cards Grid - Large, spacious, and readable */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl pt-2">
-                {features.map((feat) => (
-                  <div
-                    key={feat.titleKey}
-                    className="p-5 rounded-2xl glass-panel space-y-2.5 transition-all duration-300 hover:border-brand-primary/40 hover:shadow-xl hover:shadow-brand-primary/5 group"
+                  {/* Subtle geometric shield lattice backdrop */}
+                  <svg
+                    className="pointer-events-none absolute w-72 h-72 text-brand-tertiary/10"
+                    viewBox="0 0 200 200"
+                    fill="none"
+                    aria-hidden="true"
                   >
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
-                        {feat.icon}
-                      </div>
-                      <span className="text-sm font-bold text-on-surface leading-snug tracking-tight">{t(feat.titleKey)}</span>
+                    <path
+                      d="M100 12 L172 42 V102 C172 146 141 177 100 190 C59 177 28 146 28 102 V42 L100 12 Z"
+                      stroke="currentColor"
+                      strokeWidth="1.2"
+                    />
+                    <path
+                      d="M100 30 L156 54 V101 C156 135 132 160 100 171 C68 160 44 135 44 101 V54 L100 30 Z"
+                      stroke="currentColor"
+                      strokeWidth="0.9"
+                    />
+                    <line x1="100" y1="12" x2="100" y2="190" stroke="currentColor" strokeWidth="0.7" />
+                    <line x1="28" y1="100" x2="172" y2="100" stroke="currentColor" strokeWidth="0.7" />
+                  </svg>
+
+                  <div className="relative z-10 flex flex-col items-center space-y-5">
+                    <div className="relative group">
+                      <div className="absolute -inset-3 rounded-3xl bg-brand-primary/20 blur-2xl opacity-70 group-hover:opacity-95 transition-opacity pointer-events-none" />
+                      <img
+                        src={KalderaShieldLogo}
+                        alt="KalderaShield Logo"
+                        className="relative w-28 h-28 object-contain drop-shadow-2xl group-hover:scale-105 transition-transform duration-300"
+                      />
                     </div>
-                    <p className="text-xs text-on-surface-variant leading-relaxed">
-                      {t(feat.descKey)}
+
+                    <div className="space-y-2 max-w-xs">
+                      <h1 className="font-display text-2xl xl:text-[26px] font-extrabold text-on-surface leading-tight tracking-tight">
+                        {isSetup ? t('lock.panel.unlockTitle') : t('lock.panel.setupTitle')}
+                      </h1>
+                      <p className="text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+                        {isSetup
+                          ? t('lock.panel.unlockDescription')
+                          : `${APP_NAME} ${t('lock.panel.setupDescriptionSuffix')}`}
+                      </p>
+                    </div>
+
+                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface-container/90 border border-outline-variant/25 text-[11px] font-mono text-on-surface-variant shadow-sm">
+                      <span className="text-brand-primary font-semibold">Argon2id</span>
+                      <span className="opacity-40">·</span>
+                      <span className="text-on-surface font-semibold">AES-256-GCM</span>
+                      <span className="opacity-40">·</span>
+                      <span className="text-brand-tertiary font-semibold">FIPS 203/204</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Right Form Sanctuary (7 columns on desktop, full width on mobile) */}
+                <div className="lg:col-span-7 p-4 sm:p-8 lg:p-9 flex flex-col justify-center">
+                  {/* Mobile-only compact header */}
+                  <div className="flex flex-col items-center text-center mb-3 sm:mb-5 lg:hidden">
+                    <h1 className="font-display text-lg sm:text-2xl font-extrabold text-on-surface leading-tight tracking-tight">
+                      {isSetup ? t('lock.panel.unlockTitle') : t('lock.panel.setupTitle')}
+                    </h1>
+                    <p className="text-[11px] sm:text-xs text-on-surface-variant mt-1 leading-snug max-w-xs">
+                      {isSetup
+                        ? t('lock.panel.unlockDescription')
+                        : `${APP_NAME} ${t('lock.panel.setupDescriptionSuffix')}`}
                     </p>
                   </div>
-                ))}
-              </div>
 
-              {/* Footer copyright */}
-              <div className="flex items-center gap-5 pt-2">
-                <span className="text-xs sm:text-sm text-on-surface-variant/40 font-mono">© 2026 {t('lock.footer.name')}</span>
-              </div>
-            </div>
-
-            {/* Right Panel — Login Form Container (5 columns on desktop) */}
-            <div className="relative w-full max-w-md mx-auto lg:col-span-5">
-              {/* Ambient Glow Aura */}
-              <div className="absolute -inset-1.5 bg-gradient-to-r from-brand-primary/15 via-brand-tertiary/10 to-brand-secondary/15 rounded-2xl blur-xl opacity-35 animate-ambient-glow -z-10 pointer-events-none" />
-
-              <div className={`w-full surface-panel rounded-2xl p-5 sm:p-6 relative z-10 transition-all duration-300 hover:border-brand-primary/30 hover:shadow-brand-primary/5 ${isShaking ? 'animate-shake border-red-500/50 ring-2 ring-red-500/20' : ''}`}>
-                <div className="flex flex-col items-center text-center mb-4 sm:mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-brand-primary/5 border border-brand-primary/20 flex items-center justify-center mb-3 sm:mb-4 shadow-[0_0_15px_rgba(220,225,255,0.05)] overflow-hidden group lg:hidden">
-                    <img src={KalderaShieldLogo} alt="KalderaShield Logo" className="w-10 h-10 object-contain group-hover:scale-105 transition-transform duration-300" />
-                  </div>
-                  <h1 className="font-display text-2xl font-bold text-on-surface leading-tight tracking-tight lg:hidden">
-                    {isSetup ? t('lock.panel.unlockTitle') : t('lock.panel.setupTitle')}
-                  </h1>
-                  {/* Desktop form header */}
-                  <h1 className="hidden lg:block font-display text-xl font-bold text-on-surface leading-tight tracking-tight">
-                    {isSetup ? t('lock.action.unlock') : t('lock.action.setup')}
-                  </h1>
-                  <p className="hidden lg:block text-xs text-on-surface-variant/60 mt-1.5 leading-relaxed max-w-xs">
-                    {isSetup
-                      ? t('lock.panel.unlockDescription')
-                      : `${APP_NAME} ${t('lock.panel.setupDescriptionSuffix')}`}
-                  </p>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
+                  <form onSubmit={handleSubmit} className="space-y-3 sm:space-y-4">
                   {integrityWarning && (
                   <div
                     data-testid="asset-integrity-warning"
@@ -675,7 +699,7 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                         data-bwignore="true"
                         data-kalderashield-ignore="true"
                         data-form-type="other"
-                        className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/40 rounded-xl pl-4 pr-11 py-3 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/15 focus:shadow-[0_0_15px_rgba(52,211,153,0.08)] focus:outline-none transition-all duration-300 text-center tracking-widest text-lg font-mono"
+                        className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/50 rounded-xl pl-4 pr-11 py-2.5 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/20 focus:outline-none transition-all duration-300 text-center tracking-widest text-base sm:text-lg font-mono"
                         placeholder="••••••••"
                         required
                         autoFocus
@@ -734,7 +758,7 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                           data-bwignore="true"
                           data-kalderashield-ignore="true"
                           data-form-type="other"
-                          className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/40 rounded-xl pl-4 pr-11 py-3 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/15 focus:shadow-[0_0_15px_rgba(52,211,153,0.08)] focus:outline-none transition-all duration-300 text-center tracking-widest text-lg font-mono"
+                          className="w-full bg-surface-lowest hover:bg-surface-lowest/80 focus:bg-surface-lowest border border-outline-variant/25 focus:border-brand-primary/50 rounded-xl pl-4 pr-11 py-2.5 sm:py-3.5 text-on-surface placeholder-on-surface-variant/45 focus:ring-2 focus:ring-brand-primary/20 focus:outline-none transition-all duration-300 text-center tracking-widest text-base sm:text-lg font-mono"
                           placeholder="••••••••"
                           required
                         />
@@ -814,7 +838,7 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                     type="submit"
                     disabled={isSubmitting || (isSetup && isLockedOut)}
                     aria-busy={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2.5 bg-brand-primary text-brand-on-primary py-3.5 sm:py-4 rounded-xl font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-lg shadow-brand-primary/10 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
+                    className="w-full flex items-center justify-center gap-2.5 bg-brand-primary text-brand-on-primary py-3 sm:py-4 rounded-xl font-bold transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer shadow-lg shadow-brand-primary/10 hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
                   >
                     {isSubmitting ? (
                       <>
@@ -869,25 +893,24 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                   </div>
                 )}
 
-                {/* Zero-Knowledge Security Trust Badges */}
-                <div className="mt-4 pt-4 border-t border-outline-variant/10 flex flex-wrap items-center justify-center sm:justify-between gap-x-3 gap-y-2 text-[9px] sm:text-[10px] font-mono text-on-surface-variant/60 select-none">
-                  <div className="flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-brand-primary" />
-                    <span>{t('lock.badge.aes', 'AES-256-GCM')}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Cpu className="w-3 h-3 text-brand-secondary" />
-                    <span>{t('lock.badge.argon2', 'Argon2id KDF')}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <GlobeLock className="w-3 h-3 text-brand-tertiary" />
-                    <span>{t('lock.badge.offline', '%100 Çevrimdışı')}</span>
+                  {/* Zero-Knowledge Security Trust Badges */}
+                  <div className="mt-4 pt-4 border-t border-outline-variant/10 flex flex-wrap items-center justify-center sm:justify-between gap-x-3 gap-y-2 text-[9px] sm:text-[10px] font-mono text-on-surface-variant/65 select-none">
+                    <div className="flex items-center gap-1">
+                      <ShieldCheck className="w-3 h-3 text-brand-primary" />
+                      <span>{t('lock.badge.aes', 'AES-256-GCM')}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <Cpu className="w-3 h-3 text-brand-secondary" />
+                      <span>{t('lock.badge.argon2', 'Argon2id KDF')}</span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <GlobeLock className="w-3 h-3 text-brand-tertiary" />
+                      <span>{t('lock.badge.offline', '%100 Çevrimdışı')}</span>
+                    </div>
                   </div>
                 </div>
-
               </div>
             </div>
-
           </div>
         </div>
 

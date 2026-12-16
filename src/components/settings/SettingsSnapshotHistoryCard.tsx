@@ -126,27 +126,28 @@ export function SettingsSnapshotHistoryCard({
       data-testid="vault-snapshot-history-card"
     >
       {/* Header and Action Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-outline-variant/10 pb-3">
-        <div className="space-y-1">
-          <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2">
-            <RotateCcw className="w-4 h-4 text-brand-primary" />
-            <span>{t('settings.snapshot.title')}</span>
-          </h3>
+      <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 border-b border-outline-variant/10 pb-3">
+        <div className="space-y-1.5 min-w-0 flex-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2">
+              <RotateCcw className="w-4 h-4 text-brand-primary shrink-0" />
+              <span>{t('settings.snapshot.title')}</span>
+            </h3>
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-lowest text-on-surface-variant border border-outline-variant/30">
+              <ShieldCheck className="w-3 h-3 text-emerald-400" />
+              {t('settings.snapshot.badgeEncrypted')}
+            </span>
+            <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-lowest text-on-surface-variant border border-outline-variant/30">
+              <Layers className="w-3 h-3 text-brand-primary" />
+              {t('settings.snapshot.badgeLocal')}
+            </span>
+          </div>
           <p className="text-xs text-on-surface-variant leading-relaxed">
             {t('settings.snapshot.subtitle')}
           </p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0 flex-wrap sm:flex-nowrap">
-          <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-lowest text-on-surface-variant border border-outline-variant/30">
-            <ShieldCheck className="w-3 h-3 text-emerald-400" />
-            {t('settings.snapshot.badgeEncrypted')}
-          </span>
-          <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono bg-surface-lowest text-on-surface-variant border border-outline-variant/30">
-            <Layers className="w-3 h-3 text-brand-primary" />
-            {t('settings.snapshot.badgeLocal')}
-          </span>
-
           {/* Auto Settings Toggle Button */}
           <button
             type="button"

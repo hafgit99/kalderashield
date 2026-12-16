@@ -1340,4 +1340,6 @@ export const ko = {
   'settings.pqc.layerSigDesc': "릴리스 매니페스트는 내장된 1,952바이트 ML-DSA-65(FIPS 204) 공개 키와 Ed25519로 이중 검증됩니다.",
   'settings.pqc.layerPasskeyTitle': "WebAuthn / 패스키 범위 안내",
   'settings.pqc.layerPasskeyDesc': "패스키는 현행 W3C WebAuthn 표준에 따라 ES256 / Ed25519 서명을 사용하며 브라우저 표준 전환 시 업그레이드됩니다.",
+  'settings.nav.backup': "백업 및 가져오기",
+  'settings.nav.recovery': "복구 및 액세스",
 } as const;

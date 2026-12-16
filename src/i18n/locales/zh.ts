@@ -1345,4 +1345,6 @@ export const zh = {
   'settings.pqc.layerSigDesc': "发布清单通过内置 1,952 字节 ML-DSA-65（FIPS 204）公钥与 Ed25519 双重强制校验。",
   'settings.pqc.layerPasskeyTitle': "WebAuthn / 通行密钥范围说明",
   'settings.pqc.layerPasskeyDesc': "通行密钥按现行 W3C WebAuthn 规范使用经典 ES256 / Ed25519 签名，将在浏览器支持后量子标准后同步升级。",
+  'settings.nav.backup': "备份与导入",
+  'settings.nav.recovery': "恢复与访问",
 } as const;

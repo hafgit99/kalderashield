@@ -44,13 +44,13 @@ export function VaultFormAttachmentSection({
   const { t } = useLanguage();
 
   return (
-    <div className="bg-surface-low/60 p-4 sm:p-5 rounded-2xl border border-outline-variant/15 space-y-4 text-left">
-      <div className="flex items-center justify-between border-b border-outline-variant/5 pb-2">
-        <h4 className="text-[10px] font-bold text-brand-primary tracking-widest uppercase flex items-center gap-2">
-          <UploadCloud className="w-4.5 h-4.5 text-brand-primary" />
+    <div className="bg-surface-low/60 p-3.5 sm:p-4 rounded-2xl border border-outline-variant/15 flex flex-col justify-between gap-3 text-left h-full">
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-outline-variant/10 pb-2">
+        <h4 className="text-[10px] font-bold text-brand-primary tracking-wider uppercase flex items-center gap-1.5">
+          <UploadCloud className="w-4 h-4 text-brand-primary shrink-0" />
           <span>{t('vaultForm.attachment.title')}</span>
         </h4>
-        <span className="text-[9px] text-emerald-400 font-bold bg-emerald-500/10 px-2.5 py-0.5 rounded border border-emerald-500/15 font-mono">
+        <span className="text-[9px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/15 font-mono shrink-0">
           {t('vaultForm.attachment.protected')}
         </span>
       </div>
@@ -149,7 +149,7 @@ export function VaultFormAttachmentSection({
                 onDragOver={onDragOver}
                 onDrop={onDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-outline-variant/20 hover:border-brand-primary/40 bg-surface-lowest hover:bg-surface-low rounded-2xl p-4 sm:p-6 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group"
+                className="border-2 border-dashed border-outline-variant/20 hover:border-brand-primary/40 bg-surface-lowest hover:bg-surface-low rounded-xl p-3.5 sm:p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group"
               >
                 <input 
                   type="file"
@@ -158,10 +158,10 @@ export function VaultFormAttachmentSection({
                   onChange={onFileChange}
                   className="hidden"
                 />
-                <div className="w-11 h-11 rounded-xl bg-brand-primary/10 border border-brand-primary/15 flex items-center justify-center text-brand-primary mb-3.5 group-hover:scale-110 transition-transform duration-300">
-                  <UploadCloud className="w-5.5 h-5.5" />
+                <div className="w-9 h-9 rounded-xl bg-brand-primary/10 border border-brand-primary/15 flex items-center justify-center text-brand-primary mb-2 group-hover:scale-110 transition-transform duration-300">
+                  <UploadCloud className="w-4.5 h-4.5" />
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-0.5">
                   <p className="text-xs font-bold text-on-surface">{t('vaultForm.attachment.dropTitle')}</p>
                   <p className="text-[10px] text-on-surface-variant leading-relaxed max-w-xs">
                     {t('vaultForm.attachment.dropDescription')}

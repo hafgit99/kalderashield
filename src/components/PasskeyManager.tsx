@@ -94,13 +94,13 @@ export function PasskeyManager({
   };
 
   return (
-    <div className="glass-panel p-4 sm:p-6 rounded-2xl md:col-span-1 space-y-4" id="passkey-manager">
+    <div className="surface-panel surface-panel-highlight p-4 sm:p-6 rounded-2xl md:col-span-1 space-y-4" id="passkey-manager">
       <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2 border-b border-outline-variant/10 pb-2">
         <Fingerprint className="w-4 h-4 text-brand-primary" />
         <span>{t('passkey.tab.title')}</span>
       </h3>
       <p className="text-xs text-on-surface-variant leading-relaxed">{t('passkey.tab.description')}</p>
-      <div className="text-xs flex items-center gap-2 border border-outline-variant/15 rounded-lg px-3 py-2 bg-[#0d0f0d]" id="passkey-capability">
+      <div className="text-xs flex items-center gap-2 border border-outline-variant/15 rounded-lg px-3 py-2 bg-surface-lowest" id="passkey-capability">
         {capability === null ? (
           <span className="text-on-surface-variant">{t('passkey.status.unavailable')}</span>
         ) : !capability.available ? (
@@ -117,7 +117,7 @@ export function PasskeyManager({
         <span>{t('passkey.create.rpIdOriginMismatch')}</span>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border border-outline-variant/15 rounded-xl p-3 bg-[#0d0f0d]/80">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border border-outline-variant/15 rounded-xl p-3 bg-surface-lowest/80">
         <label className="space-y-1 text-[11px] text-on-surface-variant">
           <span className="flex items-center justify-between gap-2">
             <span>{t('passkey.create.rpIdLabel')}</span>
@@ -197,7 +197,7 @@ export function PasskeyManager({
           records.map((record) => (
             <div
               key={record.credentialId}
-              className="border border-outline-variant/15 rounded-lg p-3 bg-[#0d0f0d] space-y-2"
+              className="border border-outline-variant/15 rounded-xl p-3 bg-surface-lowest space-y-2"
               data-testid="passkey-record"
               data-credential-id={record.credentialId}
             >

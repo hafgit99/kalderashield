@@ -38,8 +38,8 @@ export default function VaultItemSideInfo({ item }: VaultItemSideInfoProps) {
 
   return (
     <div className="space-y-3 sm:space-y-4 text-left">
-      <div className="glass-panel p-4 sm:p-5 rounded-xl space-y-3">
-        <label className="block text-[11px] font-bold tracking-wider text-on-surface-variant uppercase mb-2">
+      <div className="surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl space-y-3">
+        <label className="block text-[10px] font-bold tracking-widest text-on-surface-variant uppercase mb-2">
           {t('detail.side.title')}
         </label>
         <div className="flex justify-between items-center gap-2 text-xs">
@@ -101,9 +101,9 @@ export default function VaultItemSideInfo({ item }: VaultItemSideInfoProps) {
       </div>
 
       {item.category !== 'secure_note' && (
-        <div className="bg-surface-high p-4 sm:p-5 rounded-xl border border-outline-variant/10 space-y-2">
-          <h5 className="font-bold text-xs uppercase tracking-wider text-on-surface">{t('detail.side.notesTitle')}</h5>
-          <p className="text-xs text-on-surface-variant italic leading-relaxed break-words whitespace-pre-wrap">
+        <div className="surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl space-y-2.5">
+          <h5 className="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant">{t('detail.side.notesTitle')}</h5>
+          <p className="text-xs text-on-surface-variant leading-relaxed break-words whitespace-pre-wrap bg-surface-lowest/75 border border-outline-variant/15 rounded-xl p-3">
             {item.notes || t('detail.side.emptyNotes')}
           </p>
         </div>
