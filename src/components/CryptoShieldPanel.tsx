@@ -86,7 +86,7 @@ export default function CryptoShieldPanel({ compact = false }: CryptoShieldPanel
           </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-on-surface-variant">
+        <div className="grid grid-cols-2 gap-2 sm:gap-2.5 text-xs text-on-surface-variant">
           <div className="rounded-xl bg-surface-low/80 border border-outline-variant/15 p-3 space-y-1.5 min-w-0">
             <span className="block text-[10px] font-semibold uppercase tracking-wider text-on-surface-variant truncate">
               {t('dashboard.crypto.engine')}
