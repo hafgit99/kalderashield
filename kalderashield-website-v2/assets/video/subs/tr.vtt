@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (Turkish)
 
 1
-00:00:00.450 --> 00:00:12.474
-Çoğu şifre yöneticisi verilerinizi başkasının bulutuna emanet etmenizi ister. KalderaShield 7.2 ile tanışın — sırlarınızın cihazınızdan asla çıkmadığı, açık kaynaklı yerel şifre kasası.
+00:00:00.550 --> 00:00:04.313
+Çoğu şifre yöneticisi verilerinizi başkasının bulutuna emanet etmenizi ister.
 
 2
-00:00:13.174 --> 00:00:25.894
-Caldera Forge ve Obsidian Emerald temalarıyla baştan tasarlandı. Tek tıkla tema değiştirin, koruma skorunuzu izleyin ve canlı iki faktörlü doğrulama kodlarını doğrudan panelden kopyalayın.
+00:00:04.684 --> 00:00:09.658
+KalderaShield 7.2 ile tanışın — açık kaynaklı, yerel öncelikli kasa
 
 3
-00:00:26.594 --> 00:00:46.610
-Bugün ve kuantum sonrası çağ için geliştirildi. Her kayıt AES-256-GCM, Argon2id ve 256-bit Gizli Anahtar ile izole edilir; NIST ML-KEM-768 ve ML-DSA-65 kriptografisiyle güçlendirilir.
+00:00:09.698 --> 00:00:12.094
+sırlarınız cihazınızdan asla dışarı çıkmaz.
 
 4
-00:00:47.310 --> 00:00:58.758
-Yerel Güvenlik Denetimi; zayıf, tekrarlanan, eski ve güvensiz parolaları sürekli tarar ve şifrelerinizi asla internete göndermeden tek tıkla çözüm sunar.
+00:00:13.274 --> 00:00:17.981
+Caldera Forge ve Obsidian Emerald temalarıyla baştan tasarlandı.
 
 5
-00:00:59.458 --> 00:01:12.922
-Canlı entropi analiziyle kırılması imkansız parolalar üretin; giriş bilgilerini, ödeme kartlarını, passkey anahtarlarını, kimlikleri, notları ve 250 MB'a kadar şifreli dosyaları saklayın.
+00:00:18.352 --> 00:00:21.872
+Tek tıkla tema değiştirin, koruma skorunuzu canlı izleyin
 
 6
-00:01:13.622 --> 00:01:27.950
-Yeni 7 sekmeli Ayarlar Stüdyosunda her şeyi kontrol edin — donanım biyometrik kilidi, Passkey yönetimi, 24 kelimelik BIP-39 Kurtarma Kiti, sürüm geçmişi ve isteğe bağlı E2EE eşitleme.
+00:00:22.114 --> 00:00:25.494
+ve canlı 2FA kodlarını doğrudan kontrol panelinden kopyalayın.
 
 7
-00:01:28.650 --> 00:01:40.698
-Yenilenen tarayıcı eklentisi, yerel Native Messaging ile doğrudan masaüstü kasanıza bağlanır — satır içi şifre üretici, oltalama koruması ve akıllı 2FA otomatik doldurma sunar.
+00:00:26.694 --> 00:00:29.105
+Bugün ve kuantum sonrası çağ için geliştirildi.
 
 8
-00:01:41.398 --> 00:01:52.894
-Yerel Android Otomatik Doldurma, donanım biyometrik kilidi, ekran görüntüsü engelleme ve tek elle hızlı kullanım için yenilenen mobil arayüzle kasanızı her yere taşıyın.
+00:00:29.476 --> 00:00:38.557
+Her kayıt AES-256-GCM, Argon2id ve 256-bit Gizli Anahtar ile izole edilir,
 
 9
-00:01:53.594 --> 00:02:12.338
-Apache 2.0 açık kaynak lisanslı, 2.600'den fazla otomatik test ve 12 dil desteğiyle. Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux ve Android'de. Anahtarlarınız. Cihazınız. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+NIST ML-KEM-768 ve ML-DSA-65 kriptografisiyle güçlendirilir.
+
+10
+00:00:47.410 --> 00:00:53.953
+Yerel Güvenlik Denetimi; zayıf, tekrarlanan, eski ve güvensiz parolaları sürekli tarar —
+
+11
+00:00:54.272 --> 00:00:58.379
+şifrelerinizi asla internete göndermeden net çözümler sunar.
+
+12
+00:00:59.558 --> 00:01:04.010
+Canlı entropi analiziyle kırılması imkansız parolalar ve parola cümleleri üretin,
+
+13
+00:01:04.239 --> 00:01:09.328
+giriş bilgilerini, ödeme kartlarını, passkey anahtarlarını, kimlikleri ve notları saklayın,
+
+14
+00:01:09.379 --> 00:01:12.543
+ve 250 MB'a kadar şifreli dosyaları güvenle depolayın.
+
+15
+00:01:13.722 --> 00:01:16.783
+Yeni 7 sekmeli Ayarlar Stüdyosunda her şeyi tek yerden yönetin —
+
+16
+00:01:17.179 --> 00:01:23.582
+donanım biyometrik kilidi, Passkey yönetimi, 24 kelimelik BIP-39 Kurtarma Kiti,
+
+17
+00:01:24.015 --> 00:01:27.574
+sürüm geçmişi anlık görüntüleri ve isteğe bağlı E2EE eşitleme ile.
+
+18
+00:01:28.750 --> 00:01:34.082
+Yenilenen tarayıcı eklentisi, yerel Native Messaging ile doğrudan masaüstü kasanıza bağlanır —
+
+19
+00:01:34.184 --> 00:01:40.319
+satır içi şifre üretici, oltalama koruması ve akıllı 2FA otomatik doldurma sunar.
+
+20
+00:01:41.498 --> 00:01:44.853
+Yerel Android Otomatik Doldurma ile kasanızı her yere taşıyın,
+
+21
+00:01:45.197 --> 00:01:48.781
+donanım anahtar deposu biyometrisi ve ekran görüntüsü engelleme,
+
+22
+00:01:49.049 --> 00:01:52.518
+ve tek elle hızlı kullanım için yenilenen mobil arayüzle.
+
+23
+00:01:53.694 --> 00:02:02.024
+Apache 2.0 açık kaynak lisanslı, 2.600'den fazla otomatik test ve 12 dil desteğiyle.
+
+24
+00:02:02.064 --> 00:02:08.567
+Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux ve Android'de.
+
+25
+00:02:08.607 --> 00:02:11.922
+Anahtarlarınız. Cihazınız. KalderaShield.

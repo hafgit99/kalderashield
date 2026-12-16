@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (French)
 
 1
-00:00:00.450 --> 00:00:12.474
-La plupart des gestionnaires exigent de confier vos secrets au cloud. Voici KalderaShield 7.2 — un coffre local et open source qui ne quitte jamais votre appareil.
+00:00:00.550 --> 00:00:04.313
+La plupart des gestionnaires exigent de confier vos secrets au cloud.
 
 2
-00:00:13.174 --> 00:00:25.894
-Entièrement repensé avec les thèmes Caldera Forge et Obsidian Emerald. Changez de palette en un clic, suivez votre score et copiez vos codes 2FA en direct depuis le tableau de bord.
+00:00:04.684 --> 00:00:09.658
+Voici KalderaShield 7.2 — un coffre local et open source
 
 3
-00:00:26.594 --> 00:00:46.610
-Conçu pour aujourd'hui et l'ère post-quantique. Chaque entrée est isolée par AES-256-GCM, Argon2id et une clé secrète 256 bits, renforcée par NIST ML-KEM-768 et ML-DSA-65.
+00:00:09.698 --> 00:00:12.094
+où vos secrets ne quittent jamais votre appareil.
 
 4
-00:00:47.310 --> 00:00:58.758
-L'audit de sécurité local détecte en continu les mots de passe faibles, réutilisés, anciens ou non sécurisés — avec des correctifs clairs, sans jamais rien envoyer sur internet.
+00:00:13.274 --> 00:00:17.981
+Entièrement repensé avec les thèmes Caldera Forge et Obsidian Emerald.
 
 5
-00:00:59.458 --> 00:01:12.922
-Générez des mots de passe incassables avec analyse d'entropie en direct, et conservez identifiants, cartes, passkeys, notes sécurisées et fichiers chiffrés jusqu'à 250 Mo.
+00:00:18.352 --> 00:00:21.872
+Changez de palette en un clic, suivez votre score de protection
 
 6
-00:01:13.622 --> 00:01:27.950
-Tout est organisé dans le nouveau studio de paramètres à 7 onglets : déverrouillage biométrique, Passkeys, kit BIP-39 de 24 mots, instantanés et synchronisation E2EE optionnelle.
+00:00:22.114 --> 00:00:25.494
+et copiez vos codes 2FA en direct depuis le tableau de bord.
 
 7
-00:01:28.650 --> 00:01:40.698
-L'extension repensée se connecte directement à votre coffre local via Native Messaging — avec générateur intégré, protection anti-phishing et remplissage 2FA intelligent.
+00:00:26.694 --> 00:00:29.105
+Conçu pour aujourd'hui et l'ère post-quantique.
 
 8
-00:01:41.398 --> 00:01:52.894
-Emportez votre coffre partout sur Android avec le remplissage natif, la biométrie matérielle, le blocage des captures d'écran et une interface mobile fluide.
+00:00:29.476 --> 00:00:38.557
+Chaque entrée est isolée par AES-256-GCM, Argon2id et clé secrète 256 bits,
 
 9
-00:01:53.594 --> 00:02:12.338
-Open source sous licence Apache 2.0, validé par plus de 2 600 tests automatisés et 12 langues. Disponible sur Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux et Android. Vos clés. Votre appareil. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+renforcée par la cryptographie NIST ML-KEM-768 et ML-DSA-65.
+
+10
+00:00:47.410 --> 00:00:53.953
+L'audit local détecte en continu les mots de passe faibles, réutilisés, anciens ou risqués —
+
+11
+00:00:54.272 --> 00:00:58.379
+avec des correctifs clairs, sans jamais envoyer vos mots de passe en ligne.
+
+12
+00:00:59.558 --> 00:01:04.010
+Créez des mots de passe incassables avec analyse d'entropie en direct,
+
+13
+00:01:04.239 --> 00:01:09.328
+et stockez identifiants, cartes, passkeys, identités, notes sécurisées
+
+14
+00:01:09.379 --> 00:01:12.543
+et fichiers chiffrés jusqu'à 250 mégaoctets.
+
+15
+00:01:13.722 --> 00:01:16.783
+Organisez tout dans le nouveau studio de paramètres à 7 onglets :
+
+16
+00:01:17.179 --> 00:01:23.582
+déverrouillage biométrique, Passkeys, kit BIP-39 de 24 mots,
+
+17
+00:01:24.015 --> 00:01:27.574
+instantanés versionnés et synchronisation E2EE optionnelle.
+
+18
+00:01:28.750 --> 00:01:34.082
+L'extension repensée se connecte directement à votre coffre local via Native Messaging —
+
+19
+00:01:34.184 --> 00:01:40.319
+avec générateur intégré, protection anti-phishing et remplissage 2FA intelligent.
+
+20
+00:01:41.498 --> 00:01:44.853
+Emportez votre coffre partout sur Android avec le remplissage natif,
+
+21
+00:01:45.197 --> 00:01:48.781
+biométrie matérielle, blocage des captures d'écran
+
+22
+00:01:49.049 --> 00:01:52.518
+et une interface mobile fluide pensée pour une utilisation à une main.
+
+23
+00:01:53.694 --> 00:02:02.024
+Open source sous Apache 2.0, validé par plus de 2 600 tests et 12 langues.
+
+24
+00:02:02.064 --> 00:02:08.567
+Disponible sur Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux et Android.
+
+25
+00:02:08.607 --> 00:02:11.922
+Vos clés. Votre appareil. KalderaShield.

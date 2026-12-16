@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (German)
 
 1
-00:00:00.450 --> 00:00:12.474
-Die meisten Passwortmanager verlangen Vertrauen in fremde Clouds. Das ist KalderaShield 7.2 — ein quelloffener, lokaler Tresor, bei dem Ihre Daten Ihr Gerät nie verlassen.
+00:00:00.550 --> 00:00:04.313
+Die meisten Passwortmanager verlangen Vertrauen in fremde Clouds.
 
 2
-00:00:13.174 --> 00:00:25.894
-Von Grund auf neu gestaltet mit den Themes Caldera Forge und Obsidian Emerald. Wechseln Sie per Klick die Palette, prüfen Sie Ihren Schutz-Score und kopieren Sie Live-2FA-Codes direkt im Dashboard.
+00:00:04.684 --> 00:00:09.658
+Das ist KalderaShield 7.2 — ein quelloffener, lokaler Tresor,
 
 3
-00:00:26.594 --> 00:00:46.610
-Entwickelt für heute und das Post-Quanten-Zeitalter. Jeder Eintrag wird mit AES-256-GCM, Argon2id und einem 256-Bit-Secret-Key isoliert — verstärkt durch NIST ML-KEM-768 und ML-DSA-65.
+00:00:09.698 --> 00:00:12.094
+bei dem Ihre Geheimnisse Ihr Gerät nie verlassen.
 
 4
-00:00:47.310 --> 00:00:58.758
-Das lokale Sicherheitsaudit erkennt schwache, wiederverwendete, veraltete und unsichere Zugangsdaten — mit klaren Lösungen, ohne jemals Passwörter ins Internet zu senden.
+00:00:13.274 --> 00:00:17.981
+Von Grund auf neu gestaltet mit Caldera Forge und Obsidian Emerald.
 
 5
-00:00:59.458 --> 00:01:12.922
-Erstellen Sie unknackbare Passwörter mit Live-Entropieanalyse und speichern Sie Logins, Zahlungskarten, Passkeys, Identitäten, sichere Notizen und verschlüsselte Dateien bis 250 MB.
+00:00:18.352 --> 00:00:21.872
+Wechseln Sie per Klick die Palette, prüfen Sie Ihren Schutz-Score
 
 6
-00:01:13.622 --> 00:01:27.950
-Alles übersichtlich im neuen 7-Tab-Einstellungsstudio — mit biometrischer Entsperrung, Passkeys, 24-Wörter-BIP-39-Notfallkit, Snapshots und optionaler E2EE-Synchronisierung.
+00:00:22.114 --> 00:00:25.494
+und kopieren Sie Live-2FA-Codes direkt aus Ihrem Dashboard.
 
 7
-00:01:28.650 --> 00:01:40.698
-Die neu gestaltete Browser-Erweiterung verbindet sich per lokalem Native Messaging direkt mit Ihrem Desktop-Tresor — mit Inline-Generator, Phishing-Schutz und intelligentem 2FA-Autofill.
+00:00:26.694 --> 00:00:29.105
+Entwickelt für heute und das Post-Quanten-Zeitalter.
 
 8
-00:01:41.398 --> 00:01:52.894
-Nehmen Sie Ihren Tresor auf Android überallhin mit — mit nativem Autofill, Hardware-Biometrie, Screenshot-Schutz und einer schnellen, einhändig bedienbaren Oberfläche.
+00:00:29.476 --> 00:00:38.557
+Jeder Eintrag wird mit AES-256-GCM, Argon2id und 256-Bit-Secret-Key isoliert,
 
 9
-00:01:53.594 --> 00:02:12.338
-Open Source unter Apache 2.0, abgesichert durch über 2.600 automatisierte Tests in 12 Sprachen. Verfügbar im Microsoft Store, Chrome Web Store, bei Firefox Add-ons, für Linux und Android. Ihre Schlüssel. Ihr Gerät. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+verstärkt durch NIST ML-KEM-768 und ML-DSA-65 Kryptografie.
+
+10
+00:00:47.410 --> 00:00:53.953
+Das lokale Sicherheitsaudit scannt kontinuierlich nach schwachen, doppelten und unsicheren Zugängen —
+
+11
+00:00:54.272 --> 00:00:58.379
+mit klaren Lösungen, ohne Passwörter jemals ins Internet zu senden.
+
+12
+00:00:59.558 --> 00:01:04.010
+Erstellen Sie unknackbare Passwörter mit Live-Entropieanalyse
+
+13
+00:01:04.239 --> 00:01:09.328
+und speichern Sie Logins, Zahlungskarten, Passkeys, Identitäten, sichere Notizen
+
+14
+00:01:09.379 --> 00:01:12.543
+und verschlüsselte Dateien bis 250 Megabyte.
+
+15
+00:01:13.722 --> 00:01:16.783
+Organisieren Sie alles im neuen 7-Tab-Einstellungsstudio —
+
+16
+00:01:17.179 --> 00:01:23.582
+mit biometrischer Entsperrung, Passkeys, 24-Wörter-BIP-39-Notfallkit,
+
+17
+00:01:24.015 --> 00:01:27.574
+versionierten Snapshots und optionaler E2EE-Synchronisierung.
+
+18
+00:01:28.750 --> 00:01:34.082
+Die neu gestaltete Browser-Erweiterung verbindet sich per Native Messaging direkt mit Ihrem Tresor —
+
+19
+00:01:34.184 --> 00:01:40.319
+mit Inline-Generator, Phishing-Schutz und intelligentem 2FA-Autofill.
+
+20
+00:01:41.498 --> 00:01:44.853
+Nehmen Sie Ihren Tresor auf Android mit nativem Autofill überallhin mit,
+
+21
+00:01:45.197 --> 00:01:48.781
+Hardware-Biometrie, Screenshot-Schutz
+
+22
+00:01:49.049 --> 00:01:52.518
+und einer schnellen, einhändig bedienbaren mobilen Oberfläche.
+
+23
+00:01:53.694 --> 00:02:02.024
+Open Source unter Apache 2.0, abgesichert durch über 2.600 Tests und 12 Sprachen.
+
+24
+00:02:02.064 --> 00:02:08.567
+Verfügbar im Microsoft Store, Chrome Web Store, bei Firefox Add-ons, für Linux und Android.
+
+25
+00:02:08.607 --> 00:02:11.922
+Ihre Schlüssel. Ihr Gerät. KalderaShield.

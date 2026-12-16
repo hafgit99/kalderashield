@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (Spanish)
 
 1
-00:00:00.450 --> 00:00:12.474
-La mayoría de los gestores te piden confiar en la nube de terceros. Conoce KalderaShield 7.2: una bóveda local y de código abierto donde tus claves nunca salen de tu dispositivo.
+00:00:00.550 --> 00:00:04.313
+La mayoría de los gestores te piden confiar en la nube de terceros.
 
 2
-00:00:13.174 --> 00:00:25.894
-Rediseñado desde cero con los temas Caldera Forge y Obsidian Emerald. Cambia de paleta en un clic, vigila tu puntuación y copia códigos 2FA en vivo desde el panel.
+00:00:04.684 --> 00:00:09.658
+Conoce KalderaShield 7.2: una bóveda local y de código abierto
 
 3
-00:00:26.594 --> 00:00:46.610
-Construido para hoy y la era poscuántica. Cada registro se aísla con AES-256-GCM, Argon2id y una clave secreta de 256 bits, reforzado con NIST ML-KEM-768 y ML-DSA-65.
+00:00:09.698 --> 00:00:12.094
+donde tus secretos nunca salen de tu dispositivo.
 
 4
-00:00:47.310 --> 00:00:58.758
-La auditoría de seguridad local analiza continuamente claves débiles, repetidas, antiguas o inseguras, ofreciendo soluciones claras sin enviar nunca tus contraseñas a internet.
+00:00:13.274 --> 00:00:17.981
+Rediseñado desde cero con los temas Caldera Forge y Obsidian Emerald.
 
 5
-00:00:59.458 --> 00:01:12.922
-Genera contraseñas indescifrables con análisis de entropía en vivo y guarda accesos, tarjetas, passkeys, identidades, notas seguras y archivos cifrados de hasta 250 MB.
+00:00:18.352 --> 00:00:21.872
+Cambia de paleta en un clic, vigila tu puntuación de seguridad
 
 6
-00:01:13.622 --> 00:01:27.950
-Controla todo en el nuevo estudio de ajustes de 7 pestañas: desbloqueo biométrico, Passkeys, kit de recuperación BIP-39 de 24 palabras, instantáneas y sincronización E2EE opcional.
+00:00:22.114 --> 00:00:25.494
+y copia códigos 2FA en vivo directamente desde tu panel.
 
 7
-00:01:28.650 --> 00:01:40.698
-La extensión rediseñada se conecta directamente a tu bóveda local mediante Native Messaging, con generador integrado, protección antiphishing y autocompletado inteligente de 2FA.
+00:00:26.694 --> 00:00:29.105
+Construido para hoy y la era poscuántica.
 
 8
-00:01:41.398 --> 00:01:52.894
-Lleva tu bóveda a todas partes en Android con autocompletado nativo, biometría de hardware, bloqueo de capturas de pantalla y una interfaz móvil rápida para una mano.
+00:00:29.476 --> 00:00:38.557
+Cada registro se aísla con AES-256-GCM, Argon2id y clave secreta de 256 bits,
 
 9
-00:01:53.594 --> 00:02:12.338
-Código abierto bajo Apache 2.0, respaldado por más de 2.600 pruebas automáticas y 12 idiomas. Disponible en Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux y Android. Tus claves. Tu dispositivo. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+reforzado con criptografía NIST ML-KEM-768 y ML-DSA-65.
+
+10
+00:00:47.410 --> 00:00:53.953
+La auditoría local escanea continuamente claves débiles, repetidas, antiguas o inseguras,
+
+11
+00:00:54.272 --> 00:00:58.379
+ofreciendo soluciones claras sin enviar nunca tus contraseñas a internet.
+
+12
+00:00:59.558 --> 00:01:04.010
+Crea contraseñas indescifrables con análisis de entropía en vivo,
+
+13
+00:01:04.239 --> 00:01:09.328
+y guarda accesos, tarjetas, passkeys, identidades, notas seguras
+
+14
+00:01:09.379 --> 00:01:12.543
+y archivos cifrados de hasta 250 megabytes.
+
+15
+00:01:13.722 --> 00:01:16.783
+Organiza todo en el nuevo estudio de ajustes de 7 pestañas:
+
+16
+00:01:17.179 --> 00:01:23.582
+desbloqueo biométrico, Passkeys, kit de recuperación BIP-39 de 24 palabras,
+
+17
+00:01:24.015 --> 00:01:27.574
+instantáneas con historial y sincronización E2EE opcional.
+
+18
+00:01:28.750 --> 00:01:34.082
+La extensión rediseñada se conecta directamente a tu bóveda local mediante Native Messaging,
+
+19
+00:01:34.184 --> 00:01:40.319
+con generador integrado, protección antiphishing y autocompletado inteligente de 2FA.
+
+20
+00:01:41.498 --> 00:01:44.853
+Lleva tu bóveda a todas partes en Android con autocompletado nativo,
+
+21
+00:01:45.197 --> 00:01:48.781
+biometría de hardware, bloqueo de capturas de pantalla
+
+22
+00:01:49.049 --> 00:01:52.518
+y una interfaz móvil ágil diseñada para una sola mano.
+
+23
+00:01:53.694 --> 00:02:02.024
+Código abierto bajo Apache 2.0, respaldado por más de 2.600 pruebas y 12 idiomas.
+
+24
+00:02:02.064 --> 00:02:08.567
+Disponible en Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux y Android.
+
+25
+00:02:08.607 --> 00:02:11.922
+Tus claves. Tu dispositivo. KalderaShield.

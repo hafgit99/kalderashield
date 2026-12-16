@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (English)
 
 1
-00:00:00.450 --> 00:00:12.474
-Most password managers ask you to trust a stranger's cloud. Meet KalderaShield 7.2 — an open-source, local-first vault where your secrets never leave your device.
+00:00:00.550 --> 00:00:04.313
+Most password managers ask you to trust a stranger's cloud.
 
 2
-00:00:13.174 --> 00:00:25.894
-Redesigned from the ground up with Caldera Forge and Obsidian Emerald themes. Switch palettes in one click, monitor your protection score, and copy live two-factor codes right from your dashboard.
+00:00:04.684 --> 00:00:09.658
+Meet KalderaShield 7.2 — an open-source, local-first vault
 
 3
-00:00:26.594 --> 00:00:46.610
-Built for today and the post-quantum era. Every entry is isolated with AES-256-GCM, Argon2id, and a 256-bit Secret Key, reinforced by NIST ML-KEM-768 and ML-DSA-65 cryptography.
+00:00:09.698 --> 00:00:12.094
+where your secrets never leave your device.
 
 4
-00:00:47.310 --> 00:00:58.758
-The local Security Audit continuously scans for weak, reused, stale, and insecure credentials — surfacing clear fixes without ever sending your passwords to the internet.
+00:00:13.274 --> 00:00:17.981
+Redesigned from the ground up with Caldera Forge and Obsidian Emerald themes.
 
 5
-00:00:59.458 --> 00:01:12.922
-Create uncrackable passwords and passphrases with live entropy analysis, and store logins, payment cards, passkeys, identities, secure notes, and encrypted files up to 250 megabytes.
+00:00:18.352 --> 00:00:21.872
+Switch palettes in one click, monitor your protection score,
 
 6
-00:01:13.622 --> 00:01:27.950
-Organize everything in the new seven-tab Settings Studio — with hardware biometric unlock, Passkeys, a 24-word BIP-39 Recovery Kit, versioned snapshots, and optional end-to-end encrypted sync.
+00:00:22.114 --> 00:00:25.494
+and copy live two-factor codes right from your dashboard.
 
 7
-00:01:28.650 --> 00:01:40.698
-The redesigned browser extension connects directly to your desktop vault via local Native Messaging — featuring inline password generation, anti-phishing protection, and smart two-factor autofill.
+00:00:26.694 --> 00:00:29.105
+Built for today and the post-quantum era.
 
 8
-00:01:41.398 --> 00:01:52.894
-Take your vault anywhere on Android with native Autofill, hardware keystore biometrics, screen-capture protection, and a streamlined mobile interface built for one-handed speed.
+00:00:29.476 --> 00:00:38.557
+Every entry is isolated with AES-256-GCM, Argon2id, and a 256-bit Secret Key,
 
 9
-00:01:53.594 --> 00:02:12.338
-Open source under Apache 2.0, backed by over 2,600 automated tests and 12 languages. Available on Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux, and Android. Your keys. Your device. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+reinforced by NIST ML-KEM-768 and ML-DSA-65 cryptography.
+
+10
+00:00:47.410 --> 00:00:53.953
+The local Security Audit continuously scans for weak, reused, stale, and insecure credentials —
+
+11
+00:00:54.272 --> 00:00:58.379
+surfacing clear fixes without ever sending your passwords to the internet.
+
+12
+00:00:59.558 --> 00:01:04.010
+Create uncrackable passwords and passphrases with live entropy analysis,
+
+13
+00:01:04.239 --> 00:01:09.328
+and store logins, payment cards, passkeys, identities, secure notes,
+
+14
+00:01:09.379 --> 00:01:12.543
+and encrypted files up to 250 megabytes.
+
+15
+00:01:13.722 --> 00:01:16.783
+Organize everything in the new seven-tab Settings Studio —
+
+16
+00:01:17.179 --> 00:01:23.582
+with hardware biometric unlock, Passkeys, a 24-word BIP-39 Recovery Kit,
+
+17
+00:01:24.015 --> 00:01:27.574
+versioned snapshots, and optional end-to-end encrypted sync.
+
+18
+00:01:28.750 --> 00:01:34.082
+The redesigned browser extension connects directly to your desktop vault via local Native Messaging —
+
+19
+00:01:34.184 --> 00:01:40.319
+featuring inline password generation, anti-phishing protection, and smart two-factor autofill.
+
+20
+00:01:41.498 --> 00:01:44.853
+Take your vault anywhere on Android with native Autofill,
+
+21
+00:01:45.197 --> 00:01:48.781
+hardware keystore biometrics, screen-capture protection,
+
+22
+00:01:49.049 --> 00:01:52.518
+and a streamlined mobile interface built for one-handed speed.
+
+23
+00:01:53.694 --> 00:02:02.024
+Open source under Apache 2.0, backed by over 2,600 automated tests and 12 languages.
+
+24
+00:02:02.064 --> 00:02:08.567
+Available on Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux, and Android.
+
+25
+00:02:08.607 --> 00:02:11.922
+Your keys. Your device. KalderaShield.

@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (Italian)
 
 1
-00:00:00.450 --> 00:00:12.474
-Quasi tutti i gestori chiedono di fidarti di un cloud esterno. Ecco KalderaShield 7.2 — un vault locale e open source che non lascia mai il tuo dispositivo.
+00:00:00.550 --> 00:00:04.313
+Quasi tutti i gestori chiedono di fidarti di un cloud esterno.
 
 2
-00:00:13.174 --> 00:00:25.894
-Riprogettato da zero con i temi Caldera Forge e Obsidian Emerald. Cambia palette con un clic, controlla il punteggio di sicurezza e copia i codici 2FA in tempo reale dalla dashboard.
+00:00:04.684 --> 00:00:09.658
+Ecco KalderaShield 7.2 — un vault locale e open source
 
 3
-00:00:26.594 --> 00:00:46.610
-Progettato per oggi e per l'era post-quantistica. Ogni voce è isolata con AES-256-GCM, Argon2id e una chiave segreta a 256 bit, rafforzata da NIST ML-KEM-768 e ML-DSA-65.
+00:00:09.698 --> 00:00:12.094
+dove i tuoi segreti non lasciano mai il dispositivo.
 
 4
-00:00:47.310 --> 00:00:58.758
-L'audit di sicurezza locale rileva continuamente password deboli, riutilizzate, datate o insicure, offrendo soluzioni immediate senza mai inviare nulla su internet.
+00:00:13.274 --> 00:00:17.981
+Riprogettato da zero con i temi Caldera Forge e Obsidian Emerald.
 
 5
-00:00:59.458 --> 00:01:12.922
-Genera password indistruttibili con analisi dell'entropia in tempo reale e salva credenziali, carte, passkey, identità, note sicure e file cifrati fino a 250 MB.
+00:00:18.352 --> 00:00:21.872
+Cambia palette con un clic, controlla il punteggio di sicurezza
 
 6
-00:01:13.622 --> 00:01:27.950
-Gestisci tutto nel nuovo studio impostazioni a 7 schede: sblocco biometrico, Passkey, kit di recupero BIP-39 da 24 parole, snapshot e sincronizzazione E2EE opzionale.
+00:00:22.114 --> 00:00:25.494
+e copia i codici 2FA in tempo reale dalla dashboard.
 
 7
-00:01:28.650 --> 00:01:40.698
-L'estensione rinnovata si collega direttamente al vault locale via Native Messaging — con generatore integrato, protezione anti-phishing e compilazione 2FA intelligente.
+00:00:26.694 --> 00:00:29.105
+Progettato per oggi e per l'era post-quantistica.
 
 8
-00:01:41.398 --> 00:01:52.894
-Porta il tuo vault ovunque su Android con compilazione nativa, biometria hardware, blocco degli screenshot e un'interfaccia mobile veloce per l'uso con una sola mano.
+00:00:29.476 --> 00:00:38.557
+Ogni voce è isolata con AES-256-GCM, Argon2id e chiave segreta a 256 bit,
 
 9
-00:01:53.594 --> 00:02:12.338
-Open source con licenza Apache 2.0, verificato da oltre 2.600 test automatici e 12 lingue. Disponibile su Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android. Le tue chiavi. Il tuo dispositivo. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+rafforzata dalla crittografia NIST ML-KEM-768 e ML-DSA-65.
+
+10
+00:00:47.410 --> 00:00:53.953
+L'audit locale rileva continuamente password deboli, riutilizzate, datate o insicure —
+
+11
+00:00:54.272 --> 00:00:58.379
+offrendo soluzioni immediate senza mai inviare le password su internet.
+
+12
+00:00:59.558 --> 00:01:04.010
+Crea password indistruttibili con analisi dell'entropia in tempo reale,
+
+13
+00:01:04.239 --> 00:01:09.328
+e conserva credenziali, carte, passkey, identità, note sicure
+
+14
+00:01:09.379 --> 00:01:12.543
+e file cifrati fino a 250 megabyte.
+
+15
+00:01:13.722 --> 00:01:16.783
+Organizza tutto nel nuovo studio impostazioni a 7 schede:
+
+16
+00:01:17.179 --> 00:01:23.582
+sblocco biometrico, Passkey, kit di recupero BIP-39 da 24 parole,
+
+17
+00:01:24.015 --> 00:01:27.574
+snapshot versionati e sincronizzazione E2EE opzionale.
+
+18
+00:01:28.750 --> 00:01:34.082
+L'estensione rinnovata si collega direttamente al vault locale via Native Messaging —
+
+19
+00:01:34.184 --> 00:01:40.319
+con generatore integrato, protezione anti-phishing e compilazione 2FA intelligente.
+
+20
+00:01:41.498 --> 00:01:44.853
+Porta il tuo vault ovunque su Android con la compilazione nativa,
+
+21
+00:01:45.197 --> 00:01:48.781
+biometria hardware, blocco degli screenshot
+
+22
+00:01:49.049 --> 00:01:52.518
+e un'interfaccia mobile veloce pensata per l'uso con una mano.
+
+23
+00:01:53.694 --> 00:02:02.024
+Open source con licenza Apache 2.0, verificato da oltre 2.600 test e 12 lingue.
+
+24
+00:02:02.064 --> 00:02:08.567
+Disponibile su Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android.
+
+25
+00:02:08.607 --> 00:02:11.922
+Le tue chiavi. Il tuo dispositivo. KalderaShield.

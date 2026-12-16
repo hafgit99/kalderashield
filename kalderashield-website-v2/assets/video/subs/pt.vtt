@@ -3,37 +3,101 @@ WEBVTT
 NOTE KalderaShield v7.2.0 promo subtitles (Portuguese)
 
 1
-00:00:00.450 --> 00:00:12.474
-A maioria dos gerenciadores pede que você confie na nuvem de terceiros. Conheça o KalderaShield 7.2 — um cofre local e open source onde seus segredos nunca saem do dispositivo.
+00:00:00.550 --> 00:00:04.313
+A maioria dos gerenciadores pede que você confie na nuvem de terceiros.
 
 2
-00:00:13.174 --> 00:00:25.894
-Redesenhado do zero com os temas Caldera Forge e Obsidian Emerald. Alterne paletas em um clique, acompanhe sua pontuação e copie códigos 2FA ao vivo direto no painel.
+00:00:04.684 --> 00:00:09.658
+Conheça o KalderaShield 7.2 — um cofre local e open source
 
 3
-00:00:26.594 --> 00:00:46.610
-Feito para hoje e para a era pós-quântica. Cada item é isolado com AES-256-GCM, Argon2id e chave secreta de 256 bits, reforçado por NIST ML-KEM-768 e ML-DSA-65.
+00:00:09.698 --> 00:00:12.094
+onde seus segredos nunca saem do dispositivo.
 
 4
-00:00:47.310 --> 00:00:58.758
-A Auditoria de Segurança local verifica continuamente senhas fracas, repetidas, antigas ou inseguras — oferecendo correções claras sem nunca enviar suas senhas à internet.
+00:00:13.274 --> 00:00:17.981
+Redesenhado do zero com os temas Caldera Forge e Obsidian Emerald.
 
 5
-00:00:59.458 --> 00:01:12.922
-Crie senhas inquebráveis com análise de entropia ao vivo e armazene logins, cartões, passkeys, identidades, notas seguras e arquivos criptografados de até 250 MB.
+00:00:18.352 --> 00:00:21.872
+Alterne paletas em um clique, acompanhe sua pontuação
 
 6
-00:01:13.622 --> 00:01:27.950
-Controle tudo no novo estúdio de configurações com 7 abas: desbloqueio biométrico, Passkeys, kit de recuperação BIP-39 de 24 palavras, snapshots e sincronização E2EE opcional.
+00:00:22.114 --> 00:00:25.494
+e copie códigos 2FA ao vivo direto no painel.
 
 7
-00:01:28.650 --> 00:01:40.698
-A extensão redesenhada conecta-se diretamente ao cofre local via Native Messaging — com gerador integrado, proteção antiphishing e preenchimento inteligente de 2FA.
+00:00:26.694 --> 00:00:29.105
+Feito para hoje e para a era pós-quântica.
 
 8
-00:01:41.398 --> 00:01:52.894
-Leve seu cofre para qualquer lugar no Android com preenchimento nativo, biometria em hardware, proteção contra capturas de tela e uma interface móvel ágil.
+00:00:29.476 --> 00:00:38.557
+Cada item é isolado com AES-256-GCM, Argon2id e chave secreta de 256 bits,
 
 9
-00:01:53.594 --> 00:02:12.338
-Código aberto sob Apache 2.0, garantido por mais de 2.600 testes automatizados e 12 idiomas. Disponível na Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android. Suas chaves. Seu dispositivo. KalderaShield.
+00:00:39.055 --> 00:00:46.236
+reforçado com criptografia NIST ML-KEM-768 e ML-DSA-65.
+
+10
+00:00:47.410 --> 00:00:53.953
+A Auditoria local verifica continuamente senhas fracas, repetidas, antigas ou inseguras —
+
+11
+00:00:54.272 --> 00:00:58.379
+mostrando correções claras sem nunca enviar suas senhas à internet.
+
+12
+00:00:59.558 --> 00:01:04.010
+Crie senhas inquebráveis com análise de entropia ao vivo,
+
+13
+00:01:04.239 --> 00:01:09.328
+e armazene logins, cartões, passkeys, identidades, notas seguras
+
+14
+00:01:09.379 --> 00:01:12.543
+e arquivos criptografados de até 250 megabytes.
+
+15
+00:01:13.722 --> 00:01:16.783
+Organize tudo no novo estúdio de configurações com 7 abas:
+
+16
+00:01:17.179 --> 00:01:23.582
+desbloqueio biométrico, Passkeys, kit BIP-39 de 24 palavras,
+
+17
+00:01:24.015 --> 00:01:27.574
+snapshots com histórico e sincronização E2EE opcional.
+
+18
+00:01:28.750 --> 00:01:34.082
+A extensão redesenhada conecta-se diretamente ao cofre local via Native Messaging —
+
+19
+00:01:34.184 --> 00:01:40.319
+com gerador integrado, proteção antiphishing e preenchimento inteligente de 2FA.
+
+20
+00:01:41.498 --> 00:01:44.853
+Leve seu cofre para qualquer lugar no Android com preenchimento nativo,
+
+21
+00:01:45.197 --> 00:01:48.781
+biometria em hardware, proteção contra capturas de tela
+
+22
+00:01:49.049 --> 00:01:52.518
+e uma interface móvel ágil feita para uso com uma mão.
+
+23
+00:01:53.694 --> 00:02:02.024
+Código aberto sob Apache 2.0, com mais de 2.600 testes e 12 idiomas.
+
+24
+00:02:02.064 --> 00:02:08.567
+Disponível na Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android.
+
+25
+00:02:08.607 --> 00:02:11.922
+Suas chaves. Seu dispositivo. KalderaShield.
