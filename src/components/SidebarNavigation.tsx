@@ -37,7 +37,7 @@ export default function SidebarNavigation({
 
   return (
     <aside
-      className={`fixed left-0 top-0 h-full w-[240px] bg-surface-lowest border-r border-outline-variant/15 flex flex-col px-3.5 pb-4 safe-sidebar safe-bottom z-50 transition-transform duration-300 ${
+      className={`fixed left-0 top-0 h-full w-[256px] lg:w-[240px] bg-surface-lowest border-r border-outline-variant/15 flex flex-col px-3.5 pb-4 safe-sidebar safe-bottom z-50 shadow-2xl shadow-black/40 lg:shadow-none transition-transform duration-300 ${
         isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
       }`}
     >
@@ -103,10 +103,10 @@ export default function SidebarNavigation({
         <button
           data-testid="nav-trash-button"
           onClick={() => onTabChange('trash')}
-          className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg border text-sm font-semibold transition-all focus:outline-none cursor-pointer ${
+          className={`relative w-full flex items-center justify-between px-3 py-2.5 rounded-xl border text-sm font-semibold transition-all focus:outline-none cursor-pointer ${
             activeTab === 'trash'
-              ? 'bg-brand-primary/10 text-brand-primary border-brand-primary/20'
-              : 'text-on-surface-variant border-transparent hover:bg-surface-high/80 hover:text-on-surface'
+              ? 'bg-brand-primary/12 text-brand-primary border-brand-primary/25 before:absolute before:left-0 before:top-2 before:bottom-2 before:w-1 before:rounded-r-full before:bg-brand-primary'
+              : 'text-on-surface-variant border-transparent hover:bg-surface-high/70 hover:text-on-surface'
           }`}
         >
           <div className="flex items-center gap-3">
@@ -125,9 +125,9 @@ export default function SidebarNavigation({
         <button
           data-testid="nav-donate-button"
           onClick={() => onTabChange('donate')}
-          className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-all focus:outline-none cursor-pointer ${
+          className={`relative w-full flex items-center gap-2.5 px-3 py-2 rounded-xl border text-xs font-semibold transition-all focus:outline-none cursor-pointer ${
             activeTab === 'donate'
-              ? 'bg-brand-primary/10 text-brand-primary border-brand-primary/20'
+              ? 'bg-brand-primary/12 text-brand-primary border-brand-primary/25 before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-1 before:rounded-r-full before:bg-brand-primary'
               : 'text-on-surface-variant/85 border-transparent hover:bg-surface-high/70 hover:text-on-surface'
           }`}
         >
@@ -135,7 +135,7 @@ export default function SidebarNavigation({
           <span>{t('nav.donate')}</span>
         </button>
 
-        <div className="flex items-center justify-between px-3 py-2 text-on-surface-variant text-xs surface-card rounded-lg">
+        <div className="flex items-center justify-between px-3 py-2 text-on-surface-variant text-xs surface-card rounded-xl">
           <div className="flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-brand-primary shrink-0" />
             <span className="font-medium">{t('nav.systemHealth')}</span>
@@ -146,7 +146,7 @@ export default function SidebarNavigation({
         <button
           data-testid="lock-vault-button"
           onClick={onLock}
-          className="w-full flex items-center justify-between bg-surface-low border border-outline-variant/20 text-on-surface px-3 py-2.5 rounded-lg font-bold text-xs hover:bg-surface-high hover:border-outline-variant/35 transition-all cursor-pointer mb-[max(env(safe-area-inset-bottom),0px)]"
+          className="w-full flex items-center justify-between bg-surface-low border border-outline-variant/20 text-on-surface px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-surface-high hover:border-outline-variant/35 transition-all cursor-pointer mb-[max(env(safe-area-inset-bottom),0px)]"
         >
           <span className="flex items-center gap-2">
             <Lock className="w-4 h-4" />

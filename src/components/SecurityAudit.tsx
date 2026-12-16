@@ -448,75 +448,91 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
   ];
 
   return (
-    <div className="space-y-4 sm:space-y-6 max-w-5xl mx-auto pb-6">
-      <div className="flex items-center justify-between gap-3 mb-1 sm:mb-2">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-brand-tertiary/10 flex items-center justify-center border border-brand-tertiary/20">
+    <div className="space-y-4 sm:space-y-5 max-w-5xl mx-auto pb-8">
+      {/* Header Bento Card */}
+      <div className="surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-10 h-10 rounded-xl bg-brand-tertiary/12 flex items-center justify-center border border-brand-tertiary/25 shrink-0">
             <ShieldCheck className="w-5 h-5 text-brand-tertiary" />
           </div>
-          <div>
-            <h2 className="text-xl font-bold font-display text-on-surface">{t('securityAudit.title')}</h2>
-            <p className="hidden sm:block text-xs text-on-surface-variant">{t('securityAudit.subtitle')}</p>
+          <div className="min-w-0">
+            <h2 className="text-lg sm:text-xl font-extrabold font-display text-on-surface tracking-tight truncate">
+              {t('securityAudit.title')}
+            </h2>
+            <p className="text-xs text-on-surface-variant mt-0.5 leading-snug">
+              {t('securityAudit.subtitle')}
+            </p>
           </div>
         </div>
         {items.length > 0 && (
-          <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-on-surface-variant bg-surface-low border border-outline-variant/15 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold text-on-surface-variant bg-surface-lowest/90 border border-outline-variant/20 px-3 py-1.5 rounded-full shrink-0">
             {t('securityAudit.audited')}: {items.length} {t('securityAudit.item')}
           </span>
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      {/* Hero Row: Score Gauge + Trend Chart */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Main Score Visualizer */}
-        <div className={`lg:col-span-2 glass-panel p-4 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6 border-l-4 ${scoreFeedback.colorBorder}`}>
-          <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 w-full">
-            {/* Circular SVG dial */}
-            <div className="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0">
-              <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
-                <path
-                  className="text-surface-high stroke-current"
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  strokeWidth="3.2"
-                />
-                <path
-                  className={`${scoreFeedback.textColor} stroke-current transition-all duration-700`}
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                  fill="none"
-                  strokeDasharray={`${audit.score}, 100`}
-                  strokeLinecap="round"
-                  strokeWidth="3.2"
-                />
-              </svg>
-              <div
-                data-testid="security-audit-score"
-                className={`absolute inset-0 flex items-center justify-center font-mono font-bold text-lg sm:text-xl whitespace-nowrap tabular-nums ${scoreFeedback.textColor}`}
-              >
-                {formatPercent(audit.score, language)}
-              </div>
+        <div
+          className={`lg:col-span-7 surface-panel surface-panel-highlight p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row items-center gap-4 sm:gap-6 border-l-4 ${scoreFeedback.colorBorder}`}
+        >
+          {/* Circular SVG dial */}
+          <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0">
+            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36" aria-hidden="true">
+              <path
+                className="text-surface-high/80 stroke-current"
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                strokeWidth="3.2"
+              />
+              <path
+                className={`${scoreFeedback.textColor} stroke-current transition-all duration-700`}
+                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                fill="none"
+                strokeDasharray={`${audit.score}, 100`}
+                strokeLinecap="round"
+                strokeWidth="3.2"
+              />
+            </svg>
+            <div
+              data-testid="security-audit-score"
+              className={`absolute inset-0 flex items-center justify-center font-mono font-extrabold text-xl sm:text-2xl whitespace-nowrap tabular-nums ${scoreFeedback.textColor}`}
+            >
+              {formatPercent(audit.score, language)}
             </div>
-            <div className="text-center sm:text-left">
-              <h4 className="font-bold text-lg font-display text-on-surface">{scoreFeedback.title}</h4>
-              <p className="text-on-surface-variant text-xs sm:text-sm mt-1 max-w-lg leading-relaxed">{scoreFeedback.desc}</p>
-            </div>
+          </div>
+          <div className="text-center sm:text-left min-w-0">
+            <h4 className="font-extrabold text-base sm:text-lg font-display text-on-surface tracking-tight">
+              {scoreFeedback.title}
+            </h4>
+            <p className="text-on-surface-variant text-xs sm:text-sm mt-1.5 max-w-lg leading-relaxed">
+              {scoreFeedback.desc}
+            </p>
           </div>
         </div>
 
         {/* Security Score Trend line chart */}
-        <div className="glass-panel p-4 sm:p-5 rounded-2xl border border-outline-variant/15 flex flex-col justify-between relative group/chart overflow-visible">
-          <div className="flex items-center justify-between mb-2">
-            <div className="flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-brand-tertiary" />
-              <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant">{t('securityAudit.trendTitle')}</span>
+        <div className="lg:col-span-5 surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl flex flex-col justify-between relative group/chart overflow-visible">
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <div className="w-7 h-7 rounded-lg bg-brand-tertiary/12 border border-brand-tertiary/20 flex items-center justify-center shrink-0">
+                <TrendingUp className="w-3.5 h-3.5 text-brand-tertiary" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-wider text-on-surface-variant truncate">
+                {t('securityAudit.trendTitle')}
+              </span>
             </div>
-            <span className="text-[10px] text-on-surface-variant font-mono">{t('securityAudit.lastAudits', { count: history.length })}</span>
+            <span className="text-[10px] text-on-surface-variant font-mono bg-surface-lowest/80 border border-outline-variant/15 px-2 py-0.5 rounded-full shrink-0">
+              {t('securityAudit.lastAudits', { count: history.length })}
+            </span>
           </div>
 
-          <div className="relative h-20 w-full mt-2">
+          <div className="relative h-24 w-full mt-1 bg-surface-lowest/60 border border-outline-variant/12 rounded-xl px-2.5 py-2">
             <svg className="w-full h-full overflow-visible" viewBox="0 0 400 100" preserveAspectRatio="none">
               <defs>
                 <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="var(--brand-tertiary)" stopOpacity="0.22" />
+                  <stop offset="0%" stopColor="var(--brand-tertiary)" stopOpacity="0.24" />
                   <stop offset="100%" stopColor="var(--brand-tertiary)" stopOpacity="0.0" />
                 </linearGradient>
               </defs>
@@ -606,32 +622,40 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
             )}
           </div>
 
-          <div className="flex justify-between text-[9px] text-on-surface-variant/60 font-mono mt-1 pt-1 border-t border-outline-variant/10">
+          <div className="flex justify-between text-[10px] text-on-surface-variant/70 font-mono mt-2 pt-1.5 border-t border-outline-variant/12">
             <span>{history[0]?.date}</span>
             <span>{history[history.length - 1]?.date}</span>
           </div>
         </div>
       </div>
 
-      {/* Metric quick stats dashboard */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      {/* Metric quick stats Bento grid (2x2 on mobile, 4-col on desktop) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <button
           type="button"
           onClick={() => toggleFilter('weak')}
           aria-pressed={activeFilter === 'weak'}
-          className={`text-left glass-panel p-4 sm:p-5 rounded-xl bg-brand-error/5 border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40 ${
+          className={`text-left surface-panel surface-panel-highlight p-3.5 sm:p-5 rounded-2xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40 ${
             activeFilter === 'weak'
-              ? 'border-brand-error/50 ring-1 ring-brand-error/25'
-              : 'border-brand-error/15 hover:border-brand-error/35'
+              ? 'border-brand-error/55 ring-1 ring-brand-error/25'
+              : 'border-brand-error/20 hover:border-brand-error/40'
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-on-surface-variant uppercase">{t('securityAudit.weakPasswords')}</span>
-            <AlertCircle className="w-5 h-5 text-brand-error" />
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-on-surface-variant uppercase leading-tight">
+              {t('securityAudit.weakPasswords')}
+            </span>
+            <div className="w-7 h-7 rounded-lg bg-brand-error/12 border border-brand-error/20 flex items-center justify-center shrink-0">
+              <AlertCircle className="w-4 h-4 text-brand-error" />
+            </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span data-testid="security-audit-weak-count" className="text-3xl font-bold font-sans text-brand-error tabular-nums">{weakItems.length}</span>
-            <span className="text-xs text-on-surface-variant">{t('securityAudit.insufficientCharacters')}</span>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span data-testid="security-audit-weak-count" className="text-2xl sm:text-3xl font-extrabold font-display text-brand-error tabular-nums">
+              {weakItems.length}
+            </span>
+            <span className="text-[11px] sm:text-xs text-on-surface-variant leading-snug">
+              {t('securityAudit.insufficientCharacters')}
+            </span>
           </div>
         </button>
 
@@ -639,44 +663,62 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
           type="button"
           onClick={() => toggleFilter('reused')}
           aria-pressed={activeFilter === 'reused'}
-          className={`text-left glass-panel p-4 sm:p-5 rounded-xl bg-brand-secondary/5 border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/40 ${
+          className={`text-left surface-panel surface-panel-highlight p-3.5 sm:p-5 rounded-2xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/40 ${
             activeFilter === 'reused'
-              ? 'border-brand-secondary/50 ring-1 ring-brand-secondary/25'
-              : 'border-brand-secondary/15 hover:border-brand-secondary/35'
+              ? 'border-brand-secondary/55 ring-1 ring-brand-secondary/25'
+              : 'border-brand-secondary/20 hover:border-brand-secondary/40'
           }`}
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-on-surface-variant uppercase">{t('securityAudit.reusedPasswords')}</span>
-            <AlertTriangle className="w-5 h-5 text-brand-secondary" />
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-on-surface-variant uppercase leading-tight">
+              {t('securityAudit.reusedPasswords')}
+            </span>
+            <div className="w-7 h-7 rounded-lg bg-brand-secondary/12 border border-brand-secondary/20 flex items-center justify-center shrink-0">
+              <AlertTriangle className="w-4 h-4 text-brand-secondary" />
+            </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span data-testid="security-audit-reused-count" className="text-3xl font-bold font-sans text-brand-secondary tabular-nums">{reusedItems.length}</span>
-            <span className="text-xs text-on-surface-variant">{t('securityAudit.reducesSecurity')}</span>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span data-testid="security-audit-reused-count" className="text-2xl sm:text-3xl font-extrabold font-display text-brand-secondary tabular-nums">
+              {reusedItems.length}
+            </span>
+            <span className="text-[11px] sm:text-xs text-on-surface-variant leading-snug">
+              {t('securityAudit.reducesSecurity')}
+            </span>
           </div>
         </button>
 
-        <div className="glass-panel p-4 sm:p-5 rounded-xl bg-brand-tertiary/5 border border-brand-tertiary/15">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold tracking-wider text-on-surface-variant uppercase">{t('securityAudit.securePasswords')}</span>
-            <Sparkles className="w-5 h-5 text-brand-tertiary" />
+        <div className="surface-panel surface-panel-highlight p-3.5 sm:p-5 rounded-2xl border border-brand-tertiary/20">
+          <div className="flex items-start justify-between gap-2">
+            <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-on-surface-variant uppercase leading-tight">
+              {t('securityAudit.securePasswords')}
+            </span>
+            <div className="w-7 h-7 rounded-lg bg-brand-tertiary/12 border border-brand-tertiary/20 flex items-center justify-center shrink-0">
+              <Sparkles className="w-4 h-4 text-brand-tertiary" />
+            </div>
           </div>
-          <div className="mt-3 flex items-baseline gap-2">
-            <span data-testid="security-audit-secure-count" className="text-3xl font-bold font-sans text-brand-tertiary tabular-nums">{secureItems.length}</span>
-            <span className="text-xs text-on-surface-variant">{t('securityAudit.militaryProtection')}</span>
+          <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+            <span data-testid="security-audit-secure-count" className="text-2xl sm:text-3xl font-extrabold font-display text-brand-tertiary tabular-nums">
+              {secureItems.length}
+            </span>
+            <span className="text-[11px] sm:text-xs text-on-surface-variant leading-snug">
+              {t('securityAudit.militaryProtection')}
+            </span>
           </div>
         </div>
 
         <div
-          className={`glass-panel p-4 sm:p-5 rounded-xl bg-brand-error/5 border flex flex-col justify-between transition-all ${
+          className={`surface-panel surface-panel-highlight p-3.5 sm:p-5 rounded-2xl border flex flex-col justify-between transition-all ${
             activeFilter === 'pwned'
-              ? 'border-brand-error/50 ring-1 ring-brand-error/25'
-              : 'border-brand-error/15'
+              ? 'border-brand-error/55 ring-1 ring-brand-error/25'
+              : 'border-brand-error/20'
           }`}
         >
           <div>
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold tracking-wider text-on-surface-variant uppercase">{t('securityAudit.pwnedPasswords')}</span>
-              <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-start justify-between gap-1.5">
+              <span className="text-[10px] sm:text-[11px] font-bold tracking-wider text-on-surface-variant uppercase leading-tight">
+                {t('securityAudit.pwnedPasswords')}
+              </span>
+              <div className="flex items-center gap-1 shrink-0">
                 {localHibpPath ? (
                   <span
                     data-testid="security-audit-hibp-local-badge"
@@ -706,7 +748,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                       className={`text-[9px] font-bold px-2 py-0.5 rounded-full border transition-all cursor-pointer ${
                         hibpEnabled
                           ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/30'
-                          : 'bg-surface-low text-on-surface-variant border-outline-variant/25'
+                          : 'bg-surface-lowest/90 text-on-surface-variant border-outline-variant/25 hover:border-brand-primary/35'
                       }`}
                     >
                       {hibpEnabled ? t('securityAudit.hibpStatusOn') : t('securityAudit.hibpStatusOffline')}
@@ -747,12 +789,12 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                 )}
               </div>
             </div>
-            <div className="mt-3 flex items-baseline gap-2">
-              <span data-testid="security-audit-pwned-count" className="text-3xl font-bold font-sans text-brand-error tabular-nums">
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <span data-testid="security-audit-pwned-count" className="text-2xl sm:text-3xl font-extrabold font-display text-brand-error tabular-nums">
                 {isBreachCheckActive ? pwnedItems.length : '—'}
               </span>
               <span
-                className="text-xs text-on-surface-variant"
+                className="text-[11px] sm:text-xs text-on-surface-variant leading-snug"
                 title={effectiveHibpStatus === 'checking' ? t('securityAudit.hibpUniqueTooltip') : undefined}
               >
                 {localHibpError
@@ -772,12 +814,12 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
         </div>
       </div>
 
-      {/* Category Filter Bar */}
+      {/* Category Filter Toolbar */}
       <div
         role="tablist"
         aria-label={t('securityAudit.title')}
         data-testid="security-audit-filter-bar"
-        className="flex flex-wrap items-center gap-1.5 pt-1"
+        className="surface-panel rounded-2xl p-2 flex flex-wrap items-center gap-1.5"
       >
         {filterOptions.map((opt) => {
           const isActive = activeFilter === opt.key;
@@ -789,15 +831,15 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
               aria-selected={isActive}
               data-testid={`security-audit-filter-${opt.key}`}
               onClick={() => setActiveFilter(opt.key)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40 ${
                 isActive
                   ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/35 shadow-sm'
-                  : 'bg-surface-low text-on-surface-variant border-outline-variant/15 hover:text-on-surface hover:bg-surface-high'
+                  : 'bg-surface-lowest/75 text-on-surface-variant border-outline-variant/15 hover:text-on-surface hover:bg-surface-high/80'
               }`}
             >
               <span>{opt.label}</span>
               {typeof opt.count === 'number' && opt.count > 0 && (
-                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                <span className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full tabular-nums ${
                   isActive ? 'bg-brand-primary/20 text-brand-primary' : 'bg-surface-high text-on-surface-variant'
                 }`}>
                   {opt.count}
@@ -808,17 +850,21 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
         })}
       </div>
 
-      {/* Action lists for correcting credentials */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 pt-1">
+      {/* Action Bento Cards for correcting credentials */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
         {/* PWNED GROUPS (Shown at top when present because breached passwords are highest priority) */}
         {pwnedItems.length > 0 && showSection('pwned') && (
-          <div className="space-y-3 lg:col-span-2">
-            <h3 className="text-sm font-bold text-brand-error uppercase tracking-wider flex items-center gap-2">
-              <AlertCircle className="w-4 h-4" />
-              <span>{t('securityAudit.pwnedGroup')} ({pwnedItems.length})</span>
-            </h3>
+          <div className="surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 space-y-3 lg:col-span-2 border-brand-error/25">
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-xs sm:text-sm font-bold text-brand-error uppercase tracking-wider flex items-center gap-2">
+                <span className="w-7 h-7 rounded-lg bg-brand-error/12 border border-brand-error/20 flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-4 h-4" />
+                </span>
+                <span>{t('securityAudit.pwnedGroup')} ({pwnedItems.length})</span>
+              </h3>
+            </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {pwnedItems.map((item) => {
                 const count = effectivePwnedByItemId.get(item.id) || 0;
                 return (
@@ -827,7 +873,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                     type="button"
                     data-testid="security-audit-pwned-item"
                     onClick={() => onSelectItem(item)}
-                    className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-4 bg-brand-error/5 hover:bg-brand-error/10 border border-brand-error/25 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40"
+                    className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-3.5 bg-surface-lowest/85 hover:bg-brand-error/10 border border-brand-error/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40"
                   >
                     <div className="overflow-hidden pr-2 min-w-0">
                       <h4 className="font-semibold text-sm text-brand-error group-hover:underline truncate">
@@ -843,7 +889,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-error bg-brand-error/10 px-2.5 py-1 rounded-full shrink-0">
+                    <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-error bg-brand-error/12 border border-brand-error/20 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
                       <span>{t('securityAudit.fixAction')}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -856,15 +902,17 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
 
         {/* WEAK CRITICAL GROUP */}
         {showSection('weak') && (
-          <div className={`space-y-3 ${activeFilter === 'weak' ? 'lg:col-span-2' : ''}`}>
-            <h3 className="text-sm font-bold text-brand-error uppercase tracking-wider flex items-center gap-2">
-              <AlertCircle className="w-4 h-4" />
+          <div className={`surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 space-y-3 ${activeFilter === 'weak' ? 'lg:col-span-2' : ''}`}>
+            <h3 className="text-xs sm:text-sm font-bold text-brand-error uppercase tracking-wider flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-brand-error/12 border border-brand-error/20 flex items-center justify-center shrink-0">
+                <AlertCircle className="w-4 h-4" />
+              </span>
               <span>{t('securityAudit.weakGroup')} ({weakItems.length})</span>
             </h3>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {weakItems.length === 0 ? (
-                <div className="p-4 bg-surface-low rounded-xl text-xs text-on-surface-variant/70 italic text-center border border-outline-variant/15">
+                <div className="p-4 bg-surface-lowest/75 rounded-xl text-xs text-on-surface-variant/80 italic text-center border border-outline-variant/15">
                   {t('securityAudit.noWeakPasswords')}
                 </div>
               ) : (
@@ -877,7 +925,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                       type="button"
                       data-testid="security-audit-weak-item"
                       onClick={() => onSelectItem(item)}
-                      className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-4 bg-brand-error/5 hover:bg-brand-error/10 border border-brand-error/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40"
+                      className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-3.5 bg-surface-lowest/85 hover:bg-brand-error/10 border border-brand-error/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40"
                     >
                       <div className="overflow-hidden pr-2 min-w-0">
                         <h4 className="font-semibold text-sm text-brand-error group-hover:underline truncate">
@@ -888,12 +936,12 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                             <User className="w-3.5 h-3.5 shrink-0 text-on-surface-variant/60" />
                             <span className="font-mono truncate">{item.username}</span>
                           </span>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-error/10 text-brand-error shrink-0">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-error/12 text-brand-error shrink-0">
                             {pwLen === 0 ? '0 ch' : `${pwLen} ch · ${pwScore}/100`}
                           </span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-error bg-brand-error/10 px-2.5 py-1 rounded-full shrink-0">
+                      <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-error bg-brand-error/12 border border-brand-error/20 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
                         <span>{t('securityAudit.fixAction')}</span>
                         <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                       </div>
@@ -907,15 +955,17 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
 
         {/* REUSED GROUPS (Clustered by shared password) */}
         {showSection('reused') && (
-          <div className={`space-y-3 ${activeFilter === 'reused' ? 'lg:col-span-2' : ''}`}>
-            <h3 className="text-sm font-bold text-brand-secondary uppercase tracking-wider flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4" />
+          <div className={`surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 space-y-3 ${activeFilter === 'reused' ? 'lg:col-span-2' : ''}`}>
+            <h3 className="text-xs sm:text-sm font-bold text-brand-secondary uppercase tracking-wider flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-brand-secondary/12 border border-brand-secondary/20 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-4 h-4" />
+              </span>
               <span>{t('securityAudit.reusedGroup')} ({reusedItems.length})</span>
             </h3>
 
             <div className="space-y-3">
               {reusedGroups.length === 0 ? (
-                <div className="p-4 bg-surface-low rounded-xl text-xs text-on-surface-variant/70 italic text-center border border-outline-variant/15">
+                <div className="p-4 bg-surface-lowest/75 rounded-xl text-xs text-on-surface-variant/80 italic text-center border border-outline-variant/15">
                   {t('securityAudit.noReusedPasswords')}
                 </div>
               ) : (
@@ -923,7 +973,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                   <div
                     key={group.map((g) => g.id).join('-')}
                     data-testid="security-audit-reused-cluster"
-                    className="rounded-xl border border-brand-secondary/20 bg-brand-secondary/5 p-2.5 space-y-2"
+                    className="rounded-xl border border-brand-secondary/25 bg-brand-secondary/5 p-2.5 space-y-2"
                   >
                     <div className="flex items-center justify-between px-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-secondary">
                       <span className="inline-flex items-center gap-1.5">
@@ -938,7 +988,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                           type="button"
                           data-testid="security-audit-reused-item"
                           onClick={() => onSelectItem(item)}
-                          className="w-full text-left flex items-center justify-between gap-3 p-2.5 sm:p-3 bg-surface-container/80 hover:bg-surface-high border border-outline-variant/15 rounded-lg cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/40"
+                          className="w-full text-left flex items-center justify-between gap-3 p-2.5 sm:p-3 bg-surface-lowest/90 hover:bg-surface-high border border-outline-variant/15 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/40"
                         >
                           <div className="overflow-hidden pr-2 min-w-0">
                             <h4 className="font-semibold text-sm text-on-surface group-hover:underline truncate">
@@ -949,7 +999,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                               <span className="font-mono truncate">{item.username}</span>
                             </div>
                           </div>
-                          <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-secondary bg-brand-secondary/10 px-2.5 py-1 rounded-full shrink-0">
+                          <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-secondary bg-brand-secondary/12 border border-brand-secondary/20 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
                             <span>{t('securityAudit.changeAction')}</span>
                             <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                           </div>
@@ -965,15 +1015,17 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
 
         {/* TOTP DEFICIENCY */}
         {showSection('totp') && (
-          <div className={`space-y-3 ${activeFilter === 'totp' ? 'lg:col-span-2' : ''}`}>
-            <h3 className="text-sm font-bold text-brand-secondary uppercase tracking-wider flex items-center gap-2">
-              <KeyRound className="w-4 h-4" />
+          <div className={`surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 space-y-3 ${activeFilter === 'totp' ? 'lg:col-span-2' : ''}`}>
+            <h3 className="text-xs sm:text-sm font-bold text-brand-secondary uppercase tracking-wider flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-brand-secondary/12 border border-brand-secondary/20 flex items-center justify-center shrink-0">
+                <KeyRound className="w-4 h-4" />
+              </span>
               <span>{t('securityAudit.totpGroup')} ({missingTotpItems.length})</span>
             </h3>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {missingTotpItems.length === 0 ? (
-                <div className="p-4 bg-surface-low rounded-xl text-xs text-on-surface-variant/70 italic text-center border border-outline-variant/15">
+                <div className="p-4 bg-surface-lowest/75 rounded-xl text-xs text-on-surface-variant/80 italic text-center border border-outline-variant/15">
                   {t('securityAudit.noTotpDeficiency')}
                 </div>
               ) : (
@@ -983,7 +1035,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                     type="button"
                     data-testid="security-audit-totp-item"
                     onClick={() => onSelectItem(item)}
-                    className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-4 bg-brand-secondary/5 hover:bg-brand-secondary/10 border border-brand-secondary/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/40"
+                    className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-3.5 bg-surface-lowest/85 hover:bg-brand-secondary/10 border border-brand-secondary/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary/40"
                   >
                     <div className="overflow-hidden pr-2 min-w-0">
                       <h4 className="font-semibold text-sm text-on-surface group-hover:underline truncate">
@@ -993,7 +1045,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                         {item.url}
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-secondary bg-brand-secondary/10 px-2.5 py-1 rounded-full shrink-0">
+                    <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-secondary bg-brand-secondary/12 border border-brand-secondary/20 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
                       <span>{t('securityAudit.totpAction')}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -1006,15 +1058,17 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
 
         {/* OLD PASSWORDS */}
         {showSection('old') && (
-          <div className={`space-y-3 ${activeFilter === 'old' ? 'lg:col-span-2' : ''}`}>
-            <h3 className="text-sm font-bold text-brand-primary uppercase tracking-wider flex items-center gap-2">
-              <Clock className="w-4 h-4" />
+          <div className={`surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 space-y-3 ${activeFilter === 'old' ? 'lg:col-span-2' : ''}`}>
+            <h3 className="text-xs sm:text-sm font-bold text-brand-primary uppercase tracking-wider flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-brand-primary/12 border border-brand-primary/20 flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4" />
+              </span>
               <span>{t('securityAudit.oldGroup')} ({oldPasswordItems.length})</span>
             </h3>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {oldPasswordItems.length === 0 ? (
-                <div className="p-4 bg-surface-low rounded-xl text-xs text-on-surface-variant/70 italic text-center border border-outline-variant/15">
+                <div className="p-4 bg-surface-lowest/75 rounded-xl text-xs text-on-surface-variant/80 italic text-center border border-outline-variant/15">
                   {t('securityAudit.noOldPasswords')}
                 </div>
               ) : (
@@ -1026,7 +1080,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                       type="button"
                       data-testid="security-audit-old-item"
                       onClick={() => onSelectItem(item)}
-                      className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-4 bg-brand-primary/5 hover:bg-brand-primary/10 border border-brand-primary/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40"
+                      className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-3.5 bg-surface-lowest/85 hover:bg-brand-primary/10 border border-brand-primary/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/40"
                     >
                       <div className="overflow-hidden pr-2 min-w-0">
                         <h4 className="font-semibold text-sm text-on-surface group-hover:underline truncate">
@@ -1037,7 +1091,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                           <span>{t('securityAudit.passwordAge').replace('{age}', String(age))}</span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-primary bg-brand-primary/10 px-2.5 py-1 rounded-full shrink-0">
+                      <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-primary bg-brand-primary/12 border border-brand-primary/20 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
                         <span>{t('securityAudit.updateAction')}</span>
                         <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                       </div>
@@ -1051,15 +1105,17 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
 
         {/* UNSECURE HTTP */}
         {showSection('http') && (
-          <div className="space-y-3 lg:col-span-2">
-            <h3 className="text-sm font-bold text-brand-error uppercase tracking-wider flex items-center gap-2">
-              <Link className="w-4 h-4" />
+          <div className="surface-panel surface-panel-highlight rounded-2xl p-4 sm:p-5 space-y-3 lg:col-span-2">
+            <h3 className="text-xs sm:text-sm font-bold text-brand-error uppercase tracking-wider flex items-center gap-2">
+              <span className="w-7 h-7 rounded-lg bg-brand-error/12 border border-brand-error/20 flex items-center justify-center shrink-0">
+                <Link className="w-4 h-4" />
+              </span>
               <span>{t('securityAudit.httpGroup')} ({unsecureHttpItems.length})</span>
             </h3>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {unsecureHttpItems.length === 0 ? (
-                <div className="p-4 bg-surface-low rounded-xl text-xs text-on-surface-variant/70 italic text-center border border-outline-variant/15">
+                <div className="p-4 bg-surface-lowest/75 rounded-xl text-xs text-on-surface-variant/80 italic text-center border border-outline-variant/15">
                   {t('securityAudit.noHttpGroup')}
                 </div>
               ) : (
@@ -1069,7 +1125,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                     type="button"
                     data-testid="security-audit-http-item"
                     onClick={() => onSelectItem(item)}
-                    className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-4 bg-brand-error/5 hover:bg-brand-error/10 border border-brand-error/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40"
+                    className="w-full text-left flex items-center justify-between gap-3 p-3 sm:p-3.5 bg-surface-lowest/85 hover:bg-brand-error/10 border border-brand-error/20 rounded-xl cursor-pointer transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-error/40"
                   >
                     <div className="overflow-hidden pr-2 min-w-0">
                       <h4 className="font-semibold text-sm text-brand-error group-hover:underline truncate">
@@ -1079,7 +1135,7 @@ export default function SecurityAudit({ items, onSelectItem }: SecurityAuditProp
                         {item.url}
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-error bg-brand-error/10 px-2.5 py-1 rounded-full shrink-0">
+                    <div className="flex items-center gap-1 text-[11px] sm:text-xs font-semibold text-brand-error bg-brand-error/12 border border-brand-error/20 px-2.5 py-1 rounded-full shrink-0 whitespace-nowrap">
                       <span>{t('securityAudit.fixActionShort')}</span>
                       <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
                     </div>
