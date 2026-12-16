@@ -1,131 +1,39 @@
 WEBVTT
 
-NOTE KalderaShield promo subtitles (Italiano)
+NOTE KalderaShield v7.2.0 promo subtitles (Italian)
 
 1
-00:00:00.400 --> 00:00:02.000
-Ogni gestore di password
+00:00:00.450 --> 00:00:12.474
+Quasi tutti i gestori chiedono di fidarti di un cloud esterno. Ecco KalderaShield 7.2 — un vault locale e open source che non lascia mai il tuo dispositivo.
 
 2
-00:00:02.060 --> 00:00:05.029
-ti chiede di fidarti del server di uno sconosciuto.
+00:00:13.174 --> 00:00:25.894
+Riprogettato da zero con i temi Caldera Forge e Obsidian Emerald. Cambia palette con un clic, controlla il punteggio di sicurezza e copia i codici 2FA in tempo reale dalla dashboard.
 
 3
-00:00:06.167 --> 00:00:08.467
-Ma le tue password non dovrebbero vivere
+00:00:26.594 --> 00:00:46.610
+Progettato per oggi e per l'era post-quantistica. Ogni voce è isolata con AES-256-GCM, Argon2id e una chiave segreta a 256 bit, rafforzata da NIST ML-KEM-768 e ML-DSA-65.
 
 4
-00:00:08.527 --> 00:00:10.367
-sul computer di uno sconosciuto.
+00:00:47.310 --> 00:00:58.758
+L'audit di sicurezza locale rileva continuamente password deboli, riutilizzate, datate o insicure, offrendo soluzioni immediate senza mai inviare nulla su internet.
 
 5
-00:00:10.427 --> 00:00:12.027
-Ecco KalderaShield.
+00:00:59.458 --> 00:01:12.922
+Genera password indistruttibili con analisi dell'entropia in tempo reale e salva credenziali, carte, passkey, identità, note sicure e file cifrati fino a 250 MB.
 
 6
-00:00:12.467 --> 00:00:14.597
-Un gestore di password local-first
+00:01:13.622 --> 00:01:27.950
+Gestisci tutto nel nuovo studio impostazioni a 7 schede: sblocco biometrico, Passkey, kit di recupero BIP-39 da 24 parole, snapshot e sincronizzazione E2EE opzionale.
 
 7
-00:00:14.657 --> 00:00:17.914
-la cui cassaforte non lascia mai il tuo dispositivo.
+00:01:28.650 --> 00:01:40.698
+L'estensione rinnovata si collega direttamente al vault locale via Native Messaging — con generatore integrato, protezione anti-phishing e compilazione 2FA intelligente.
 
 8
-00:00:17.974 --> 00:00:19.853
-Nessun account. Nessun server.
+00:01:41.398 --> 00:01:52.894
+Porta il tuo vault ovunque su Android con compilazione nativa, biometria hardware, blocco degli screenshot e un'interfaccia mobile veloce per l'uso con una sola mano.
 
 9
-00:00:20.800 --> 00:00:23.341
-Ogni record è cifrato sul tuo dispositivo
-
-10
-00:00:23.401 --> 00:00:26.747
-con una chiave derivata dalla tua password principale.
-
-11
-00:00:26.807 --> 00:00:29.719
-La tua password non viene mai scritta su disco,
-
-12
-00:00:29.779 --> 00:00:31.379
-mai trasmessa.
-
-13
-00:00:31.533 --> 00:00:35.119
-L'audit di sicurezza valuta continuamente la tua cassaforte,
-
-14
-00:00:35.179 --> 00:00:37.749
-segnalando credenziali deboli, riutilizzate
-
-15
-00:00:37.809 --> 00:00:39.409
-e obsolete,
-
-16
-00:00:39.469 --> 00:00:41.069
-con correzione in un clic.
-
-17
-00:00:40.967 --> 00:00:44.361
-Il generatore crea segreti indecrabbabili,
-
-18
-00:00:44.421 --> 00:00:46.360
-misurati in tempo reale.
-
-19
-00:00:47.367 --> 00:00:50.017
-Le passkey sono legate al tuo dispositivo.
-
-20
-00:00:50.077 --> 00:00:52.285
-Sblocca con Windows Hello, Touch ID
-
-21
-00:00:52.345 --> 00:00:54.553
-o una chiave di sicurezza hardware.
-
-22
-00:00:55.500 --> 00:00:57.922
-Gli snapshot cifrati e versionati
-
-23
-00:00:57.982 --> 00:01:00.257
-ti riportano indietro nel tempo
-
-24
-00:01:00.317 --> 00:01:02.373
-e importano da altri gestori
-
-25
-00:01:02.433 --> 00:01:04.033
-con un clic.
-
-26
-00:01:04.200 --> 00:01:05.800
-Ed è open source.
-
-27
-00:01:05.860 --> 00:01:07.474
-Licenza Apache 2.0,
-
-28
-00:01:07.534 --> 00:01:10.083
-con oltre duemila test unitari
-
-29
-00:01:10.143 --> 00:01:11.743
-e dodici lingue.
-
-30
-00:01:12.233 --> 00:01:14.377
-Le tue chiavi. Il tuo dispositivo.
-
-31
-00:01:14.437 --> 00:01:16.037
-Nessun altro.
-
-32
-00:01:16.097 --> 00:01:17.800
-Scarica KalderaShield oggi.
+00:01:53.594 --> 00:02:12.338
+Open source con licenza Apache 2.0, verificato da oltre 2.600 test automatici e 12 lingue. Disponibile su Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android. Le tue chiavi. Il tuo dispositivo. KalderaShield.

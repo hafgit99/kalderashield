@@ -1,131 +1,39 @@
 WEBVTT
 
-NOTE KalderaShield promo subtitles (Português)
+NOTE KalderaShield v7.2.0 promo subtitles (Portuguese)
 
 1
-00:00:00.400 --> 00:00:02.000
-Todo gerenciador de senhas
+00:00:00.450 --> 00:00:12.474
+A maioria dos gerenciadores pede que você confie na nuvem de terceiros. Conheça o KalderaShield 7.2 — um cofre local e open source onde seus segredos nunca saem do dispositivo.
 
 2
-00:00:02.060 --> 00:00:04.892
-pede que você confie no servidor de um estranho.
+00:00:13.174 --> 00:00:25.894
+Redesenhado do zero com os temas Caldera Forge e Obsidian Emerald. Alterne paletas em um clique, acompanhe sua pontuação e copie códigos 2FA ao vivo direto no painel.
 
 3
-00:00:06.167 --> 00:00:08.212
-Mas suas senhas não deveriam viver
+00:00:26.594 --> 00:00:46.610
+Feito para hoje e para a era pós-quântica. Cada item é isolado com AES-256-GCM, Argon2id e chave secreta de 256 bits, reforçado por NIST ML-KEM-768 e ML-DSA-65.
 
 4
-00:00:08.272 --> 00:00:10.016
-no computador de um estranho.
+00:00:47.310 --> 00:00:58.758
+A Auditoria de Segurança local verifica continuamente senhas fracas, repetidas, antigas ou inseguras — oferecendo correções claras sem nunca enviar suas senhas à internet.
 
 5
-00:00:10.076 --> 00:00:11.676
-Conheça o KalderaShield.
+00:00:59.458 --> 00:01:12.922
+Crie senhas inquebráveis com análise de entropia ao vivo e armazene logins, cartões, passkeys, identidades, notas seguras e arquivos criptografados de até 250 MB.
 
 6
-00:00:12.467 --> 00:00:15.129
-Um gerenciador de senhas local-first,
+00:01:13.622 --> 00:01:27.950
+Controle tudo no novo estúdio de configurações com 7 abas: desbloqueio biométrico, Passkeys, kit de recuperação BIP-39 de 24 palavras, snapshots e sincronização E2EE opcional.
 
 7
-00:00:15.189 --> 00:00:18.067
-cujo cofre nunca sai do seu dispositivo.
+00:01:28.650 --> 00:01:40.698
+A extensão redesenhada conecta-se diretamente ao cofre local via Native Messaging — com gerador integrado, proteção antiphishing e preenchimento inteligente de 2FA.
 
 8
-00:00:18.127 --> 00:00:19.853
-Sem conta. Sem servidor.
+00:01:41.398 --> 00:01:52.894
+Leve seu cofre para qualquer lugar no Android com preenchimento nativo, biometria em hardware, proteção contra capturas de tela e uma interface móvel ágil.
 
 9
-00:00:20.800 --> 00:00:23.978
-Cada registro é criptografado no seu dispositivo
-
-10
-00:00:24.038 --> 00:00:26.885
-com uma chave derivada da sua senha mestra.
-
-11
-00:00:26.945 --> 00:00:29.262
-Sua senha nunca é gravada em disco,
-
-12
-00:00:29.322 --> 00:00:30.922
-nunca é transmitida.
-
-13
-00:00:31.533 --> 00:00:34.856
-A auditoria de segurança avalia seu cofre continuamente,
-
-14
-00:00:34.916 --> 00:00:37.408
-apontando credenciais fracas, reutilizadas
-
-15
-00:00:37.468 --> 00:00:39.068
-e desatualizadas,
-
-16
-00:00:39.128 --> 00:00:40.728
-com correção em um clique.
-
-17
-00:00:40.967 --> 00:00:44.311
-O gerador cria segredos inquebráveis,
-
-18
-00:00:44.371 --> 00:00:46.360
-medidos em tempo real.
-
-19
-00:00:47.367 --> 00:00:50.121
-As passkeys são vinculadas ao seu dispositivo.
-
-20
-00:00:50.181 --> 00:00:52.517
-Desbloqueie com Windows Hello, Touch ID
-
-21
-00:00:52.577 --> 00:00:54.553
-ou uma chave de segurança física.
-
-22
-00:00:55.500 --> 00:00:58.067
-Snapshots criptografados e versionados
-
-23
-00:00:58.127 --> 00:01:00.018
-levam você de volta no tempo
-
-24
-00:01:00.078 --> 00:01:02.375
-e importam de outros gerenciadores
-
-25
-00:01:02.435 --> 00:01:04.035
-em um clique.
-
-26
-00:01:04.200 --> 00:01:05.800
-E é de código aberto.
-
-27
-00:01:05.860 --> 00:01:07.460
-Licença Apache 2.0,
-
-28
-00:01:07.520 --> 00:01:10.322
-com mais de dois mil testes unitários
-
-29
-00:01:10.382 --> 00:01:11.982
-e doze idiomas.
-
-30
-00:01:12.233 --> 00:01:14.195
-Suas chaves. Seu dispositivo.
-
-31
-00:01:14.255 --> 00:01:15.855
-Ninguém mais.
-
-32
-00:01:15.915 --> 00:01:17.741
-Baixe o KalderaShield hoje.
+00:01:53.594 --> 00:02:12.338
+Código aberto sob Apache 2.0, garantido por mais de 2.600 testes automatizados e 12 idiomas. Disponível na Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android. Suas chaves. Seu dispositivo. KalderaShield.
