@@ -243,7 +243,7 @@ export function VaultWorkspaceContent({
   return (
     <>
       <section
-        className={`w-full min-w-0 max-w-full lg:max-w-[292px] xl:max-w-[308px] lg:w-[292px] xl:w-[308px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
+        className={`w-full min-w-0 max-w-full lg:max-w-[356px] xl:max-w-[392px] 2xl:max-w-[420px] lg:w-[356px] xl:w-[392px] 2xl:w-[420px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
           mobileActiveView === 'detail' ? 'hidden lg:flex' : 'flex'
         }`}
       >

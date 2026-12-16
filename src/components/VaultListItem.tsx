@@ -194,9 +194,15 @@ function VaultListItemContent({
       </div>
 
       {/* Right side Badges, Hover Quick-Copy & Strength indicator */}
-      <div className={`shrink-0 flex items-center ${isCompact ? 'gap-1.5' : 'flex-col items-end gap-1.5'}`}>
+      <div className={`relative shrink-0 flex items-center ${isCompact ? 'gap-1.5' : 'flex-col items-end gap-1.5'}`}>
         {onCopyText && (item.username || item.password) && (
-          <div className="hidden lg:flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+          <div
+            className={`hidden lg:flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity ${
+              isCompact
+                ? 'absolute right-0 top-1/2 -translate-y-1/2 z-10 pointer-events-none group-hover:pointer-events-auto group-focus-within:pointer-events-auto'
+                : ''
+            }`}
+          >
             {item.username && (
               <button
                 type="button"
@@ -207,7 +213,7 @@ function VaultListItemContent({
                 }}
                 title={`${t('loginDetail.copy')} (${t('loginDetail.username')})`}
                 aria-label={`${t('loginDetail.copy')} ${t('loginDetail.username')}`}
-                className="p-1 rounded-md bg-surface-low border border-outline-variant/20 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/35 transition-colors cursor-pointer"
+                className="p-1 rounded-md bg-surface-low border border-outline-variant/25 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/40 shadow-sm transition-colors cursor-pointer"
               >
                 <User className="w-3 h-3" />
               </button>
@@ -222,45 +228,53 @@ function VaultListItemContent({
                 }}
                 title={`${t('loginDetail.copy')} (${t('loginDetail.password')})`}
                 aria-label={`${t('loginDetail.copy')} ${t('loginDetail.password')}`}
-                className="p-1 rounded-md bg-surface-low border border-outline-variant/20 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/35 transition-colors cursor-pointer"
+                className="p-1 rounded-md bg-surface-low border border-outline-variant/25 text-on-surface-variant hover:text-brand-primary hover:border-brand-primary/40 shadow-sm transition-colors cursor-pointer"
               >
                 {item.category === 'login' ? <KeyRound className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
               </button>
             )}
           </div>
         )}
-        {autofillRecommended && (
-          <span
-            data-testid="autofill-recommended-badge"
-            className="inline-flex items-center gap-1 rounded-md border border-brand-primary/20 bg-brand-primary/10 px-1.5 py-0.5 text-[9px] font-bold text-brand-primary"
-            title={t('autofill.recommended')}
-          >
-            <Sparkles className="h-2.5 w-2.5" />
-            {!isCompact && <span>{t('autofill.recommended')}</span>}
-          </span>
-        )}
-        {item.favorite && <Heart className="w-3 h-3 fill-red-500 text-red-500 shrink-0" />}
-        {passwordAge >= 90 && (
-          <span
-            data-testid="item-old-password-indicator"
-            title={passwordAge >= 180 ? t('passwordAge.warning180') : t('passwordAge.warning90')}
-            className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold ${
-              passwordAge >= 180
-                ? 'text-red-400 bg-red-400/10 border border-red-500/20'
-                : 'text-amber-400 bg-amber-400/10 border border-amber-500/20'
-            }`}
-          >
-            <Clock className="w-2.5 h-2.5" />
-            {!isCompact && <span>{passwordAge >= 180 ? '180d+' : '90d+'}</span>}
-          </span>
-        )}
-        {itemStrength && (
-          <span
-            className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider ${itemStrength.colorClass}`}
-          >
-            {t(strengthLabelKeys[itemStrength.label])}
-          </span>
-        )}
+        <div
+          className={`flex items-center gap-1.5 transition-opacity ${
+            isCompact && onCopyText && (item.username || item.password)
+              ? 'lg:group-hover:opacity-0 lg:group-focus-within:opacity-0'
+              : ''
+          }`}
+        >
+          {autofillRecommended && (
+            <span
+              data-testid="autofill-recommended-badge"
+              className="inline-flex items-center gap-1 rounded-md border border-brand-primary/20 bg-brand-primary/10 px-1.5 py-0.5 text-[9px] font-bold text-brand-primary"
+              title={t('autofill.recommended')}
+            >
+              <Sparkles className="h-2.5 w-2.5" />
+              {!isCompact && <span>{t('autofill.recommended')}</span>}
+            </span>
+          )}
+          {item.favorite && <Heart className="w-3 h-3 fill-red-500 text-red-500 shrink-0" />}
+          {passwordAge >= 90 && (
+            <span
+              data-testid="item-old-password-indicator"
+              title={passwordAge >= 180 ? t('passwordAge.warning180') : t('passwordAge.warning90')}
+              className={`inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9px] font-bold ${
+                passwordAge >= 180
+                  ? 'text-red-400 bg-red-400/10 border border-red-500/20'
+                  : 'text-amber-400 bg-amber-400/10 border border-amber-500/20'
+              }`}
+            >
+              <Clock className="w-2.5 h-2.5" />
+              {!isCompact && <span>{passwordAge >= 180 ? '180d+' : '90d+'}</span>}
+            </span>
+          )}
+          {itemStrength && (
+            <span
+              className={`px-1.5 py-0.5 rounded-full text-[9px] font-bold tracking-wider ${itemStrength.colorClass}`}
+            >
+              {t(strengthLabelKeys[itemStrength.label])}
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
