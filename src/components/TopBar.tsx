@@ -157,8 +157,8 @@ export default function TopBar({
     !fuzzyEnabled;
 
   return (
-    <header className="min-h-[60px] shrink-0 border-b border-outline-variant/15 bg-surface-lowest/85 flex justify-between items-center px-3 sm:px-4 lg:px-6 py-2 z-30">
-      <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1 lg:flex-none lg:w-1/3">
+    <header className="min-h-[60px] shrink-0 border-b border-outline-variant/15 bg-surface-lowest/85 flex justify-between items-center px-2.5 sm:px-4 lg:px-6 py-2 z-30">
+      <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 lg:flex-none lg:w-1/3">
         <button
           data-testid="topbar-menu-button"
           onClick={onOpenSidebar}
@@ -169,7 +169,7 @@ export default function TopBar({
         </button>
         {activeTab === 'vault' && (
           <div className="relative w-full max-w-md min-w-0">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px] w-4 h-4" />
+            <Search className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 text-on-surface-variant w-4 h-4 pointer-events-none" />
             <input
               ref={inputRef}
               data-testid="vault-search-input"
@@ -177,7 +177,7 @@ export default function TopBar({
               value={searchQuery}
               onChange={(event) => onSearchChange(event.target.value)}
               onKeyDown={handleSearchKeyDown}
-              className="w-full bg-surface-low border border-outline-variant/20 rounded-lg pl-9 pr-20 py-2 text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary/35 text-on-surface placeholder-on-surface-variant/60 focus:outline-none transition-all"
+              className="w-full bg-surface-low border border-outline-variant/20 rounded-xl pl-8 sm:pl-9 pr-10 md:pr-20 py-2 text-xs sm:text-sm focus:ring-2 focus:ring-brand-primary/20 focus:border-brand-primary/35 text-on-surface placeholder-on-surface-variant/65 focus:outline-none transition-all"
               placeholder={t('top.searchPlaceholder')}
               aria-label={t('top.searchPlaceholder')}
             />
@@ -234,12 +234,12 @@ export default function TopBar({
         )}
       </div>
 
-      <div className="flex items-center gap-2 lg:gap-4 shrink-0 pl-2">
+      <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-4 shrink-0 pl-1.5 sm:pl-2">
         <div className="hidden sm:block">
           <LocalStorageBadge />
         </div>
 
-        <div className="flex items-center gap-2 text-on-surface-variant">
+        <div className="flex items-center gap-1.5 sm:gap-2 text-on-surface-variant">
           <button
             data-testid="topbar-refresh-button"
             onClick={handleRefreshClick}

@@ -255,7 +255,7 @@ export function VaultWorkspaceContent({
           onClear={bulkSelection.clear}
           onApply={onApplyBulkAction}
         />
-        <div className="p-4 sm:p-5 pb-2 space-y-3 shrink-0">
+        <div className="p-3.5 sm:p-5 pb-2 space-y-2.5 sm:space-y-3 shrink-0">
           <h2 className="font-display text-lg font-bold text-on-surface flex items-center justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -300,16 +300,16 @@ export function VaultWorkspaceContent({
             </div>
           </h2>
 
-          <div className="flex bg-surface-low p-1 rounded-lg border border-outline-variant/15 text-xs">
+          <div className="flex bg-surface-lowest/90 p-1 rounded-xl border border-outline-variant/20 text-xs">
             <button
               data-testid="vault-filter-all"
               onClick={() => {
                 onSetFavoritesOnly(false);
                 resetVisibleCount();
               }}
-              className={`flex-1 py-1.5 rounded-md font-bold transition-all text-center cursor-pointer ${
+              className={`flex-1 py-1.5 rounded-lg font-bold transition-all text-center cursor-pointer ${
                 !filterFavoritesOnly
-                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/20'
+                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/30 shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -321,9 +321,9 @@ export function VaultWorkspaceContent({
                 onSetFavoritesOnly(true);
                 resetVisibleCount();
               }}
-              className={`flex-1 py-1.5 rounded-md font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer ${
+              className={`flex-1 py-1.5 rounded-lg font-bold transition-all text-center flex items-center justify-center gap-1.5 cursor-pointer ${
                 filterFavoritesOnly
-                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/20'
+                  ? 'bg-brand-primary/15 text-brand-primary border border-brand-primary/30 shadow-sm'
                   : 'text-on-surface-variant hover:text-on-surface'
               }`}
             >
@@ -332,8 +332,8 @@ export function VaultWorkspaceContent({
             </button>
           </div>
 
-          {/* Category Filter Chips */}
-          <div className="flex flex-wrap gap-1.5 pb-0.5 -mx-1 px-1">
+          {/* Category Filter Chips (3x2 balanced Bento grid on mobile, wrap on desktop) */}
+          <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 pb-0.5">
             {([
               { key: 'all' as VaultCategoryFilter, icon: <Layers className="w-3 h-3" />, label: t('detail.category.all', 'Tümü'), count: activeItems.length },
               { key: 'login' as VaultCategoryFilter, icon: <KeyRound className="w-3 h-3" />, label: t('detail.category.login'), count: loginCount },
@@ -379,18 +379,20 @@ export function VaultWorkspaceContent({
                       }
                     }
                   }}
-                  className={`shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer whitespace-nowrap ${
+                  className={`min-w-0 flex items-center justify-between sm:justify-start gap-1 px-2 sm:px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg text-[10px] font-bold border transition-all cursor-pointer ${
                     selectedCategory === cat.key
-                      ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/25'
+                      ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/30 shadow-sm'
                       : isDragOver
                         ? 'bg-brand-primary/20 text-brand-primary border-brand-primary ring-2 ring-brand-primary/40'
-                        : 'bg-transparent text-on-surface-variant/70 border-outline-variant/10 hover:text-on-surface hover:bg-surface-low/60'
+                        : 'bg-surface-low/70 sm:bg-transparent text-on-surface-variant/80 border-outline-variant/15 hover:text-on-surface hover:bg-surface-low'
                   }`}
                 >
-                  {cat.icon}
-                  <span>{cat.label}</span>
-                  <span className={`ml-0.5 font-mono text-[9px] ${
-                    selectedCategory === cat.key ? 'text-brand-primary/70' : 'text-on-surface-variant/40'
+                  <span className="flex items-center gap-1 min-w-0">
+                    <span className="shrink-0">{cat.icon}</span>
+                    <span className="truncate">{cat.label}</span>
+                  </span>
+                  <span className={`ml-0.5 font-mono text-[9px] shrink-0 tabular-nums ${
+                    selectedCategory === cat.key ? 'text-brand-primary/80' : 'text-on-surface-variant/50'
                   }`}>{cat.count}</span>
                 </button>
               );
@@ -476,7 +478,7 @@ export function VaultWorkspaceContent({
         </div>
 
         <div
-          className="flex-1 overflow-y-auto overflow-x-hidden p-3 pt-0 space-y-1.5 scrollbar-hide min-w-0 max-w-full"
+          className="flex-1 overflow-y-auto overflow-x-hidden p-3 pt-0 pb-24 lg:pb-3 space-y-2 scrollbar-hide min-w-0 max-w-full"
         >
           {displayedItems.length === 0 ? (
             <div

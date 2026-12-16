@@ -76,14 +76,14 @@ function VaultListItemContent({
       onDragEnd={() => {
         setIsDragging(false);
       }}
-      className={`group rounded-lg border flex items-center cursor-pointer transition-all w-full min-w-0 max-w-full overflow-hidden ${
-        isCompact ? 'p-1.5 gap-2 text-xs' : 'p-3 gap-3'
+      className={`group rounded-xl border flex items-center cursor-pointer transition-all w-full min-w-0 max-w-full overflow-hidden ${
+        isCompact ? 'p-2 gap-2 text-xs' : 'p-3 sm:p-3 gap-3'
       } ${
         isDragging ? 'opacity-40 scale-[0.98]' : ''
       } ${
         isSelected
-          ? 'border-brand-primary/25 bg-brand-primary/10'
-          : 'border-transparent hover:border-outline-variant/15 hover:bg-surface-high/80'
+          ? 'surface-panel surface-panel-highlight border-brand-primary/35 bg-brand-primary/10'
+          : 'surface-card surface-card-hover border-outline-variant/15 lg:border-transparent lg:bg-transparent hover:border-outline-variant/20 hover:bg-surface-high/80'
       }`}
     >
       {/* Icon / Platform Logo */}
