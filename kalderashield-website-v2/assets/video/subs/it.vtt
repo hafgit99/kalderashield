@@ -1,131 +1,103 @@
 WEBVTT
 
-NOTE KalderaShield promo subtitles (Italiano)
+NOTE KalderaShield v7.2.0 promo subtitles (Italian)
 
 1
-00:00:00.400 --> 00:00:02.000
-Ogni gestore di password
+00:00:00.550 --> 00:00:04.313
+Quasi tutti i gestori chiedono di fidarti di un cloud esterno.
 
 2
-00:00:02.060 --> 00:00:05.029
-ti chiede di fidarti del server di uno sconosciuto.
+00:00:04.684 --> 00:00:09.658
+Ecco KalderaShield 7.2 — un vault locale e open source
 
 3
-00:00:06.167 --> 00:00:08.467
-Ma le tue password non dovrebbero vivere
+00:00:09.698 --> 00:00:12.094
+dove i tuoi segreti non lasciano mai il dispositivo.
 
 4
-00:00:08.527 --> 00:00:10.367
-sul computer di uno sconosciuto.
+00:00:13.274 --> 00:00:17.981
+Riprogettato da zero con i temi Caldera Forge e Obsidian Emerald.
 
 5
-00:00:10.427 --> 00:00:12.027
-Ecco KalderaShield.
+00:00:18.352 --> 00:00:21.872
+Cambia palette con un clic, controlla il punteggio di sicurezza
 
 6
-00:00:12.467 --> 00:00:14.597
-Un gestore di password local-first
+00:00:22.114 --> 00:00:25.494
+e copia i codici 2FA in tempo reale dalla dashboard.
 
 7
-00:00:14.657 --> 00:00:17.914
-la cui cassaforte non lascia mai il tuo dispositivo.
+00:00:26.694 --> 00:00:29.105
+Progettato per oggi e per l'era post-quantistica.
 
 8
-00:00:17.974 --> 00:00:19.853
-Nessun account. Nessun server.
+00:00:29.476 --> 00:00:38.557
+Ogni voce è isolata con AES-256-GCM, Argon2id e chiave segreta a 256 bit,
 
 9
-00:00:20.800 --> 00:00:23.341
-Ogni record è cifrato sul tuo dispositivo
+00:00:39.055 --> 00:00:46.236
+rafforzata dalla crittografia NIST ML-KEM-768 e ML-DSA-65.
 
 10
-00:00:23.401 --> 00:00:26.747
-con una chiave derivata dalla tua password principale.
+00:00:47.410 --> 00:00:53.953
+L'audit locale rileva continuamente password deboli, riutilizzate, datate o insicure —
 
 11
-00:00:26.807 --> 00:00:29.719
-La tua password non viene mai scritta su disco,
+00:00:54.272 --> 00:00:58.379
+offrendo soluzioni immediate senza mai inviare le password su internet.
 
 12
-00:00:29.779 --> 00:00:31.379
-mai trasmessa.
+00:00:59.558 --> 00:01:04.010
+Crea password indistruttibili con analisi dell'entropia in tempo reale,
 
 13
-00:00:31.533 --> 00:00:35.119
-L'audit di sicurezza valuta continuamente la tua cassaforte,
+00:01:04.239 --> 00:01:09.328
+e conserva credenziali, carte, passkey, identità, note sicure
 
 14
-00:00:35.179 --> 00:00:37.749
-segnalando credenziali deboli, riutilizzate
+00:01:09.379 --> 00:01:12.543
+e file cifrati fino a 250 megabyte.
 
 15
-00:00:37.809 --> 00:00:39.409
-e obsolete,
+00:01:13.722 --> 00:01:16.783
+Organizza tutto nel nuovo studio impostazioni a 7 schede:
 
 16
-00:00:39.469 --> 00:00:41.069
-con correzione in un clic.
+00:01:17.179 --> 00:01:23.582
+sblocco biometrico, Passkey, kit di recupero BIP-39 da 24 parole,
 
 17
-00:00:40.967 --> 00:00:44.361
-Il generatore crea segreti indecrabbabili,
+00:01:24.015 --> 00:01:27.574
+snapshot versionati e sincronizzazione E2EE opzionale.
 
 18
-00:00:44.421 --> 00:00:46.360
-misurati in tempo reale.
+00:01:28.750 --> 00:01:34.082
+L'estensione rinnovata si collega direttamente al vault locale via Native Messaging —
 
 19
-00:00:47.367 --> 00:00:50.017
-Le passkey sono legate al tuo dispositivo.
+00:01:34.184 --> 00:01:40.319
+con generatore integrato, protezione anti-phishing e compilazione 2FA intelligente.
 
 20
-00:00:50.077 --> 00:00:52.285
-Sblocca con Windows Hello, Touch ID
+00:01:41.498 --> 00:01:44.853
+Porta il tuo vault ovunque su Android con la compilazione nativa,
 
 21
-00:00:52.345 --> 00:00:54.553
-o una chiave di sicurezza hardware.
+00:01:45.197 --> 00:01:48.781
+biometria hardware, blocco degli screenshot
 
 22
-00:00:55.500 --> 00:00:57.922
-Gli snapshot cifrati e versionati
+00:01:49.049 --> 00:01:52.518
+e un'interfaccia mobile veloce pensata per l'uso con una mano.
 
 23
-00:00:57.982 --> 00:01:00.257
-ti riportano indietro nel tempo
+00:01:53.694 --> 00:02:02.024
+Open source con licenza Apache 2.0, verificato da oltre 2.600 test e 12 lingue.
 
 24
-00:01:00.317 --> 00:01:02.373
-e importano da altri gestori
+00:02:02.064 --> 00:02:08.567
+Disponibile su Microsoft Store, Chrome Web Store, Firefox Add-ons, Linux e Android.
 
 25
-00:01:02.433 --> 00:01:04.033
-con un clic.
-
-26
-00:01:04.200 --> 00:01:05.800
-Ed è open source.
-
-27
-00:01:05.860 --> 00:01:07.474
-Licenza Apache 2.0,
-
-28
-00:01:07.534 --> 00:01:10.083
-con oltre duemila test unitari
-
-29
-00:01:10.143 --> 00:01:11.743
-e dodici lingue.
-
-30
-00:01:12.233 --> 00:01:14.377
-Le tue chiavi. Il tuo dispositivo.
-
-31
-00:01:14.437 --> 00:01:16.037
-Nessun altro.
-
-32
-00:01:16.097 --> 00:01:17.800
-Scarica KalderaShield oggi.
+00:02:08.607 --> 00:02:11.922
+Le tue chiavi. Il tuo dispositivo. KalderaShield.
