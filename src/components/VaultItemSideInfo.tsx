@@ -103,7 +103,7 @@ export default function VaultItemSideInfo({ item }: VaultItemSideInfoProps) {
       {item.category !== 'secure_note' && (
         <div className="surface-panel surface-panel-highlight p-4 sm:p-5 rounded-2xl space-y-2.5">
           <h5 className="font-bold text-[10px] uppercase tracking-widest text-on-surface-variant">{t('detail.side.notesTitle')}</h5>
-          <p className="text-xs text-on-surface-variant leading-relaxed break-words whitespace-pre-wrap bg-surface-lowest/75 border border-outline-variant/15 rounded-xl p-3">
+          <p className="text-xs text-on-surface-variant leading-relaxed break-words whitespace-pre-wrap select-text cursor-text bg-surface-lowest/75 border border-outline-variant/15 rounded-xl p-3">
             {item.notes || t('detail.side.emptyNotes')}
           </p>
         </div>
