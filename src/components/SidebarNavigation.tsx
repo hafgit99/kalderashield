@@ -146,13 +146,13 @@ export default function SidebarNavigation({
         <button
           data-testid="lock-vault-button"
           onClick={onLock}
-          className="w-full flex items-center justify-between bg-surface-low border border-outline-variant/20 text-on-surface px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-surface-high hover:border-outline-variant/35 transition-all cursor-pointer mb-[max(env(safe-area-inset-bottom),0px)]"
+          className="w-full flex items-center justify-between gap-2 bg-surface-low border border-outline-variant/20 text-on-surface px-3 py-2.5 rounded-xl font-bold text-xs hover:bg-surface-high hover:border-outline-variant/35 transition-all cursor-pointer mb-[max(env(safe-area-inset-bottom),0px)]"
         >
-          <span className="flex items-center gap-2">
-            <Lock className="w-4 h-4" />
-            <span>{t('nav.lockVault')}</span>
+          <span className="flex items-center gap-2 min-w-0">
+            <Lock className="w-4 h-4 shrink-0" />
+            <span className="truncate">{t('nav.lockVault')}</span>
           </span>
-          <kbd className="hidden lg:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-on-surface-variant bg-surface-lowest border border-outline-variant/25 rounded">
+          <kbd className="hidden lg:inline-flex items-center shrink-0 whitespace-nowrap px-1.5 py-0.5 text-[10px] font-mono font-medium text-on-surface-variant bg-surface-lowest border border-outline-variant/25 rounded">
             Ctrl L
           </kbd>
         </button>

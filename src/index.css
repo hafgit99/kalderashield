@@ -29,6 +29,25 @@
   --color-on-surface-variant: var(--on-surface-variant);
 }
 
+/* Desktop-only root UI scaling (strict CSP: zero inline styles, mobile < 1024px unaffected) */
+@media (min-width: 1024px) {
+  html[data-ui-scale="90"] {
+    font-size: 90%;
+  }
+
+  html[data-ui-scale="100"] {
+    font-size: 100%;
+  }
+
+  html[data-ui-scale="110"] {
+    font-size: 110%;
+  }
+
+  html[data-ui-scale="125"] {
+    font-size: 125%;
+  }
+}
+
 /* Disable native duplicate browser password reveal icons (Edge / Windows WebView2 / Chromium) */
 input::-ms-reveal,
 input::-ms-clear {
