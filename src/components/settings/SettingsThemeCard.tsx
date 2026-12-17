@@ -1,10 +1,10 @@
-import { Palette, Check, Moon, Sun } from 'lucide-react';
-import { useTheme, type ThemeMode, type ThemePalette } from '../../context/ThemeContext';
+import { Palette, Check, Moon, Sun, Monitor } from 'lucide-react';
+import { useTheme, type ThemeMode, type ThemePalette, type UiScale } from '../../context/ThemeContext';
 import { useLanguage } from '../../i18n/LanguageContext';
 import type { TranslationKey } from '../../i18n/translations';
 
 export function SettingsThemeCard() {
-  const { themeMode, themePalette, setThemeMode, setThemePalette } = useTheme();
+  const { themeMode, themePalette, uiScale, setThemeMode, setThemePalette, setUiScale } = useTheme();
   const { t } = useLanguage();
 
   const modes: { key: ThemeMode; icon: typeof Moon; label: string }[] = [
@@ -18,6 +18,13 @@ export function SettingsThemeCard() {
     { key: 'blue', colorClass: 'bg-sky-500 border-sky-400', nameKey: 'settings.theme.paletteBlue' },
     { key: 'purple', colorClass: 'bg-purple-500 border-purple-400', nameKey: 'settings.theme.palettePurple' },
     { key: 'red', colorClass: 'bg-red-500 border-red-400', nameKey: 'settings.theme.paletteRed' },
+  ];
+
+  const scales: { value: UiScale; labelKey: TranslationKey }[] = [
+    { value: 90, labelKey: 'settings.theme.scale90' },
+    { value: 100, labelKey: 'settings.theme.scale100' },
+    { value: 110, labelKey: 'settings.theme.scale110' },
+    { value: 125, labelKey: 'settings.theme.scale125' },
   ];
 
   return (
@@ -90,6 +97,52 @@ export function SettingsThemeCard() {
               );
             })}
           </div>
+        </div>
+      </div>
+
+      {/* Desktop-only UI Scale selector (mobile < 1024px remains unaffected) */}
+      <div
+        data-testid="ui-scale-section"
+        className="hidden lg:block pt-4 border-t border-outline-variant/15 space-y-2.5"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <span className="flex items-center gap-1.5 text-[11px] font-bold text-on-surface-variant uppercase tracking-wide">
+              <Monitor className="w-3.5 h-3.5 text-brand-primary" />
+              <span>{t('settings.theme.scaleLabel', 'Interface Scale')}</span>
+            </span>
+            <p className="text-xs text-on-surface-variant leading-relaxed">
+              {t('settings.theme.scaleHint')}
+            </p>
+          </div>
+          <span className="shrink-0 text-[10px] font-mono text-on-surface-variant bg-surface-low border border-outline-variant/20 px-2 py-1 rounded-md">
+            Ctrl + / − / 0
+          </span>
+        </div>
+
+        <div className="grid grid-cols-4 bg-surface-low p-1 rounded-xl border border-outline-variant/20 gap-1">
+          {scales.map((scale) => {
+            const isActive = uiScale === scale.value;
+            return (
+              <button
+                key={scale.value}
+                type="button"
+                data-testid={`ui-scale-${scale.value}`}
+                onClick={() => setUiScale(scale.value)}
+                aria-pressed={isActive}
+                className={`flex flex-col items-center justify-center py-2 px-2 rounded-lg transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-brand-primary text-brand-on-primary shadow-sm'
+                    : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-high/60'
+                }`}
+              >
+                <span className="text-xs font-bold font-mono">{scale.value}%</span>
+                <span className="text-[10px] opacity-90 truncate max-w-full">
+                  {t(scale.labelKey)}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@
     "extension": "7.2.0.0"
   },
   "claims": {
-    "tests": 2629,
+    "tests": 2631,
     "testFiles": 280,
     "rustTests": 124,
     "fuzzTests": 37,
