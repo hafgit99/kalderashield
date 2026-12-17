@@ -41,7 +41,10 @@ describe('SecureNoteDetail', () => {
     render(<SecureNoteDetail item={baseItem} copiedField={null} onCopyText={onCopyText} />);
 
     expect(screen.getByText('GÜVENLİ NOT ENKRİPTED DETAYI')).toBeTruthy();
-    expect(screen.getByText('Store this phrase offline.')).toBeTruthy();
+    const noteBody = screen.getByTestId('secure-note-content');
+    expect(noteBody.textContent).toBe('Store this phrase offline.');
+    expect(noteBody.classList.contains('select-text')).toBe(true);
+    expect(noteBody.classList.contains('select-all')).toBe(false);
 
     fireEvent.click(screen.getByText('Metni Kopyala'));
     expect(onCopyText).toHaveBeenCalledWith('Store this phrase offline.', 'secure_notes_copy');

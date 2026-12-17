@@ -25,7 +25,10 @@ export default function SecureNoteDetail({ item, copiedField, onCopyText }: Secu
           {copiedField === 'secure_notes_copy' ? t('secureNoteDetail.copied') : t('secureNoteDetail.copy')}
         </button>
       </div>
-      <p className="text-sm text-on-surface leading-relaxed whitespace-pre-wrap select-all font-mono max-h-96 overflow-y-auto bg-surface-lowest/90 p-4 rounded-xl border border-outline-variant/15">
+      <p
+        data-testid="secure-note-content"
+        className="text-sm text-on-surface leading-relaxed whitespace-pre-wrap break-words select-text cursor-text font-mono max-h-96 overflow-y-auto bg-surface-lowest/90 p-4 rounded-xl border border-outline-variant/15"
+      >
         {item.notes || t('secureNoteDetail.empty')}
       </p>
     </div>
