@@ -7,11 +7,58 @@ export default defineConfig(({ command, mode }) => {
   const tauriHost = process.env.TAURI_DEV_HOST;
   const tauriDebug = process.env.TAURI_ENV_DEBUG === 'true' || process.env.TAURI_ENV_DEBUG === '1';
   const isDebugBuild = mode !== 'production' || tauriDebug;
+  // Android builds use native Rust Argon2id and native app-private disk storage
+  // rather than browser WASM fallbacks (wa-sqlite / argon2-browser). Excluding
+  // those web-only prebuilt WASM assets shrinks the APK by ~1.75 MB and enables
+  // 100% source-only builds (e.g., F-Droid) with zero prebuilt WASM blobs.
+  const isAndroidNativeBuild =
+    process.env.TAURI_ENV_PLATFORM === 'android' ||
+    process.env.KALDERASHIELD_ANDROID_NATIVE_ONLY === '1';
 
   return {
     plugins: [
       react(),
       tailwindcss(),
+      ...(isAndroidNativeBuild
+        ? [
+            {
+              name: 'android-native-only-wasm-stub',
+              enforce: 'pre' as const,
+              resolveId(source: string) {
+                if (
+                  source === 'wa-sqlite' ||
+                  source.startsWith('wa-sqlite/') ||
+                  source === 'argon2-browser' ||
+                  source.startsWith('argon2-browser/')
+                ) {
+                  return `\0kalderashield-android-native-stub:${source}`;
+                }
+                return null;
+              },
+              load(id: string) {
+                if (!id.startsWith('\0kalderashield-android-native-stub:')) {
+                  return null;
+                }
+                if (id.endsWith('?url') || id.includes('.wasm')) {
+                  return 'export default "";';
+                }
+                if (id.includes('argon2-browser')) {
+                  return [
+                    'export const ArgonType = { Argon2d: 0, Argon2i: 1, Argon2id: 2 };',
+                    'export async function hash() { throw new Error("argon2-native-rust-required-on-android"); }',
+                    'export default { ArgonType, hash };',
+                  ].join('\n');
+                }
+                return [
+                  'const err = () => { throw new Error("wa-sqlite-android-webview-wasm-memory-unsupported"); };',
+                  'export const Factory = err;',
+                  'export class IDBMinimalVFS { constructor() { err(); } }',
+                  'export default async function () { err(); }',
+                ].join('\n');
+              },
+            },
+          ]
+        : []),
       // ── DEV-ONLY CSP RELAX (screenshots/dev workflow) ──
       // index.html'deki meta CSP `style-src 'self'` Vite'ın dev <style>
       // enjeksiyonlarını bloklar. Bu hook YALNIZCA `tauri dev`/`vite dev`
