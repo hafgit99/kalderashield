@@ -2,6 +2,19 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.1.0 - Desktop Interface Scale (90%–125%), Wider Vault Column, Partial Secure Note Selection & Source-Only Android Build
+
+### Added
+
+- **Desktop Interface Scale (`90% / 100% / 110% / 125%`) & keyboard zoom shortcuts (`ThemeContext`, `SettingsThemeCard`, `index.css`).** Added a desktop-only (`>= 1024px`) **Interface Scale** selector under *Settings → General → Appearance & Theme* plus `Ctrl +` / `Ctrl -` / `Ctrl 0` shortcuts persisted in `localStorage` (`KalderaShield-ui-scale`) with strict CSP-compliant `html[data-ui-scale]` CSS rules (zero inline styles, mobile `< 1024px` unaffected, 100% 12-locale parity across `1,336/1,336` keys).
+- **Pinned Rust toolchain (`rust-toolchain.toml`).** Documented exact Rust toolchain (`1.91.1`) at repository root for reproducible desktop and F-Droid source builds.
+
+### Fixed
+
+- **Partial mouse text selection in Secure Note details (`SecureNoteDetail`, `VaultItemSideInfo`).** Replaced `select-all` with `select-text cursor-text` on Secure Note content so users can highlight and copy individual words or lines directly without opening Edit mode (while keeping the dedicated "Copy Text" button for full-note copy).
+- **Wider desktop Personal Vault column & compact hover polish (`VaultWorkspace`, `VaultListItem`, `SidebarNavigation`).** Widened the desktop vault list column (`356px` / `392px` / `420px`) for better card readability, cleanly overlaid compact-mode hover quick-copy buttons over the strength badge, and kept the `Ctrl L` lock shortcut badge single-line at `125%` scale.
+- **Zero prebuilt web WASM blobs in Android APKs (`vite.config.ts`).** Excluded web-only `wa-sqlite` and `argon2-browser` WASM fallbacks when `TAURI_ENV_PLATFORM === 'android'` (Android uses native Rust Argon2id and native app-private disk storage), reducing APK size by ~1.86 MB and ensuring 100% source-only F-Droid compliance (`2,631` unit tests across `280` files + `124` Rust tests).
+
 ## 7.2.0.0 - Caldera Forge & Obsidian Emerald Dual-Theme Bento UI Redesign, Mobile Studio & Extension 2FA Autofill Overhaul
 
 ### Added
