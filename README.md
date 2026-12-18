@@ -13,7 +13,7 @@
 [![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Windows_10_%2F_11_(Signed_MSIX)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Chrome_%C2%B7_Brave_%C2%B7_Edge-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Official_AMO_Signed-FF7139?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)
-[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_Android_%C2%B7_v7.2.0-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_Android_%C2%B7_v7.2.1-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
 
 <br />
 
@@ -27,7 +27,7 @@
 
 <br />
 
-[![Release](https://img.shields.io/badge/Release-v7.2.0-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v7.2.1-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C619_Passed_(278_Files)-success?style=flat-square&logo=vitest)
 ![Fuzz Tests](https://img.shields.io/badge/Fuzz_Tests-37_Passed_(9_Files)-success?style=flat-square&logo=vitest)
