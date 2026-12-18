@@ -437,7 +437,19 @@ jobs:
             exit 1
           fi
           echo "NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$NDK_DIR" >> "$GITHUB_ENV"
           echo "NDK resolved: $NDK_DIR"
+
+      - name: Configure reproducible Android build flags
+        run: |
+          CARGO_HOME_DIR="${CARGO_HOME:-$HOME/.cargo}"
+          RUSTUP_HOME_DIR="${RUSTUP_HOME:-$HOME/.rustup}"
+          SOURCE_EPOCH="$(git log -1 --pretty=%ct)"
+          echo "CARGO_INCREMENTAL=0" >> "$GITHUB_ENV"
+          echo "SOURCE_DATE_EPOCH=${SOURCE_EPOCH}" >> "$GITHUB_ENV"
+          echo "RUSTFLAGS=--remap-path-prefix=${PWD}=/kalderashield --remap-path-prefix=${CARGO_HOME_DIR}=/cargo --remap-path-prefix=${RUSTUP_HOME_DIR}=/rustup --remap-path-prefix=${NDK_HOME}=/ndk -C debuginfo=0" >> "$GITHUB_ENV"
+          echo "CFLAGS=-ffile-prefix-map=${PWD}=/kalderashield -ffile-prefix-map=${CARGO_HOME_DIR}=/cargo -ffile-prefix-map=${NDK_HOME}=/ndk" >> "$GITHUB_ENV"
+          echo "CXXFLAGS=-ffile-prefix-map=${PWD}=/kalderashield -ffile-prefix-map=${CARGO_HOME_DIR}=/cargo -ffile-prefix-map=${NDK_HOME}=/ndk" >> "$GITHUB_ENV"
 
       - name: Verify and decode Android signing secrets
         env:
