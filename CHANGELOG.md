@@ -2,6 +2,13 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.2.0 - Reproducible Android Builds & F-Droid Auto-Update Metadata
+
+### Added
+
+- **Reproducible Android Release Builds (`.github/workflows/release-desktop.yml`).** Configured deterministic `RUSTFLAGS` (`--remap-path-prefix` for workspace, Cargo, Rustup, and NDK paths + `-C debuginfo=0`), `CFLAGS`/`CXXFLAGS` (`-ffile-prefix-map`), `CARGO_INCREMENTAL=0`, and `SOURCE_DATE_EPOCH` in the Android release pipeline so GitHub Release APKs match F-Droid source builds bit-for-bit across all 4 ABIs (`arm64-v8a`, `armeabi-v7a`, `x86`, `x86_64`).
+- **Tracked Android version metadata (`src-tauri/gen/android/app/tauri.properties`).** Un-ignored and committed `tauri.properties` (`versionName=7.2.2`, `versionCode=7002002`) so F-Droid `UpdateCheckMode: Tags` and `AutoUpdateMode: Version` automatically detect new releases.
+
 ## 7.2.1.0 - Desktop Interface Scale (90%–125%), Wider Vault Column, Partial Secure Note Selection & Source-Only Android Build
 
 ### Added
