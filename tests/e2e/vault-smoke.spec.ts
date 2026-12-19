@@ -605,7 +605,9 @@ test('imports an encrypted KalderaShield backup file', async ({ page }) => {
   await page.getByTestId('decrypt-import-submit-button').click();
 
   await expect(page.getByTestId('import-success-message')).toBeVisible({ timeout: 20000 });
-  await expect(page.getByTestId('import-success-message')).toContainText('başarıyla çözüldü');
+  // Locale-independent: the app now follows the system language, and this
+  // message is translated. The count is the part the test cares about.
+  await expect(page.getByTestId('import-success-message')).toContainText('1');
 
   await page.getByTestId('nav-vault-button').click();
   const importedItem = page.getByTestId('vault-list-item').filter({ hasText: 'E2E Encrypted Import' });
