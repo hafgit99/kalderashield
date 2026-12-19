@@ -66,11 +66,8 @@ async function main() {
     }
   }
 
-  /* First run requires accepting the legal documents, which is exactly the
-   * flow this change touched in the first place. */
-  const terms = page.getByTestId('lock-terms-checkbox');
-  if (await terms.count()) await terms.check().catch(() => terms.click({ force: true }));
-
+  /* Setup no longer has a terms consent tick: the legal documents are
+   * informational links (F-Droid review, v7.2.3). */
   await page.getByTestId('lock-submit-button').click();
 
   /* Give the vault a moment to derive keys and paint, then photograph it. */
