@@ -90,6 +90,14 @@ fn tls_config() -> Result<rustls::ClientConfig, String> {
 /// checked, TLS verified read of one fixed URL.
 #[tauri::command]
 pub async fn fetch_android_update_manifest() -> Result<String, String> {
+    // Compile-time switch for store builds (F-Droid) that must not check for
+    // updates behind the store's back. `option_env!` is expanded by the
+    // compiler, so a build with `KALDERASHIELD_DISABLE_UPDATE_CHECK=1` cannot
+    // reach the network from this command.
+    if option_env!("KALDERASHIELD_DISABLE_UPDATE_CHECK") == Some("1") {
+        return Err("update checks are disabled in this build".to_string());
+    }
+
     let client = reqwest::Client::builder()
         .user_agent(concat!("KalderaShield/", env!("CARGO_PKG_VERSION")))
         .timeout(REQUEST_TIMEOUT)

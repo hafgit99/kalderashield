@@ -77,4 +77,18 @@ describe('Modal', () => {
     rerender(<Harness open={false} onClose={vi.fn()} />);
     expect(document.body.style.overflow).toBe('');
   });
+
+  it('stays locked until the last nested modal closes', () => {
+    // v7.2.2 F-Droid report: after saving an item the vault list stayed frozen
+    // because the inner modal restored the lock the outer modal had set.
+    const outer = render(<Harness onClose={vi.fn()} />);
+    const inner = render(<Harness onClose={vi.fn()} />);
+    expect(document.body.style.overflow).toBe('hidden');
+
+    inner.rerender(<Harness open={false} onClose={vi.fn()} />);
+    expect(document.body.style.overflow).toBe('hidden');
+
+    outer.rerender(<Harness open={false} onClose={vi.fn()} />);
+    expect(document.body.style.overflow).toBe('');
+  });
 });

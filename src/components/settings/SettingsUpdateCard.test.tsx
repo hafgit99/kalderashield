@@ -6,6 +6,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import { SettingsUpdateCard } from './SettingsUpdateCard';
 import * as updaterLib from '../../lib/updater';
+import * as environment from '../../lib/environment';
+import { ANDROID_UPDATE_PREFERENCE_KEY } from '../../hooks/useAndroidUpdatePreference';
 
 vi.mock('../../lib/environment', () => ({
   isDesktopRuntime: vi.fn(() => true),
@@ -27,6 +29,8 @@ describe('SettingsUpdateCard', () => {
   
   beforeEach(() => {
     vi.clearAllMocks();
+    vi.mocked(environment.isAndroidRuntime).mockReturnValue(false);
+    window.localStorage.clear();
   });
 
   afterEach(() => {
@@ -155,6 +159,22 @@ describe('SettingsUpdateCard', () => {
 
     expect(screen.getByTestId('update-error-message')).toBeDefined();
     expect(screen.getByTestId('update-error-message').textContent).toContain('Network connection failed');
+  });
+
+  it('offers an opt-in Android automatic update check, off by default', () => {
+    vi.mocked(environment.isAndroidRuntime).mockReturnValue(true);
+    vi.spyOn(updaterLib, 'getAppVersion').mockResolvedValue('7.2.3');
+
+    render(<SettingsUpdateCard />);
+
+    const checkbox = screen.getByTestId('android-auto-update-checkbox') as HTMLInputElement;
+    expect(checkbox.checked).toBe(false);
+    expect(window.localStorage.getItem(ANDROID_UPDATE_PREFERENCE_KEY)).toBeNull();
+
+    fireEvent.click(checkbox);
+
+    expect(checkbox.checked).toBe(true);
+    expect(window.localStorage.getItem(ANDROID_UPDATE_PREFERENCE_KEY)).toBe('true');
   });
 
   it('displays localized error message when errorKey is returned', async () => {

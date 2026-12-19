@@ -893,6 +893,10 @@ export const ja = {
   'lock.terms.and': 'および',
   'lock.terms.privacyLink': 'プライバシーポリシー',
   'lock.terms.agreeSuffix': 'に同意します。',
+
+  'lock.terms.noticePrefix': '続行する前に',
+
+  'lock.terms.noticeSuffix': 'をご覧いただけます。',
   'lock.terms.errorRequired': '続行するには、利用規約とプライバシーポリシーに同意してください。',
   'lock.terms.modal.title': '法的情報およびセキュリティ規約',
   'lock.terms.close': '閉じる',
@@ -901,7 +905,7 @@ export const ja = {
   'lock.terms.modal.termsP1': 'KalderaShield は、ローカル優先（Offline-First）かつゼロ知識（Zero-Knowledge）アーキテクチャで動作する安全なパスワード保管庫です。中央サーバーに保管庫データを保存することはありません。',
   'lock.terms.modal.termsP2': 'マスターパスワード、シークレットキー、緊急キットの安全な保管はお客様ご自身の責任となります。ゼロ知識原則に基づき、紛失したパスワードを開発者や第三者が復元・リセットすることはできません。',
   'lock.terms.modal.termsP3': '本ソフトウェアは監査された安全基準に基づき提供されます。デバイス自体のセキュリティ維持はお客様の責任となります。',
-  'lock.terms.modal.privacyP1': 'KalderaShield は、個人データ、パスワード、使用状況、テレメトリデータを一切収集・追跡・共有しません。Air-Gap ポリシーに基づき、バックグラウンドでの不要な外部通信は行われません。',
+  'lock.terms.modal.privacyP1': 'KalderaShield は個人データ、分析情報、テレメトリを収集・記録・追跡・共有しません。同期を有効にしない限り、保管庫のデータは端末内に留まります。ネットワークを使う任意機能は、使用したときだけ動作します：アップデート確認（Android では任意・既定でオフ、デスクトップではオン）、WebDAV/Nextcloud/S3 同期、漏えい確認（HIBP、k-匿名性）、LAN/QR 同期、ローカルのブラウザ拡張ブリッジ（127.0.0.1）。',
   'lock.terms.modal.privacyP2': 'すべてのデータは Argon2id および AES-256-GCM 暗号化により、お使いの端末内にのみ安全に保存されます。',
   'lock.terms.modal.privacyP3': '外部同期（WebDAV、S3）を使用する場合でも、データは送信前に端末上でエンドツーエンド暗号化（E2EE）されます。',
   'lock.terms.modal.close': '了解して閉じる',
@@ -1110,6 +1114,12 @@ export const ja = {
   'secureNoteDetail.words': '単語',
   'secureNoteDetail.chars': '文字',
   'settings.updates.title': 'アプリの更新',
+
+  'settings.updates.autoCheckTitle': 'アップデートの自動確認',
+
+  'settings.updates.autoCheckDescription': '保管庫を開いたときに GitHub Releases で新しい Android 版を確認します。既定ではオフです。F-Droid やストア版はストアから更新を受け取ります。',
+
+  'settings.updates.disabledInBuild': 'このビルドではアップデート確認が無効です。更新はアプリストア（例：F-Droid）から提供されます。',
   'settings.updates.description': '新しいバージョンとセキュリティパッチを直接確認します。',
   'settings.updates.currentVersion': '現在のバージョン',
   'settings.updates.checkNow': '更新を確認',

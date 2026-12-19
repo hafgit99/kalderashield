@@ -1,0 +1,3 @@
+v7.2.2:
+- F-Droid için tekrarlanabilir Android derlemeleri ve izlenen tauri.properties dosyası.
+- Bağımlılık ve sürüm güncellemeleri.

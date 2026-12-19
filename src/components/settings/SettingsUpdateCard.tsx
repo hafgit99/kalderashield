@@ -19,10 +19,14 @@ import {
   Info,
 } from 'lucide-react';
 import { useAppUpdater } from '../../hooks/useAppUpdater';
+import { useAndroidUpdatePreference } from '../../hooks/useAndroidUpdatePreference';
 import { getAppVersion } from '../../lib/updater';
+import { isUpdateCheckDisabledAtBuildTime } from '../../lib/buildFlags';
+import { isAndroidRuntime } from '../../lib/environment';
 
 export function SettingsUpdateCard() {
   const { t } = useLanguage();
+  const androidUpdatePreference = useAndroidUpdatePreference();
   const [currentVersion, setCurrentVersion] = useState<string | null>(null);
   const {
     status,
@@ -53,6 +57,26 @@ export function SettingsUpdateCard() {
       mounted = false;
     };
   }, []);
+
+  // In an F-Droid style build the store delivers updates; nothing in the app
+  // may reach GitHub, so the card only explains where updates come from.
+  if (isUpdateCheckDisabledAtBuildTime) {
+    return (
+      <div
+        className="p-4 sm:p-6 bg-surface-elevated border border-white/5 rounded-2xl space-y-3"
+        id="app-updates-section"
+        data-testid="app-updates-disabled-card"
+      >
+        <h3 className="font-bold text-sm text-on-surface uppercase tracking-wider flex items-center gap-2 border-b border-white/10 pb-2">
+          <ArrowUpCircle className="w-4 h-4 text-brand-primary" />
+          <span>{t('settings.updates.title')}</span>
+        </h3>
+        <p className="text-xs text-on-surface-variant leading-relaxed">
+          {t('settings.updates.disabledInBuild')}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -223,6 +247,27 @@ export function SettingsUpdateCard() {
           )}
         </div>
       </div>
+
+      {/* Android automatic check is opt-in (F-Droid v7.2.2 review). */}
+      {isAndroidRuntime() && (
+        <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-surface p-3 cursor-pointer">
+          <input
+            data-testid="android-auto-update-checkbox"
+            type="checkbox"
+            checked={androidUpdatePreference.enabled}
+            onChange={(event) => androidUpdatePreference.setEnabled(event.target.checked)}
+            className="mt-0.5 h-4 w-4 shrink-0 accent-brand-primary"
+          />
+          <span className="space-y-0.5">
+            <span className="block text-xs font-semibold text-on-surface">
+              {t('settings.updates.autoCheckTitle')}
+            </span>
+            <span className="block text-[11px] leading-relaxed text-on-surface-variant">
+              {t('settings.updates.autoCheckDescription')}
+            </span>
+          </span>
+        </label>
+      )}
 
       {/* Error message */}
       {status === 'error' && displayErrorMessage && (

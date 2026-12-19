@@ -260,7 +260,7 @@ export default function CommandPalette({
     <Modal open={isOpen} onClose={handleClose} zIndex={120} className="items-start pt-16 sm:pt-24">
       <div
         data-testid="command-palette-dialog"
-        className="w-full max-w-xl bg-surface-container border border-outline-variant/30 rounded-2xl overflow-hidden custom-shadow flex flex-col max-h-[75dvh]"
+        className="w-full max-w-xl bg-surface-container border border-outline-variant/30 rounded-2xl overflow-hidden custom-shadow flex flex-col max-h-[75vh] supports-[height:100dvh]:max-h-[75dvh]"
       >
         {/* Search Input Header */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-outline-variant/15 bg-surface-lowest/70">

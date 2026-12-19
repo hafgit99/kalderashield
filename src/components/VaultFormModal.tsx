@@ -460,7 +460,11 @@ export default function VaultFormModal({
 
   return (
     <Modal open={isOpen} onClose={onClose} zIndex={100} className="safe-modal">
-      <div className="w-full max-w-3xl max-h-[calc(100dvh-56px)] sm:max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] surface-panel surface-panel-highlight rounded-2xl overflow-hidden custom-shadow relative flex flex-col">
+      {/* `vh` first, `dvh` only where the WebView understands it: on an old
+          Android WebView `dvh` is invalid, the max-height is dropped, the panel
+          grows past the screen and the inner scroll area never appears. This is
+          the v7.2.2 F-Droid freeze report. */}
+      <div className="w-full max-w-3xl max-h-[calc(100vh-56px)] supports-[height:100dvh]:max-h-[calc(100dvh-56px)] sm:max-h-[calc(100vh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] sm:supports-[height:100dvh]:max-h-[calc(100dvh-env(safe-area-inset-top)-env(safe-area-inset-bottom)-24px)] surface-panel surface-panel-highlight rounded-2xl overflow-hidden custom-shadow relative flex flex-col">
 
         {/* Form Modal Header */}
         <div className="flex justify-between items-center px-4 sm:px-6 py-3.5 sm:py-4 border-b border-outline-variant/15 bg-surface-lowest/60 shrink-0">

@@ -893,6 +893,10 @@ export const es = {
   'lock.terms.and': 'y la',
   'lock.terms.privacyLink': 'Política de Privacidad',
   'lock.terms.agreeSuffix': '.',
+
+  'lock.terms.noticePrefix': 'Antes de continuar, puede leer los',
+
+  'lock.terms.noticeSuffix': '.',
   'lock.terms.errorRequired': 'Por favor, acepte los Términos de Servicio y la Política de Privacidad para continuar.',
   'lock.terms.modal.title': 'Información Legal y Términos de Seguridad',
   'lock.terms.close': 'Cerrar',
@@ -901,7 +905,7 @@ export const es = {
   'lock.terms.modal.termsP1': 'KalderaShield es una bóveda de contraseñas local y de conocimiento cero (Zero-Knowledge). No aloja sus datos en servidores centrales.',
   'lock.terms.modal.termsP2': 'Usted es el único responsable de guardar de forma segura su Contraseña Maestra, Clave Secreta y Kit de Emergencia. Las contraseñas olvidadas no pueden ser recuperadas ni restablecidas.',
   'lock.terms.modal.termsP3': 'Este software se proporciona con estándares de seguridad abiertos y auditados. La seguridad del dispositivo es responsabilidad del usuario.',
-  'lock.terms.modal.privacyP1': 'KalderaShield no recopila, rastrea ni comparte datos personales, contraseñas ni telemetría. La política Air-Gap garantiza cero conexiones en segundo plano sin permiso.',
+  'lock.terms.modal.privacyP1': 'KalderaShield no recopila, registra, rastrea ni comparte datos personales, analíticas ni telemetría. Los datos de la bóveda permanecen en su dispositivo salvo que active la sincronización. Las funciones opcionales que usan la red solo lo hacen cuando las usa: comprobación de actualizaciones (opcional en Android, activa en escritorio), sincronización WebDAV/Nextcloud/S3, comprobación de filtraciones (HIBP, k-anonimato), sincronización LAN/QR y el puente local de la extensión del navegador (127.0.0.1).',
   'lock.terms.modal.privacyP2': 'Todos los datos se guardan exclusivamente en su dispositivo cifrados con Argon2id y AES-256-GCM.',
   'lock.terms.modal.privacyP3': 'Incluso con sincronización externa (WebDAV, S3), los datos se cifran de extremo a extremo (E2EE) antes de transmitirse.',
   'lock.terms.modal.close': 'Entendido y Cerrar',
@@ -1110,6 +1114,12 @@ export const es = {
   'secureNoteDetail.words': 'palabras',
   'secureNoteDetail.chars': 'caracteres',
   'settings.updates.title': 'Actualizaciones de la aplicación',
+
+  'settings.updates.autoCheckTitle': 'Comprobación automática de actualizaciones',
+
+  'settings.updates.autoCheckDescription': 'Comprueba GitHub Releases al abrir la bóveda para ver si hay una nueva versión de Android. Desactivada por defecto. Las compilaciones de F-Droid y tiendas reciben las actualizaciones de la tienda.',
+
+  'settings.updates.disabledInBuild': 'La comprobación de actualizaciones está desactivada en esta compilación. Su tienda de aplicaciones (por ejemplo F-Droid) entrega las actualizaciones.',
   'settings.updates.description': 'Busque directamente versiones más recientes y parches de seguridad.',
   'settings.updates.currentVersion': 'Versión actual',
   'settings.updates.checkNow': 'Buscar actualizaciones',

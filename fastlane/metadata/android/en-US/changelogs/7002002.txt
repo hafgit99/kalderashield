@@ -1,0 +1,3 @@
+v7.2.2:
+- Reproducible Android builds for F-Droid and tracked tauri.properties.
+- Dependency and version updates.

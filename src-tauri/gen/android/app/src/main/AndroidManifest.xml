@@ -80,11 +80,16 @@
             android:theme="@style/Theme.KalderaShield.AutofillBridge" />
 
         <!-- The single exported surface. Forwards nothing. -->
+        <!--
+            The trampoline stays out of history (noHistory) but must NOT be
+            excludeFromRecents: it is the root of the task, so excluding it hid
+            the whole app from Recents (v7.2.2 F-Droid report). noHistory alone
+            keeps the invisible trampoline from appearing as a separate entry.
+        -->
         <activity
             android:name=".LauncherActivity"
             android:label="@string/main_activity_title"
             android:exported="true"
-            android:excludeFromRecents="true"
             android:noHistory="true"
             android:theme="@style/Theme.kalderashield_vault_v7">
             <intent-filter>

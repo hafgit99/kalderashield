@@ -893,6 +893,10 @@ export const ar = {
   'lock.terms.and': 'و',
   'lock.terms.privacyLink': 'سياسة الخصوصية',
   'lock.terms.agreeSuffix': '.',
+
+  'lock.terms.noticePrefix': 'قبل المتابعة، يمكنك قراءة',
+
+  'lock.terms.noticeSuffix': '.',
   'lock.terms.errorRequired': 'يرجى الموافقة على شروط الخدمة وسياسة الخصوصية للمتابعة.',
   'lock.terms.modal.title': 'المعلومات القانونية وشروط الأمان',
   'lock.terms.close': 'إغلاق',
@@ -901,7 +905,7 @@ export const ar = {
   'lock.terms.modal.termsP1': 'KalderaShield هو مخزن كلمات مرور وبيانات محلي قائم على مبدأ المعرفة الصفرية (Zero-Knowledge). لا تتم استضافة بياناتك على أي خوادم مركزية.',
   'lock.terms.modal.termsP2': 'أنت وحدك المسؤول عن حفظ كلمة المرور الرئيسية والمفتاح السري ومجموعة الطوارئ. بموجب مبدأ المعرفة الصفرية، لا يمكن للمطورين أو أي طرف ثالث استعادة كلمات المرور المنسية.',
   'lock.terms.modal.termsP3': 'يتم توفير هذا البرنامج وفقاً لمعايير أمان معتمدة وشفافة. الحفاظ على أمان الجهاز هو مسؤولية المستخدم.',
-  'lock.terms.modal.privacyP1': 'لا يقوم KalderaShield بجمع أو تتبع أو مشاركة أي بيانات شخصية أو كلمات مرور أو بيانات قياس عن بُعد. وفقاً لسياسة العزل (Air-Gap)، لا يتم إجراء أي اتصالات بالشبكة بدون إذن.',
+  'lock.terms.modal.privacyP1': 'لا يجمع KalderaShield ولا يسجل ولا يتتبع ولا يشارك أي بيانات شخصية أو تحليلات أو بيانات قياس عن بُعد. تبقى بيانات الخزنة على جهازك ما لم تفعّل المزامنة. ميزات الشبكة الاختيارية تعمل فقط عند استخدامها: فحص التحديثات (اختياري على Android ومغلق افتراضياً، ومفعّل على سطح المكتب)، مزامنة WebDAV/Nextcloud/S3، فحص التسريبات (HIBP، إخفاء الهوية k)، مزامنة LAN/QR، وجسر إضافة المتصفح المحلي (127.0.0.1).',
   'lock.terms.modal.privacyP2': 'يتم تخزين جميع البيانات حصرياً على جهازك مشفرة باستخدام خوارزميات Argon2id و AES-256-GCM القياسية.',
   'lock.terms.modal.privacyP3': 'حتى عند تمكين المزامنة السحابية المخصصة (WebDAV, S3)، يتم تشفير البيانات من طرف إلى طرف (E2EE) على جهازك قبل الإرسال.',
   'lock.terms.modal.close': 'فهمت وإغلاق',
@@ -1110,6 +1114,12 @@ export const ar = {
   'secureNoteDetail.words': 'كلمات',
   'secureNoteDetail.chars': 'حرف',
   'settings.updates.title': 'تحديثات التطبيق',
+
+  'settings.updates.autoCheckTitle': 'فحص التحديثات تلقائياً',
+
+  'settings.updates.autoCheckDescription': 'يتحقق من GitHub Releases عند فتح الخزنة بحثاً عن إصدار Android جديد. مغلق افتراضياً. إصدارات F-Droid والمتاجر تتلقى التحديثات من المتجر.',
+
+  'settings.updates.disabledInBuild': 'فحص التحديثات معطّل في هذا الإصدار. يوفر متجر التطبيقات (مثل F-Droid) التحديثات.',
   'settings.updates.description': 'تحقق من أحدث الإصدارات والتصحيحات الأمنية مباشرة.',
   'settings.updates.currentVersion': 'الإصدار الحالي',
   'settings.updates.checkNow': 'التحقق من التحديثات',

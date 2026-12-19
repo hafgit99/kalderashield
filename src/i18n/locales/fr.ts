@@ -895,6 +895,10 @@ export const fr = {
   'lock.terms.and': 'et la',
   'lock.terms.privacyLink': 'Politique de confidentialité',
   'lock.terms.agreeSuffix': '.',
+
+  'lock.terms.noticePrefix': 'Avant de continuer, vous pouvez lire les',
+
+  'lock.terms.noticeSuffix': '.',
   'lock.terms.errorRequired': 'Veuillez accepter les Conditions d\'utilisation et la Politique de confidentialité pour continuer.',
   'lock.terms.modal.title': 'Informations Légales & Sécurité',
   'lock.terms.close': 'Fermer',
@@ -903,7 +907,7 @@ export const fr = {
   'lock.terms.modal.termsP1': 'KalderaShield est un coffre-fort de mots de passe hors-ligne et à divulgation nulle (Zero-Knowledge). Vos données ne sont hébergées sur aucun serveur central.',
   'lock.terms.modal.termsP2': 'Vous êtes seul responsable de la conservation de votre mot de passe principal, de votre clé secrète et de votre kit d\'urgence. Les mots de passe oubliés ne peuvent être réinitialisés par personne.',
   'lock.terms.modal.termsP3': 'Ce logiciel est fourni selon des normes de sécurité transparentes et auditées. La sécurité de votre appareil relève de votre responsabilité.',
-  'lock.terms.modal.privacyP1': 'KalderaShield ne collecte, n\'enregistre et ne partage aucune donnée personnelle, mot de passe ou télémétrie. La politique Air-Gap bloque toute requête réseau non sollicitée.',
+  'lock.terms.modal.privacyP1': 'KalderaShield ne collecte, n\'enregistre, ne suit ni ne partage aucune donnée personnelle, analyse ou télémétrie. Les données du coffre restent sur votre appareil sauf si vous activez la synchronisation. Les fonctions réseau facultatives ne s\'activent que lorsque vous les utilisez : recherche de mises à jour (facultative sur Android, activée sur desktop), sync WebDAV/Nextcloud/S3, contrôle de fuite (HIBP, k-anonymat), sync LAN/QR et le pont local de l\'extension navigateur (127.0.0.1).',
   'lock.terms.modal.privacyP2': 'Toutes vos données sont chiffrées localement avec Argon2id et AES-256-GCM.',
   'lock.terms.modal.privacyP3': 'Même avec la synchronisation configurée (WebDAV, S3), les données sont chiffrées de bout en bout (E2EE) avant envoi.',
   'lock.terms.modal.close': 'Compris & Fermer',
@@ -1112,6 +1116,12 @@ export const fr = {
   'secureNoteDetail.words': 'mots',
   'secureNoteDetail.chars': 'caractères',
   'settings.updates.title': 'Mises à jour de l\'application',
+
+  'settings.updates.autoCheckTitle': 'Recherche de mises à jour automatique',
+
+  'settings.updates.autoCheckDescription': 'Vérifie les GitHub Releases au déverrouillage du coffre pour une nouvelle version Android. Désactivée par défaut. Les versions F-Droid et boutique reçoivent les mises à jour de la boutique.',
+
+  'settings.updates.disabledInBuild': 'La recherche de mises à jour est désactivée dans cette version. Votre boutique d\'applications (par exemple F-Droid) fournit les mises à jour.',
   'settings.updates.description': 'Vérifiez directement les nouvelles versions et les correctifs de sécurité.',
   'settings.updates.currentVersion': 'Version actuelle',
   'settings.updates.checkNow': 'Rechercher des mises à jour',

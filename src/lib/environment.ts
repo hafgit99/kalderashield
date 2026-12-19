@@ -11,6 +11,11 @@
 declare global {
   interface Window {
     __TAURI_INTERNALS__?: unknown;
+    /**
+     * Installed by the unlocked app shell. The Android Back button asks this
+     * first and only backgrounds the task when it returns `false`.
+     */
+    __KalderaShieldHandleAndroidBack?: () => boolean;
   }
 }
 

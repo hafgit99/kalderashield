@@ -1,0 +1,7 @@
+v7.2.3:
+- Android update checks are opt-in and off by default; the F-Droid build has none.
+- Setup no longer requires accepting terms; the terms and privacy policy stay readable.
+- The app follows the system language and falls back to English.
+- Fixed the frozen item form and vault list on older WebViews and with nested dialogs.
+- Back closes the open form/detail first; the app stays in Recents.
+- The browser-extension bridge no longer listens on Android.

@@ -82,6 +82,13 @@ export default defineConfig(({ command, mode }) => {
         : []),
     ],
     clearScreen: false,
+    // The F-Droid recipe builds with KALDERASHIELD_DISABLE_UPDATE_CHECK=1 so
+    // the app never contacts GitHub for an update it cannot install anyway.
+    define: {
+      __KALDERASHIELD_DISABLE_UPDATE_CHECK__: JSON.stringify(
+        process.env.KALDERASHIELD_DISABLE_UPDATE_CHECK === '1',
+      ),
+    },
     cacheDir: process.env.VITE_CACHE_DIR || path.resolve(import.meta.dirname, '.vite'),
     envPrefix: ['VITE_', 'TAURI_ENV_*'],
     resolve: {

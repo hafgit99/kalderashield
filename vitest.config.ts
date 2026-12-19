@@ -3,6 +3,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['src/**/*.{test,spec}.{ts,tsx}', 'src-extension/**/*.{test,spec}.{ts,tsx}', 'scripts/**/*.test.{mjs,js}'],
+    setupFiles: ['./src/test/setup.ts'],
     exclude: [
       'node_modules/**',
       'dist/**',
