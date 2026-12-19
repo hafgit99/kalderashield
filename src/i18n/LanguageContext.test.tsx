@@ -45,6 +45,9 @@ function TranslationProbe() {
 beforeEach(() => {
   window.localStorage.clear();
   document.documentElement.lang = '';
+  // jsdom reports en-US by default; each test that cares sets its own.
+  Object.defineProperty(navigator, 'language', { value: 'en-US', configurable: true });
+  Object.defineProperty(navigator, 'languages', { value: ['en-US'], configurable: true });
 });
 
 afterEach(() => {
@@ -52,15 +55,21 @@ afterEach(() => {
 });
 
 describe('LanguageProvider', () => {
-  it('uses Turkish by default and persists language changes', () => {
+  it('follows the system language and falls back to English', () => {
+    Object.defineProperty(navigator, 'language', { value: 'nl-NL', configurable: true });
+    Object.defineProperty(navigator, 'languages', { value: ['nl-NL'], configurable: true });
+
     render(
       <LanguageProvider>
         <LanguageProbe />
       </LanguageProvider>,
     );
 
-    expect(screen.getByTestId('current-language').textContent).toBe('tr');
-    expect(screen.getByTestId('vault-label').textContent).toBe('Kasa (Vault)');
+    // f-Droid review: a Dutch phone must not start in Turkish.
+    expect(screen.getByTestId('current-language').textContent).toBe('en');
+    expect(screen.getByTestId('vault-label').textContent).toBe('Vault');
+    // A detected language is not persisted as an explicit choice.
+    expect(window.localStorage.getItem(languageStorageKey)).toBeNull();
 
     fireEvent.click(screen.getByText('English'));
 
@@ -77,6 +86,19 @@ describe('LanguageProvider', () => {
     expect(document.documentElement.lang).toBe('zh-CN');
   });
 
+  it('uses a supported system language when there is one', () => {
+    Object.defineProperty(navigator, 'language', { value: 'de-DE', configurable: true });
+    Object.defineProperty(navigator, 'languages', { value: ['de-DE'], configurable: true });
+
+    render(
+      <LanguageProvider>
+        <LanguageProbe />
+      </LanguageProvider>,
+    );
+
+    expect(screen.getByTestId('current-language').textContent).toBe('de');
+  });
+
   it('interpolates named params and honors fallback strings', () => {
     render(
       <LanguageProvider>
@@ -84,8 +106,8 @@ describe('LanguageProvider', () => {
       </LanguageProvider>,
     );
 
-    expect(screen.getByTestId('interpolated').textContent).toBe('3 ögede kullanılıyor');
-    expect(screen.getByTestId('named-param').textContent).toBe('"work" etiketini sil');
+    expect(screen.getByTestId('interpolated').textContent).toBe('Used in 3 items');
+    expect(screen.getByTestId('named-param').textContent).toBe('Delete tag "work"');
     expect(screen.getByTestId('missing-fallback').textContent).toBe('Varsayılan metin');
     expect(screen.getByTestId('missing-param-fallback').textContent).toBe('Yedek 5');
     expect(screen.getByTestId('missing-no-fallback').textContent).toBe('missing.key.no.fallback');

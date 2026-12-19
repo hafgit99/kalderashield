@@ -893,6 +893,10 @@ export const ko = {
   'lock.terms.and': '및',
   'lock.terms.privacyLink': '개인정보 처리방침',
   'lock.terms.agreeSuffix': '에 동의합니다.',
+
+  'lock.terms.noticePrefix': '계속하기 전에',
+
+  'lock.terms.noticeSuffix': '을(를) 읽을 수 있습니다.',
   'lock.terms.errorRequired': '계속 진행하려면 서비스 이용약관 및 개인정보 처리방침에 동의해야 합니다.',
   'lock.terms.modal.title': '법적 고지 및 보안 약관',
   'lock.terms.close': '닫기',
@@ -901,7 +905,7 @@ export const ko = {
   'lock.terms.modal.termsP1': 'KalderaShield은 로컬 우선(Offline-First) 및 영지식(Zero-Knowledge) 아키텍처 기반의 안전한 암호 보관함입니다. 중앙 서버에 데이터를 보관하지 않습니다.',
   'lock.terms.modal.termsP2': '마스터 비밀번호, 시크릿 키 및 긴급 복구 키트를 안전하게 보관할 책임은 전적으로 사용자에게 있습니다. 영지식 원칙에 따라 분실된 비밀번호는 개발자나 제3자가 복구하거나 재설정할 수 없습니다.',
   'lock.terms.modal.termsP3': '본 소프트웨어는 투명한 보안 표준을 준수합니다. 기기 자체의 보안 관리는 사용자의 책임입니다.',
-  'lock.terms.modal.privacyP1': 'KalderaShield은 개인정보, 비밀번호, 통계 또는 텔레메트리 데이터를 수집, 저장 또는 공유하지 않습니다. 엄격한 Air-Gap 정책에 따라 사용자 동의 없는 백그라운드 네트워크 연결을 차단합니다.',
+  'lock.terms.modal.privacyP1': 'KalderaShield는 개인정보, 분석 데이터 또는 텔레메트리를 수집·기록·추적·공유하지 않습니다. 동기화를 켜지 않는 한 보관소 데이터는 기기에 남습니다. 네트워크를 사용하는 선택 기능은 사용할 때만 동작합니다: 업데이트 확인(Android는 선택 사항이며 기본 꺼짐, 데스크톱은 켜짐), WebDAV/Nextcloud/S3 동기화, 유출 확인(HIBP, k-익명성), LAN/QR 동기화, 로컬 브라우저 확장 브리지(127.0.0.1).',
   'lock.terms.modal.privacyP2': '모든 데이터는 Argon2id 및 AES-256-GCM 암호화 기술을 사용하여 사용자의 기기에만 안전하게 저장됩니다.',
   'lock.terms.modal.privacyP3': '외부 동기화(WebDAV, S3)를 사용할 때도 전송 전에 기기에서 종단간 암호화(E2EE)가 완료됩니다.',
   'lock.terms.modal.close': '확인 및 닫기',
@@ -1110,6 +1114,12 @@ export const ko = {
   'secureNoteDetail.words': '단어',
   'secureNoteDetail.chars': '자',
   'settings.updates.title': '앱 업데이트',
+
+  'settings.updates.autoCheckTitle': '자동 업데이트 확인',
+
+  'settings.updates.autoCheckDescription': '보관소를 열 때 GitHub Releases에서 새 Android 버전을 확인합니다. 기본값은 꺼짐입니다. F-Droid 및 스토어 빌드는 스토어에서 업데이트를 받습니다.',
+
+  'settings.updates.disabledInBuild': '이 빌드에서는 업데이트 확인이 비활성화됩니다. 업데이트는 앱 스토어(예: F-Droid)에서 제공됩니다.',
   'settings.updates.description': '최신 버전 및 보안 패치를 직접 확인합니다.',
   'settings.updates.currentVersion': '현재 버전',
   'settings.updates.checkNow': '업데이트 확인',

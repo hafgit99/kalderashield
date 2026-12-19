@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import MobileSidebarBackdrop from './components/MobileSidebarBackdrop';
 import SidebarNavigation from './components/SidebarNavigation';
 import TopBar from './components/TopBar';
@@ -53,6 +53,9 @@ import { recordPasswordHistory } from './lib/passwordHistory';
 import { useKeyboardShortcuts, dispatchFocusSearchShortcut } from './hooks/useKeyboardShortcuts';
 import { useVaultOrganisation } from './hooks/useVaultOrganisation';
 import { useAutoUpdateCheck } from './hooks/useAutoUpdateCheck';
+import { useAndroidUpdatePreference } from './hooks/useAndroidUpdatePreference';
+import { isUpdateCheckDisabledAtBuildTime } from './lib/buildFlags';
+import { isAndroidRuntime } from './lib/environment';
 import UpdateNotificationBanner from './components/UpdateNotificationBanner';
 import { useOnboardingTour } from './hooks/useOnboardingTour';
 import OnboardingTour from './components/OnboardingTour';
@@ -381,7 +384,14 @@ export default function UnlockedApp({
     onRefresh: refreshDatabase,
   });
 
-  const autoUpdate = useAutoUpdateCheck(unlocked);
+  // Android update checks are opt-in (F-Droid v7.2.2 review). The F-Droid
+  // build disables them entirely at build time. Desktop keeps its updater.
+  const androidUpdatePreference = useAndroidUpdatePreference();
+  const autoUpdate = useAutoUpdateCheck(
+    unlocked &&
+      !isUpdateCheckDisabledAtBuildTime &&
+      (!isAndroidRuntime() || androidUpdatePreference.enabled),
+  );
   const onboardingTour = useOnboardingTour(items);
 
   const {
@@ -511,6 +521,73 @@ export default function UnlockedApp({
     onNewItem: handleTriggerNew,
     onLock: handleLock,
   });
+
+  // Android Back is handled in web code first (MainActivity asks this
+  // function): close the topmost surface, then leave a detail view, then close
+  // the drawer. Returning false lets the native side background the task.
+  useEffect(() => {
+    window.__KalderaShieldHandleAndroidBack = () => {
+      if (isVaultFormOpen) {
+        handleCloseVaultForm();
+        return true;
+      }
+      if (isProfileModalOpen) {
+        handleCloseProfile();
+        return true;
+      }
+      if (confirmConfig) {
+        handleCloseConfirm();
+        return true;
+      }
+      if (handleIsSharePasswordPromptOpen) {
+        handleCancelSharePasswordPrompt();
+        return true;
+      }
+      if (isShareOpen) {
+        handleCloseShare();
+        return true;
+      }
+      if (isReceiveOpen) {
+        handleCloseReceive();
+        return true;
+      }
+      if (isCommandPaletteOpen) {
+        setIsCommandPaletteOpen(false);
+        return true;
+      }
+      if (isSidebarOpen) {
+        handleCloseSidebar();
+        return true;
+      }
+      if (selectedItem !== null) {
+        handleBackToList();
+        return true;
+      }
+      return false;
+    };
+
+    return () => {
+      delete window.__KalderaShieldHandleAndroidBack;
+    };
+  }, [
+    isVaultFormOpen,
+    handleCloseVaultForm,
+    isProfileModalOpen,
+    handleCloseProfile,
+    confirmConfig,
+    handleCloseConfirm,
+    handleIsSharePasswordPromptOpen,
+    handleCancelSharePasswordPrompt,
+    isShareOpen,
+    handleCloseShare,
+    isReceiveOpen,
+    handleCloseReceive,
+    isCommandPaletteOpen,
+    isSidebarOpen,
+    handleCloseSidebar,
+    selectedItem,
+    handleBackToList,
+  ]);
 
   return (
     <ErrorBoundary onLock={handleLock}>

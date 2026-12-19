@@ -895,6 +895,10 @@ export const zh = {
     'lock.terms.and': '与',
     'lock.terms.privacyLink': '隐私政策',
     'lock.terms.agreeSuffix': '。',
+
+    'lock.terms.noticePrefix': '继续之前，您可以阅读',
+
+    'lock.terms.noticeSuffix': '。',
     'lock.terms.errorRequired': '请同意服务条款与隐私政策以继续。',
     'lock.terms.modal.title': '法律条款与安全说明',
     'lock.terms.close': '关闭',
@@ -903,7 +907,7 @@ export const zh = {
     'lock.terms.modal.termsP1': 'KalderaShield 是一款基于本地优先（Offline-First）与零知识（Zero-Knowledge）架构的安全密码保管库。不会在任何中央服务器上存储您的保管库数据。',
     'lock.terms.modal.termsP2': '您须全权负责妥善保管您的主密码、安全密钥（Secret Key）和应急恢复套件。基于零知识原则，遗忘的主密码无法被开发者或任何第三方重置或恢复。',
     'lock.terms.modal.termsP3': '本软件采用公开透明的安全审计标准提供。保护设备自身的物理及系统安全属于用户的个人责任。',
-    'lock.terms.modal.privacyP1': 'KalderaShield 不会收集、记录、跟踪或共享任何个人数据、密码或遥测数据。根据严格的 Air-Gap 隔离策略，未经用户明确操作绝不会发起后台网络请求。',
+    'lock.terms.modal.privacyP1': 'KalderaShield 不会收集、记录、跟踪或共享个人数据、分析数据或遥测数据。除非您启用同步，否则保险库数据仅保存在您的设备上。可选的联网功能仅在您使用时运行：更新检查（Android 上可选且默认关闭，桌面端默认开启）、WebDAV/Nextcloud/S3 同步、泄漏检查（HIBP，k-匿名）、局域网/二维码同步以及本地浏览器扩展桥接（127.0.0.1）。',
     'lock.terms.modal.privacyP2': '所有数据均经过行业标准的 Argon2id 密钥派生和 AES-256-GCM 身份验证加密，仅保存在您的本地设备上。',
     'lock.terms.modal.privacyP3': '即使启用了自定义远程同步（WebDAV、S3），数据也会在传输前在您的设备上完成端到端加密（E2EE）。',
     'lock.terms.modal.close': '已阅读并关闭',
@@ -1115,6 +1119,12 @@ export const zh = {
   'secureNoteDetail.words': '字数',
   'secureNoteDetail.chars': '字符',
   'settings.updates.title': '应用更新',
+
+  'settings.updates.autoCheckTitle': '自动检查更新',
+
+  'settings.updates.autoCheckDescription': '打开保险库时在 GitHub Releases 上检查是否有新的 Android 版本。默认关闭。F-Droid 和商店版本从商店获取更新。',
+
+  'settings.updates.disabledInBuild': '此版本已禁用更新检查。更新由您的应用商店（例如 F-Droid）提供。',
   'settings.updates.description': '直接检查较新版本和安全补丁。',
   'settings.updates.currentVersion': '当前版本',
   'settings.updates.checkNow': '检查更新',

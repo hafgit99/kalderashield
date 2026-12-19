@@ -179,7 +179,6 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
    * answer — the user needs a restore path, not another password attempt.
    */
   const [showVaultRecovery, setShowVaultRecovery] = useState(false);
-  const [termsAccepted, setTermsAccepted] = useState(false);
   const [showLegalModal, setShowLegalModal] = useState(false);
   const [legalModalTab, setLegalModalTab] = useState<LegalTermsTab>('terms');
 
@@ -354,11 +353,6 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
           setError(t('lock.error.secretKeyInvalid'));
           return;
         }
-        if (!termsAccepted) {
-          triggerShake();
-          setError(t('lock.terms.errorRequired'));
-          return;
-        }
         await setupMasterPasswordWithSecretKey(password, secretKey, rememberSecretKey);
         clearLockoutState();
         onUnlock();
@@ -452,7 +446,10 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
   const confirmStepDone = passwordValid && confirmPassword.length > 0 && password === confirmPassword;
   const secretKeyStepDone =
     confirmStepDone && (!offersSecretKeyAtSetup || isAccountSecretKeyFormatValid(secretKey));
-  const readyStepDone = secretKeyStepDone && termsAccepted;
+  // F-Droid review (v7.2.2): the licence already governs use, so setup must not
+  // be blocked on a consent tick. The terms and privacy policy stay readable
+  // from the information line below and from Settings.
+  const readyStepDone = secretKeyStepDone;
 
   const onboardingSteps = [
     {
@@ -786,49 +783,42 @@ export default function LockScreen({ onUnlock = () => {}, isAutofillPending = fa
                     onDownloadEmergencyKit={handleDownloadEmergencyKit}
                   />
 
-                  {/* Terms of Service & Privacy Policy Consent for First-Time Setup */}
+                  {/* Legal information for first-time setup. This is not a consent
+                      gate: F-Droid apps may not require accepting terms beyond the
+                      FOSS licence. */}
                   {!isSetup && (
                     <div className="pt-1 pb-0.5 text-left">
-                      <label className="flex items-start gap-2.5 cursor-pointer text-xs text-on-surface-variant/90 select-none group">
-                        <input
-                          data-testid="lock-terms-checkbox"
-                          type="checkbox"
-                          checked={termsAccepted}
-                          onChange={(e) => setTermsAccepted(e.target.checked)}
-                          className="mt-0.5 w-4 h-4 rounded border-outline-variant/30 text-brand-primary focus:ring-brand-primary/20 accent-brand-primary cursor-pointer shrink-0"
-                        />
-                        <span className="leading-relaxed text-xs">
-                          {t('lock.terms.agreePrefix') ? `${t('lock.terms.agreePrefix')} ` : ''}
-                          <button
-                            data-testid="lock-terms-link"
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setLegalModalTab('terms');
-                              setShowLegalModal(true);
-                            }}
-                            className="text-brand-primary underline hover:text-brand-primary/80 font-bold cursor-pointer inline p-0 bg-transparent border-none"
-                          >
-                            {t('lock.terms.termsLink')}
-                          </button>
-                          {` ${t('lock.terms.and')} `}
-                          <button
-                            data-testid="lock-privacy-link"
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              setLegalModalTab('privacy');
-                              setShowLegalModal(true);
-                            }}
-                            className="text-brand-primary underline hover:text-brand-primary/80 font-bold cursor-pointer inline p-0 bg-transparent border-none"
-                          >
-                            {t('lock.terms.privacyLink')}
-                          </button>
-                          {t('lock.terms.agreeSuffix').trim() ? t('lock.terms.agreeSuffix') : ''}
-                        </span>
-                      </label>
+                      <p className="leading-relaxed text-xs text-on-surface-variant/90">
+                        {t('lock.terms.noticePrefix')}{' '}
+                        <button
+                          data-testid="lock-terms-link"
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setLegalModalTab('terms');
+                            setShowLegalModal(true);
+                          }}
+                          className="text-brand-primary underline hover:text-brand-primary/80 font-bold cursor-pointer inline p-0 bg-transparent border-none"
+                        >
+                          {t('lock.terms.termsLink')}
+                        </button>{' '}
+                        {t('lock.terms.and')}{' '}
+                        <button
+                          data-testid="lock-privacy-link"
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setLegalModalTab('privacy');
+                            setShowLegalModal(true);
+                          }}
+                          className="text-brand-primary underline hover:text-brand-primary/80 font-bold cursor-pointer inline p-0 bg-transparent border-none"
+                        >
+                          {t('lock.terms.privacyLink')}
+                        </button>
+                        {t('lock.terms.noticeSuffix')}
+                      </p>
                     </div>
                   )}
 

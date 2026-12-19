@@ -1353,7 +1353,11 @@ pub fn run() {
                 });
             }
 
-            // Start TCP server
+            // Start TCP server. The browser-extension bridge only exists on
+            // desktop: there is no extension on Android, so listening on
+            // 127.0.0.1:49155 there is an unnecessary local service
+            // (v7.2.2 F-Droid report, item 9).
+            #[cfg(not(mobile))]
             native_messaging::start_tcp_server(
                 app.handle().clone(),
                 pairing_token,
@@ -1361,6 +1365,17 @@ pub fn run() {
                 session_generation,
                 pending_passkeys.clone(),
                 passkey_index.clone(),
+            );
+            // The values above are only consumed by the desktop bridge; keep
+            // them "used" on mobile so a warning-free Android build stays honest
+            // about what is disabled.
+            #[cfg(mobile)]
+            let _ = (
+                &pairing_token,
+                &credentials,
+                &session_generation,
+                &pending_passkeys,
+                &passkey_index,
             );
 
             // Monitor OS session lock (Win+L) and sleep/suspend events to lock vault immediately

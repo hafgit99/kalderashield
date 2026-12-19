@@ -83,6 +83,10 @@ function secretKeyInput(): HTMLInputElement {
 
 beforeEach(() => {
   biometricListeners.length = 0;
+  // The suite asserts Turkish UI strings. Language detection now follows the
+  // system language, and jsdom reports en-US, so pin it to Turkish here.
+  Object.defineProperty(navigator, 'language', { value: 'tr-TR', configurable: true });
+  Object.defineProperty(navigator, 'languages', { value: ['tr-TR'], configurable: true });
   vi.mocked(isMasterPasswordSet).mockReturnValue(false);
   vi.mocked(isAccountSecretKeyRequired).mockReturnValue(false);
   // Reset explicitly rather than relying on the factory default. A test that
@@ -230,7 +234,7 @@ describe('LockScreen', () => {
     expect(screen.getByText('Android Autofill isteği bekliyor')).toBeTruthy();
   });
 
-  it('requires accepting terms of service and privacy policy during setup', async () => {
+  it('shows legal information without requiring a consent tick during setup', async () => {
     const onUnlock = vi.fn();
     render(<LockScreen onUnlock={onUnlock} />);
 
@@ -238,29 +242,24 @@ describe('LockScreen', () => {
     const confirmation = confirmationInput();
     fireEvent.change(password, { target: { value: 'strong-pass-12' } });
     fireEvent.change(confirmation, { target: { value: 'strong-pass-12' } });
-    
-    // Submit without checking the terms checkbox
-    fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
-    expect(screen.getByText(/Kullanım Koşulları ve Gizlilik Politikası/i)).toBeTruthy();
-    expect(setupMasterPasswordWithSecretKey).not.toHaveBeenCalled();
-    expect(onUnlock).not.toHaveBeenCalled();
+    // F-Droid review: the licence governs use, so there is no checkbox.
+    expect(screen.queryByTestId('lock-terms-checkbox')).toBeNull();
+    expect(screen.getByTestId('lock-terms-link')).toBeTruthy();
+    expect(screen.getByTestId('lock-privacy-link')).toBeTruthy();
 
-    // Open terms modal by clicking the terms link
+    // The terms stay readable from the information line.
     fireEvent.click(screen.getByTestId('lock-terms-link'));
     expect(screen.getByTestId('legal-terms-modal')).toBeTruthy();
     expect(screen.getByText(/Zero-Knowledge Security/i)).toBeTruthy();
 
-    // Switch to privacy tab in modal
     fireEvent.click(screen.getByTestId('legal-terms-tab-privacy'));
     expect(screen.getByTestId('legal-terms-tab-privacy')).toBeTruthy();
 
-    // Close the modal
     fireEvent.click(screen.getByTestId('legal-terms-modal-confirm-btn'));
     expect(screen.queryByTestId('legal-terms-modal')).toBeNull();
 
-    // Check the terms checkbox and submit
-    fireEvent.click(screen.getByTestId('lock-terms-checkbox'));
+    // No tick needed: setup proceeds directly.
     fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
     await waitFor(() => {
@@ -273,7 +272,7 @@ describe('LockScreen', () => {
     });
   });
 
-  it('sets up the master password and unlocks when confirmation matches and terms accepted', async () => {
+  it('sets up the master password and unlocks when confirmation matches', async () => {
     const onUnlock = vi.fn();
     render(<LockScreen onUnlock={onUnlock} />);
 
@@ -281,7 +280,6 @@ describe('LockScreen', () => {
     const confirmation = confirmationInput();
     fireEvent.change(password, { target: { value: 'strong-pass-12' } });
     fireEvent.change(confirmation, { target: { value: 'strong-pass-12' } });
-    fireEvent.click(screen.getByTestId('lock-terms-checkbox'));
     fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
     await waitFor(() => {
@@ -300,7 +298,6 @@ describe('LockScreen', () => {
 
     fireEvent.change(passwordInput(), { target: { value: 'strong-pass-12' } });
     fireEvent.change(confirmationInput(), { target: { value: 'strong-pass-12' } });
-    fireEvent.click(screen.getByTestId('lock-terms-checkbox'));
     // By default it is checked; uncheck it
     fireEvent.click(screen.getByTestId('lock-remember-secret-key-checkbox'));
     fireEvent.submit(document.querySelector('form') as HTMLFormElement);
@@ -338,7 +335,6 @@ describe('LockScreen', () => {
 
       fireEvent.change(passwordInput(), { target: { value: 'strong-pass-12' } });
       fireEvent.change(confirmationInput(), { target: { value: 'strong-pass-12' } });
-      fireEvent.click(screen.getByTestId('lock-terms-checkbox'));
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
       await waitFor(() => {
@@ -359,7 +355,6 @@ describe('LockScreen', () => {
 
       fireEvent.change(passwordInput(), { target: { value: 'strong-pass-12' } });
       fireEvent.change(confirmationInput(), { target: { value: 'strong-pass-12' } });
-      fireEvent.click(screen.getByTestId('lock-terms-checkbox'));
       fireEvent.submit(document.querySelector('form') as HTMLFormElement);
 
       expect(screen.queryByText(/Secret Key/i)).toBeNull();
@@ -749,7 +744,6 @@ describe('LockScreen', () => {
     fireEvent.change(screen.getByTestId('lock-confirm-password-input'), {
       target: { value: 'StrongMasterPass123!' },
     });
-    fireEvent.click(screen.getByTestId('lock-terms-checkbox'));
 
     const form = document.querySelector('form') as HTMLFormElement;
     const submitBtn = screen.getByTestId('lock-submit-button') as HTMLButtonElement;

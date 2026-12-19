@@ -1,0 +1,7 @@
+v7.2.3:
+- Android güncelleme kontrolü isteğe bağlı ve varsayılan kapalı; F-Droid derlemesinde hiç yok.
+- Kurulum artık şartların kabulünü zorunlu tutmuyor; şartlar ve gizlilik politikası okunabilir kalıyor.
+- Uygulama sistem dilini takip ediyor, desteklenmeyen dilde İngilizce'ye dönüyor.
+- Eski WebView'lerde ve iç içe pencerelerde donan kayıt formu ve kasa listesi düzeltildi.
+- Geri tuşu önce açık formu/detayı kapatıyor; uygulama Son Uygulamalar'da kalıyor.
+- Tarayıcı eklentisi köprüsü Android'de artık dinleme yapmıyor.

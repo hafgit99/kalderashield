@@ -893,6 +893,10 @@ export const de = {
   'lock.terms.and': 'und die',
   'lock.terms.privacyLink': 'Datenschutzerklärung',
   'lock.terms.agreeSuffix': ' gelesen und stimme zu.',
+
+  'lock.terms.noticePrefix': 'Bevor Sie fortfahren, können Sie die',
+
+  'lock.terms.noticeSuffix': ' lesen.',
   'lock.terms.errorRequired': 'Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung, um fortzufahren.',
   'lock.terms.modal.title': 'Rechtliche Hinweise & Sicherheitsbedingungen',
   'lock.terms.close': 'Schließen',
@@ -901,7 +905,7 @@ export const de = {
   'lock.terms.modal.termsP1': 'KalderaShield ist ein lokaler, Zero-Knowledge Passworttresor. Ihre Tresordaten werden auf keinen zentralen Servern gehostet.',
   'lock.terms.modal.termsP2': 'Sie sind allein für die sichere Aufbewahrung Ihres Master-Passworts, Secret Keys und Notfall-Kits verantwortlich. Aufgrund der Zero-Knowledge-Architektur können vergessene Passwörter von niemandem zurückgesetzt werden.',
   'lock.terms.modal.termsP3': 'Diese Software unterliegt transparenten Sicherheitsstandards. Die Gerätesicherheit liegt in der Verantwortung des Benutzers.',
-  'lock.terms.modal.privacyP1': 'KalderaShield sammelt, speichert oder teilt keinerlei personenbezogene Daten, Telemetrie oder Passwörter. Dank Air-Gap-Richtlinie erfolgen keine automatischen Netzwerkverbindungen.',
+  'lock.terms.modal.privacyP1': 'KalderaShield erhebt, speichert, verfolgt oder teilt keine personenbezogenen Daten, Analysen oder Telemetrie. Tresordaten bleiben auf Ihrem Gerät, sofern Sie keine Synchronisierung aktivieren. Optionale Netzwerkfunktionen laufen nur bei Nutzung: Update-Prüfung (unter Android optional und standardmäßig aus, unter Desktop an), WebDAV/Nextcloud/S3-Sync, Leak-Prüfung (HIBP, k-Anonymität), LAN/QR-Sync und die lokale Browser-Erweiterungsbrücke (127.0.0.1).',
   'lock.terms.modal.privacyP2': 'Alle Daten werden ausschließlich auf Ihrem Gerät mit Argon2id und AES-256-GCM verschlüsselt gespeichert.',
   'lock.terms.modal.privacyP3': 'Auch bei optionaler Synchronisierung (WebDAV/S3) werden Daten vor der Übertragung Ende-zu-Ende verschlüsselt (E2EE).',
   'lock.terms.modal.close': 'Verstanden & Schließen',
@@ -1110,6 +1114,12 @@ export const de = {
   'secureNoteDetail.words': 'Wörter',
   'secureNoteDetail.chars': 'Zeichen',
   'settings.updates.title': 'App-Updates',
+
+  'settings.updates.autoCheckTitle': 'Automatische Update-Prüfung',
+
+  'settings.updates.autoCheckDescription': 'Prüft beim Öffnen des Tresors GitHub Releases auf eine neue Android-Version. Standardmäßig aus. F-Droid- und Store-Builds erhalten Updates über den Store.',
+
+  'settings.updates.disabledInBuild': 'Die Update-Prüfung ist in diesem Build deaktiviert. Ihr App-Store (z. B. F-Droid) liefert Updates.',
   'settings.updates.description': 'Direkt nach neueren Versionen und Sicherheitspatches suchen.',
   'settings.updates.currentVersion': 'Aktuelle Version',
   'settings.updates.checkNow': 'Nach Updates suchen',

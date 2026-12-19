@@ -111,7 +111,24 @@ class MainActivity : TauriActivity() {
             PasskeyResultMailbox.cancel(activePasskeyId)
             notifyPasskeyCleared(activePasskeyId)
           }
-          moveTaskToBack(true)
+
+          // Let the web side handle Back first: it closes the top modal/form,
+          // leaves a detail view, or closes the drawer. Only when nothing is
+          // open does Back send the app to the background (v7.2.2 F-Droid
+          // report: Back in the item form backgrounded the whole app).
+          val webView = webViewRef
+          if (webView == null) {
+            moveTaskToBack(true)
+            return
+          }
+          webView.evaluateJavascript(
+            "(function(){try{return window.__KalderaShieldHandleAndroidBack " +
+              "? window.__KalderaShieldHandleAndroidBack() : false}catch(e){return false}})()"
+          ) { result ->
+            if (result != "true") {
+              moveTaskToBack(true)
+            }
+          }
         }
       },
     )
@@ -678,6 +695,7 @@ class MainActivity : TauriActivity() {
     }
   }
 
+  @Suppress("DEPRECATION")
   private fun hardenWebView(webView: WebView) {
     webView.removeJavascriptInterface("searchBoxJavaBridge_")
     webView.removeJavascriptInterface("accessibility")
@@ -686,6 +704,13 @@ class MainActivity : TauriActivity() {
       javaScriptCanOpenWindowsAutomatically = false
       setSupportMultipleWindows(false)
       mixedContentMode = android.webkit.WebSettings.MIXED_CONTENT_NEVER_ALLOW
+      // Keep WebView's own form/password memory off. Together with
+      // importantForAutofill = NO_EXCLUDE_DESCENDANTS (set in onWebViewCreate)
+      // this keeps the system Autofill service -- and therefore Google's
+      // content-autofill.googleapis.com endpoint observed in the v7.2.2 F-Droid
+      // review -- from being offered the vault's own fields.
+      saveFormData = false
+      savePassword = false
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
         safeBrowsingEnabled = true
       }

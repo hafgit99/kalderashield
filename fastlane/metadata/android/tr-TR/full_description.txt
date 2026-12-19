@@ -16,6 +16,13 @@ Android Özellikleri:
 - Şifreli Ekler ve Kasa Geçmişi: Şifreli dosya ekleri ve yerel sürüm geçmişi.
 - Çevrimdışı Kurtarma ve Eşitleme: 24 kelimelik BIP-39 Acil Kurtarma Kiti, şifreli yerel yedekler ve isteğe bağlı LAN/QR eşitleme.
 
+Ağ Kullanan Özellikler (tümü isteğe bağlı):
+- Güncelleme kontrolü: yalnızca açıldığında GitHub Releases ile iletişim kurar (Android'de varsayılan kapalı; F-Droid derlemelerinde tamamen devre dışı).
+- Eşitleme: sizin yapılandırdığınız ve sahip olduğunuz WebDAV, Nextcloud veya S3 depolaması; veri uçtan uca şifrelidir.
+- Sızıntı kontrolü: k-anonimlik kullanan Have I Been Pwned; cihazdan yalnızca kısa bir karma öneki çıkar.
+- LAN / QR eşitleme: yerel ağınızda cihazdan cihaza aktarım.
+- Tarayıcı eklentisi köprüsü: yalnızca masaüstünde yerel 127.0.0.1 bağlantısı.
+
 Sıfır Bulut. Sıfır İzleyici:
 - Hesap zorunluluğu, uzak kasa sunucusu, analitik veya üçüncü taraf izleme SDK'sı yoktur.
 - 12 dil desteği ile telefon ve tablet uyumlu arayüz.

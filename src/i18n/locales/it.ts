@@ -893,6 +893,10 @@ export const it = {
   'lock.terms.and': 'e l\'',
   'lock.terms.privacyLink': 'Informativa sulla Privacy',
   'lock.terms.agreeSuffix': '.',
+
+  'lock.terms.noticePrefix': 'Prima di continuare, puoi leggere i',
+
+  'lock.terms.noticeSuffix': '.',
   'lock.terms.errorRequired': 'Accetta i Termini di Servizio e l\'Informativa sulla Privacy per continuare.',
   'lock.terms.modal.title': 'Informazioni Legali e Sicurezza',
   'lock.terms.close': 'Chiudi',
@@ -901,7 +905,7 @@ export const it = {
   'lock.terms.modal.termsP1': 'KalderaShield è una cassaforte locale e a conoscenza zero (Zero-Knowledge). Non ospita i tuoi dati su alcun server centrale.',
   'lock.terms.modal.termsP2': 'Sei l\'unico responsabile della conservazione sicura della tua Master Password, Secret Key e Kit di Emergenza. Le password dimenticate non possono essere recuperate.',
   'lock.terms.modal.termsP3': 'Questo software è fornito secondo rigorosi standard di sicurezza verificati. La sicurezza del dispositivo è a carico dell\'utente.',
-  'lock.terms.modal.privacyP1': 'KalderaShield non raccoglie, traccia né condivide dati personali, password o telemetria. La politica Air-Gap garantisce zero traffico di rete non autorizzato.',
+  'lock.terms.modal.privacyP1': 'KalderaShield non raccoglie, registra, traccia né condivide dati personali, analisi o telemetria. I dati della cassaforte restano sul tuo dispositivo a meno che tu non attivi la sincronizzazione. Le funzioni di rete opzionali si attivano solo quando le usi: controllo aggiornamenti (opzionale su Android, attivo su desktop), sync WebDAV/Nextcloud/S3, controllo violazioni (HIBP, k-anonimato), sync LAN/QR e il bridge locale dell\'estensione del browser (127.0.0.1).',
   'lock.terms.modal.privacyP2': 'Tutti i dati sono archiviati solo sul tuo dispositivo con crittografia Argon2id e AES-256-GCM.',
   'lock.terms.modal.privacyP3': 'Anche con la sincronizzazione remota (WebDAV, S3), i dati sono protetti da crittografia end-to-end (E2EE).',
   'lock.terms.modal.close': 'Ho capito e Chiudi',
@@ -1110,6 +1114,12 @@ export const it = {
   'secureNoteDetail.words': 'parole',
   'secureNoteDetail.chars': 'caratteri',
   'settings.updates.title': 'Aggiornamenti dell\'app',
+
+  'settings.updates.autoCheckTitle': 'Controllo automatico degli aggiornamenti',
+
+  'settings.updates.autoCheckDescription': 'All\'apertura della cassaforte verifica su GitHub Releases se esiste una nuova versione Android. Disattivato per impostazione predefinita. Le build F-Droid e degli store ricevono gli aggiornamenti dallo store.',
+
+  'settings.updates.disabledInBuild': 'Il controllo degli aggiornamenti è disattivato in questa build. Il tuo store (ad esempio F-Droid) fornisce gli aggiornamenti.',
   'settings.updates.description': 'Controlla direttamente le nuove versioni e le patch di sicurezza.',
   'settings.updates.currentVersion': 'Versione attuale',
   'settings.updates.checkNow': 'Verifica aggiornamenti',

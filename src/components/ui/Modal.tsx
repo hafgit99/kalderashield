@@ -26,6 +26,33 @@ export interface ModalProps {
   children: React.ReactNode;
 }
 
+/**
+ * Body scroll lock shared by every open modal.
+ *
+ * A boolean restore ("put back what was there when I opened") is wrong as soon
+ * as modals nest: the inner modal closes first and restores `hidden` (the value
+ * it saw), then the outer modal restores `hidden` again because it captured it
+ * from the inner one. The page stays locked with no modal left. Counting the
+ * open modals makes the last close restore the original value exactly once.
+ */
+let bodyScrollLockCount = 0;
+let bodyOverflowBeforeLock = '';
+
+function lockBodyScroll(): void {
+  if (bodyScrollLockCount === 0) {
+    bodyOverflowBeforeLock = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+  }
+  bodyScrollLockCount += 1;
+}
+
+function unlockBodyScroll(): void {
+  bodyScrollLockCount = Math.max(0, bodyScrollLockCount - 1);
+  if (bodyScrollLockCount === 0) {
+    document.body.style.overflow = bodyOverflowBeforeLock;
+  }
+}
+
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
@@ -96,8 +123,7 @@ export function Modal({
       }
     };
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockBodyScroll();
     document.addEventListener('keydown', handleKeyDown, true);
 
     const raf = window.requestAnimationFrame(() => {
@@ -112,7 +138,7 @@ export function Modal({
 
     return () => {
       window.cancelAnimationFrame(raf);
-      document.body.style.overflow = previousOverflow;
+      unlockBodyScroll();
       document.removeEventListener('keydown', handleKeyDown, true);
       previouslyFocused.current?.focus?.();
     };

@@ -895,6 +895,10 @@ export const tr = {
     'lock.terms.and': 've',
     'lock.terms.privacyLink': 'Gizlilik Politikası',
     'lock.terms.agreeSuffix': '\'nı okudum, kabul ediyorum.',
+
+    'lock.terms.noticePrefix': 'Devam etmeden önce',
+
+    'lock.terms.noticeSuffix': ' metinlerini okuyabilirsiniz.',
     'lock.terms.errorRequired': 'Devam etmek için lütfen Kullanım Koşulları ve Gizlilik Politikası\'nı onaylayın.',
     'lock.terms.modal.title': 'Yasal Bilgilendirme ve Güvenlik Koşulları',
     'lock.terms.close': 'Kapat',
@@ -903,7 +907,7 @@ export const tr = {
     'lock.terms.modal.termsP1': 'KalderaShield, yerel-öncelikli (offline-first) ve sıfır-bilgi (zero-knowledge) mimarisiyle çalışan güvenli bir parola ve veri kasasıdır. Uygulama verilerinizi hiçbir merkezi sunucuda barındırmaz.',
     'lock.terms.modal.termsP2': 'Kullanıcı, belirlediği Ana Parola (Master Password), Secret Key ve Acil Durum Kiti (Emergency Kit) gibi kurtarma bilgilerini güvenli bir şekilde saklamakla bizzat yükümlüdür. Sıfır-bilgi prensibi gereğince unutulan parolalar geliştirici veya üçüncü taraflarca sıfırlanamaz ve kurtarılamaz.',
     'lock.terms.modal.termsP3': 'Bu yazılım açık ve şeffaf güvenlik standartlarıyla sunulur. Kullanıcı, cihaz güvenliğinin (kötü amaçlı yazılımlar, yetkisiz fiziksel erişim vb.) kendi sorumluluğunda olduğunu kabul eder.',
-    'lock.terms.modal.privacyP1': 'KalderaShield, hiçbir kişisel veri, kullanım istatistiği, parola, kart bilgisi veya telemetri kaydı toplamaz, saklamaz veya üçüncü taraflarla paylaşmaz. Air-Gap güvenlik politikamız uyarınca kullanıcı onayı olmadan arka planda hiçbir harici ağ isteği yapılmaz.',
+    'lock.terms.modal.privacyP1': 'KalderaShield kişisel veri, kullanım istatistiği veya telemetri toplamaz, kaydetmez, izlemez ve paylaşmaz. Senkronu siz açmadıkça kasa verileri cihazınızda kalır. Ağ kullanan isteğe bağlı özellikler yalnızca kullandığınızda çalışır: güncelleme kontrolü (Android\'de isteğe bağlı ve varsayılan kapalı, masaüstünde açık), WebDAV/Nextcloud/S3 senkronu, sızıntı kontrolü (HIBP, k-anonimlik), LAN/QR senkronu ve yerel tarayıcı eklentisi köprüsü (127.0.0.1).',
     'lock.terms.modal.privacyP2': 'Tüm verileriniz yalnızca sizin cihazınızda, endüstri standardı Argon2id anahtar türetme ve AES-256-GCM kimlik doğrulamalı şifreleme algoritmaları ile şifrelenmiş olarak saklanır.',
     'lock.terms.modal.privacyP3': 'Harici senkronizasyon (WebDAV, S3 vb.) yapılandırıldığında bile, veriler sunucuya gönderilmeden önce cihazınızda uçtan uca şifrelenir (E2EE); sunucu yalnızca şifreli veriyi görür.',
     'lock.terms.modal.close': 'Anladım ve Kapat',
@@ -1115,6 +1119,12 @@ export const tr = {
   'secureNoteDetail.words': 'kelime',
   'secureNoteDetail.chars': 'kr',
   'settings.updates.title': 'Uygulama Güncellemeleri',
+
+  'settings.updates.autoCheckTitle': 'Otomatik güncelleme kontrolü',
+
+  'settings.updates.autoCheckDescription': 'Kasa açıldığında GitHub Releases üzerinde yeni bir Android sürümü olup olmadığını kontrol eder. Varsayılan olarak kapalıdır. F-Droid ve mağaza sürümleri güncellemeleri mağazadan alır.',
+
+  'settings.updates.disabledInBuild': 'Bu derlemede güncelleme kontrolü devre dışıdır. Güncellemeleri uygulama mağazanız (örneğin F-Droid) sağlar.',
   'settings.updates.description': 'Yeni sürümleri ve güvenlik yamalarını doğrudan denetleyin.',
   'settings.updates.currentVersion': 'Mevcut Sürüm',
   'settings.updates.checkNow': 'Güncellemeleri Denetle',

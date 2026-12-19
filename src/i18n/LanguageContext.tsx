@@ -34,6 +34,9 @@ interface LanguageContextValue {
   isRtl: boolean;
 }
 
+// Used only when a component is rendered outside LanguageProvider (never in the
+// app, but several component tests do it). LanguageProvider is what performs
+// system-language detection and the English fallback.
 const fallbackContext: LanguageContextValue = {
   language: defaultLanguage,
   setLanguage: () => {},
@@ -80,13 +83,39 @@ export function translate(
   return interpolate(resolved, params);
 }
 
+/**
+ * Picks the first supported language from the system/browser preference list.
+ *
+ * Region tags are reduced to their base language (`nl-BE` -> `nl`, `pt-BR` ->
+ * `pt`), and the whole list is tried in order, because `navigator.language`
+ * alone can be a language the app does not ship while a later entry is one it
+ * does. Returns `null` when nothing matches.
+ */
+function detectSystemLanguage(): LanguageCode | null {
+  if (typeof navigator === 'undefined') return null;
+  const candidates = [
+    ...(Array.isArray(navigator.languages) ? navigator.languages : []),
+    navigator.language,
+  ].filter(Boolean);
+
+  for (const tag of candidates) {
+    const base = tag.toLowerCase().split('-')[0];
+    if (supportedLanguages.includes(base as LanguageCode)) {
+      return base as LanguageCode;
+    }
+  }
+  return null;
+}
+
 function readStoredLanguage(): LanguageCode {
-  if (typeof window === 'undefined') return defaultLanguage;
+  if (typeof window === 'undefined') return 'en';
   const storedLanguage = window.localStorage.getItem(languageStorageKey);
   if (storedLanguage && supportedLanguages.includes(storedLanguage as LanguageCode)) {
     return storedLanguage as LanguageCode;
   }
-  return defaultLanguage;
+  // F-Droid review (v7.2.2): a Dutch phone started in Turkish. The system
+  // language wins on first launch and English is the fallback, not Turkish.
+  return detectSystemLanguage() ?? 'en';
 }
 
 interface LanguageProviderProps {
@@ -98,13 +127,19 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   const setLanguage = (nextLanguage: LanguageCode) => {
     setLanguageState(nextLanguage);
+    // Persist only an explicit choice. A detected system language is not
+    // written back, so the app keeps following the OS language until the user
+    // picks one.
+    try {
+      window.localStorage.setItem(languageStorageKey, nextLanguage);
+    } catch {
+      // Restricted storage: the choice still applies for this session.
+    }
   };
 
   const isRtl = isRtlLanguage(language);
 
   useEffect(() => {
-    window.localStorage.setItem(languageStorageKey, language);
-
     // Manage document language tag
     const langAttr = language === 'zh' ? 'zh-CN' : language === 'ar' ? 'ar-SA' : language;
     document.documentElement.lang = langAttr;
@@ -134,11 +169,14 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
         if (dictionary[key] !== undefined) {
           return translate(key, dictionary, paramsOrFallback, fallback);
         }
-        if (defaultDictionary[key] !== undefined) {
-          return translate(key, defaultDictionary, paramsOrFallback, fallback);
-        }
+        // English is the universal fallback for a missing key. The Turkish
+        // dictionary is only consulted after it, for keys that exist nowhere
+        // else yet.
         if (enDictionary[key] !== undefined) {
           return translate(key, enDictionary, paramsOrFallback, fallback);
+        }
+        if (defaultDictionary[key] !== undefined) {
+          return translate(key, defaultDictionary, paramsOrFallback, fallback);
         }
         const missingFallback = literalFallback ?? key;
         return params ? interpolate(missingFallback, params) : missingFallback;

@@ -893,6 +893,10 @@ export const pt = {
   'lock.terms.and': 'e a',
   'lock.terms.privacyLink': 'Política de Privacidade',
   'lock.terms.agreeSuffix': '.',
+
+  'lock.terms.noticePrefix': 'Antes de continuar, você pode ler os',
+
+  'lock.terms.noticeSuffix': '.',
   'lock.terms.errorRequired': 'Por favor, aceite os Termos de Serviço e a Política de Privacidade para continuar.',
   'lock.terms.modal.title': 'Informações Legais e Termos de Segurança',
   'lock.terms.close': 'Fechar',
@@ -901,7 +905,7 @@ export const pt = {
   'lock.terms.modal.termsP1': 'O KalderaShield é um cofre de senhas local e de conhecimento zero (Zero-Knowledge). Não armazena seus dados em servidores centrais.',
   'lock.terms.modal.termsP2': 'Você é o único responsável por manter em segurança sua Senha Mestra, Chave Secreta e Kit de Emergência. Senhas esquecidas não podem ser redefinidas.',
   'lock.terms.modal.termsP3': 'Este software é fornecido com padrões de segurança transparentes e auditados. A segurança do dispositivo é de responsabilidade do usuário.',
-  'lock.terms.modal.privacyP1': 'O KalderaShield não coleta, rastreia nem compartilha dados pessoais, senhas ou telemetria. A política Air-Gap garante zero conexões em segundo plano.',
+  'lock.terms.modal.privacyP1': 'O KalderaShield não coleta, registra, rastreia nem compartilha dados pessoais, análises ou telemetria. Os dados do cofre ficam no seu dispositivo, a menos que você ative a sincronização. Os recursos de rede opcionais só funcionam quando você os usa: verificação de atualizações (opcional no Android, ativa no desktop), sincronização WebDAV/Nextcloud/S3, verificação de vazamentos (HIBP, k-anonimato), sincronização LAN/QR e a ponte local da extensão do navegador (127.0.0.1).',
   'lock.terms.modal.privacyP2': 'Todos os dados são salvos apenas no seu dispositivo com criptografia Argon2id e AES-256-GCM.',
   'lock.terms.modal.privacyP3': 'Mesmo com sincronização externa (WebDAV, S3), os dados são criptografados de ponta a ponta (E2EE) antes do envio.',
   'lock.terms.modal.close': 'Entendido e Fechar',
@@ -1110,6 +1114,12 @@ export const pt = {
   'secureNoteDetail.words': 'palavras',
   'secureNoteDetail.chars': 'caracteres',
   'settings.updates.title': 'Atualizações do Aplicativo',
+
+  'settings.updates.autoCheckTitle': 'Verificação automática de atualizações',
+
+  'settings.updates.autoCheckDescription': 'Ao abrir o cofre, verifica o GitHub Releases em busca de uma nova versão Android. Desativada por padrão. Builds do F-Droid e de lojas recebem atualizações da loja.',
+
+  'settings.updates.disabledInBuild': 'A verificação de atualizações está desativada nesta build. Sua loja de aplicativos (por exemplo, F-Droid) fornece as atualizações.',
   'settings.updates.description': 'Verifique diretamente por versões mais recentes e correções de segurança.',
   'settings.updates.currentVersion': 'Versão Atual',
   'settings.updates.checkNow': 'Verificar Atualizações',

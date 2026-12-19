@@ -895,6 +895,10 @@ export const en = {
     'lock.terms.and': 'and',
     'lock.terms.privacyLink': 'Privacy Policy',
     'lock.terms.agreeSuffix': '.',
+
+    'lock.terms.noticePrefix': 'Before you continue, you can read the',
+
+    'lock.terms.noticeSuffix': '.',
     'lock.terms.errorRequired': 'Please accept the Terms of Service and Privacy Policy to continue.',
     'lock.terms.modal.title': 'Legal Information & Security Terms',
     'lock.terms.close': 'Close',
@@ -903,7 +907,7 @@ export const en = {
     'lock.terms.modal.termsP1': 'KalderaShield is an offline-first, zero-knowledge secure password and data vault. It does not store or host your vault data on any central servers.',
     'lock.terms.modal.termsP2': 'You are solely responsible for safely storing your Master Password, Account Secret Key, and Emergency Kit. Due to the zero-knowledge security architecture, forgotten passwords cannot be recovered or reset by the developers or any third parties.',
     'lock.terms.modal.termsP3': 'This software is provided with open, audited security standards. You acknowledge that maintaining the physical and endpoint security of your device is your responsibility.',
-    'lock.terms.modal.privacyP1': 'KalderaShield does not collect, log, track, or share any personal data, passwords, analytics, or telemetry. In accordance with our strict Air-Gap policy, no background network calls are ever made without explicit user action.',
+    'lock.terms.modal.privacyP1': 'KalderaShield does not collect, log, track, or share personal data, analytics, or telemetry. Vault data stays on your device unless you enable sync. Optional features that use the network only do so when you use them: update checks (opt-in on Android, on by default on desktop), WebDAV/Nextcloud/S3 sync, breach checks (HIBP, k-anonymity), LAN/QR sync, and the local browser-extension bridge (127.0.0.1).',
     'lock.terms.modal.privacyP2': 'All vault data is stored exclusively on your device, encrypted with memory-hard Argon2id key derivation and authenticated AES-256-GCM cryptography.',
     'lock.terms.modal.privacyP3': 'Even when custom sync providers (WebDAV, S3) are enabled, data is end-to-end encrypted (E2EE) on your device before transmission; the storage server only receives ciphertext.',
     'lock.terms.modal.close': 'Understood & Close',
@@ -1115,6 +1119,12 @@ export const en = {
   'secureNoteDetail.words': 'words',
   'secureNoteDetail.chars': 'chars',
   'settings.updates.title': 'App Updates',
+
+  'settings.updates.autoCheckTitle': 'Automatic update check',
+
+  'settings.updates.autoCheckDescription': 'Check GitHub Releases for a new Android build when the vault opens. Off by default. F-Droid and store builds receive updates from the store.',
+
+  'settings.updates.disabledInBuild': 'Update checks are disabled in this build. Your app store (for example F-Droid) delivers updates.',
   'settings.updates.description': 'Check for newer versions and security patches directly.',
   'settings.updates.currentVersion': 'Current Version',
   'settings.updates.checkNow': 'Check for Updates',

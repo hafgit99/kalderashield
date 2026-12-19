@@ -2,6 +2,26 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.3.0 - F-Droid Review Follow-Up
+
+### Changed
+
+- **Android update check is opt-in and off by default** (`useAndroidUpdatePreference`, `SettingsUpdateCard`). The F-Droid build sets `KALDERASHIELD_DISABLE_UPDATE_CHECK=1`, which removes the UI path and makes the Rust `fetch_android_update_manifest` command refuse to make a request.
+- **Setup no longer requires a terms consent tick.** The Terms of Service and Privacy Policy remain readable from the setup screen and from Settings.
+- **Language follows the system on first launch** and falls back to English when the system language is not supported.
+- **Privacy text and store description now list the optional network features** (update check, WebDAV/Nextcloud/S3 sync, HIBP breach check, LAN/QR sync, desktop extension bridge).
+
+### Fixed
+
+- **Frozen item form and vault list on older Android WebViews**: `vh` fallbacks for `dvh` sizing, and a counted body-scroll lock shared by nested modals.
+- **Back button and Recents**: `LauncherActivity` no longer sets `excludeFromRecents`; Back first closes the open form/modal or leaves a detail view.
+- **The browser-extension TCP bridge is no longer started on Android.**
+- **WebView form/password saving is disabled** so the system autofill service is not offered the vault's own fields.
+
+### Release metadata
+
+- Changelogs renamed/added to match Tauri versionCodes (`7002000`, `7002002`, `7002003`).
+
 ## 7.2.2.0 - Reproducible Android Builds & F-Droid Auto-Update Metadata
 
 ### Added
