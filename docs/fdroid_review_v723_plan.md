@@ -137,7 +137,8 @@ Bu bölüm, planın çalışma ağacında uygulanmasından sonra eklendi. Hiçbi
 | Kontrol | Sonuç |
 |---|---|
 | `npm run typecheck` | ✅ |
-| `npm run test:unit` | ✅ 280 dosya, 2634 test |
+| `npm run test:unit` | ✅ 281 dosya, 2639 test |
+| `npm run test:coverage` | ✅ satır kapsamı %90 (eşik %90) |
 | `npm run lint` | ✅ 0 hata (52 mevcut uyarı) |
 | `npm run i18n:audit` | ✅ 12 dil, %100 anahtar eşitliği (1341 anahtar) |
 | `cargo fmt --check` | ✅ |
