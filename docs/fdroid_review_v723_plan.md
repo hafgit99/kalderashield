@@ -104,13 +104,13 @@ Remko, F-Droid'e katkı veren gönüllü bir test edici. v7.2.2'nin kaynak kodun
 
 ## 4. Uygulama durumu (v7.2.3)
 
-Bu bölüm, planın çalışma ağacında uygulanmasından sonra eklendi. Hiçbir değişiklik henüz commit edilmedi.
+Bu bölüm, PR #320 (`9ff4f56a7c7b1c4d8831309c2b04092899ffa21c`) birleştirilip `v7.2.3` GitHub Release yayınlandıktan ve F-Droid reçetesi **Yol A** (Reproducible Build korunarak) ile güncellendikten sonra son hâline getirildi.
 
 ### 4.1 Tamamlanan maddeler
 
 | Madde | Durum | Uygulama |
 |---|---|---|
-| A1 | ✅ Repo tarafı tamam | Android kontrolü isteğe bağlı, varsayılan kapalı (`useAndroidUpdatePreference` + Ayarlar'daki anahtar). `KALDERASHIELD_DISABLE_UPDATE_CHECK=1` derlemede arayüz yolu kapanır ve Rust komutu ağa çıkmadan hata döner. Masaüstü güncelleyicisi değişmedi. |
+| A1 | ✅ | Android güncelleme kontrolü isteğe bağlı ve varsayılan kapalı (`useAndroidUpdatePreference` + Ayarlar anahtarı); ilk açılışta ağ isteği yok. `KALDERASHIELD_DISABLE_UPDATE_CHECK=1` derleme bayrağı Vite ve Rust (`android_update.rs`) tarafında hazır, ancak F-Droid reçetesinde (**Yol A**) GitHub `v7.2.3` APK'sıyla %100 Reproducible Build'i (`Binaries` + `AllowedAPKSigningKeys`) korumak için bilinçli olarak ayarlanmadı. Masaüstü güncelleyicisi değişmedi. |
 | A2 | ✅ | Zorunlu onay kutusu kaldırıldı; şartlar/gizlilik bağlantıları bilgi satırında kaldı. `lock.terms.modal.privacyP1` 12 dilde, ağ kullanan isteğe bağlı özellikleri listeleyecek şekilde düzeltildi. |
 | A3 | ✅ | `navigator.languages` → desteklenen ilk dil, yoksa İngilizce. Kullanıcı seçimi dışında dil kaydedilmiyor. |
 | A4 | ✅ Kod + test, ⚠️ cihaz doğrulaması yok | `dvh` için `vh` yedekleri (`VaultFormModal`, `CommandPalette`) ve `Modal`'da sayaçlı gövde kaydırma kilidi. İç içe modal testi eklendi. S9/Android 10 WebView'inde yeniden üretilemedi. |
@@ -120,13 +120,13 @@ Bu bölüm, planın çalışma ağacında uygulanmasından sonra eklendi. Hiçbi
 | B3 | ✅ | `7020000.txt` → `7002000.txt`; `7002002.txt` ve `7002003.txt` en-US/tr-TR eklendi. |
 | B4 | ✅ | en-US ve tr-TR açıklamalarına ağ kullanan isteğe bağlı özellikler bölümü eklendi. |
 | C1 | ✅ | Aşağıdaki doğrulama tablosuna bakın. |
-| C2 | ⚠️ Kısmi | Sürüm `7.2.3.0` / `versionName=7.2.3` / `versionCode=7002003` yapıldı ve `CHANGELOG.md` güncellendi. PR ve tag atılmadı. |
+| C2 | ✅ | Sürüm `7.2.3.0` / `versionName=7.2.3` / `versionCode=7002003` yapıldı, `CHANGELOG.md` güncellendi, PR #320 (`9ff4f56a`) birleştirildi ve `v7.2.3` etiketi/yayını GitHub Releases'ta yayınlandı. |
 
 ### 4.2 Şimdilik yapılamayanlar ve gerekçeleri
 
 | Madde | Neden | Kim yapacak |
 |---|---|---|
-| A1 reçete bayrağı, B5 kategori | F-Droid reçetesi `fdroiddata` deposunda; uygulama reposunda değil. Reçeteye `KALDERASHIELD_DISABLE_UPDATE_CHECK=1` ortam değişkeni ve `Categories: Security, Password & 2FA` satırı eklenmeli. | F-Droid merge request |
+| A1 reçete bayrağı, B5 kategori | **Yol A** yerel reçetede (`release-local/fdroid/com.kalderashield.desktop.yml`) tamamlandı: eski `7.2.2` bloğu silinerek tek `7.2.3` (`7002003`) `Builds:` bloğu bırakıldı, `Categories:` altına `Password & 2FA` eklendi (`Security` ile birlikte), %100 Reproducible Build için `Binaries:` + `AllowedAPKSigningKeys:` korundu (`KALDERASHIELD_DISABLE_UPDATE_CHECK` ayarlanmadı). Dosya GitLab MR `!62767` üzerinde **Replace** ile yüklenecek. | Kullanıcı (GitLab MR `!62767` Replace) |
 | A4, A5, B2 cihaz doğrulaması | Gerçek Galaxy S9 / Android 10 WebView'i bu ortamda yok; emülatör de kurulu değil. | Remko'nun yeniden testi veya cihazda smoke test |
 | Android Kotlin / mobil Rust derlemesi | Bu makinede Android SDK/NDK ve `aarch64-linux-android` Rust hedefi kurulu değil. Kotlin değişiklikleri (`MainActivity.kt`) tam Android derlemesiyle doğrulanmadı. | Android derleme hattı |
 | ABI başına APK (10b) | Universal APK korundu. Ayrım; versionCode şemasını, Huawei incelemesini ve Reproducible Build'i 4 parçaya bölmeyi etkiler. Play için doğru yol zaten AAB. | Sonraki sürümde değerlendirilecek |
@@ -152,19 +152,20 @@ Not: Dil algılama davranışı nedeniyle testlerde `navigator.language` varsay�
 
 ### 4.4 Remko'ya yanıt taslağı (EN)
 
-> Hi Remko, thanks for the detailed review. Here is what we changed in v7.2.3, and what we deliberately deferred.
+> Hi @pe1mew, thanks a lot for the thorough review and testing on your S9! I've released `v7.2.3` (`9ff4f56a7c7b1c4d8831309c2b04092899ffa21c`) and updated this MR with all fixes:
 >
-> 1. **Update check:** it is now opt-in and off by default on Android. The F-Droid build sets `KALDERASHIELD_DISABLE_UPDATE_CHECK=1`, which removes the UI path and makes the Rust command refuse to make a request, so the F-Droid build does not contact GitHub. Desktop keeps its own updater.
-> 2. **Terms:** the required tick is gone. The terms and privacy policy stay readable from an information line and from Settings. The privacy text now lists the optional network features instead of claiming no network calls ever happen.
-> 3. **Language:** first launch follows the system language and falls back to English. An explicit choice is remembered; a detected language is not.
-> 4. **Form freeze:** we added `vh` fallbacks where `dvh` was used and replaced the body-scroll lock with a counted one shared by nested modals. We could not reproduce your exact S9/Android 10 WebView here, so a retest would be very welcome.
-> 5. **Back/Recents:** `excludeFromRecents` was removed from `LauncherActivity` (`noHistory` stays). Back now closes the open form/modal/detail or the drawer first, and only backgrounds the app from the main screen.
-> 6. **Description:** the optional network features are now listed (update check, WebDAV/Nextcloud/S3 sync, HIBP breach check, LAN/QR sync, desktop extension bridge).
-> 7. **Changelog:** the files now match Tauri's versionCodes: `7002000.txt` (renamed from `7020000.txt`), plus `7002002.txt` and `7002003.txt`.
-> 8. **Category:** agreed. `Password & 2FA` will be added alongside `Security` in the F-Droid metadata.
-> 9. **Port 49155:** the browser-extension bridge is now started on desktop only.
-> 10a. **Application ID:** we are keeping `com.kalderashield.desktop`. It is already installed on users' devices and is in review at Huawei; changing it would force everyone to reinstall and restore from backup.
-> 10b. **Per-ABI APKs:** not in this release. It requires a per-ABI versionCode scheme, splits the reproducible build into four, and would disturb the current Huawei review and numbering. For Play we would use an AAB anyway. We will evaluate it later.
-> Autofill: WebView form/password saving is disabled and system autofill is excluded from our WebView. If you can, please confirm that `content-autofill.googleapis.com` is no longer contacted on your device.
+> 1. **Automatic update check:** Now **opt-in and off by default** on Android, so first unlock makes **zero** network requests. We left `KALDERASHIELD_DISABLE_UPDATE_CHECK` out of the F-Droid recipe specifically to keep this build **100% bit-for-bit reproducible** against the GitHub `v7.2.3` APK (`Binaries` + `AllowedAPKSigningKeys`). If F-Droid prefers compiling it out completely anyway, the `KALDERASHIELD_DISABLE_UPDATE_CHECK=1` build flag is already implemented in both Vite and Rust (`android_update.rs`) and can be enabled anytime.
+> 2. **Terms:** Removed the mandatory checkbox; setup now shows a non-blocking info notice with links to the Terms and Privacy Policy. Updated `privacyP1` across all 12 locales to honestly list optional network features.
+> 3. **Language fallback:** First launch now follows `navigator.languages` and falls back to **English** instead of Turkish. Only explicit user choices are persisted.
+> 4. **Form freeze:** Added `vh` fallbacks for `dvh` (`VaultFormModal`, `CommandPalette`) and switched `Modal` to a reference-counted body scroll lock so nested dialogs can't leave the list locked.
+> 5. **Back and Recents:** Removed `excludeFromRecents` from `LauncherActivity` (kept `noHistory`). Android Back now notifies the web layer first (closing the active form/modal/detail/drawer) and only calls `moveTaskToBack(true)` at the root view.
+> 6. **Description:** Listed optional network features (opt-in update check, WebDAV/Nextcloud/S3 sync, HIBP k-anonymity check, LAN/QR sync) in `full_description.txt` (`en-US` and `tr-TR`).
+> 7. **Changelogs:** Renamed `7020000.txt` to `7002000.txt` and added `7002002.txt` and `7002003.txt` matching Tauri's `versionCode`.
+> 8. **Category:** Added `Password & 2FA` alongside `Security`.
+> 9. **Port 49155:** The browser-extension TCP bridge is now desktop-only (`#[cfg(not(mobile))]`).
+> 10. **Questions:**
+>     - **Application ID:** Keeping `com.kalderashield.desktop` so existing GitHub/Huawei AppGallery installs and updates stay compatible.
+>     - **Per-ABI APKs:** Keeping the universal APK for now to preserve the single `versionCode` and reproducible build setup; happy to revisit per-ABI splits after inclusion.
+> - **WebView autofill:** Disabled `saveFormData` / `savePassword` in addition to `IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS`.
 >
-> The app-side changes are in this release; the F-Droid recipe changes (build flag and category) go in the `fdroiddata` merge request. Happy to hear if anything still fails on your S9.
+> Also removed the old `7.2.2` build block so the MR only builds `7.2.3`. Would really appreciate a re-test on your Galaxy S9 whenever you have time!
