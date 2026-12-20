@@ -1,0 +1,5 @@
+v7.2.4:
+- Fixed mobile Vault/Dashboard scrolling after saving an item or returning from Settings; Quick Start guide now uses a compact 2x2 grid on mobile.
+- Fixed Android Back doing nothing on the vault list after saving an entry.
+- Added WebView MetricsOptOut, disabled Safe Browsing telemetry, and set decorView importantForAutofill exclusion.
+- Aligned store descriptions with the opt-in Android update check.

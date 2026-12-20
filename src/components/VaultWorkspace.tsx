@@ -243,7 +243,7 @@ export function VaultWorkspaceContent({
   return (
     <>
       <section
-        className={`w-full min-w-0 max-w-full lg:max-w-[356px] xl:max-w-[392px] 2xl:max-w-[420px] lg:w-[356px] xl:w-[392px] 2xl:w-[420px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 h-full overflow-hidden shrink-0 ${
+        className={`w-full min-w-0 max-w-full lg:max-w-[356px] xl:max-w-[392px] 2xl:max-w-[420px] lg:w-[356px] xl:w-[392px] 2xl:w-[420px] border-r border-outline-variant/15 flex flex-col bg-surface-lowest/55 lg:h-full lg:overflow-hidden shrink-0 ${
           mobileActiveView === 'detail' ? 'hidden lg:flex' : 'flex'
         }`}
       >
@@ -478,7 +478,7 @@ export function VaultWorkspaceContent({
         </div>
 
         <div
-          className="flex-1 overflow-y-auto overflow-x-hidden p-3 pt-0 pb-24 lg:pb-3 space-y-2 scrollbar-hide min-w-0 max-w-full"
+          className="lg:flex-1 lg:overflow-y-auto overflow-x-hidden p-3 pt-0 pb-24 lg:pb-3 space-y-2 scrollbar-hide min-w-0 max-w-full"
         >
           {displayedItems.length === 0 ? (
             <div
@@ -561,7 +561,7 @@ export function VaultWorkspaceContent({
       </section>
 
       <section
-        className={`flex-1 min-w-0 min-h-0 p-3 sm:p-4 lg:p-6 overflow-y-auto overflow-x-hidden scrollbar-hide bg-brand-bg safe-bottom ${
+        className={`flex-1 min-w-0 min-h-0 p-3 sm:p-4 lg:p-6 lg:overflow-y-auto overflow-x-hidden scrollbar-hide bg-brand-bg safe-bottom ${
           mobileActiveView === 'list' ? 'hidden lg:block' : 'block'
         }`}
       >

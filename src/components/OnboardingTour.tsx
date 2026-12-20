@@ -46,7 +46,7 @@ export default function OnboardingTour({ tour, onNewItem, onNavigate }: Onboardi
   return (
     <div
       data-testid="onboarding-tour-panel"
-      className="mx-3 sm:mx-6 my-3 p-4 sm:p-5 rounded-2xl border border-brand-primary/25 bg-surface-high/90 backdrop-blur-md shadow-xl text-left animate-in fade-in-50 duration-300"
+      className="mx-3 sm:mx-6 my-2 sm:my-3 p-3.5 sm:p-5 rounded-2xl border border-brand-primary/25 bg-surface-high/90 backdrop-blur-md shadow-xl text-left animate-in fade-in-50 duration-300"
     >
       {/* Header with Title, Progress, and Dismiss */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-outline-variant/15">
@@ -88,7 +88,7 @@ export default function OnboardingTour({ tour, onNewItem, onNavigate }: Onboardi
       </div>
 
       {/* 4 Steps Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3.5">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 pt-3">
         {/* Step 1: Add first item */}
         <div
           data-testid="tour-step-1"

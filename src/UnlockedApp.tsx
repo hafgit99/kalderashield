@@ -28,7 +28,7 @@ import { useAttachmentDownload } from './hooks/useAttachmentDownload';
 import { useTrashActions } from './hooks/useTrashActions';
 import { useAppNavigation } from './hooks/useAppNavigation';
 import { useVaultFormState } from './hooks/useVaultFormState';
-import { useVaultMobileView } from './hooks/useVaultMobileView';
+import { resolveAndroidBackAction, useVaultMobileView } from './hooks/useVaultMobileView';
 import { useVaultFilters } from './hooks/useVaultFilters';
 import { useUnlockedVaultRefresh } from './hooks/useUnlockedVaultRefresh';
 import { useShareReceive } from './hooks/useShareReceive';
@@ -523,47 +523,57 @@ export default function UnlockedApp({
   });
 
   // Android Back is handled in web code first (MainActivity asks this
-  // function): close the topmost surface, then leave a detail view, then close
-  // the drawer. Returning false lets the native side background the task.
+  // function): close the topmost surface, return to vault tab, leave detail
+  // view, or let the native side background the task.
   useEffect(() => {
     window.__KalderaShieldHandleAndroidBack = () => {
-      if (isVaultFormOpen) {
-        handleCloseVaultForm();
-        return true;
+      const action = resolveAndroidBackAction({
+        isVaultFormOpen,
+        isProfileModalOpen,
+        hasConfirmConfig: Boolean(confirmConfig),
+        isSharePasswordPromptOpen: handleIsSharePasswordPromptOpen,
+        isShareOpen,
+        isReceiveOpen,
+        isCommandPaletteOpen,
+        isSidebarOpen,
+        activeTab,
+        mobileActiveView,
+      });
+
+      switch (action) {
+        case 'close-vault-form':
+          handleCloseVaultForm();
+          return true;
+        case 'close-profile':
+          handleCloseProfile();
+          return true;
+        case 'close-confirm':
+          handleCloseConfirm();
+          return true;
+        case 'cancel-share-password':
+          handleCancelSharePasswordPrompt();
+          return true;
+        case 'close-share':
+          handleCloseShare();
+          return true;
+        case 'close-receive':
+          handleCloseReceive();
+          return true;
+        case 'close-command-palette':
+          setIsCommandPaletteOpen(false);
+          return true;
+        case 'close-sidebar':
+          handleCloseSidebar();
+          return true;
+        case 'return-to-vault-tab':
+          handleTabChange('vault');
+          return true;
+        case 'back-to-list':
+          handleBackToList();
+          return true;
+        case 'background-app':
+          return false;
       }
-      if (isProfileModalOpen) {
-        handleCloseProfile();
-        return true;
-      }
-      if (confirmConfig) {
-        handleCloseConfirm();
-        return true;
-      }
-      if (handleIsSharePasswordPromptOpen) {
-        handleCancelSharePasswordPrompt();
-        return true;
-      }
-      if (isShareOpen) {
-        handleCloseShare();
-        return true;
-      }
-      if (isReceiveOpen) {
-        handleCloseReceive();
-        return true;
-      }
-      if (isCommandPaletteOpen) {
-        setIsCommandPaletteOpen(false);
-        return true;
-      }
-      if (isSidebarOpen) {
-        handleCloseSidebar();
-        return true;
-      }
-      if (selectedItem !== null) {
-        handleBackToList();
-        return true;
-      }
-      return false;
     };
 
     return () => {
@@ -585,7 +595,9 @@ export default function UnlockedApp({
     isCommandPaletteOpen,
     isSidebarOpen,
     handleCloseSidebar,
-    selectedItem,
+    activeTab,
+    handleTabChange,
+    mobileActiveView,
     handleBackToList,
   ]);
 
@@ -641,15 +653,24 @@ export default function UnlockedApp({
 
           <UpdateNotificationBanner autoUpdate={autoUpdate} />
 
-          {activeTab === 'vault' && (
-            <OnboardingTour
-              tour={onboardingTour}
-              onNewItem={handleTriggerNew}
-              onNavigate={(tab) => handleTabChange(tab)}
-            />
-          )}
+          <div
+            className={`flex-1 min-h-0 flex flex-col ${
+              activeTab === 'vault'
+                ? 'overflow-y-auto lg:overflow-hidden overscroll-y-contain'
+                : 'overflow-hidden'
+            }`}
+          >
+            {activeTab === 'vault' && (
+              <div className={mobileActiveView === 'detail' ? 'hidden lg:block shrink-0' : 'shrink-0'}>
+                <OnboardingTour
+                  tour={onboardingTour}
+                  onNewItem={handleTriggerNew}
+                  onNavigate={(tab) => handleTabChange(tab)}
+                />
+              </div>
+            )}
 
-          <MainContent
+            <MainContent
             activeTab={activeTab}
             selectedItem={selectedItem}
             mobileActiveView={mobileActiveView}
@@ -722,6 +743,7 @@ export default function UnlockedApp({
             onApproveAutofill={handleApproveAutofillRequest}
             onSecureShare={handleSecureShare}
           />
+          </div>
         </main>
 
         {selectedItem === null && <FloatingVaultAction onNewItem={handleTriggerNew} />}

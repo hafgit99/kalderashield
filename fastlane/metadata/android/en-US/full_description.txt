@@ -17,7 +17,7 @@ Android Features:
 - Offline Emergency Recovery & Sync: 24-word BIP-39 Recovery Kit, encrypted local backups, and optional peer-to-peer LAN/QR sync.
 
 Network Features (all optional):
-- Update check: contacts GitHub Releases only when enabled (off by default on Android; disabled entirely in F-Droid builds).
+- Update check: contacts GitHub Releases only when enabled (opt-in, off by default on Android).
 - Sync: WebDAV, Nextcloud or S3 storage that you configure and own; the payload is end-to-end encrypted.
 - Breach check: Have I Been Pwned with k-anonymity, so only a short hash prefix leaves the device.
 - LAN / QR sync: device-to-device transfer on your local network.

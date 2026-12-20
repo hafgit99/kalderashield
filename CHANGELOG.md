@@ -2,6 +2,22 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.4.0 - Mobile Scroll Fix, Android Back Fix & WebView Hardening
+
+### Fixed
+
+- **Mobile Vault/Dashboard scroll trap after Save and returning from Settings (`UnlockedApp`, `MainContent`, `VaultWorkspace`, `OnboardingTour`).** Moved the Quick Start guide and vault workspace into a unified mobile scroll container so tall onboarding cards no longer crush the vault list to zero height on compact phones, and tightened Quick Start to a compact 2×2 grid on mobile.
+- **Android Back button no-op after saving an entry (`useVaultMobileView`, `UnlockedApp`).** Extracted `resolveAndroidBackAction` and checked `activeTab !== 'vault'` and `mobileActiveView === 'detail'` instead of `selectedItem !== null`, preventing Back from trapping when Save selects the new item on the mobile list view.
+
+### Security & Hardening
+
+- **Android WebView hardening (`MainActivity.kt`, `AndroidManifest.xml`).** Enabled `android.webkit.WebView.MetricsOptOut`, disabled `android.webkit.WebView.EnableSafeBrowsing` telemetry, and set `window.decorView.importantForAutofill = IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS` on API 26+.
+
+### Release metadata
+
+- Aligned Fastlane `full_description.txt` (`en-US` and `tr-TR`) with the opt-in Android update check (off by default, preserving 100% reproducible F-Droid builds).
+- Shortened `tr-TR/changelogs/7002003.txt` under F-Droid's 500-character limit and added `7002004.txt` changelogs (`en-US` and `tr-TR`).
+
 ## 7.2.3.0 - F-Droid Review Follow-Up
 
 ### Changed
