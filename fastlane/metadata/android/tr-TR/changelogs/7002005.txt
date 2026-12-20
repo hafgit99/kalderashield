@@ -1,0 +1,3 @@
+v7.2.5:
+- Android Geri tuşunun kapalı onay penceresini hep açık sanması düzeltildi; Geri tuşu artık yan menüyü kapatıyor, Ayarlar'dan Kasa'ya dönüyor, Kontrol Paneli/detaydan listeye çıkıyor ve ana listeden arka plana atıyor.
+- MainActivity içindeki safeBrowsingEnabled=false ayarı AndroidManifest.xml ile eşitlendi.

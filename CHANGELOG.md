@@ -2,6 +2,13 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.5.0 - Android Back Handler Fix
+
+### Fixed
+
+- **Android Back button no-op outside the item form (`UnlockedApp`, `useVaultMobileView.test`).** Changed `hasConfirmConfig` from `Boolean(confirmConfig)` (always `true`, because `useConfirmModal` initializes to `{ isOpen: false, ... }`) to `confirmConfig.isOpen` so Back now closes the side drawer, returns from Settings to Vault, leaves Dashboard/item detail, and backgrounds the app from the root list.
+- **Aligned Android WebView Safe Browsing setting (`MainActivity.kt`).** Set `safeBrowsingEnabled = false` in `hardenWebView` to match `AndroidManifest.xml`'s `android.webkit.WebView.EnableSafeBrowsing=false`.
+
 ## 7.2.4.0 - Mobile Scroll Fix, Android Back Fix & WebView Hardening
 
 ### Fixed

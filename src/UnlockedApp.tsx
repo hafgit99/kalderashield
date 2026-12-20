@@ -530,7 +530,7 @@ export default function UnlockedApp({
       const action = resolveAndroidBackAction({
         isVaultFormOpen,
         isProfileModalOpen,
-        hasConfirmConfig: Boolean(confirmConfig),
+        hasConfirmConfig: confirmConfig.isOpen,
         isSharePasswordPromptOpen: handleIsSharePasswordPromptOpen,
         isShareOpen,
         isReceiveOpen,
@@ -584,7 +584,7 @@ export default function UnlockedApp({
     handleCloseVaultForm,
     isProfileModalOpen,
     handleCloseProfile,
-    confirmConfig,
+    confirmConfig.isOpen,
     handleCloseConfirm,
     handleIsSharePasswordPromptOpen,
     handleCancelSharePasswordPrompt,
