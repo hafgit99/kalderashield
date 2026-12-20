@@ -61,7 +61,10 @@ describe('useVaultMobileView', () => {
 
 describe('resolveAndroidBackAction', () => {
   it('backgrounds the app from the vault list view even after saving selects an item', () => {
-    expect(resolveAndroidBackAction(baseBackState)).toBe('background-app');
+    const closedConfirmConfig = { isOpen: false };
+    expect(
+      resolveAndroidBackAction({ ...baseBackState, hasConfirmConfig: closedConfirmConfig.isOpen }),
+    ).toBe('background-app');
   });
 
   it('returns to the list when viewing an item detail or dashboard on mobile', () => {
@@ -85,5 +88,19 @@ describe('resolveAndroidBackAction', () => {
         isVaultFormOpen: true,
       }),
     ).toBe('close-vault-form');
+    expect(
+      resolveAndroidBackAction({
+        ...baseBackState,
+        activeTab: 'settings',
+        hasConfirmConfig: true,
+      }),
+    ).toBe('close-confirm');
+    expect(
+      resolveAndroidBackAction({
+        ...baseBackState,
+        activeTab: 'settings',
+        isSidebarOpen: true,
+      }),
+    ).toBe('close-sidebar');
   });
 });

@@ -715,7 +715,7 @@ class MainActivity : TauriActivity() {
       saveFormData = false
       savePassword = false
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        safeBrowsingEnabled = true
+        safeBrowsingEnabled = false
       }
     }
   }

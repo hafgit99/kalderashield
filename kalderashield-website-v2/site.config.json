@@ -3,8 +3,8 @@
   "brand": "KalderaShield",
   "repository": "hafgit99/kalderashield",
   "release": {
-    "desktop": "7.2.4",
-    "extension": "7.2.4.0"
+    "desktop": "7.2.5",
+    "extension": "7.2.5.0"
   },
   "claims": {
     "tests": 2643,

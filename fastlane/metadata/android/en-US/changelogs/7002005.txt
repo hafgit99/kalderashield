@@ -1,0 +1,3 @@
+v7.2.5:
+- Fixed Android Back handler treating the closed confirm modal state object as always open; Back now closes the side drawer, returns from Settings to Vault, leaves Dashboard/item detail, and backgrounds the app from the root list.
+- Aligned WebView safeBrowsingEnabled=false in MainActivity with AndroidManifest.xml.
