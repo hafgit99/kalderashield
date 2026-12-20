@@ -66,6 +66,9 @@ class MainActivity : TauriActivity() {
     WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG)
     window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
     enableEdgeToEdge()
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      window.decorView.importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO_EXCLUDE_DESCENDANTS
+    }
 
     secureKeyStore = SecureStorageKeyStore(this)
     runtimePosture = RuntimeSecurityPosture(this)

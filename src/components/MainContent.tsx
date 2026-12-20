@@ -104,13 +104,19 @@ export function MainContentComponent({
   ...pageProps
 }: MainContentProps) {
   return (
-    <div className="flex flex-1 overflow-hidden relative min-w-0 max-w-full w-full">
+    <div
+      className={`flex flex-1 relative min-w-0 max-w-full w-full ${
+        activeTab === 'vault' ? 'lg:min-h-0 lg:overflow-hidden' : 'min-h-0 overflow-hidden'
+      }`}
+    >
       <motion.div
         key={activeTab}
         initial={{ opacity: 0.9 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.09, ease: 'easeOut' }}
-        className="flex-1 flex overflow-hidden min-h-0 min-w-0 max-w-full w-full"
+        className={`flex-1 flex min-w-0 max-w-full w-full ${
+          activeTab === 'vault' ? 'lg:min-h-0 lg:overflow-hidden' : 'min-h-0 overflow-hidden'
+        }`}
       >
         {activeTab === 'vault' && <VaultPage {...pageProps} />}
 

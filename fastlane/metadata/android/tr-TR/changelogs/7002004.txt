@@ -1,0 +1,5 @@
+v7.2.4:
+- Kayıt sonrası veya Ayarlar'dan dönüşte kasa/kontrol paneli kaydırma kilidi düzeltildi; Hızlı Başlangıç mobilde 2x2 kompakt ızgaraya alındı.
+- Kayıt eklendikten sonra kasa listesinde Android Geri tuşunun tepkisiz kalması düzeltildi.
+- WebView MetricsOptOut eklendi, Safe Browsing kapatıldı ve decorView autofill dışlaması ayarlandı.
+- Mağaza açıklamaları isteğe bağlı güncelleme kontrolüyle hizalandı.
