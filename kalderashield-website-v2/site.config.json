@@ -4,10 +4,10 @@
   "repository": "hafgit99/kalderashield",
   "release": {
     "desktop": "7.2.5",
-    "extension": "7.2.5.2"
+    "extension": "7.2.5.3"
   },
   "claims": {
-    "tests": 2653,
+    "tests": 2655,
     "testFiles": 281,
     "rustTests": 124,
     "fuzzTests": 37,

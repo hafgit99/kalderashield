@@ -331,4 +331,26 @@ describe('passkeyProvider — full W3C create + sign + verifyPasskeyAssertion ro
     });
     expect(verified).toEqual({ verified: true, signCount: 1 });
   });
+
+  it('includes credProps: { rk: true } in clientExtensionResults only when requested', async () => {
+    const challenge = bytesToBase64Url(new Uint8Array(32).fill(0x33));
+    const withCredProps = await createSoftwarePasskey({
+      origin: 'https://github.com',
+      rpId: 'github.com',
+      rpName: 'GitHub',
+      userName: 'octocat',
+      challengeBase64Url: challenge,
+      credProps: true,
+    });
+    expect(withCredProps.credential.clientExtensionResults).toEqual({ credProps: { rk: true } });
+
+    const withoutCredProps = await createSoftwarePasskey({
+      origin: 'https://github.com',
+      rpId: 'github.com',
+      rpName: 'GitHub',
+      userName: 'octocat',
+      challengeBase64Url: challenge,
+    });
+    expect(withoutCredProps.credential.clientExtensionResults).toEqual({});
+  });
 });

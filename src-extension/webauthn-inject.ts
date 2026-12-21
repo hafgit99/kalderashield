@@ -67,7 +67,10 @@ function generateRequestId(): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function buildAttestationCredential(serialized: SerializedAttestationResponse): PublicKeyCredential {
+function buildAttestationCredential(
+  serialized: SerializedAttestationResponse,
+  options?: { credPropsRequested?: boolean },
+): PublicKeyCredential {
   const rawId = base64UrlToArrayBuffer(serialized.rawId);
   const clientDataJSON = base64UrlToArrayBuffer(serialized.response.clientDataJSON);
   const attestationObject = base64UrlToArrayBuffer(serialized.response.attestationObject);
@@ -79,19 +82,22 @@ function buildAttestationCredential(serialized: SerializedAttestationResponse): 
   const publicKeyAlgorithm = typeof serialized.response.publicKeyAlgorithm === 'number'
     ? serialized.response.publicKeyAlgorithm
     : -7;
-  const extResults = serialized.clientExtensionResults ?? {};
+  const extResults: Record<string, unknown> = { ...(serialized.clientExtensionResults ?? {}) };
+  if (options?.credPropsRequested && extResults.credProps === undefined) {
+    extResults.credProps = { rk: true };
+  }
 
   const responseProto = typeof AuthenticatorAttestationResponse !== 'undefined'
     ? AuthenticatorAttestationResponse.prototype
     : Object.prototype;
   const response = Object.create(responseProto);
   Object.defineProperties(response, {
-    clientDataJSON: { value: clientDataJSON, enumerable: true },
-    attestationObject: { value: attestationObject, enumerable: true },
-    getAuthenticatorData: { value: () => authenticatorData.slice(0), enumerable: true },
-    getPublicKey: { value: () => publicKey.slice(0), enumerable: true },
-    getPublicKeyAlgorithm: { value: () => publicKeyAlgorithm, enumerable: true },
-    getTransports: { value: () => transports.slice(), enumerable: true },
+    clientDataJSON: { value: clientDataJSON, enumerable: true, writable: true, configurable: true },
+    attestationObject: { value: attestationObject, enumerable: true, writable: true, configurable: true },
+    getAuthenticatorData: { value: () => authenticatorData.slice(0), enumerable: true, writable: true, configurable: true },
+    getPublicKey: { value: () => publicKey.slice(0), enumerable: true, writable: true, configurable: true },
+    getPublicKeyAlgorithm: { value: () => publicKeyAlgorithm, enumerable: true, writable: true, configurable: true },
+    getTransports: { value: () => transports.slice(), enumerable: true, writable: true, configurable: true },
   });
 
   const credProto = typeof PublicKeyCredential !== 'undefined'
@@ -99,12 +105,12 @@ function buildAttestationCredential(serialized: SerializedAttestationResponse): 
     : Object.prototype;
   const credential = Object.create(credProto);
   Object.defineProperties(credential, {
-    id: { value: serialized.id, enumerable: true },
-    rawId: { value: rawId, enumerable: true },
-    type: { value: 'public-key', enumerable: true },
-    authenticatorAttachment: { value: serialized.authenticatorAttachment || 'platform', enumerable: true },
-    response: { value: response, enumerable: true },
-    getClientExtensionResults: { value: () => ({ ...extResults }), enumerable: true },
+    id: { value: serialized.id, enumerable: true, writable: true, configurable: true },
+    rawId: { value: rawId, enumerable: true, writable: true, configurable: true },
+    type: { value: 'public-key', enumerable: true, writable: true, configurable: true },
+    authenticatorAttachment: { value: serialized.authenticatorAttachment || 'platform', enumerable: true, writable: true, configurable: true },
+    response: { value: response, enumerable: true, writable: true, configurable: true },
+    getClientExtensionResults: { value: () => ({ ...extResults }), enumerable: true, writable: true, configurable: true },
     toJSON: {
       value: () => ({
         id: serialized.id,
@@ -122,6 +128,8 @@ function buildAttestationCredential(serialized: SerializedAttestationResponse): 
         clientExtensionResults: { ...extResults },
       }),
       enumerable: true,
+      writable: true,
+      configurable: true,
     },
   });
 
@@ -136,17 +144,17 @@ function buildAssertionCredential(serialized: SerializedAssertionResponse): Publ
   const userHandle = serialized.response.userHandle
     ? base64UrlToArrayBuffer(serialized.response.userHandle)
     : null;
-  const extResults = serialized.clientExtensionResults ?? {};
+  const extResults: Record<string, unknown> = { ...(serialized.clientExtensionResults ?? {}) };
 
   const responseProto = typeof AuthenticatorAssertionResponse !== 'undefined'
     ? AuthenticatorAssertionResponse.prototype
     : Object.prototype;
   const response = Object.create(responseProto);
   Object.defineProperties(response, {
-    clientDataJSON: { value: clientDataJSON, enumerable: true },
-    authenticatorData: { value: authenticatorData, enumerable: true },
-    signature: { value: signature, enumerable: true },
-    userHandle: { value: userHandle, enumerable: true },
+    clientDataJSON: { value: clientDataJSON, enumerable: true, writable: true, configurable: true },
+    authenticatorData: { value: authenticatorData, enumerable: true, writable: true, configurable: true },
+    signature: { value: signature, enumerable: true, writable: true, configurable: true },
+    userHandle: { value: userHandle, enumerable: true, writable: true, configurable: true },
   });
 
   const credProto = typeof PublicKeyCredential !== 'undefined'
@@ -154,12 +162,12 @@ function buildAssertionCredential(serialized: SerializedAssertionResponse): Publ
     : Object.prototype;
   const credential = Object.create(credProto);
   Object.defineProperties(credential, {
-    id: { value: serialized.id, enumerable: true },
-    rawId: { value: rawId, enumerable: true },
-    type: { value: 'public-key', enumerable: true },
-    authenticatorAttachment: { value: serialized.authenticatorAttachment || 'platform', enumerable: true },
-    response: { value: response, enumerable: true },
-    getClientExtensionResults: { value: () => ({ ...extResults }), enumerable: true },
+    id: { value: serialized.id, enumerable: true, writable: true, configurable: true },
+    rawId: { value: rawId, enumerable: true, writable: true, configurable: true },
+    type: { value: 'public-key', enumerable: true, writable: true, configurable: true },
+    authenticatorAttachment: { value: serialized.authenticatorAttachment || 'platform', enumerable: true, writable: true, configurable: true },
+    response: { value: response, enumerable: true, writable: true, configurable: true },
+    getClientExtensionResults: { value: () => ({ ...extResults }), enumerable: true, writable: true, configurable: true },
     toJSON: {
       value: () => ({
         id: serialized.id,
@@ -175,6 +183,8 @@ function buildAssertionCredential(serialized: SerializedAssertionResponse): Publ
         clientExtensionResults: { ...extResults },
       }),
       enumerable: true,
+      writable: true,
+      configurable: true,
     },
   });
 
@@ -265,6 +275,9 @@ export function installKalderaShieldWebAuthnInterceptor(targetWindow: Window = w
     }
 
     const pk = options.publicKey;
+    const credPropsRequested = Boolean(
+      pk.extensions && (pk.extensions as { credProps?: unknown }).credProps,
+    );
     const payload: Record<string, unknown> = {
       rpId: pk.rp?.id ?? '',
       rpName: pk.rp?.name ?? '',
@@ -278,12 +291,16 @@ export function installKalderaShieldWebAuthnInterceptor(targetWindow: Window = w
       excludeCredentialIds: Array.isArray(pk.excludeCredentials)
         ? pk.excludeCredentials.map((c) => bufferSourceToBase64Url(c.id))
         : [],
+      credProps: credPropsRequested,
       crossOrigin: targetWindow.top !== targetWindow.self,
     };
 
     const result = await sendBridgeRequest('passkey_create', payload, options.signal);
     if (result.status === 'ok' && result.credential) {
-      return buildAttestationCredential(result.credential as SerializedAttestationResponse);
+      return buildAttestationCredential(
+        result.credential as SerializedAttestationResponse,
+        { credPropsRequested },
+      );
     }
     if (result.status === 'cancelled' && result.fallback === false) {
       throw new DOMException('The operation was cancelled by the user.', 'NotAllowedError');
