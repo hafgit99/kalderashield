@@ -187,12 +187,15 @@ describe('extension password-change detection & visible inline generator', () =>
     const newPw = document.getElementById('newPw') as HTMLInputElement;
     const confirmPw = document.getElementById('confirmPw') as HTMLInputElement;
     const currentPw = document.getElementById('currentPw') as HTMLInputElement;
-    const iconBtn = newPw.parentElement?.querySelector('.KalderaShield-icon-btn') as HTMLButtonElement;
+    expect(capturedShadowRoot).not.toBeNull();
+    expect(newPw.parentElement?.querySelector('.KalderaShield-icon-btn')).toBeNull();
+    expect(newPw.parentElement?.classList.contains('KalderaShield-input-container')).toBe(false);
+    expect(document.head.querySelectorAll('style').length).toBe(0);
+    const iconBtn = capturedShadowRoot!.querySelector('.KalderaShield-icon-btn[data-target-id="newPw"]') as HTMLButtonElement;
     expect(iconBtn).toBeTruthy();
 
     // Open dropdown via extension icon button
     iconBtn.click();
-    expect(capturedShadowRoot).not.toBeNull();
 
     const genTrigger = capturedShadowRoot!.querySelector('.KalderaShield-gen-trigger') as HTMLElement;
     expect(genTrigger).toBeTruthy();
@@ -354,6 +357,307 @@ describe('extension popup secure clipboard copy', () => {
     await vi.advanceTimersByTimeAsync(30000);
 
     expect(navigator.clipboard.writeText).toHaveBeenLastCalledWith('');
+  });
+});
+
+describe('extension Shadow DOM badge isolation, positioning & multi-field autofill', () => {
+  let capturedShadowRoot: ShadowRoot | null = null;
+  let sendMessageMock: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.resetModules();
+    vi.useFakeTimers();
+    document.head.innerHTML = '';
+    document.body.innerHTML = '';
+    capturedShadowRoot = null;
+
+    const origAttachShadow = Element.prototype.attachShadow;
+    vi.spyOn(Element.prototype, 'attachShadow').mockImplementation(function (this: Element, init: ShadowRootInit) {
+      const root = origAttachShadow.call(this, init);
+      capturedShadowRoot = root;
+      return root;
+    });
+
+    sendMessageMock = vi.fn((_message: unknown, callback?: (response: unknown) => void) => {
+      callback?.({});
+    });
+
+    vi.stubGlobal('chrome', {
+      runtime: {
+        onMessage: { addListener: vi.fn() },
+        sendMessage: sendMessageMock,
+      },
+      storage: {
+        local: {
+          get: vi.fn((_keys, callback) => callback?.({})),
+          set: vi.fn(),
+        },
+      },
+    });
+    vi.stubGlobal('navigator', {
+      language: 'tr',
+      clipboard: {
+        writeText: vi.fn(async () => undefined),
+        readText: vi.fn(async () => ''),
+      },
+    });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('isolates inline badges inside closed Shadow DOM with zero light-DOM style or wrapper mutation', async () => {
+    document.body.innerHTML = `
+      <form id="login-form">
+        <div id="email-wrap"><input id="email" type="text" placeholder="E-posta adresi" /></div>
+        <div id="pw-wrap"><input id="pw" type="password" placeholder="Şifre" /></div>
+      </form>
+    `;
+
+    await import('./content');
+
+    expect(capturedShadowRoot).not.toBeNull();
+    expect(document.head.querySelectorAll('style')).toHaveLength(0);
+    expect(document.querySelectorAll('.KalderaShield-icon-btn')).toHaveLength(0);
+    expect(document.getElementById('email-wrap')!.classList.contains('KalderaShield-input-container')).toBe(false);
+    expect(document.getElementById('pw-wrap')!.classList.contains('KalderaShield-input-container')).toBe(false);
+
+    const shadowBadges = capturedShadowRoot!.querySelectorAll('.KalderaShield-icon-btn');
+    expect(shadowBadges).toHaveLength(2);
+    expect(capturedShadowRoot!.querySelector('.KalderaShield-icon-btn[data-target-id="email"]')).toBeTruthy();
+    expect(capturedShadowRoot!.querySelector('.KalderaShield-icon-btn[data-target-id="pw"]')).toBeTruthy();
+
+    const styleContent = capturedShadowRoot!.querySelector('style')?.textContent || '';
+    expect(styleContent).toContain('all: unset !important');
+    expect(styleContent).toContain('max-width: 24px !important');
+  });
+
+  it('shifts badge left of password eye toggle / right padding and hides narrow or off-viewport inputs', async () => {
+    const { computeBadgePosition } = await import('./content');
+
+    document.body.innerHTML = `
+      <div id="wrap" style="position: relative;">
+        <input id="pw" type="password" />
+        <button id="eye" type="button" aria-label="Show password"></button>
+      </div>
+      <div id="padded-wrap">
+        <input id="padded" type="password" style="padding-right: 44px;" />
+      </div>
+      <div id="narrow-wrap">
+        <input id="narrow" type="password" />
+      </div>
+      <div id="offscreen-wrap">
+        <input id="offscreen" type="password" />
+      </div>
+    `;
+
+    const rectOf = (left: number, top: number, width: number, height: number): DOMRect =>
+      ({
+        left,
+        top,
+        right: left + width,
+        bottom: top + height,
+        width,
+        height,
+        x: left,
+        y: top,
+        toJSON: () => ({}),
+      }) as DOMRect;
+
+    const pw = document.getElementById('pw') as HTMLInputElement;
+    const eye = document.getElementById('eye') as HTMLButtonElement;
+    const padded = document.getElementById('padded') as HTMLInputElement;
+    const narrow = document.getElementById('narrow') as HTMLInputElement;
+    const offscreen = document.getElementById('offscreen') as HTMLInputElement;
+
+    vi.spyOn(pw, 'getBoundingClientRect').mockReturnValue(rectOf(100, 120, 300, 44));
+    vi.spyOn(eye, 'getBoundingClientRect').mockReturnValue(rectOf(366, 130, 24, 24));
+    vi.spyOn(padded, 'getBoundingClientRect').mockReturnValue(rectOf(100, 200, 300, 44));
+    vi.spyOn(narrow, 'getBoundingClientRect').mockReturnValue(rectOf(100, 280, 60, 40));
+    vi.spyOn(offscreen, 'getBoundingClientRect').mockReturnValue(rectOf(100, -80, 300, 44));
+
+    const pwPos = computeBadgePosition(pw);
+    expect(pwPos.visible).toBe(true);
+    // Eye starts at 366 -> badge (24px) + 6px gap => left = 336
+    expect(pwPos.left).toBe(336);
+    expect(pwPos.top).toBe(130);
+
+    const paddedPos = computeBadgePosition(padded);
+    expect(paddedPos.visible).toBe(true);
+    // right (400) - badge (24) - padding offset (38) => 338
+    expect(paddedPos.left).toBe(338);
+
+    expect(computeBadgePosition(narrow).visible).toBe(false);
+    expect(computeBadgePosition(offscreen).visible).toBe(false);
+  });
+
+  it('skips hidden/inactive-tab decoy password inputs and fills the real visible password field', async () => {
+    const { fillPageCredentials } = await import('./content');
+
+    document.body.innerHTML = `
+      <div id="inactive-signup-tab" style="display: none;">
+        <form id="signup-form">
+          <input id="decoy-pw" type="password" />
+        </form>
+      </div>
+      <div id="active-login-tab">
+        <input id="email" type="text" placeholder="E-posta adresi" />
+        <div class="field-row">
+          <input id="real-pw" type="password" placeholder="Şifre" />
+        </div>
+      </div>
+    `;
+
+    const email = document.getElementById('email') as HTMLInputElement;
+    const decoyPw = document.getElementById('decoy-pw') as HTMLInputElement;
+    const realPw = document.getElementById('real-pw') as HTMLInputElement;
+
+    fillPageCredentials(email, 'user@example.com', 'S3cret!Pass');
+
+    expect(email.value).toBe('user@example.com');
+    expect(decoyPw.value).toBe('');
+    expect(realPw.value).toBe('S3cret!Pass');
+  });
+
+  it('syncs React _valueTracker, re-applies password cleared on username re-render, and refills dynamic two-step passwords', async () => {
+    const { fillPageCredentials, checkAndAutofillPendingPassword } = await import('./content');
+
+    document.body.innerHTML = `
+      <form id="react-login">
+        <input id="user" type="email" />
+        <input id="pass" type="password" />
+      </form>
+    `;
+
+    const user = document.getElementById('user') as HTMLInputElement;
+    const pass = document.getElementById('pass') as HTMLInputElement;
+    const userTracker = { setValue: vi.fn() };
+    const passTracker = { setValue: vi.fn() };
+    (user as unknown as { _valueTracker: typeof userTracker })._valueTracker = userTracker;
+    (pass as unknown as { _valueTracker: typeof passTracker })._valueTracker = passTracker;
+
+    const passEvents: string[] = [];
+    pass.addEventListener('input', () => passEvents.push('input'));
+    pass.addEventListener('change', () => passEvents.push('change'));
+
+    fillPageCredentials(user, 'alice@example.com', 'ReactPass!99');
+    expect(user.value).toBe('alice@example.com');
+    expect(pass.value).toBe('ReactPass!99');
+    expect(userTracker.setValue).toHaveBeenCalled();
+    expect(passTracker.setValue).toHaveBeenCalled();
+    expect(passEvents).toEqual(['input', 'change']);
+
+    // Simulate React clearing the password field immediately after username input re-render
+    pass.value = '';
+    await vi.advanceTimersByTimeAsync(125);
+    expect(pass.value).toBe('ReactPass!99');
+
+    // Simulate two-step SPA flow where password mounts after username fill
+    document.body.innerHTML = `
+      <form id="two-step">
+        <input id="step-user" type="text" placeholder="E-posta adresi" />
+      </form>
+    `;
+    const stepUser = document.getElementById('step-user') as HTMLInputElement;
+    fillPageCredentials(stepUser, 'bob@example.com', 'TwoStep!Pass');
+    expect(stepUser.value).toBe('bob@example.com');
+
+    const stepForm = document.getElementById('two-step') as HTMLFormElement;
+    const dynamicPass = document.createElement('input');
+    dynamicPass.type = 'password';
+    const dynamicEvents: string[] = [];
+    dynamicPass.addEventListener('input', () => dynamicEvents.push('input'));
+    dynamicPass.addEventListener('change', () => dynamicEvents.push('change'));
+    stepForm.appendChild(dynamicPass);
+
+    checkAndAutofillPendingPassword();
+    expect(dynamicPass.value).toBe('TwoStep!Pass');
+    expect(dynamicEvents).toEqual(['input', 'change']);
+  });
+
+  it('detects Turkish hyphenated E-posta placeholder and associated label, and skips search bars on reverse fill', async () => {
+    const { isLoginInput, fillPageCredentials } = await import('./content');
+
+    document.body.innerHTML = `
+      <input id="site-search" type="text" name="search" placeholder="Ürün ara" />
+      <form id="tr-login">
+        <label for="tr-mail">E-posta adresi</label>
+        <input id="tr-mail" type="text" />
+        <input id="tr-pass" type="password" />
+      </form>
+    `;
+
+    const search = document.getElementById('site-search') as HTMLInputElement;
+    const mail = document.getElementById('tr-mail') as HTMLInputElement;
+    const pass = document.getElementById('tr-pass') as HTMLInputElement;
+
+    expect(isLoginInput(search)).toBe(false);
+    expect(isLoginInput(mail)).toBe(true);
+    expect(isLoginInput(pass)).toBe(true);
+
+    fillPageCredentials(pass, 'tr@example.com', 'TrPass!123');
+    expect(search.value).toBe('');
+    expect(mail.value).toBe('tr@example.com');
+    expect(pass.value).toBe('TrPass!123');
+  });
+
+  it('background autofill_page keeps message channel open and returns blocked reasons asynchronously', async () => {
+    let listener: ((request: any, sender: any, sendResponse: (res: any) => void) => boolean) | null = null;
+    let activeTabUrl = 'https://evil.example.com/login';
+
+    vi.stubGlobal('chrome', {
+      runtime: {
+        id: 'ext-id',
+        lastError: undefined,
+        onMessage: {
+          addListener: vi.fn((fn) => {
+            listener = fn;
+          }),
+        },
+        sendNativeMessage: vi.fn(),
+      },
+      storage: {
+        local: { get: vi.fn((_k, cb) => cb?.({})) },
+      },
+      tabs: {
+        query: vi.fn((_q, cb) => {
+          setTimeout(() => cb([{ id: 42, url: activeTabUrl }]), 10);
+        }),
+        sendMessage: vi.fn(),
+        onUpdated: { addListener: vi.fn() },
+        onRemoved: { addListener: vi.fn() },
+      },
+    });
+
+    await import('./background');
+    expect(listener).not.toBeNull();
+
+    // 1. Domain mismatch
+    const mismatchRes = vi.fn();
+    const keepOpenMismatch = listener!(
+      { action: 'autofill_page', username: 'u', password: 'p', targetDomain: 'bank.example.org' },
+      { id: 'ext-id' },
+      mismatchRes,
+    );
+    expect(keepOpenMismatch).toBe(true);
+    expect(mismatchRes).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(15);
+    expect(mismatchRes).toHaveBeenCalledWith({ status: 'blocked', reason: 'domain_mismatch' });
+
+    // 2. Insecure HTTP
+    activeTabUrl = 'http://bank.example.org/login';
+    const httpRes = vi.fn();
+    const keepOpenHttp = listener!(
+      { action: 'autofill_page', username: 'u', password: 'p', targetDomain: 'bank.example.org' },
+      { id: 'ext-id' },
+      httpRes,
+    );
+    expect(keepOpenHttp).toBe(true);
+    await vi.advanceTimersByTimeAsync(15);
+    expect(httpRes).toHaveBeenCalledWith({ status: 'blocked', reason: 'insecure_connection' });
   });
 });
 

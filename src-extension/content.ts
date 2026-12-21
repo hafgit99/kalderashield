@@ -17,271 +17,9 @@ subscribeExtensionLanguageChanges((lang) => {
   activeLanguage = lang;
 });
 
-// CSS injected dynamically for the inline overlay, icon, and premium banner
-const inlineStyle = `
-  .KalderaShield-input-container {
-    position: relative !important;
-  }
-  .KalderaShield-icon-btn {
-    position: absolute !important;
-    right: 7px !important;
-    top: 50% !important;
-    transform: translateY(-50%) !important;
-    width: 24px !important;
-    height: 24px !important;
-    border-radius: 7px !important;
-    background: linear-gradient(145deg, #171b23, #0e1015) !important;
-    color: #ff8248 !important;
-    border: 1px solid rgba(255, 107, 43, 0.36) !important;
-    padding: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    z-index: 99999 !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
-    opacity: 0.94 !important;
-    transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
-  }
-  .KalderaShield-icon-btn:hover {
-    opacity: 1 !important;
-    background: linear-gradient(145deg, #211815, #14171f) !important;
-    border-color: rgba(255, 107, 43, 0.72) !important;
-    color: #ffa577 !important;
-    box-shadow: 0 3px 12px rgba(255, 107, 43, 0.25) !important;
-    transform: translateY(-50%) scale(1.07) !important;
-  }
-  .KalderaShield-dropdown {
-    position: absolute !important;
-    background: #0e1014 !important;
-    backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 12px !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52) !important;
-    z-index: 1000000 !important;
-    width: 280px !important;
-    max-height: 300px !important;
-    overflow-y: auto !important;
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-    padding: 8px !important;
-    margin-top: 4px !important;
-    animation: KalderaShield-fade-in 0.16s ease-out !important;
-  }
-  .KalderaShield-dropdown-item {
-    padding: 8px 10px !important;
-    border-radius: 8px !important;
-    color: #edeff3 !important;
-    font-size: 12.5px !important;
-    cursor: pointer !important;
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
-    transition: background-color 0.15s ease !important;
-  }
-  .KalderaShield-dropdown-item:hover {
-    background: #222630 !important;
-  }
-  .KalderaShield-dropdown-title {
-    font-weight: 600 !important;
-    color: #edeff3 !important;
-  }
-  .KalderaShield-dropdown-user {
-    color: #949ca8 !important;
-    font-size: 11px !important;
-  }
-  .KalderaShield-dropdown-locked {
-    padding: 10px !important;
-    color: #949ca8 !important;
-    font-size: 12px !important;
-    text-align: center !important;
-  }
-  .KalderaShield-banner {
-    position: fixed !important;
-    top: -100px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: 90% !important;
-    max-width: 520px !important;
-    background: #0e1014 !important;
-    backdrop-filter: blur(12px) !important;
-    -webkit-backdrop-filter: blur(12px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-radius: 14px !important;
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55) !important;
-    padding: 12px 16px !important;
-    z-index: 2147483647 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 14px !important;
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
-    transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  }
-  .KalderaShield-banner.show {
-    top: 16px !important;
-  }
-  .KalderaShield-banner-info {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px !important;
-    flex: 1 !important;
-  }
-  .KalderaShield-banner-logo {
-    width: 32px !important;
-    height: 32px !important;
-    background: #15181e !important;
-    border: 1px solid rgba(255, 107, 43, 0.34) !important;
-    border-radius: 9px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    color: #ff9c6e !important;
-    flex-shrink: 0 !important;
-  }
-  .KalderaShield-banner-text {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 2px !important;
-    text-align: left !important;
-  }
-  .KalderaShield-banner-title {
-    color: #edeff3 !important;
-    font-weight: 700 !important;
-    font-size: 13px !important;
-  }
-  .KalderaShield-banner-desc {
-    color: #949ca8 !important;
-    font-size: 11.5px !important;
-  }
-  .KalderaShield-banner-actions {
-    display: flex !important;
-    gap: 8px !important;
-  }
-  .KalderaShield-banner-btn {
-    padding: 7px 14px !important;
-    border-radius: 8px !important;
-    font-size: 12px !important;
-    font-weight: 600 !important;
-    cursor: pointer !important;
-    border: 1px solid transparent !important;
-    transition: background-color 0.15s ease, transform 0.1s ease, filter 0.15s ease !important;
-  }
-  .KalderaShield-banner-btn:active {
-    transform: scale(0.97) !important;
-  }
-  .KalderaShield-banner-btn-save {
-    background: #ff6b2b !important;
-    color: #090a0c !important;
-  }
-  .KalderaShield-banner-btn-save:hover {
-    background: #ff8248 !important;
-  }
-  .KalderaShield-banner-btn-dismiss {
-    background: #20242c !important;
-    border-color: rgba(255, 255, 255, 0.1) !important;
-    color: #c2c8d2 !important;
-  }
-  .KalderaShield-banner-btn-dismiss:hover {
-    background: #282d37 !important;
-    color: #edeff3 !important;
-  }
-  @keyframes KalderaShield-fade-in {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* Phishing Alert Banner Styles */
-  .KalderaShield-phishing-alert-banner {
-    position: fixed !important;
-    top: -180px !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: 90% !important;
-    max-width: 600px !important;
-    background: linear-gradient(135deg, rgba(220, 38, 38, 0.95) 0%, rgba(185, 28, 28, 0.98) 100%) !important;
-    backdrop-filter: blur(16px) !important;
-    -webkit-backdrop-filter: blur(16px) !important;
-    border: 1px solid rgba(248, 113, 113, 0.45) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
-    padding: 16px 24px !important;
-    z-index: 2147483647 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 20px !important;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
-  }
-  .KalderaShield-phishing-alert-banner.show {
-    top: 24px !important;
-  }
-  .KalderaShield-phishing-alert-icon {
-    font-size: 28px !important;
-    flex-shrink: 0 !important;
-    animation: KalderaShield-wiggle 1s ease-in-out infinite alternate !important;
-  }
-  .KalderaShield-phishing-alert-info {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 4px !important;
-    flex: 1 !important;
-    text-align: left !important;
-  }
-  .KalderaShield-phishing-alert-title {
-    color: #ffffff !important;
-    font-weight: 800 !important;
-    font-size: 15px !important;
-    letter-spacing: 0.3px !important;
-  }
-  .KalderaShield-phishing-alert-desc {
-    color: #fee2e2 !important;
-    font-size: 12px !important;
-    line-height: 1.4 !important;
-    opacity: 0.95 !important;
-  }
-  .KalderaShield-phishing-alert-domain {
-    font-family: monospace !important;
-    font-size: 11px !important;
-    color: #fef08a !important;
-    background: rgba(254, 240, 138, 0.15) !important;
-    padding: 2px 6px !important;
-    border-radius: 4px !important;
-    border: 1px solid rgba(254, 240, 138, 0.2) !important;
-    display: inline-block !important;
-    margin-top: 4px !important;
-    word-break: break-all !important;
-  }
-  .KalderaShield-phishing-alert-btn {
-    padding: 8px 18px !important;
-    border-radius: 8px !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    cursor: pointer !important;
-    border: none !important;
-    background: #ffffff !important;
-    color: #dc2626 !important;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1) !important;
-    transition: background 0.15s, transform 0.1s, box-shadow 0.15s !important;
-  }
-  .KalderaShield-phishing-alert-btn:hover {
-    background: #fecaca !important;
-    transform: translateY(-1px) !important;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15) !important;
-  }
-  .KalderaShield-phishing-alert-btn:active {
-    transform: translateY(0) !important;
-  }
-  @keyframes KalderaShield-wiggle {
-    0% { transform: rotate(-8deg); }
-    100% { transform: rotate(8deg); }
-  }
-`;
-
-// Inject Styles
-const styleEl = document.createElement('style');
-styleEl.textContent = inlineStyle;
-document.head?.appendChild(styleEl);
+// Inline UI styles live strictly inside the closed Shadow DOM (EXTENSION_SHADOW_STYLES)
+// so host website CSS rules (e.g., `form button { width: 100% !important }`) can never
+// distort KalderaShield badges, dropdowns, or banners.
 
 // ─── Content Phishing Detection Engine ─────────────────────────────────────────
 let activePhishingThreat: any = null;
@@ -390,14 +128,71 @@ function checkContentPhishing(url: string, trustedDomains: string[] = []): any {
 
 let shadowHost: HTMLElement | null = null;
 let shadowRootRef: ShadowRoot | null = null;
+let badgeLayerRef: HTMLDivElement | null = null;
 
+const BADGE_SIZE_PX = 24;
 const EXTENSION_SHADOW_STYLES = `
   :host {
     all: initial !important;
     font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
   }
+  .KalderaShield-badge-layer {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    z-index: 2147483646 !important;
+  }
+  .KalderaShield-icon-btn {
+    all: unset !important;
+    position: fixed !important;
+    box-sizing: border-box !important;
+    width: 24px !important;
+    min-width: 24px !important;
+    max-width: 24px !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    max-height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 7px !important;
+    background: linear-gradient(145deg, #171b23, #0e1015) !important;
+    color: #ff8248 !important;
+    border: 1px solid rgba(255, 107, 43, 0.36) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 2147483646 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    opacity: 0.94 !important;
+    line-height: 1 !important;
+    transition: opacity 0.16s ease, transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+  }
+  .KalderaShield-icon-btn:hover {
+    opacity: 1 !important;
+    background: linear-gradient(145deg, #211815, #14171f) !important;
+    border-color: rgba(255, 107, 43, 0.72) !important;
+    color: #ffa577 !important;
+    box-shadow: 0 3px 12px rgba(255, 107, 43, 0.25) !important;
+    transform: scale(1.06) !important;
+  }
+  .KalderaShield-icon-btn svg {
+    width: 12px !important;
+    height: 12px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+  }
+  @keyframes KalderaShield-fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   .KalderaShield-dropdown {
-    position: absolute !important;
+    position: fixed !important;
     z-index: 2147483647 !important;
     background: linear-gradient(180deg, rgba(18, 20, 26, 0.98) 0%, rgba(11, 13, 17, 0.99) 100%) !important;
     border: 1px solid rgba(255, 107, 43, 0.24) !important;
@@ -944,17 +739,58 @@ function getKalderaShieldShadowRoot(): ShadowRoot {
   if (!shadowHost || !shadowHost.isConnected) {
     shadowHost = document.createElement('KalderaShield-autofill-host');
     shadowHost.id = 'KalderaShield-root-host';
-    shadowHost.style.cssText = 'position: absolute !important; top: 0 !important; left: 0 !important; width: 0 !important; height: 0 !important; z-index: 2147483647 !important; pointer-events: none !important; border: none !important; margin: 0 !important; padding: 0 !important;';
-    
+    shadowHost.style.cssText = 'position: fixed !important; top: 0 !important; left: 0 !important; width: 0 !important; height: 0 !important; overflow: visible !important; z-index: 2147483647 !important; pointer-events: none !important; border: none !important; margin: 0 !important; padding: 0 !important;';
+
     shadowRootRef = shadowHost.attachShadow({ mode: 'closed' });
-    
+
     const styleEl = document.createElement('style');
     styleEl.textContent = EXTENSION_SHADOW_STYLES;
     shadowRootRef.appendChild(styleEl);
-    
+
+    const layer = document.createElement('div');
+    layer.className = 'KalderaShield-badge-layer';
+    shadowRootRef.appendChild(layer);
+    badgeLayerRef = layer;
+
     (document.body || document.documentElement).appendChild(shadowHost);
   }
+  if (!badgeLayerRef || !badgeLayerRef.isConnected) {
+    const existingLayer = shadowRootRef!.querySelector('.KalderaShield-badge-layer') as HTMLDivElement | null;
+    if (existingLayer) {
+      badgeLayerRef = existingLayer;
+    } else {
+      const layer = document.createElement('div');
+      layer.className = 'KalderaShield-badge-layer';
+      shadowRootRef!.appendChild(layer);
+      badgeLayerRef = layer;
+    }
+  }
   return shadowRootRef!;
+}
+
+function getBadgeLayer(): HTMLDivElement {
+  getKalderaShieldShadowRoot();
+  return badgeLayerRef!;
+}
+
+function safeSendMessage(payload: Record<string, unknown>, callback?: (response: any) => void): void {
+  if (typeof chrome === 'undefined' || !chrome.runtime || typeof chrome.runtime.sendMessage !== 'function') {
+    return;
+  }
+  try {
+    if (callback) {
+      chrome.runtime.sendMessage(payload, (response) => {
+        void chrome.runtime?.lastError;
+        callback(response);
+      });
+    } else {
+      chrome.runtime.sendMessage(payload, () => {
+        void chrome.runtime?.lastError;
+      });
+    }
+  } catch {
+    // Extension context invalidated after reload/update
+  }
 }
 
 function showInPagePhishingBanner(result: any) {
@@ -1029,7 +865,7 @@ function showInPagePhishingBanner(result: any) {
 }
 
 function initializePhishingCheck() {
-  chrome.runtime.sendMessage({ action: 'query_credentials', url: window.location.href }, (response) => {
+  safeSendMessage({ action: 'query_credentials', url: window.location.href }, (response) => {
     if (response && response.credentials) {
       const trustedDomains: string[] = [];
       response.credentials.forEach((item: any) => {
@@ -1058,13 +894,26 @@ function initializePhishingCheck() {
 // Keep track of active dropdown
 let activeDropdown: HTMLDivElement | null = null;
 let activeTargetInput: HTMLInputElement | null = null;
-let lastFilledCredential: { username: string; password: string; timestamp: number; formElement: HTMLFormElement | null } | null = null;
+let lastQueryInput: HTMLInputElement | null = null;
+let lastQueryTimestamp = 0;
+let isProgrammaticAutofill = false;
+let passwordReverifyTimer: ReturnType<typeof setTimeout> | null = null;
+let pendingPasswordRetryTimer: ReturnType<typeof setTimeout> | null = null;
+let lastFilledCredential: {
+  username: string;
+  password: string;
+  timestamp: number;
+  formElement: HTMLFormElement | null;
+  containerElement: HTMLElement | null;
+} | null = null;
 
 function wipeLastFilledCredential() {
   if (lastFilledCredential) {
     lastFilledCredential.username = '';
     lastFilledCredential.password = '';
     lastFilledCredential.timestamp = 0;
+    lastFilledCredential.formElement = null;
+    lastFilledCredential.containerElement = null;
     lastFilledCredential = null;
   }
 }
@@ -1083,8 +932,23 @@ document.addEventListener('click', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     closeDropdown();
+    return;
   }
-});
+  if (
+    activeDropdown &&
+    !isProgrammaticAutofill &&
+    (e.target === activeTargetInput || (activeTargetInput && e.composedPath?.().includes(activeTargetInput))) &&
+    (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')
+  ) {
+    closeDropdown();
+  }
+}, true);
+
+document.addEventListener('input', (e) => {
+  if (activeDropdown && !isProgrammaticAutofill && e.target === activeTargetInput) {
+    closeDropdown();
+  }
+}, true);
 
 function closeDropdown() {
   if (activeDropdown) {
@@ -1163,8 +1027,8 @@ chrome.runtime.onMessage.addListener((message) => {
       showSecurityToast(translate('phishing.autofill.blocked', activeLanguage));
       return;
     }
-    const activeEl = document.activeElement as HTMLInputElement;
-    const target = (activeEl && isLoginInput(activeEl)) ? activeEl : (document.querySelector('input[type="password"], input[type="email"], input[type="text"]') as HTMLInputElement);
+    const activeEl = document.activeElement as HTMLInputElement | null;
+    const target = findBestLoginTarget(activeEl);
     if (target) {
       fillPageCredentials(target, message.username, message.password);
     }
@@ -1215,22 +1079,53 @@ chrome.runtime.onMessage.addListener((message) => {
   }
 });
 
-function isLoginInput(el: HTMLInputElement): boolean {
+function getInputLabelText(el: HTMLInputElement): string {
+  const parts: string[] = [];
+  const ariaLabel = el.getAttribute('aria-label');
+  if (ariaLabel) parts.push(ariaLabel);
+  if (el.labels) {
+    for (const label of Array.from(el.labels)) {
+      if (label.textContent) parts.push(label.textContent);
+    }
+  } else if (el.id) {
+    const escapedId = el.id.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+    const explicitLabel = document.querySelector(`label[for="${escapedId}"]`);
+    if (explicitLabel?.textContent) parts.push(explicitLabel.textContent);
+  }
+  const wrappingLabel = el.closest('label');
+  if (wrappingLabel?.textContent) parts.push(wrappingLabel.textContent);
+  return parts.join(' ').toLowerCase();
+}
+
+export function isLoginInput(el: HTMLInputElement): boolean {
   if (el.type === 'password') return true;
-  
+
   if (el.type === 'text' || el.type === 'email') {
+    if (isNonUsernameInput(el)) return false;
+
     const name = (el.name || '').toLowerCase();
     const id = (el.id || '').toLowerCase();
     const placeholder = (el.placeholder || '').toLowerCase();
     const autocomplete = (el.getAttribute('autocomplete') || '').toLowerCase();
-    
-    if (autocomplete === 'username' || autocomplete === 'email' || autocomplete === 'username email') {
+    const labelText = getInputLabelText(el);
+
+    if (autocomplete === 'username' || autocomplete === 'email' || autocomplete.includes('username') || autocomplete.includes('email')) {
       return true;
     }
-    
-    const loginKeywords = ['username', 'login', 'email', 'identifier', 'loginfmt', 'userid', 'user_id', 'eposta', 'kullanici'];
+
+    if (el.type === 'email') return true;
+
+    const loginKeywords = [
+      'username', 'login', 'email', 'e-mail', 'identifier', 'loginfmt',
+      'userid', 'user_id', 'eposta', 'e-posta', 'kullanici', 'kullanıcı', 'oturum',
+    ];
     for (const keyword of loginKeywords) {
-      if (name.includes(keyword) || id.includes(keyword) || placeholder.includes(keyword)) {
+      if (
+        name.includes(keyword) ||
+        id.includes(keyword) ||
+        placeholder.includes(keyword) ||
+        labelText.includes(keyword)
+      ) {
         return true;
       }
     }
@@ -1240,14 +1135,16 @@ function isLoginInput(el: HTMLInputElement): boolean {
 
 function isElementVisible(el: HTMLElement): boolean {
   if (!el.isConnected) return false;
+  if (el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
   const style = window.getComputedStyle(el);
-  if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') {
+  if (style.display === 'none' || style.visibility === 'hidden' || style.visibility === 'collapse' || style.opacity === '0') {
     return false;
   }
   let parent = el.parentElement;
   while (parent) {
+    if (parent.hidden) return false;
     const parentStyle = window.getComputedStyle(parent);
-    if (parentStyle.display === 'none' || parentStyle.visibility === 'hidden') {
+    if (parentStyle.display === 'none' || parentStyle.visibility === 'hidden' || parentStyle.visibility === 'collapse' || parentStyle.opacity === '0') {
       return false;
     }
     parent = parent.parentElement;
@@ -1255,9 +1152,95 @@ function isElementVisible(el: HTMLElement): boolean {
   return true;
 }
 
+export function isFillablePasswordInput(el: HTMLInputElement | null | undefined): el is HTMLInputElement {
+  if (!el || el.type !== 'password' || el.disabled || el.readOnly) return false;
+  if (!isElementVisible(el)) return false;
+  const rect = el.getBoundingClientRect();
+  if ((rect.width > 0 || rect.height > 0) && (rect.width < 10 || rect.height < 10)) {
+    return false;
+  }
+  return true;
+}
+
+function pickBestPasswordCandidate(
+  candidates: HTMLInputElement[],
+  refInput: HTMLInputElement,
+): HTMLInputElement | null {
+  const fillable = candidates.filter((el) => el !== refInput && isFillablePasswordInput(el));
+  if (fillable.length === 0) return null;
+
+  const isConfirmLike = (el: HTMLInputElement) => {
+    const hint = getPasswordFieldHintText(el);
+    return ['confirm', 'repeat', 'retype', 'tekrar', 'onay', 'verify', 'again'].some((kw) => hint.includes(kw));
+  };
+
+  const nonConfirm = fillable.filter((el) => !isConfirmLike(el));
+  const pool = nonConfirm.length > 0 ? nonConfirm : fillable;
+
+  const following = pool.filter(
+    (el) => (refInput.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0,
+  );
+  if (following.length > 0) {
+    return following[0]!;
+  }
+  return pool[0]!;
+}
+
+export function findAssociatedPasswordInput(usernameInput: HTMLInputElement): HTMLInputElement | null {
+  // 1. Same <form>
+  const form = usernameInput.form || usernameInput.closest('form');
+  if (form) {
+    const formPasswords = Array.from(form.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
+    const bestInForm = pickBestPasswordCandidate(formPasswords, usernameInput);
+    if (bestInForm) return bestInForm;
+  }
+
+  // 2. Non-form SPA login cards: walk up up to 6 ancestor containers
+  let parent = usernameInput.parentElement;
+  let depth = 0;
+  while (parent && depth < 6 && parent !== document.body) {
+    const localPasswords = Array.from(parent.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
+    const bestLocal = pickBestPasswordCandidate(localPasswords, usernameInput);
+    if (bestLocal) return bestLocal;
+    parent = parent.parentElement;
+    depth++;
+  }
+
+  // 3. Document-level visible fillable password inputs (preferring following)
+  const allPasswords = Array.from(document.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
+  return pickBestPasswordCandidate(allPasswords, usernameInput);
+}
+
+function findBestLoginTarget(activeEl: HTMLInputElement | null): HTMLInputElement | null {
+  if (activeEl && activeEl.tagName === 'INPUT' && isLoginInput(activeEl) && isElementVisible(activeEl) && !activeEl.disabled && !activeEl.readOnly) {
+    return activeEl;
+  }
+  const allInputs = Array.from(document.querySelectorAll('input')) as HTMLInputElement[];
+  const visibleLogin = allInputs.filter((el) => isLoginInput(el) && isElementVisible(el) && !el.disabled && !el.readOnly);
+  const preferredUser = visibleLogin.find((el) => el.type !== 'password');
+  if (preferredUser) return preferredUser;
+  const preferredPw = visibleLogin.find((el) => isFillablePasswordInput(el));
+  return preferredPw || null;
+}
+
+function getFallbackContainer(el: HTMLElement): HTMLElement | null {
+  let parent = el.parentElement;
+  let depth = 0;
+  let best: HTMLElement | null = parent && parent !== document.body ? parent : null;
+  while (parent && depth < 5 && parent !== document.body) {
+    best = parent;
+    if (parent.querySelectorAll('input').length >= 2) {
+      return parent;
+    }
+    parent = parent.parentElement;
+    depth++;
+  }
+  return best;
+}
+
 function triggerAutoSubmitIfEnabled(inputElement: HTMLInputElement) {
-  chrome.storage.local.get(['autoSubmit'], (res) => {
-    if (res.autoSubmit === true) {
+  chrome.storage?.local?.get(['autoSubmit'], (res) => {
+    if (res?.autoSubmit === true) {
       setTimeout(() => {
         const form = inputElement.form || inputElement.closest('form');
         if (form) {
@@ -1285,38 +1268,223 @@ function triggerAutoSubmitIfEnabled(inputElement: HTMLInputElement) {
   });
 }
 
-function checkAndAutofillPendingPassword() {
+export function checkAndAutofillPendingPassword() {
   if (!lastFilledCredential) return;
   if (Date.now() - lastFilledCredential.timestamp > 15000) {
     wipeLastFilledCredential();
     return;
   }
-  
-  // P1-7b: Only refill password inputs that belong to the same <form> as the
-  // originally filled field. This prevents a malicious page from injecting a
-  // hidden password input outside the legitimate form to exfiltrate the password.
+
+  // P1-7b: Only refill password inputs that belong to the same <form> (or same
+  // SPA login card container when there is no <form>). This prevents a malicious
+  // page from injecting a hidden password input elsewhere to exfiltrate the password.
   const originalForm = lastFilledCredential.formElement || null;
-  const passwordInputs = document.querySelectorAll('input[type="password"]');
-  passwordInputs.forEach((passEl) => {
-    const passInput = passEl as HTMLInputElement;
-    if (passInput && !passInput.value && isElementVisible(passInput)) {
-      // If we have a reference to the original form, restrict refill to the same form
-      if (originalForm && passInput.form !== originalForm) {
-        return; // Skip — different form
+  const originalContainer = lastFilledCredential.containerElement || null;
+  const passwordInputs = Array.from(document.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
+
+  for (const passInput of passwordInputs) {
+    if (!passInput || passInput.value || !isFillablePasswordInput(passInput)) continue;
+
+    if (originalForm && originalForm.isConnected) {
+      if (passInput.form !== originalForm && !originalForm.contains(passInput)) {
+        continue;
       }
-      passInput.value = lastFilledCredential!.password;
-      passInput.dispatchEvent(new Event('input', { bubbles: true }));
-      passInput.dispatchEvent(new Event('change', { bubbles: true }));
-      
-      wipeLastFilledCredential();
-      triggerAutoSubmitIfEnabled(passInput);
+    } else if (!originalForm && originalContainer && originalContainer.isConnected) {
+      if (!originalContainer.contains(passInput)) {
+        continue;
+      }
     }
-  });
+
+    setInputValueSafely(passInput, lastFilledCredential.password);
+    wipeLastFilledCredential();
+    triggerAutoSubmitIfEnabled(passInput);
+    break;
+  }
 }
 
-// Scan inputs and inject 'A' icon button
+const trackedInputBadges = new Map<HTMLInputElement, HTMLButtonElement>();
+let badgeResizeObserver: ResizeObserver | null = null;
+let badgeListenersBound = false;
+let badgeRepositionRaf: number | null = null;
+
+function getBadgeResizeObserver(): ResizeObserver | null {
+  if (typeof ResizeObserver === 'undefined') return null;
+  if (!badgeResizeObserver) {
+    badgeResizeObserver = new ResizeObserver(() => {
+      scheduleBadgeReposition();
+    });
+  }
+  return badgeResizeObserver;
+}
+
+export function computeBadgePosition(input: HTMLInputElement): { visible: boolean; top: number; left: number } {
+  if (!input.isConnected || input.disabled || input.readOnly || !isElementVisible(input)) {
+    return { visible: false, top: 0, left: 0 };
+  }
+
+  const rect = input.getBoundingClientRect();
+  const hasLayoutBox = rect.width > 0 || rect.height > 0;
+  if (!hasLayoutBox) {
+    // Environments without layout engine (e.g. jsdom) still keep badges clickable
+    return { visible: true, top: 0, left: 0 };
+  }
+
+  if (rect.width < 88 || rect.height < 18) {
+    return { visible: false, top: 0, left: 0 };
+  }
+  if (
+    rect.bottom <= 4 ||
+    rect.top >= window.innerHeight - 4 ||
+    rect.right <= 4 ||
+    rect.left >= window.innerWidth - 4
+  ) {
+    return { visible: false, top: 0, left: 0 };
+  }
+
+  // Hide if clipped out of view by a scrollable / overflow-hidden ancestor
+  const midY = rect.top + rect.height / 2;
+  let ancestor = input.parentElement;
+  while (ancestor && ancestor !== document.body && ancestor !== document.documentElement) {
+    const ancestorStyle = window.getComputedStyle(ancestor);
+    const clipsX = ['hidden', 'clip', 'scroll', 'auto'].includes(ancestorStyle.overflowX || ancestorStyle.overflow);
+    const clipsY = ['hidden', 'clip', 'scroll', 'auto'].includes(ancestorStyle.overflowY || ancestorStyle.overflow);
+    if (clipsX || clipsY) {
+      const aRect = ancestor.getBoundingClientRect();
+      if (aRect.width > 0 || aRect.height > 0) {
+        if (clipsY && (midY < aRect.top || midY > aRect.bottom)) {
+          return { visible: false, top: 0, left: 0 };
+        }
+        if (clipsX && (rect.right - BADGE_SIZE_PX < aRect.left || rect.right > aRect.right + 4)) {
+          return { visible: false, top: 0, left: 0 };
+        }
+      }
+    }
+    ancestor = ancestor.parentElement;
+  }
+
+  // Avoid colliding with built-in right-side icons (e.g. password eye toggle / clear button)
+  let minControlLeft: number | null = null;
+  const wrappersToInspect: HTMLElement[] = [];
+  if (input.parentElement) {
+    wrappersToInspect.push(input.parentElement);
+    const grandParent = input.parentElement.parentElement;
+    if (grandParent && grandParent !== document.body) {
+      const gpRect = grandParent.getBoundingClientRect();
+      if (gpRect.height > 0 && gpRect.height <= rect.height + 24) {
+        wrappersToInspect.push(grandParent);
+      }
+    }
+  }
+
+  for (const wrapper of wrappersToInspect) {
+    const controls = wrapper.querySelectorAll('button, [role="button"], svg, i, a, span');
+    for (const ctrl of Array.from(controls)) {
+      if (ctrl === input || ctrl.contains(input)) continue;
+      const ctrlEl = ctrl as HTMLElement;
+      const ctrlRect = ctrlEl.getBoundingClientRect();
+      if (ctrlRect.width <= 0 || ctrlRect.height <= 0) continue;
+      if (ctrlRect.width > 52 || ctrlRect.height > rect.height + 8) continue;
+
+      const overlapsVertically = ctrlRect.bottom > rect.top && ctrlRect.top < rect.bottom;
+      const nearRightEdge = ctrlRect.left >= rect.right - 64 && ctrlRect.left <= rect.right + 12;
+      if (!overlapsVertically || !nearRightEdge) continue;
+      if (!isElementVisible(ctrlEl)) continue;
+
+      if (minControlLeft === null || ctrlRect.left < minControlLeft) {
+        minControlLeft = ctrlRect.left;
+      }
+    }
+  }
+
+  let left = rect.right - BADGE_SIZE_PX - 8;
+  if (minControlLeft !== null) {
+    left = Math.min(left, minControlLeft - BADGE_SIZE_PX - 6);
+  } else {
+    const paddingRight = parseFloat(window.getComputedStyle(input).paddingRight || '0') || 0;
+    if (paddingRight >= 40) {
+      left = rect.right - BADGE_SIZE_PX - 38;
+    }
+  }
+
+  // Never cover the left half / label area of the input field
+  const minSafeLeft = rect.left + Math.min(rect.width - 30, Math.max(44, rect.width * 0.55));
+  left = Math.max(minSafeLeft, left);
+  const top = rect.top + (rect.height - BADGE_SIZE_PX) / 2;
+
+  return { visible: true, top: Math.round(top), left: Math.round(left) };
+}
+
+function repositionAllBadges(): void {
+  badgeRepositionRaf = null;
+  const layer = badgeLayerRef;
+  if (!layer || !layer.isConnected) {
+    if (trackedInputBadges.size > 0) {
+      const nextLayer = getBadgeLayer();
+      for (const badge of trackedInputBadges.values()) {
+        if (!badge.isConnected) nextLayer.appendChild(badge);
+      }
+    }
+  }
+
+  const ro = getBadgeResizeObserver();
+  for (const [input, badge] of Array.from(trackedInputBadges.entries())) {
+    if (!input.isConnected || !isLoginInput(input)) {
+      badge.remove();
+      trackedInputBadges.delete(input);
+      ro?.unobserve(input);
+      continue;
+    }
+
+    const pos = computeBadgePosition(input);
+    if (!pos.visible) {
+      badge.style.setProperty('display', 'none', 'important');
+    } else {
+      badge.style.setProperty('display', 'inline-flex', 'important');
+      badge.style.setProperty('top', `${pos.top}px`, 'important');
+      badge.style.setProperty('left', `${pos.left}px`, 'important');
+    }
+  }
+}
+
+function scheduleBadgeReposition(): void {
+  if (badgeRepositionRaf !== null) return;
+  if (typeof requestAnimationFrame === 'function') {
+    badgeRepositionRaf = requestAnimationFrame(repositionAllBadges);
+  } else {
+    repositionAllBadges();
+  }
+}
+
+function ensureBadgeListenersBound(): void {
+  if (badgeListenersBound) return;
+  badgeListenersBound = true;
+  window.addEventListener('scroll', scheduleBadgeReposition, { capture: true, passive: true });
+  window.addEventListener('resize', scheduleBadgeReposition, { passive: true });
+}
+
+function requestCredentialsAndShowDropdown(input: HTMLInputElement, force = false): void {
+  const now = Date.now();
+  if (!force && lastQueryInput === input && now - lastQueryTimestamp < 180) {
+    return;
+  }
+  lastQueryInput = input;
+  lastQueryTimestamp = now;
+
+  safeSendMessage(
+    { action: 'query_credentials', url: window.location.href },
+    (response) => {
+      showDropdown(input, response);
+    },
+  );
+}
+
+// Scan inputs and render strictly isolated shield badges inside closed Shadow DOM
 function scanAndInject() {
   if (typeof document === 'undefined' || !document.body) return;
+  ensureBadgeListenersBound();
+  const layer = getBadgeLayer();
+  const ro = getBadgeResizeObserver();
+
   const inputs = document.querySelectorAll('input');
   inputs.forEach((inputEl) => {
     const input = inputEl as HTMLInputElement;
@@ -1327,29 +1495,31 @@ function scanAndInject() {
       return;
     }
     if (!isLoginInput(input)) return;
-    
+
     // Avoid double injection
+    if (trackedInputBadges.has(input)) return;
     if (input.getAttribute('data-KalderaShield-injected') === 'true') return;
     input.setAttribute('data-KalderaShield-injected', 'true');
 
-    const parent = input.parentElement;
-    if (!parent) return;
+    const iconBtn = document.createElement('button');
+    iconBtn.className = 'KalderaShield-icon-btn';
+    iconBtn.dataset.targetId = input.id || '';
+    iconBtn.dataset.targetName = input.name || '';
+    // A shield mark rather than a letter: the old single "A" initial read as a
+    // leftover from the previous name and looked like a stray character in the
+    // password field rather than a control.
+    iconBtn.innerHTML =
+      '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" ' +
+      'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
+      '<path d="m9 12 2 2 4-4"/></svg>';
+    iconBtn.type = 'button';
+    iconBtn.title = 'KalderaShield Auto-fill';
+    iconBtn.setAttribute('aria-label', 'KalderaShield Auto-fill');
 
-    parent.classList.add('KalderaShield-input-container');
-
-      const iconBtn = document.createElement('button');
-      iconBtn.className = 'KalderaShield-icon-btn';
-      // A shield mark rather than a letter: the old single "A" initial read as a
-      // leftover from the previous name and looked like a stray character in the
-      // password field rather than a control.
-      iconBtn.innerHTML =
-        '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" ' +
-        'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-        '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>' +
-        '<path d="m9 12 2 2 4-4"/></svg>';
-      iconBtn.type = 'button';
-      iconBtn.title = 'KalderaShield Auto-fill';
-      iconBtn.setAttribute('aria-label', 'KalderaShield Auto-fill');
+    iconBtn.addEventListener('mousedown', (e) => {
+      e.preventDefault();
+    });
 
     iconBtn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1360,36 +1530,24 @@ function scanAndInject() {
         return;
       }
 
-      chrome.runtime.sendMessage(
-        { action: 'query_credentials', url: window.location.href },
-        (response) => {
-          showDropdown(input, response);
-        }
-      );
+      requestCredentialsAndShowDropdown(input, true);
     });
 
     input.addEventListener('focus', () => {
-      chrome.runtime.sendMessage(
-        { action: 'query_credentials', url: window.location.href },
-        (response) => {
-          showDropdown(input, response);
-        }
-      );
-    });
-    
-    input.addEventListener('click', (e) => {
-      e.stopPropagation();
-      chrome.runtime.sendMessage(
-        { action: 'query_credentials', url: window.location.href },
-        (response) => {
-          showDropdown(input, response);
-        }
-      );
+      requestCredentialsAndShowDropdown(input);
     });
 
-    parent.appendChild(iconBtn);
+    input.addEventListener('click', (e) => {
+      e.stopPropagation();
+      requestCredentialsAndShowDropdown(input);
+    });
+
+    layer.appendChild(iconBtn);
+    trackedInputBadges.set(input, iconBtn);
+    ro?.observe(input);
   });
-  
+
+  repositionAllBadges();
   checkAndAutofillPendingPassword();
 }
 
@@ -1418,16 +1576,33 @@ function copyToClipboardWithAutoClear(text: string, timeoutMs = 30000): void {
   }
 }
 
-function setInputValueSafely(el: HTMLInputElement, val: string): void {
-  // Security fix D2: Call native HTMLInputElement.prototype value setter to protect against prototype tampering
-  const nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
-  if (nativeSetter) {
-    nativeSetter.call(el, val);
-  } else {
-    el.value = val;
+export function setInputValueSafely(el: HTMLInputElement, val: string): void {
+  const prevValue = el.value;
+  isProgrammaticAutofill = true;
+  try {
+    // Security fix D2: Call native HTMLInputElement.prototype value setter to protect against prototype tampering
+    const nativeSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+    if (nativeSetter) {
+      nativeSetter.call(el, val);
+    } else {
+      el.value = val;
+    }
+
+    // Sync React 16+ internal _valueTracker so controlled inputs register the new value
+    const tracker = (el as unknown as { _valueTracker?: { setValue: (v: string) => void } })._valueTracker;
+    if (tracker && typeof tracker.setValue === 'function') {
+      tracker.setValue(prevValue === val ? '' : prevValue);
+    }
+
+    try {
+      el.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true, inputType: 'insertText', data: val }));
+    } catch {
+      el.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    }
+    el.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+  } finally {
+    isProgrammaticAutofill = false;
   }
-  el.dispatchEvent(new Event('input', { bubbles: true }));
-  el.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
 function getPasswordFieldHintText(el: HTMLInputElement): string {
@@ -1519,11 +1694,13 @@ function showDropdown(targetInput: HTMLInputElement, response: any) {
   dropdown.style.pointerEvents = 'auto';
   dropdown.addEventListener('click', (e) => e.stopPropagation());
 
-  // Set floating styles and absolute coordinates relative to the page viewport bounds
-  dropdown.style.position = 'absolute';
-  dropdown.style.left = `${rect.left + window.scrollX}px`;
-  dropdown.style.top = `${rect.bottom + window.scrollY + 4}px`;
-  dropdown.style.width = `${Math.max(296, Math.min(360, rect.width))}px`;
+  // Set viewport-anchored floating styles with horizontal clamping
+  const width = Math.max(296, Math.min(360, rect.width || 296));
+  const clampedLeft = Math.max(8, Math.min(rect.left, Math.max(8, window.innerWidth - width - 8)));
+  dropdown.style.position = 'fixed';
+  dropdown.style.left = `${Math.round(clampedLeft)}px`;
+  dropdown.style.top = `${Math.round(rect.bottom + 6)}px`;
+  dropdown.style.width = `${Math.round(width)}px`;
 
   window.addEventListener('scroll', closeDropdown, { passive: true });
   window.addEventListener('resize', closeDropdown, { passive: true });
@@ -1630,7 +1807,7 @@ function showDropdown(targetInput: HTMLInputElement, response: any) {
     lockedMsg.append(badge, copy, chevron);
     lockedMsg.addEventListener('click', (e) => {
       e.stopPropagation();
-      chrome.runtime.sendMessage({ action: 'focus_window' });
+      safeSendMessage({ action: 'focus_window' });
       closeDropdown();
     });
     dropdown.appendChild(lockedMsg);
@@ -1867,64 +2044,87 @@ function showDropdown(targetInput: HTMLInputElement, response: any) {
   const root = getKalderaShieldShadowRoot();
   root.appendChild(dropdown);
   activeDropdown = dropdown;
+
+  // Flip dropdown above input if there is not enough viewport space below
+  const dropRect = dropdown.getBoundingClientRect();
+  const dropHeight = dropRect.height > 0 ? dropRect.height : 260;
+  if (
+    rect.height > 0 &&
+    rect.bottom + 6 + dropHeight > window.innerHeight - 8 &&
+    rect.top > dropHeight + 14
+  ) {
+    dropdown.style.top = `${Math.max(8, Math.round(rect.top - dropHeight - 6))}px`;
+  }
 }
 
 // Find login/password form fields and fill them
-function fillPageCredentials(activeInput: HTMLInputElement, username: string, password: string) {
+export function fillPageCredentials(activeInput: HTMLInputElement, username: string, password: string) {
   if (activePhishingThreat) {
     showSecurityToast(translate('phishing.autofill.blocked', activeLanguage));
     return;
   }
-  // P1-7b: Track the form element for refill containment
-  const formElement = activeInput?.form || (document.activeElement as HTMLInputElement | null)?.form || null;
-  lastFilledCredential = { username, password, timestamp: Date.now(), formElement };
+
+  if (passwordReverifyTimer) {
+    clearTimeout(passwordReverifyTimer);
+    passwordReverifyTimer = null;
+  }
+  if (pendingPasswordRetryTimer) {
+    clearTimeout(pendingPasswordRetryTimer);
+    pendingPasswordRetryTimer = null;
+  }
+
+  // P1-7b: Track the form element (or SPA container when no <form> exists) for refill containment
+  const formElement = activeInput?.form || activeInput?.closest?.('form') || (document.activeElement as HTMLInputElement | null)?.form || null;
+  const containerElement = formElement ? null : getFallbackContainer(activeInput);
+  lastFilledCredential = { username, password, timestamp: Date.now(), formElement, containerElement };
 
   const fillInput = setInputValueSafely;
 
-  const passwordInputs = Array.from(document.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
-  
   if (activeInput.type === 'password') {
     fillInput(activeInput, password);
-    
-    const form = activeInput.form || activeInput.closest('form');
-    let usernameInput: HTMLInputElement | null = null;
-    if (form) {
-      usernameInput = form.querySelector('input[type="text"], input[type="email"], input[name="username"], input[name="login"]') as HTMLInputElement;
-    }
-    if (!usernameInput) {
-      const textInputs = document.querySelectorAll('input[type="text"], input[type="email"]');
-      textInputs.forEach((textEl) => {
-        const textInput = textEl as HTMLInputElement;
-        const compare = activeInput.compareDocumentPosition(textInput);
-        if (compare & Node.DOCUMENT_POSITION_PRECEDING || compare & Node.DOCUMENT_POSITION_FOLLOWING) {
-          usernameInput = textInput;
-        }
-      });
-    }
-    
+
+    const usernameInput = findAssociatedUsernameInput(activeInput);
     if (usernameInput) {
       fillInput(usernameInput, username);
     }
-    
+
+    if (password) {
+      let pendingPw = password;
+      passwordReverifyTimer = setTimeout(() => {
+        passwordReverifyTimer = null;
+        if (activeInput.isConnected && !activeInput.value && isFillablePasswordInput(activeInput)) {
+          setInputValueSafely(activeInput, pendingPw);
+        }
+        pendingPw = '';
+      }, 120);
+    }
+
     wipeLastFilledCredential();
     triggerAutoSubmitIfEnabled(activeInput);
   } else {
     fillInput(activeInput, username);
-    
-    const form = activeInput.form || activeInput.closest('form');
-    let passwordInput: HTMLInputElement | null = null;
-    if (form) {
-      passwordInput = form.querySelector('input[type="password"]') as HTMLInputElement;
-    }
-    if (!passwordInput && passwordInputs.length > 0) {
-      passwordInput = passwordInputs[0]!;
-    }
-    
+
+    const passwordInput = findAssociatedPasswordInput(activeInput);
     if (passwordInput) {
       fillInput(passwordInput, password);
+      if (password) {
+        let pendingPw = password;
+        passwordReverifyTimer = setTimeout(() => {
+          passwordReverifyTimer = null;
+          if (passwordInput.isConnected && !passwordInput.value && isFillablePasswordInput(passwordInput)) {
+            setInputValueSafely(passwordInput, pendingPw);
+          }
+          pendingPw = '';
+        }, 120);
+      }
       wipeLastFilledCredential();
       triggerAutoSubmitIfEnabled(passwordInput);
     } else {
+      // Two-step or dynamically mounted password input: keep credential briefly for refill
+      pendingPasswordRetryTimer = setTimeout(() => {
+        pendingPasswordRetryTimer = null;
+        checkAndAutofillPendingPassword();
+      }, 250);
       triggerAutoSubmitIfEnabled(activeInput);
     }
   }
@@ -2163,7 +2363,7 @@ function showSavePromptBanner(
     updateBtn.addEventListener('click', () => {
       const activeTarget = selectedTarget;
       if (!activeTarget || !activeTarget.id) return;
-      chrome.runtime.sendMessage({
+      safeSendMessage({
         action: 'update_existing_credential',
         credential: {
           id: activeTarget.id,
@@ -2188,7 +2388,7 @@ function showSavePromptBanner(
     saveAsNewBtn.className = 'KalderaShield-banner-btn KalderaShield-banner-btn-secondary';
     saveAsNewBtn.textContent = translate('banner.saveAsNewBtn', activeLanguage);
     saveAsNewBtn.addEventListener('click', () => {
-      chrome.runtime.sendMessage({
+      safeSendMessage({
         action: 'save_new_credential',
         credential: {
           title: sanitizeCredentialTitle(cred.title || document.title, window.location.hostname),
@@ -2210,7 +2410,7 @@ function showSavePromptBanner(
     saveBtn.className = 'KalderaShield-banner-btn KalderaShield-banner-btn-save';
     saveBtn.textContent = translate('banner.saveBtn', activeLanguage);
     saveBtn.addEventListener('click', () => {
-      chrome.runtime.sendMessage({
+      safeSendMessage({
         action: 'save_new_credential',
         credential: {
           title: sanitizeCredentialTitle(cred.title || document.title, window.location.hostname),
@@ -2231,7 +2431,7 @@ function showSavePromptBanner(
   dismissBtn.className = 'KalderaShield-banner-btn KalderaShield-banner-btn-dismiss';
   dismissBtn.textContent = translate('banner.dismissBtn', activeLanguage);
   dismissBtn.addEventListener('click', () => {
-    chrome.runtime.sendMessage({ action: 'clear_pending_credential' }, () => {
+    safeSendMessage({ action: 'clear_pending_credential' }, () => {
       dismissBannerElement(banner);
     });
   });
@@ -2288,7 +2488,7 @@ function scoreUsernameCandidate(el: HTMLInputElement, passwordInput: HTMLInputEl
   const id = (el.id || '').toLowerCase();
   const placeholder = (el.getAttribute('placeholder') || '').toLowerCase();
   const autocomplete = (el.getAttribute('autocomplete') || '').toLowerCase();
-  const ariaLabel = (el.getAttribute('aria-label') || '').toLowerCase();
+  const labelText = getInputLabelText(el);
 
   // Autocomplete standard attribute
   if (autocomplete === 'username' || autocomplete === 'email') score += 100;
@@ -2298,11 +2498,11 @@ function scoreUsernameCandidate(el: HTMLInputElement, passwordInput: HTMLInputEl
   if (el.type === 'email') score += 90;
 
   // Strong keyword matches
-  const highKeywords = ['username', 'login', 'email', 'user_id', 'userid', 'loginfmt', 'identifier', 'user_name', 'eposta', 'kullanici', 'kullanıcı'];
+  const highKeywords = ['username', 'login', 'email', 'e-mail', 'user_id', 'userid', 'loginfmt', 'identifier', 'user_name', 'eposta', 'e-posta', 'kullanici', 'kullanıcı', 'oturum'];
   for (const kw of highKeywords) {
     if (name === kw || id === kw) score += 85;
     else if (name.includes(kw) || id.includes(kw)) score += 70;
-    if (placeholder.includes(kw) || ariaLabel.includes(kw)) score += 60;
+    if (placeholder.includes(kw) || labelText.includes(kw)) score += 60;
   }
 
   // Preceding closeness bonus (closer to password input in DOM is more likely to be username)
@@ -2457,7 +2657,7 @@ function updateDraftCredential(inputEl: HTMLInputElement) {
 
   if (password.length < 4) return;
 
-  chrome.runtime.sendMessage({
+  safeSendMessage({
     action: 'update_draft_credential',
     credential: {
       title: sanitizeCredentialTitle(document.title, window.location.hostname),
@@ -2469,11 +2669,11 @@ function updateDraftCredential(inputEl: HTMLInputElement) {
 }
 
 function evaluatePendingCredential(): void {
-  chrome.runtime.sendMessage({ action: 'get_pending_credential' }, (response) => {
+  safeSendMessage({ action: 'get_pending_credential' }, (response) => {
     if (response && response.credential) {
       const cred = response.credential as CapturedCredentialPayload;
       if (!cred.password || cred.password.length < 4) {
-        chrome.runtime.sendMessage({ action: 'clear_pending_credential' });
+        safeSendMessage({ action: 'clear_pending_credential' });
         return;
       }
       try {
@@ -2481,7 +2681,7 @@ function evaluatePendingCredential(): void {
         const currentDomain = extractRegistrableDomainFromUrl(window.location.href);
 
         if (!credDomain || !currentDomain || credDomain === currentDomain) {
-          chrome.runtime.sendMessage(
+          safeSendMessage(
             { action: 'query_credentials', url: window.location.href },
             (dbResponse) => {
               const matchingList: VaultQueryCredential[] =
@@ -2493,7 +2693,7 @@ function evaluatePendingCredential(): void {
               );
 
               if (classification.action === 'none') {
-                chrome.runtime.sendMessage({ action: 'clear_pending_credential' });
+                safeSendMessage({ action: 'clear_pending_credential' });
               } else {
                 showSavePromptBanner(cred, classification);
               }
@@ -2522,7 +2722,7 @@ function handleFormSubmit(formOrEl?: HTMLElement | null) {
     username = lastActiveUsername;
   }
 
-  chrome.runtime.sendMessage({
+  safeSendMessage({
     action: 'set_pending_credential',
     credential: {
       title: sanitizeCredentialTitle(document.title, window.location.hostname),
@@ -2584,14 +2784,33 @@ setTimeout(() => {
   evaluatePendingCredential();
 }, 800);
 
-// Setup mutation observer to scan for dynamically loaded SPA fields
-if (typeof document !== 'undefined' && document.body) {
-  const observer = new MutationObserver(() => {
+// Setup debounced mutation observer to scan for dynamically loaded / revealed SPA fields
+let scanDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+function scheduleScanAndInject(): void {
+  if (scanDebounceTimer !== null) return;
+  scanDebounceTimer = setTimeout(() => {
+    scanDebounceTimer = null;
     scanAndInject();
+  }, 100);
+}
+
+if (typeof document !== 'undefined' && document.body) {
+  const observer = new MutationObserver((mutations) => {
+    const hasRelevantMutation = mutations.some((m) => {
+      if (shadowHost && (m.target === shadowHost || shadowHost.contains(m.target))) {
+        return false;
+      }
+      return true;
+    });
+    if (hasRelevantMutation) {
+      scheduleScanAndInject();
+    }
   });
-  observer.observe(document.body, { 
-    childList: true, 
+  observer.observe(document.body, {
+    childList: true,
     subtree: true,
+    attributes: true,
+    attributeFilter: ['type', 'hidden', 'disabled', 'readonly'],
   });
 }
 

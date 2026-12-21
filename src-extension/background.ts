@@ -381,11 +381,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const activeTab = tabs[0];
       if (activeTab?.id && isValidTabUrl(activeTab.url)) {
-        chrome.tabs.sendMessage(activeTab.id, { action: 'fill_totp', code });
+        chrome.tabs.sendMessage(activeTab.id, { action: 'fill_totp', code }, () => {
+          void chrome.runtime?.lastError;
+        });
+        sendResponse({ status: 'ok' });
+      } else {
+        sendResponse({ status: 'error', reason: 'no_active_tab' });
       }
     });
-    sendResponse({ status: 'ok' });
-    return false;
+    return true;
   }
 
   if (request.action === 'autofill_card') {
@@ -403,6 +407,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
       chrome.tabs.sendMessage(activeTab.id, {
         action: 'fill_card',
         card: request.card,
+      }, () => {
+        void chrome.runtime?.lastError;
       });
       sendResponse({ status: 'ok' });
     });
@@ -531,11 +537,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
           action: 'fill_inputs',
           username: request.username,
           password: request.password
+        }, () => {
+          void chrome.runtime?.lastError;
         });
+        sendResponse({ status: 'ok' });
+      } else {
+        sendResponse({ status: 'error', reason: 'no_active_tab' });
       }
     });
-    sendResponse({ status: 'ok' });
-    return false;
+    return true;
   }
 });
 
