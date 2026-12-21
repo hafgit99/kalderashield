@@ -506,6 +506,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         nativePayload.rpName = typeof payload.rpName === 'string' ? payload.rpName.slice(0, 200) : validated.rpId;
         nativePayload.userName = typeof payload.userName === 'string' ? payload.userName.slice(0, 320) : '';
         nativePayload.userDisplayName = typeof payload.userDisplayName === 'string' ? payload.userDisplayName.slice(0, 320) : '';
+        nativePayload.credProps = Boolean(payload.credProps);
         if (typeof payload.userIdBase64Url === 'string' && payload.userIdBase64Url.length <= 256) {
           nativePayload.userIdBase64Url = payload.userIdBase64Url;
         }

@@ -1644,6 +1644,8 @@ fn handle_client(
                                     ["userDisplayName"]
                                     .as_str()
                                     .unwrap_or(""));
+                                event_payload["credProps"] =
+                                    serde_json::json!(req["credProps"].as_bool().unwrap_or(false));
                                 if let Some(uid) = req["userIdBase64Url"].as_str() {
                                     event_payload["userIdBase64Url"] = serde_json::json!(uid);
                                 }

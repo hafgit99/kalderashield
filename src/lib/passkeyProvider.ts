@@ -64,6 +64,7 @@ export interface ExtensionPasskeyCreateRequest {
   challengeBase64Url: string;
   pubKeyCredAlgs?: number[];
   excludeCredentialIds?: string[];
+  credProps?: boolean;
   crossOrigin?: boolean;
 }
 
@@ -374,7 +375,7 @@ export async function createSoftwarePasskey(
         publicKeyAlgorithm: COSE_ALG_ES256,
         transports,
       },
-      clientExtensionResults: {},
+      clientExtensionResults: request.credProps ? { credProps: { rk: true } } : {},
     },
   };
 }

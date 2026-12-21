@@ -181,4 +181,78 @@ describe('extension MAIN-world WebAuthn interceptor', () => {
     expect(nativeGet).toHaveBeenCalledTimes(1);
     expect(cred?.id).toBe('native-asserted');
   });
+
+  it('returns credProps: { rk: true } when requested (even if desktop returns {}) and keeps toJSON writable for @github/webauthn-json', async () => {
+    setupStubCredentials();
+    mockRelay((action, payload) => {
+      if (action === 'passkey_create') {
+        expect(payload.credProps).toBe(true);
+        return {
+          status: 'ok',
+          credential: {
+            id: 'Y3JlZC1naA',
+            rawId: 'Y3JlZC1naA',
+            type: 'public-key',
+            authenticatorAttachment: 'platform',
+            response: {
+              clientDataJSON: 'eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIn0',
+              attestationObject: 'o2NmbXRobm9uZQ',
+              authenticatorData: 'AQIDBA',
+              publicKey: 'BQYHCA',
+              publicKeyAlgorithm: -7,
+              transports: ['internal', 'hybrid'],
+            },
+            clientExtensionResults: {},
+          },
+        };
+      }
+      return {
+        status: 'ok',
+        credential: {
+          id: 'Y3JlZC1naA',
+          rawId: 'Y3JlZC1naA',
+          type: 'public-key',
+          authenticatorAttachment: 'platform',
+          response: {
+            clientDataJSON: 'eyJ0eXBlIjoid2ViYXV0aG4uZ2V0In0',
+            authenticatorData: 'AQIDBA',
+            signature: 'MEUCIQ',
+            userHandle: 'AQID',
+          },
+          clientExtensionResults: {},
+        },
+      };
+    });
+
+    const created = await navigator.credentials.create({
+      publicKey: {
+        challenge: new Uint8Array([1, 2, 3, 4]),
+        rp: { id: 'github.com', name: 'GitHub' },
+        user: { id: new Uint8Array([9, 9]), name: 'alice', displayName: 'Alice' },
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+        extensions: { credProps: true },
+      },
+    }) as PublicKeyCredential & { toJSON: () => Record<string, unknown> };
+
+    expect(created.getClientExtensionResults()).toEqual({ credProps: { rk: true } });
+    expect(created.toJSON().clientExtensionResults).toEqual({ credProps: { rk: true } });
+
+    // Exact @github/webauthn-json behavior: reassigning toJSON on the returned credential
+    expect(() => {
+      created.toJSON = () => ({ custom: true });
+    }).not.toThrow();
+    expect(created.toJSON()).toEqual({ custom: true });
+
+    const asserted = await navigator.credentials.get({
+      publicKey: {
+        challenge: new Uint8Array([5, 6, 7]),
+        rpId: 'github.com',
+      },
+    }) as PublicKeyCredential & { toJSON: () => Record<string, unknown> };
+
+    expect(() => {
+      asserted.toJSON = () => ({ custom: 'get' });
+    }).not.toThrow();
+    expect(asserted.toJSON()).toEqual({ custom: 'get' });
+  });
 });

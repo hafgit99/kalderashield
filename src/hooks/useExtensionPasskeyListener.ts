@@ -40,6 +40,7 @@ export interface ExtensionPasskeyRequest {
   pubKeyCredAlgs?: number[];
   excludeCredentialIds?: string[];
   allowCredentialIds?: string[];
+  credProps?: boolean;
   crossOrigin?: boolean;
 }
 
@@ -136,6 +137,7 @@ export function useExtensionPasskeyListener({
           challengeBase64Url: pendingRequest.challengeBase64Url,
           pubKeyCredAlgs: pendingRequest.pubKeyCredAlgs,
           excludeCredentialIds: pendingRequest.excludeCredentialIds,
+          credProps: pendingRequest.credProps,
           crossOrigin: pendingRequest.crossOrigin,
         },
         items,
