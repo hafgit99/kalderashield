@@ -661,3 +661,317 @@ describe('extension Shadow DOM badge isolation, positioning & multi-field autofi
   });
 });
 
+describe('extension signup auto-save & password-change update reliability', () => {
+  let capturedShadowRoot: ShadowRoot | null = null;
+  let sendMessageMock: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    vi.resetModules();
+    vi.useFakeTimers();
+    document.head.innerHTML = '';
+    document.body.innerHTML = '';
+    capturedShadowRoot = null;
+
+    const origAttachShadow = Element.prototype.attachShadow;
+    vi.spyOn(Element.prototype, 'attachShadow').mockImplementation(function (this: Element, init: ShadowRootInit) {
+      const root = origAttachShadow.call(this, init);
+      capturedShadowRoot = root;
+      return root;
+    });
+
+    sendMessageMock = vi.fn((_message: unknown, callback?: (response: unknown) => void) => {
+      callback?.({});
+    });
+
+    vi.stubGlobal('chrome', {
+      runtime: {
+        onMessage: { addListener: vi.fn() },
+        sendMessage: sendMessageMock,
+      },
+      storage: {
+        local: {
+          get: vi.fn((_keys, callback) => callback?.({})),
+          set: vi.fn(),
+        },
+      },
+    });
+    vi.stubGlobal('navigator', {
+      language: 'tr',
+      clipboard: {
+        writeText: vi.fn(async () => undefined),
+        readText: vi.fn(async () => ''),
+      },
+    });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it('allows same-site subdomain redirects, blocks downgrades/cross-site, guards onUpdated, and keeps pending on vault_locked', async () => {
+    let messageListener: ((request: any, sender: any, sendResponse: (res: any) => void) => boolean) | null = null;
+    let updatedListener: ((tabId: number, changeInfo: any, tab: any) => void) | null = null;
+    let nativeResponse: any = { error: 'vault_locked' };
+
+    vi.stubGlobal('chrome', {
+      runtime: {
+        id: 'ext-id',
+        lastError: undefined,
+        onMessage: {
+          addListener: vi.fn((fn) => {
+            messageListener = fn;
+          }),
+        },
+        sendNativeMessage: vi.fn((_host, _msg, cb) => {
+          setTimeout(() => cb(nativeResponse), 5);
+        }),
+      },
+      storage: {
+        local: { get: vi.fn((_k, cb) => cb?.({})) },
+      },
+      tabs: {
+        query: vi.fn(),
+        sendMessage: vi.fn(),
+        onUpdated: {
+          addListener: vi.fn((fn) => {
+            updatedListener = fn;
+          }),
+        },
+        onRemoved: { addListener: vi.fn() },
+      },
+    });
+
+    const bg = await import('./background');
+    expect(bg.isSameSiteForPendingCredential('https://auth.example.com/login', 'https://www.example.com/home')).toBe(true);
+    expect(bg.isSameSiteForPendingCredential('https://auth.example.com/login', 'http://www.example.com/home')).toBe(false);
+    expect(bg.isSameSiteForPendingCredential('https://auth.example.com/login', 'https://evil.com/home')).toBe(false);
+
+    // 1. Draft on example.com must NOT leak when navigating to evil.com
+    messageListener!(
+      { action: 'update_draft_credential', credential: { username: 'a@example.com', password: 'DraftPassword!1' } },
+      { id: 'ext-id', tab: { id: 7, url: 'https://auth.example.com/signup' } },
+      vi.fn(),
+    );
+    updatedListener!(7, { status: 'loading', url: 'https://evil.com/' }, { id: 7, url: 'https://evil.com/' });
+
+    const leakedRes = vi.fn();
+    messageListener!(
+      { action: 'get_pending_credential' },
+      { id: 'ext-id', tab: { id: 7, url: 'https://evil.com/' } },
+      leakedRes,
+    );
+    expect(leakedRes).toHaveBeenCalledWith({ credential: null });
+
+    // 2. Explicit submit clears draft so onUpdated does not overwrite pending credential
+    messageListener!(
+      { action: 'update_draft_credential', credential: { username: 'stale@example.com', password: 'StalePassword!1' } },
+      { id: 'ext-id', tab: { id: 9, url: 'https://auth.example.com/login' } },
+      vi.fn(),
+    );
+    messageListener!(
+      { action: 'set_pending_credential', credential: { username: 'real@example.com', password: 'RealPassword!2' } },
+      { id: 'ext-id', tab: { id: 9, url: 'https://auth.example.com/login' } },
+      vi.fn(),
+    );
+    updatedListener!(9, { status: 'loading', url: 'https://www.example.com/dashboard' }, { id: 9, url: 'https://www.example.com/dashboard' });
+
+    const subDomainRes = vi.fn();
+    messageListener!(
+      { action: 'get_pending_credential' },
+      { id: 'ext-id', tab: { id: 9, url: 'https://www.example.com/dashboard' } },
+      subDomainRes,
+    );
+    expect(subDomainRes).toHaveBeenCalledWith({
+      credential: { username: 'real@example.com', password: 'RealPassword!2' },
+    });
+
+    // 3. save_new_credential returning vault_locked must NOT wipe pending credential
+    const lockedSaveRes = vi.fn();
+    messageListener!(
+      { action: 'save_new_credential', credential: { username: 'real@example.com', password: 'RealPassword!2', url: 'https://auth.example.com/login' } },
+      { id: 'ext-id', tab: { id: 9, url: 'https://www.example.com/dashboard' } },
+      lockedSaveRes,
+    );
+    await vi.advanceTimersByTimeAsync(10);
+    expect(lockedSaveRes).toHaveBeenCalledWith({ error: 'vault_locked' });
+
+    const stillPendingRes = vi.fn();
+    messageListener!(
+      { action: 'get_pending_credential' },
+      { id: 'ext-id', tab: { id: 9, url: 'https://www.example.com/dashboard' } },
+      stillPendingRes,
+    );
+    expect(stillPendingRes).toHaveBeenCalledWith({
+      credential: { username: 'real@example.com', password: 'RealPassword!2' },
+    });
+
+    // 4. Successful save clears pending credential
+    nativeResponse = { status: 'ok' };
+    const okSaveRes = vi.fn();
+    messageListener!(
+      { action: 'save_new_credential', credential: { username: 'real@example.com', password: 'RealPassword!2', url: 'https://auth.example.com/login' } },
+      { id: 'ext-id', tab: { id: 9, url: 'https://www.example.com/dashboard' } },
+      okSaveRes,
+    );
+    await vi.advanceTimersByTimeAsync(10);
+    expect(okSaveRes).toHaveBeenCalledWith({ status: 'ok' });
+
+    const clearedRes = vi.fn();
+    messageListener!(
+      { action: 'get_pending_credential' },
+      { id: 'ext-id', tab: { id: 9, url: 'https://www.example.com/dashboard' } },
+      clearedRes,
+    );
+    expect(clearedRes).toHaveBeenCalledWith({ credential: null });
+  });
+
+  it('ignores personal-info signup fields, blocks mismatched confirm passwords, and captures matching Enter submit on non-form SPA', async () => {
+    let storedPending: unknown = null;
+
+    sendMessageMock.mockImplementation((msg: { action?: string; credential?: unknown }, cb?: (res: unknown) => void) => {
+      if (msg.action === 'set_pending_credential') {
+        storedPending = msg.credential;
+        cb?.({ status: 'ok' });
+        return;
+      }
+      if (msg.action === 'get_pending_credential') {
+        cb?.({ credential: storedPending });
+        return;
+      }
+      if (msg.action === 'query_credentials') {
+        cb?.({ locked: false, credentials: [] });
+        return;
+      }
+      cb?.({ status: 'ok' });
+    });
+
+    document.body.innerHTML = `
+      <div id="spa-signup-card">
+        <input id="fname" type="text" name="first_name" placeholder="Ad" value="Ahmet" />
+        <input id="lname" type="text" name="last_name" placeholder="Soyad" value="Yılmaz" />
+        <input id="signup-email" type="text" placeholder="E-posta adresi" value="ahmet@example.com" />
+        <input id="signup-pw" type="password" name="new_password" autocomplete="new-password" value="StrongPass!1" />
+        <input id="signup-pw2" type="password" name="confirm_password" placeholder="Şifre Tekrar" value="Different!9" />
+        <button id="signup-btn" type="button">Hesap Oluştur</button>
+      </div>
+    `;
+
+    await import('./content');
+
+    const pw2 = document.getElementById('signup-pw2') as HTMLInputElement;
+    // Mismatched confirm password -> must NOT save pending credential
+    pw2.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(storedPending).toBeNull();
+
+    // Fix confirm password so both match -> Enter submit captures email (not first/last name)
+    pw2.value = 'StrongPass!1';
+    pw2.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    expect(storedPending).toEqual(
+      expect.objectContaining({
+        username: 'ahmet@example.com',
+        password: 'StrongPass!1',
+      }),
+    );
+
+    await vi.advanceTimersByTimeAsync(1300);
+    expect(capturedShadowRoot!.querySelector('.KalderaShield-banner-btn-save')).toBeTruthy();
+  });
+
+  it('does not show a misleading Save banner when vault is locked during evaluation', async () => {
+    sendMessageMock.mockImplementation((msg: { action?: string }, cb?: (res: unknown) => void) => {
+      if (msg.action === 'get_pending_credential') {
+        cb?.({ credential: { username: 'alice@example.com', password: 'SomePassword!1', url: window.location.href } });
+        return;
+      }
+      if (msg.action === 'query_credentials') {
+        cb?.({ locked: true, credentials: [] });
+        return;
+      }
+      cb?.({ status: 'ok' });
+    });
+
+    await import('./content');
+    await vi.advanceTimersByTimeAsync(1000);
+
+    expect(capturedShadowRoot?.querySelector('.KalderaShield-banner') ?? null).toBeNull();
+    expect(sendMessageMock).not.toHaveBeenCalledWith(
+      expect.objectContaining({ action: 'clear_pending_credential' }),
+      expect.any(Function),
+    );
+  });
+
+  it('pre-selects last autofilled account on username-less non-form password change and ignores hidden inactive-tab inputs', async () => {
+    let storedPending: unknown = null;
+
+    sendMessageMock.mockImplementation((msg: { action?: string; credential?: unknown }, cb?: (res: unknown) => void) => {
+      if (msg.action === 'set_pending_credential') {
+        storedPending = msg.credential;
+        cb?.({ status: 'ok' });
+        return;
+      }
+      if (msg.action === 'get_pending_credential') {
+        cb?.({ credential: storedPending });
+        return;
+      }
+      if (msg.action === 'query_credentials') {
+        cb?.({
+          locked: false,
+          credentials: [
+            { id: 'acc-1', title: 'Site Personal', username: 'personal@example.com', password: 'OldPersonal!1', url: window.location.href },
+            { id: 'acc-2', title: 'Site Work', username: 'work@example.com', password: 'OldWork!1', url: window.location.href },
+          ],
+        });
+        return;
+      }
+      cb?.({ status: 'ok', updated: true });
+    });
+
+    document.body.innerHTML = `
+      <div id="inactive-tab" style="display: none;">
+        <input id="hidden-pw" type="password" value="DecoyHidden!9" />
+      </div>
+      <div id="login-card">
+        <input id="login-user" type="email" />
+        <input id="login-pw" type="password" />
+      </div>
+    `;
+
+    const { fillPageCredentials } = await import('./content');
+    const loginUser = document.getElementById('login-user') as HTMLInputElement;
+    fillPageCredentials(loginUser, 'work@example.com', 'OldWork!1');
+
+    // Now simulate navigating inside SPA to a username-less change-password card (no <form>)
+    document.body.innerHTML = `
+      <div id="inactive-tab" style="display: none;">
+        <input id="hidden-pw" type="password" value="DecoyHidden!9" />
+      </div>
+      <div id="change-pw-card">
+        <input id="cur-pw" type="password" autocomplete="current-password" value="OldWork!1" />
+        <input id="new-pw" type="password" autocomplete="new-password" value="RotatedWork!2026" />
+        <div class="actions">
+          <button id="save-pw-btn" type="button">Şifreyi Kaydet</button>
+        </div>
+      </div>
+    `;
+
+    const saveBtn = document.getElementById('save-pw-btn') as HTMLButtonElement;
+    saveBtn.click();
+
+    expect(storedPending).toEqual(
+      expect.objectContaining({
+        username: 'work@example.com',
+        password: 'RotatedWork!2026',
+      }),
+    );
+
+    await vi.advanceTimersByTimeAsync(1300);
+    const updateBtn = capturedShadowRoot!.querySelector('.KalderaShield-banner-btn-update') as HTMLButtonElement;
+    expect(updateBtn).toBeTruthy();
+    const bannerDesc = capturedShadowRoot!.querySelector('.KalderaShield-banner-desc')?.textContent || '';
+    expect(bannerDesc).toContain('Site Work');
+    expect(bannerDesc).toContain('work@example.com');
+  });
+});
+

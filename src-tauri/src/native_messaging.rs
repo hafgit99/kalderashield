@@ -1424,15 +1424,34 @@ fn handle_client(
                 }
             }
             "add_credential" => {
-                let credential = req["credential"].clone();
-                let _ = app_handle.emit("add-credential-from-extension", credential);
-                let windows = app_handle.webview_windows();
-                if !windows.is_empty() {
-                    for window in windows.values() {
-                        focus_webview_window(window);
-                    }
+                let mut creds_guard = credentials.lock().unwrap();
+                let now_ms = credential_lease_expires_at(0);
+                if creds_guard
+                    .as_ref()
+                    .is_some_and(|cache| cache.expires_at_epoch_ms <= now_ms)
+                {
+                    *creds_guard = None;
                 }
-                serde_json::json!({ "status": "ok" })
+
+                if creds_guard.is_some() {
+                    let credential = req["credential"].clone();
+                    let _ = app_handle.emit("add-credential-from-extension", credential);
+                    let windows = app_handle.webview_windows();
+                    if !windows.is_empty() {
+                        for window in windows.values() {
+                            focus_webview_window(window);
+                        }
+                    }
+                    serde_json::json!({ "status": "ok" })
+                } else {
+                    let windows = app_handle.webview_windows();
+                    if !windows.is_empty() {
+                        for window in windows.values() {
+                            focus_webview_window(window);
+                        }
+                    }
+                    serde_json::json!({ "error": "vault_locked" })
+                }
             }
             "update_credential" => {
                 let credential = req["credential"].clone();
