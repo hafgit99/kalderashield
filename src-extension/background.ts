@@ -18,12 +18,18 @@ interface NativeRequest {
   credential?: ExtensionDraftCredential;
 }
 
+interface DraftCredentialEntry {
+  cred: ExtensionDraftCredential;
+  originUrl: string;
+}
+
 let pendingCredential: ExtensionDraftCredential | null = null;
 let pendingTimer: ReturnType<typeof setTimeout> | null = null;
 let pendingOrigin: string | null = null;
+let pendingUrl: string | null = null;
 let clipboardClearTimer: ReturnType<typeof setTimeout> | null = null;
 
-let draftCredentials: { [tabId: number]: ExtensionDraftCredential | null } = {};
+let draftCredentials: { [tabId: number]: DraftCredentialEntry | null } = {};
 let draftCredentialTimers: { [tabId: number]: ReturnType<typeof setTimeout> } = {};
 
 function wipeObjectCredentials(obj: ExtensionDraftCredential | null | undefined) {
@@ -33,14 +39,14 @@ function wipeObjectCredentials(obj: ExtensionDraftCredential | null | undefined)
   }
 }
 
-function setDraftCredential(tabId: number, cred: ExtensionDraftCredential | null) {
+function setDraftCredential(tabId: number, cred: ExtensionDraftCredential | null, originUrl = '') {
   if (draftCredentials[tabId]) {
-    wipeObjectCredentials(draftCredentials[tabId]);
+    wipeObjectCredentials(draftCredentials[tabId]!.cred);
   }
   if (draftCredentialTimers[tabId]) {
     clearTimeout(draftCredentialTimers[tabId]);
   }
-  draftCredentials[tabId] = cred ? { ...cred } : null;
+  draftCredentials[tabId] = cred ? { cred: { ...cred }, originUrl } : null;
   // Security fix O7: 10-minute TTL for draft credentials in service worker memory
   draftCredentialTimers[tabId] = setTimeout(() => {
     clearDraftCredential(tabId);
@@ -53,7 +59,7 @@ function clearDraftCredential(tabId: number) {
     delete draftCredentialTimers[tabId];
   }
   if (draftCredentials[tabId]) {
-    wipeObjectCredentials(draftCredentials[tabId]);
+    wipeObjectCredentials(draftCredentials[tabId]!.cred);
     delete draftCredentials[tabId];
   }
 }
@@ -73,12 +79,53 @@ function isValidTabUrl(url?: string): boolean {
   return url.startsWith('http://') || url.startsWith('https://');
 }
 
+function isIpOrLocalhost(hostname: string): boolean {
+  const lower = hostname.toLowerCase();
+  if (lower === 'localhost' || lower.endsWith('.localhost')) return true;
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(lower)) return true;
+  if (lower.includes(':')) return true;
+  return false;
+}
+
+/**
+ * Validates that a pending credential submitted on `pendingOriginUrl` may be
+ * evaluated on `currentUrl` after a post-submit redirect.
+ * Allows exact same-origin and same-protocol same-eTLD+1 subdomain redirects
+ * (e.g. `https://auth.example.com` -> `https://www.example.com`) while blocking
+ * HTTPS->HTTP downgrades and cross-site redirects.
+ */
+export function isSameSiteForPendingCredential(pendingOriginUrl?: string, currentUrl?: string): boolean {
+  if (!isValidTabUrl(pendingOriginUrl) || !isValidTabUrl(currentUrl)) {
+    return false;
+  }
+  try {
+    const pendingParsed = new URL(pendingOriginUrl!);
+    const currentParsed = new URL(currentUrl!);
+    // Forbid protocol downgrade (https -> http) or scheme mismatch
+    if (pendingParsed.protocol !== currentParsed.protocol) {
+      return false;
+    }
+    if (pendingParsed.origin === currentParsed.origin) {
+      return true;
+    }
+    if (isIpOrLocalhost(pendingParsed.hostname) || isIpOrLocalhost(currentParsed.hostname)) {
+      return false;
+    }
+    const pendingDomain = extractRegistrableDomainFromUrl(pendingOriginUrl!);
+    const currentDomain = extractRegistrableDomainFromUrl(currentUrl!);
+    return Boolean(pendingDomain && currentDomain && pendingDomain === currentDomain);
+  } catch {
+    return false;
+  }
+}
+
 function setPendingCredential(cred: ExtensionDraftCredential | null, originUrl?: string) {
   if (pendingCredential) {
     wipeObjectCredentials(pendingCredential);
   }
   pendingCredential = cred ? { ...cred } : null;
   pendingOrigin = extractOrigin(originUrl);
+  pendingUrl = originUrl && isValidTabUrl(originUrl) ? originUrl : null;
   if (pendingTimer) {
     clearTimeout(pendingTimer);
   }
@@ -96,6 +143,7 @@ function clearPendingCredential() {
     wipeObjectCredentials(pendingCredential);
     pendingCredential = null;
     pendingOrigin = null;
+    pendingUrl = null;
   }
 }
 
@@ -114,8 +162,8 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 
   if (request.action === 'update_draft_credential') {
-    if (sender.tab && sender.tab.id) {
-      setDraftCredential(sender.tab.id, request.credential);
+    if (sender.tab && sender.tab.id && sender.tab.url && isValidTabUrl(sender.tab.url)) {
+      setDraftCredential(sender.tab.id, request.credential, sender.tab.url);
     }
     sendResponse({ status: 'ok' });
     return false;
@@ -124,6 +172,9 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === 'set_pending_credential') {
     if (sender.tab?.url && isValidTabUrl(sender.tab.url)) {
       setPendingCredential(request.credential, sender.tab.url);
+      if (sender.tab.id) {
+        clearDraftCredential(sender.tab.id);
+      }
       sendResponse({ status: 'ok' });
     } else {
       sendResponse({ status: 'error', error: 'invalid_origin' });
@@ -132,14 +183,14 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 
   if (request.action === 'get_pending_credential') {
-    // Security fix O5: Reject if pendingOrigin is missing or doesn't match sender origin
-    if (!pendingCredential || !pendingOrigin) {
+    // Security fix O5: Reject if pendingOrigin is missing or doesn't match sender site
+    const refPendingUrl = pendingUrl || pendingOrigin || '';
+    if (!pendingCredential || !refPendingUrl) {
       sendResponse({ credential: null });
       return false;
     }
     if (sender.tab && sender.tab.url) {
-      const senderOrigin = extractOrigin(sender.tab.url);
-      if (!senderOrigin || senderOrigin !== pendingOrigin) {
+      if (!isSameSiteForPendingCredential(refPendingUrl, sender.tab.url)) {
         sendResponse({ credential: null, error: 'origin_mismatch' });
         return false;
       }
@@ -177,11 +228,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         if (chrome.runtime.lastError) {
           sendResponse({ error: chrome.runtime.lastError.message });
         } else {
+          if (response && !response.error) {
+            clearPendingCredential();
+          }
           sendResponse(response);
         }
       }
     );
-    clearPendingCredential();
     return true;
   }
 
@@ -213,11 +266,13 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         if (chrome.runtime.lastError) {
           sendResponse({ error: chrome.runtime.lastError.message });
         } else {
+          if (response && !response.error) {
+            clearPendingCredential();
+          }
           sendResponse(response);
         }
       }
     );
-    clearPendingCredential();
     return true;
   }
 
@@ -549,12 +604,15 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   }
 });
 
-// Listen for tab navigation to promote draft credentials to pending
+// Listen for tab navigation to promote same-site draft credentials to pending
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === 'loading') {
-    const draft = draftCredentials[tabId];
-    if (draft) {
-      setPendingCredential(draft, tab?.url);
+    const draftEntry = draftCredentials[tabId];
+    if (draftEntry) {
+      const targetUrl = changeInfo.url || tab?.url || '';
+      if (!pendingCredential && isSameSiteForPendingCredential(draftEntry.originUrl, targetUrl)) {
+        setPendingCredential(draftEntry.cred, draftEntry.originUrl);
+      }
       clearDraftCredential(tabId);
     }
   }

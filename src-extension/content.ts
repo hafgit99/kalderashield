@@ -2076,6 +2076,9 @@ export function fillPageCredentials(activeInput: HTMLInputElement, username: str
   // P1-7b: Track the form element (or SPA container when no <form> exists) for refill containment
   const formElement = activeInput?.form || activeInput?.closest?.('form') || (document.activeElement as HTMLInputElement | null)?.form || null;
   const containerElement = formElement ? null : getFallbackContainer(activeInput);
+  if (username && username.trim()) {
+    lastAutofilledUsername = username.trim();
+  }
   lastFilledCredential = { username, password, timestamp: Date.now(), formElement, containerElement };
 
   const fillInput = setInputValueSafely;
@@ -2397,8 +2400,15 @@ function showSavePromptBanner(
           url: cred.url || window.location.href,
           category: 'login',
         },
-      }, () => {
+      }, (res) => {
         dismissBannerElement(banner);
+        if (res && res.error === 'vault_locked') {
+          showSecurityToast(translate('locked.title', activeLanguage));
+        } else if (res && res.error) {
+          showSecurityToast(String(res.error));
+        } else {
+          showInfoToast(translate('banner.saveTitle', activeLanguage));
+        }
       });
     });
 
@@ -2419,8 +2429,15 @@ function showSavePromptBanner(
           url: cred.url || window.location.href,
           category: 'login',
         },
-      }, () => {
+      }, (res) => {
         dismissBannerElement(banner);
+        if (res && res.error === 'vault_locked') {
+          showSecurityToast(translate('locked.title', activeLanguage));
+        } else if (res && res.error) {
+          showSecurityToast(String(res.error));
+        } else {
+          showInfoToast(translate('banner.saveTitle', activeLanguage));
+        }
       });
     });
     actions.appendChild(saveBtn);
@@ -2451,8 +2468,16 @@ function showSavePromptBanner(
 
 // Global state tracking for robust multi-step or separated DOM field detection
 let lastActiveUsername = '';
+let lastAutofilledUsername = '';
 let lastActivePassword = '';
 let pendingCheckTimer: ReturnType<typeof setTimeout> | null = null;
+let draftInputDebounceTimer: ReturnType<typeof setTimeout> | null = null;
+
+function isConfirmPasswordField(el: HTMLInputElement): boolean {
+  const hint = getPasswordFieldHintText(el);
+  const confirmKeywords = ['confirm', 'repeat', 'retype', 'verify', 'again', 'tekrar', 'onay', 'dogrula', 'doğrula'];
+  return confirmKeywords.some((kw) => hint.includes(kw));
+}
 
 function isNonUsernameInput(el: HTMLInputElement): boolean {
   if (!el || el.type === 'password' || el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || el.type === 'search' || el.type === 'checkbox' || el.type === 'radio' || el.type === 'file') {
@@ -2467,12 +2492,24 @@ function isNonUsernameInput(el: HTMLInputElement): boolean {
     'search', 'query', 'arama', 'filter', 'filtre', 'captcha', 'recaptcha',
     'csrf', 'xsrf', 'token', 'otp', 'totp', '2fa', 'pin', 'coupon', 'promo', 'discount',
     'indirim', 'comment', 'yorum', 'msg', 'message', 'mesaj', 'cvv', 'cvc', 'card', 'kart',
-    'phone', 'tel', 'telefon', 'mobile', 'address', 'adres', 'city', 'sehir', 'zip', 'postakodu'
+    'phone', 'tel', 'telefon', 'mobile', 'address', 'adres', 'city', 'sehir', 'zip', 'postakodu',
+    'first_name', 'firstname', 'last_name', 'lastname', 'fullname', 'full_name',
+    'surname', 'soyad', 'birth', 'dob', 'company', 'country', 'ulke', 'ülke',
+    'tckn', 'iban', 'referral', 'invite'
   ];
+
+  const hasExplicitAccountHint =
+    combined.includes('user') ||
+    combined.includes('login') ||
+    combined.includes('email') ||
+    combined.includes('e-posta') ||
+    combined.includes('eposta') ||
+    combined.includes('kullanici') ||
+    combined.includes('kullanıcı');
 
   for (const kw of ignoredKeywords) {
     if (el.name.toLowerCase() === kw || el.id.toLowerCase() === kw) return true;
-    if (combined.includes(kw) && !combined.includes('user') && !combined.includes('login') && !combined.includes('email') && !combined.includes('kullanici') && !combined.includes('kullanıcı')) {
+    if (combined.includes(kw) && !hasExplicitAccountHint) {
       return true;
     }
   }
@@ -2566,9 +2603,11 @@ function findAssociatedUsernameInput(passwordInput: HTMLInputElement): HTMLInput
 
 // Smartly select the new/active password input from a set of password inputs (critical for Change Password forms)
 export function selectSubmittedPasswordInput(inputs: HTMLInputElement[]): HTMLInputElement | null {
-  const filled = inputs.filter((el) => el.value && el.value.length >= 4);
+  const visible = inputs.filter((el) => isElementVisible(el));
+  const candidateInputs = visible.length > 0 ? visible : inputs;
+  const filled = candidateInputs.filter((el) => el.value && el.value.length >= 4);
   if (filled.length === 0) {
-    return inputs[0] || null;
+    return candidateInputs[0] || null;
   }
   if (filled.length === 1) {
     return filled[0]!;
@@ -2577,6 +2616,17 @@ export function selectSubmittedPasswordInput(inputs: HTMLInputElement[]): HTMLIn
   // Exclude explicit current/old password fields when a new/confirm password field is present
   const nonCurrent = filled.filter((el) => !isCurrentPasswordField(el));
   const pool = nonCurrent.length > 0 ? nonCurrent : filled;
+
+  // Guard confirm-password mismatch on signup / change-password forms
+  const confirmFields = pool.filter((el) => isConfirmPasswordField(el));
+  const nonConfirmFields = pool.filter((el) => !isConfirmPasswordField(el));
+  if (confirmFields.length > 0 && nonConfirmFields.length > 0) {
+    const primaryNew = nonConfirmFields.find((el) => isNewOrConfirmPasswordField(el)) || nonConfirmFields[nonConfirmFields.length - 1]!;
+    const confirmField = confirmFields[0]!;
+    if (primaryNew.value !== confirmField.value) {
+      return null;
+    }
+  }
 
   // Prefer explicit new/confirm password fields
   const explicitNew = pool.filter((el) => isNewOrConfirmPasswordField(el));
@@ -2598,20 +2648,40 @@ export function selectSubmittedPasswordInput(inputs: HTMLInputElement[]): HTMLIn
 // Helper to find active password input on the page or inside container
 function findPasswordInput(context?: HTMLElement | null): HTMLInputElement | null {
   if (context) {
-    const ctxPasswords = Array.from(context.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
-    const selected = selectSubmittedPasswordInput(ctxPasswords);
-    if (selected && selected.value) return selected;
+    const ctxPasswords = (Array.from(context.querySelectorAll('input[type="password"]')) as HTMLInputElement[])
+      .filter((el) => isElementVisible(el));
+    if (ctxPasswords.length > 0) {
+      const selected = selectSubmittedPasswordInput(ctxPasswords);
+      if (selected && selected.value) return selected;
+      if (selected === null && ctxPasswords.some((el) => el.value && el.value.length >= 4)) return null;
+    }
 
     const form = context.closest('form');
     if (form) {
-      const formPasswords = Array.from(form.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
-      const formSelected = selectSubmittedPasswordInput(formPasswords);
-      if (formSelected && formSelected.value) return formSelected;
+      const formPasswords = (Array.from(form.querySelectorAll('input[type="password"]')) as HTMLInputElement[])
+        .filter((el) => isElementVisible(el));
+      if (formPasswords.length > 0) {
+        const formSelected = selectSubmittedPasswordInput(formPasswords);
+        if (formSelected && formSelected.value) return formSelected;
+        if (formSelected === null && formPasswords.some((el) => el.value && el.value.length >= 4)) return null;
+      }
+    } else {
+      const fallbackContainer = getFallbackContainer(context);
+      if (fallbackContainer && fallbackContainer !== context) {
+        const containerPasswords = (Array.from(fallbackContainer.querySelectorAll('input[type="password"]')) as HTMLInputElement[])
+          .filter((el) => isElementVisible(el));
+        if (containerPasswords.length > 0) {
+          const containerSelected = selectSubmittedPasswordInput(containerPasswords);
+          if (containerSelected && containerSelected.value) return containerSelected;
+          if (containerSelected === null && containerPasswords.some((el) => el.value && el.value.length >= 4)) return null;
+        }
+      }
     }
   }
 
-  // Fallback: document-level password inputs with values
-  const allPasswords = Array.from(document.querySelectorAll('input[type="password"]')) as HTMLInputElement[];
+  // Fallback: document-level visible password inputs with values
+  const allPasswords = (Array.from(document.querySelectorAll('input[type="password"]')) as HTMLInputElement[])
+    .filter((el) => isElementVisible(el));
   return selectSubmittedPasswordInput(allPasswords);
 }
 
@@ -2621,8 +2691,11 @@ function updateDraftCredential(inputEl: HTMLInputElement) {
   let username = '';
 
   if (inputEl.type === 'password') {
-    const scope = inputEl.form || inputEl.closest('form');
+    const scope = inputEl.form || inputEl.closest('form') || getFallbackContainer(inputEl);
     const preferredPwInput = scope ? findPasswordInput(scope) : inputEl;
+    if (scope && preferredPwInput === null) {
+      return;
+    }
     const effectivePwInput =
       isCurrentPasswordField(inputEl) && preferredPwInput && preferredPwInput !== inputEl && preferredPwInput.value.length >= 4
         ? preferredPwInput
@@ -2633,7 +2706,7 @@ function updateDraftCredential(inputEl: HTMLInputElement) {
     username = userInput?.value ? userInput.value.trim() : (lastActiveUsername || '');
   } else {
     // If user is typing in a non-password field:
-    // Ignore search bars, comments, captcha, etc.
+    // Ignore search bars, comments, captcha, personal-info signup fields, etc.
     if (isNonUsernameInput(inputEl)) {
       return;
     }
@@ -2684,12 +2757,16 @@ function evaluatePendingCredential(): void {
           safeSendMessage(
             { action: 'query_credentials', url: window.location.href },
             (dbResponse) => {
+              // Never show a misleading "Save New" banner when the vault is locked or unreachable
+              if (!dbResponse || dbResponse.locked || dbResponse.error) {
+                return;
+              }
               const matchingList: VaultQueryCredential[] =
-                dbResponse && Array.isArray(dbResponse.credentials) ? dbResponse.credentials : [];
+                Array.isArray(dbResponse.credentials) ? dbResponse.credentials : [];
               const classification = classifyPendingCredential(
                 cred,
                 matchingList,
-                lastFilledCredential?.username || lastActiveUsername,
+                lastFilledCredential?.username || lastActiveUsername || lastAutofilledUsername,
               );
 
               if (classification.action === 'none') {
@@ -2709,7 +2786,16 @@ function evaluatePendingCredential(): void {
 
 // Intercept form submissions
 function handleFormSubmit(formOrEl?: HTMLElement | null) {
+  const scopeHasFilledPassword = Boolean(
+    formOrEl &&
+    (Array.from(formOrEl.querySelectorAll('input[type="password"]')) as HTMLInputElement[])
+      .some((el) => isElementVisible(el) && el.value && el.value.length >= 4),
+  );
   const passwordInput = findPasswordInput(formOrEl);
+  // If the scope has filled passwords and selection returned null (e.g. confirm-password mismatch),
+  // abort without falling back to a stale password.
+  if (scopeHasFilledPassword && !passwordInput) return;
+
   const password = passwordInput?.value || lastActivePassword;
   if (!password || password.length < 4) return;
 
@@ -2732,6 +2818,9 @@ function handleFormSubmit(formOrEl?: HTMLElement | null) {
     }
   });
 
+  // Clear cached typed password after submit so unrelated SPA clicks do not re-trigger it
+  lastActivePassword = '';
+
   // Also check on-page for SPA / AJAX password changes that do not trigger a full page reload
   if (pendingCheckTimer) {
     clearTimeout(pendingCheckTimer);
@@ -2743,6 +2832,29 @@ function handleFormSubmit(formOrEl?: HTMLElement | null) {
 }
 
 // Setup listeners for submission and real-time typing
+document.addEventListener('input', (e) => {
+  if (isProgrammaticAutofill) return;
+  const target = e.target as HTMLInputElement | null;
+  if (target && target.tagName === 'INPUT' && (target.type === 'password' || target.type === 'text' || target.type === 'email')) {
+    if (draftInputDebounceTimer) {
+      clearTimeout(draftInputDebounceTimer);
+    }
+    draftInputDebounceTimer = setTimeout(() => {
+      draftInputDebounceTimer = null;
+      updateDraftCredential(target);
+    }, 250);
+  }
+}, true);
+
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const target = e.target as HTMLInputElement | null;
+  if (target && target.tagName === 'INPUT' && target.type === 'password' && target.value.length >= 4) {
+    updateDraftCredential(target);
+    handleFormSubmit(target.form || target.closest('form') || getFallbackContainer(target));
+  }
+}, true);
+
 document.addEventListener('blur', (e) => {
   const target = e.target as HTMLInputElement;
   if (target && target.tagName === 'INPUT' && (target.type === 'password' || target.type === 'text' || target.type === 'email')) {
@@ -2763,18 +2875,24 @@ document.addEventListener('submit', (e) => {
 
 document.addEventListener('click', (e) => {
   const rawTarget = e.target as HTMLElement | null;
-  const target = rawTarget?.closest?.('button, input[type="submit"], input[type="button"]') as HTMLElement | null;
+  const target = rawTarget?.closest?.('button, input[type="submit"], input[type="button"], [role="button"], a') as HTMLElement | null;
   if (target) {
+    const tag = target.tagName.toUpperCase();
     const type = target.getAttribute('type');
     const textContent = `${target.textContent || ''} ${(target as HTMLInputElement).value || ''}`.toLowerCase();
     const submitKeywords = [
-      'giriş', 'login', 'kaydet', 'save', 'register', 'sign', 'oturumu aç',
-      'güncelle', 'değiştir', 'update', 'change', 'reset', 'sıfırla', 'yenile',
-      'confirm', 'onayla', 'continue', 'devam', 'submit', 'oluştur', 'create', 'üye ol', 'kayıt',
+      'giriş', 'login', 'kaydet', 'save', 'register', 'sign', 'sign up', 'signup',
+      'oturumu aç', 'güncelle', 'değiştir', 'update', 'change', 'reset', 'sıfırla',
+      'yenile', 'confirm', 'onayla', 'continue', 'devam', 'submit', 'oluştur',
+      'create', 'üye ol', 'kayıt', 'kayıt ol', 'hesap oluştur',
+      'şifreyi kaydet', 'parolayı değiştir', 'şifre değiştir', 'parola güncelle', 'save password',
     ];
-    const isSubmit = type === 'submit' || submitKeywords.some((kw) => textContent.includes(kw));
+    const matchesKeyword = submitKeywords.some((kw) => textContent.includes(kw));
+    const isSubmit = (tag === 'BUTTON' || tag === 'INPUT')
+      ? (type === 'submit' || matchesKeyword)
+      : matchesKeyword;
     if (isSubmit) {
-      handleFormSubmit(target.closest('form') || target.parentElement);
+      handleFormSubmit(target.closest('form') || getFallbackContainer(target) || target.parentElement);
     }
   }
 }, true);
