@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import {
   decryptDataWithPasswordSecure,
@@ -27,7 +27,7 @@ const weakOrMalformedKdfParams = fc.oneof(
 describe('secure backup decrypt fuzz boundaries', () => {
   it('rejects arbitrary JSON envelopes with typed security errors or crypto failures only', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.dictionary(fc.string({ maxLength: 24 }), fc.oneof(fc.string({ maxLength: 128 }), fc.integer(), fc.boolean(), fc.constant(null)), { maxKeys: 12 }),
         async (envelope) => {
           await expect(decryptDataWithPasswordSecure(JSON.stringify(envelope), 'backup-password')).rejects.toBeTruthy();
@@ -39,7 +39,7 @@ describe('secure backup decrypt fuzz boundaries', () => {
 
   it('rejects weak or malformed KDF parameters before expensive Argon2 work', async () => {
     await fc.assert(
-      fc.asyncProperty(weakOrMalformedKdfParams, async (kdfParams) => {
+      fc.property(weakOrMalformedKdfParams, async (kdfParams) => {
         const envelope = JSON.stringify({
           version: '1.2',
           kdfImplementation: 'argon2-browser',
@@ -68,7 +68,7 @@ describe('secure backup decrypt fuzz boundaries', () => {
 
   it('maps malformed JSON to the stable invalidJson error code', async () => {
     await fc.assert(
-      fc.asyncProperty(fc.string({ maxLength: 120 }).filter((value) => {
+      fc.property(fc.string({ maxLength: 120 }).filter((value) => {
         try {
           JSON.parse(value);
           return false;

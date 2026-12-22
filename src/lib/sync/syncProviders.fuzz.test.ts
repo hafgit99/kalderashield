@@ -4,7 +4,7 @@
  */
 
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import { S3SyncProvider } from './s3Provider';
 import { WebDavSyncProvider } from './webdavProvider';
 import { SyncError } from './syncTypes';
@@ -84,7 +84,7 @@ describe('Sync Providers property-based fuzz tests', () => {
     const provider = new S3SyncProvider(validConfig);
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.uint8Array({ minLength: 0, maxLength: 1024 }),
         fc.record({
           updatedAt: fc.date().map((d) => d.toISOString()),

@@ -195,6 +195,8 @@ beforeEach(() => {
     value: 'Mozilla/5.0 jsdom',
   });
   vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-export');
+  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
   vi.spyOn(window, 'confirm').mockReturnValue(false);
   delete window.__TAURI_INTERNALS__;
   vi.mocked(getRememberedAccountSecretKey).mockReturnValue(null);
