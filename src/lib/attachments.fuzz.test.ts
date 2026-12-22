@@ -3,7 +3,7 @@
  */
 
 import { afterEach, describe, expect, it } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import {
   attachmentErrorCodes,
@@ -31,7 +31,7 @@ afterEach(() => {
 describe('attachment decrypt fuzz boundaries', () => {
   it('rejects non AES-GCM attachment algorithms with a stable legacy-blocked error', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.option(fc.string({ maxLength: 32 }), { nil: undefined }).filter((algorithm) => algorithm !== 'AES-256-GCM'),
         fc.array(fc.integer({ min: 0, max: 255 }), { maxLength: 64 }),
         async (algorithm, data) => {
@@ -57,7 +57,7 @@ describe('attachment decrypt fuzz boundaries', () => {
 
   it('rejects AES-GCM attachment records with missing metadata before crypto decrypt', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.record({
           iv: fc.option(fc.string({ maxLength: 24 }), { nil: undefined }),
           tag: fc.option(fc.string({ maxLength: 32 }), { nil: undefined }),
@@ -91,7 +91,7 @@ describe('attachment decrypt fuzz boundaries', () => {
     openVaultSession('master-pass', 'backup-pass', vaultKey);
 
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         hexString(24),
         hexString(32),
         fc.array(fc.integer({ min: 0, max: 255 }), { maxLength: 96 }),

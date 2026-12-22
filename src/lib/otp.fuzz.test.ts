@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import { generateTOTP, TOTPValidationError } from './otp';
 
@@ -16,7 +16,7 @@ const validPeriods = fc.integer({ min: 15, max: 300 });
 describe('TOTP generator fuzz tests', () => {
   it('generates valid formatted TOTP codes for arbitrary valid Base32 secrets and parameters', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         validBase32Secret,
         supportedAlgorithms,
         supportedDigits,
@@ -41,7 +41,7 @@ describe('TOTP generator fuzz tests', () => {
 
   it('safely handles arbitrary noisy and corrupted secret strings without crashing', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.string({ maxLength: 128 }),
         async (arbitrarySecret) => {
           const code = await generateTOTP(arbitrarySecret);
@@ -55,7 +55,7 @@ describe('TOTP generator fuzz tests', () => {
 
   it('rejects unsupported digit counts with TOTPValidationError', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         validBase32Secret,
         fc.integer({ min: -50, max: 50 }).filter((d) => ![6, 7, 8].includes(d)),
         async (secret, invalidDigits) => {
@@ -70,7 +70,7 @@ describe('TOTP generator fuzz tests', () => {
 
   it('rejects out-of-range periods (< 15 or > 300) with TOTPValidationError', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         validBase32Secret,
         fc.oneof(fc.integer({ min: -100, max: 14 }), fc.integer({ min: 301, max: 5000 })),
         async (secret, invalidPeriod) => {
@@ -85,7 +85,7 @@ describe('TOTP generator fuzz tests', () => {
 
   it('handles fuzz-generated otpauth:// URIs with arbitrary query parameters', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         validBase32Secret,
         fc.string({ maxLength: 30 }).filter((s) => !/[^a-zA-Z0-9_-]/.test(s)),
         fc.string({ maxLength: 30 }).filter((s) => !/[^a-zA-Z0-9_-]/.test(s)),

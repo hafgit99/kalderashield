@@ -3,7 +3,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 import type { VaultItem } from '../types';
 
@@ -71,7 +71,7 @@ describe('share URL fuzz tests', () => {
 
   it('generateShareUrl and decryptShareUrl round-trip for arbitrary valid vault items with password', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         arbitraryVaultItem,
         fc.integer({ min: 1, max: 24 }),
         sharePassword,
@@ -99,7 +99,7 @@ describe('share URL fuzz tests', () => {
 
   it('decryptShareUrl returns null safely on arbitrary malformed hash fragments without throwing', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.string({ maxLength: 512 }),
         sharePassword,
         async (arbitraryHash, password) => {
@@ -118,7 +118,7 @@ describe('share URL fuzz tests', () => {
 
   it('decryptShareUrl returns null when wrong password is used', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         arbitraryVaultItem,
         sharePassword,
         sharePassword.filter((p) => p.length >= 12),
@@ -138,7 +138,7 @@ describe('share URL fuzz tests', () => {
 
   it('decryptShareUrl returns null when share payload or key is corrupted/tampered', async () => {
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         arbitraryVaultItem,
         sharePassword,
         fc.constantFrom('salt', 'ciphertext', 'tag', 'iv', 'truncated'),
