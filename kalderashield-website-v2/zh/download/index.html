@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>下载中心 (v7.2.5) — KalderaShield</title>
-  <meta name="description" content="下载 Linux、Windows、Android 与 Firefox AMO 版 v7.2.5。">
+  <meta name="description" content="下载 Linux、Windows、macOS、Android 与 Firefox AMO 版 v7.2.5。">
   <meta name="keywords" content="离线密码管理器, 本地优先密码管理器, 抗量子密码管理器, 开源密码管理器, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, 通行密钥, Apache-2.0">
   <meta name="author" content="KalderaShield">
   <meta name="google-site-verification" content="_BA8QIWoVlKupE-o4ThLR3bc9r6hDZokszWw-plrXOI">
@@ -44,7 +44,7 @@
   <meta property="og:locale:alternate" content="ko_KR">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:title" content="下载中心 (v7.2.5) — KalderaShield">
-  <meta property="og:description" content="下载 Linux、Windows、Android 与 Firefox AMO 版 v7.2.5。">
+  <meta property="og:description" content="下载 Linux、Windows、macOS、Android 与 Firefox AMO 版 v7.2.5。">
   <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1280">
@@ -52,7 +52,7 @@
   <meta property="og:image:alt" content="下载中心 (v7.2.5) — KalderaShield">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="下载中心 (v7.2.5) — KalderaShield">
-  <meta name="twitter:description" content="下载 Linux、Windows、Android 与 Firefox AMO 版 v7.2.5。">
+  <meta name="twitter:description" content="下载 Linux、Windows、macOS、Android 与 Firefox AMO 版 v7.2.5。">
   <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.jpg">
   <meta name="twitter:image:alt" content="下载中心 (v7.2.5) — KalderaShield">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -101,7 +101,7 @@
       "@id": "https://kalderashield.com/zh/download/#webpage",
       "url": "https://kalderashield.com/zh/download/",
       "name": "下载中心 (v7.2.5) — KalderaShield",
-      "description": "下载 Linux、Windows、Android 与 Firefox AMO 版 v7.2.5。",
+      "description": "下载 Linux、Windows、macOS、Android 与 Firefox AMO 版 v7.2.5。",
       "inLanguage": "zh",
       "isPartOf": {
         "@id": "https://kalderashield.com/#website"
@@ -131,7 +131,7 @@
       "@type": "SoftwareApplication",
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 10.13+, Android",
       "softwareVersion": "7.2.5",
       "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -266,8 +266,16 @@
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Install from Chrome Web Store</a><span class="hub-meta">chromewebstore.google.com · Manifest V3</span></div>
           </article>
           <article class="hub-card reveal" id="dl-macos">
-            <div><span class="status-badge status-block">NOTARIZATION PENDING</span><h3 class="mt-md">macOS (Source Build)</h3><p class="muted mt-sm">Verified in CI; official DMG pending Apple notarization.</p></div>
-            <div class="hub-links"><a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">在 GitHub 查看</a><span class="hub-meta">Tauri v2 · Apache-2.0</span></div>
+            <div><span class="status-badge status-warn">AD-HOC · 未公证 DMG</span><h3 class="mt-md">macOS 10.13+ (Intel x64 · Rosetta 2)</h3><div class="warn-note mt-sm"><strong>Ad-hoc 本地签名（未公证）：</strong> 暂无 Apple Developer ID，首次启动时 Gatekeeper 会提示无法验证开发者。请先用 <code>SHA256SUMS-MacOs.txt</code> 校验。Apple Silicon（M1–M4）需安装 Rosetta 2。</div></div>
+            <div class="hub-links">
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg" target="_blank" rel="noopener noreferrer">下载 .dmg (6.5 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-MacOs.txt</a>
+                <a class="btn btn-ghost btn-sm" href="#macos-guide">安装指南</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/USAGE-MacOs.txt" target="_blank" rel="noopener noreferrer">USAGE-MacOs.txt</a>
+              </div>
+              <span class="hub-meta">Intel x86_64 · Apple Silicon (Rosetta 2) · macOS 10.13+ · Ad-hoc</span>
+            </div>
           </article>
         </div>
 
@@ -283,6 +291,97 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.pqsig
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.sigstore.json
 <span class="t-prompt">$</span> sha256sum -c --ignore-missing SHA256SUMS.txt</pre>
+        </div>
+
+        <div class="macos-guide-section reveal" id="macos-guide">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-warn">macOS 10.13+ · Ad-hoc DMG 指南</span>
+            <h2>macOS 校验与安装步骤</h2>
+            <p class="lead">此版本采用 ad-hoc 本地签名（无 Apple Developer ID 及公证），macOS 默认会阻止首次运行。请先核验 SHA-256，再按以下步骤安装。</p>
+          </div>
+
+          <div class="macos-guide-grid">
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>1. 校验下载完整性（推荐）</h3>
+              <p class="muted">将 DMG 与 <code>SHA256SUMS-MacOs.txt</code> 下载到同一目录（如 Downloads），在终端中校验。</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>SHA256SUMS-MacOs.txt</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-sha-cmd" data-copied-label="已复制！">复制命令</button>
+                </div>
+                <pre id="dl-macos-sha-cmd" class="terminal-code" data-copy-raw="curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg
+curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt
+shasum -a 256 -c SHA256SUMS-MacOs.txt"><span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg
+<span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt
+<span class="t-prompt">$</span> shasum -a 256 -c SHA256SUMS-MacOs.txt</pre>
+              </div>
+              <p class="muted">预期输出：<code>KalderaShield_7.2.5_x64.dmg: OK</code>。若出现 <code>FAILED</code>，请勿安装并重新下载。</p>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>2. 从 DMG 安装</h3>
+              <ol class="macos-guide-list">
+                <li>双击 <code>KalderaShield_7.2.5_x64.dmg</code> 挂载磁盘镜像。</li>
+                <li>将 <strong>KalderaShield</strong> 拖入 <strong>应用程序（Applications）</strong> 文件夹。</li>
+                <li>在桌面右键点击 KalderaShield 磁盘图标并选择 <strong>推出（Eject）</strong>。</li>
+              </ol>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>4. Apple Silicon（Rosetta 2）与安全说明</h3>
+              <p class="muted">此安装包为 Intel（<code>x86_64</code>）架构。在 Apple Silicon（M1/M2/M3/M4）Mac 上需要 Rosetta 2：</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Rosetta 2 (Apple Silicon)</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-rosetta-cmd" data-copied-label="已复制！">复制命令</button>
+                </div>
+                <pre id="dl-macos-rosetta-cmd" class="terminal-code" data-copy-raw="softwareupdate --install-rosetta --agree-to-license"><span class="t-prompt">$</span> softwareupdate --install-rosetta --agree-to-license</pre>
+              </div>
+              <ul class="macos-guide-list">
+                <li><code>codesign -dv --verbose=2 /Applications/KalderaShield.app</code> 会显示 <code>Signature=adhoc</code>；<code>spctl --assess</code> 拒绝属于预期行为。</li>
+                <li>SHA-256 仅校验文件完整性，不等同于 Apple 公证。macOS 暂未启用签名自动更新，请手动下载校验新版本。</li>
+                <li>获取 Apple Developer Program 资格后，将提供 Developer ID 签名并公证的版本。</li>
+              </ul>
+            </article>
+
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>3. 首次启动（通过 Gatekeeper 提示）</h3>
+              <div class="macos-guide-grid">
+                <div>
+                  <h4>macOS 15（Sequoia）及更新版本</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    <li>在应用程序中双击 <strong>KalderaShield</strong>，弹窗出现后点击 <strong>完成（Done）</strong>。</li>
+                <li>打开 <strong>系统设置 → 隐私与安全性</strong>，向下滚动到 <strong>安全性</strong>。</li>
+                <li>点击 <strong>仍要打开（Open Anyway）</strong>，用密码或 Touch ID 确认后重新打开。</li>
+                  </ol>
+                </div>
+                <div>
+                  <h4>macOS 14（Sonoma）及更早版本</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    <li>在应用程序中右键（或 Control+单击）<strong>KalderaShield</strong> 并选择 <strong>打开</strong>。</li>
+                <li>在确认框中再次点击 <strong>打开</strong>。</li>
+                  </ol>
+                </div>
+              </div>
+              <h4>终端方式（移除隔离属性）</h4>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Terminal · Gatekeeper / Quarantine</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-xattr-cmd" data-copied-label="已复制！">复制命令</button>
+                </div>
+                <pre id="dl-macos-xattr-cmd" class="terminal-code" data-copy-raw="xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+open /Applications/KalderaShield.app"><span class="t-prompt">$</span> xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+<span class="t-prompt">$</span> open /Applications/KalderaShield.app</pre>
+              </div>
+              <p class="warn-note">若提示“已损坏，无法打开”，并非文件损坏，而是隔离属性所致，执行上述命令即可解决。</p>
+              <div class="btn-row">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/USAGE-MacOs.txt" target="_blank" rel="noopener noreferrer">USAGE-MacOs.txt</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KULLANIM-MacOs.txt" target="_blank" rel="noopener noreferrer">KULLANIM-MacOs.txt</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-MacOs.txt</a>
+                <a class="btn btn-ghost btn-sm" href="/zh/code-signing-policy.html">代码签名政策</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -317,6 +416,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome 应用店 (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 官方商店 (AMO)</a></li>
             <li><a href="/zh/download/#dl-linux">Linux 与 Windows</a></li>
+            <li><a href="/zh/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/zh/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

@@ -109,11 +109,11 @@ Full localization across **12 languages**, verified at **100% key parity (1,328 
 
 All published artifacts ship on [GitHub Releases](https://github.com/hafgit99/kalderashield/releases/latest) with `SHA256SUMS.txt`, Sigstore Cosign keyless bundles (`.sigstore.json`), NIST FIPS 204 ML-DSA-65 post-quantum signatures (`.pqsig`), SLSA build provenance attestations, and CycloneDX SBOMs (`npm-sbom.json`, `cargo-sbom.json`).
 
-| Platform | Published Artifacts (`v7.2.0`) | Security & Signing Status |
+| Platform | Published Artifacts (`v7.2.5`) | Security & Signing Status |
 |---|---|---|
 | **Linux Desktop** | `AppImage`, `DEB`, `RPM` (+ Tauri `.sig`, Cosign `.sigstore.json`, ML-DSA-65 `.pqsig`) | 🔒 Verified — PipeWire/D-Bus screen recording shield, Tauri + ML-DSA-65 updater verification |
 | **Windows Desktop** | **[Microsoft Store (Signed MSIX)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)** (recommended) + GitHub `NSIS (.exe)`, `MSI (.msi)`, `Portable (.exe)` (+ Tauri `.sig`, Cosign, `.pqsig`, `SHA256SUMS.txt`) | 🔒 **Microsoft Store MSIX is signed by Microsoft (zero SmartScreen warning, automatic updates).** Direct GitHub `.exe`/`.msi` installers remain unsigned for Authenticode — verify with `SHA256SUMS.txt` & `.pqsig`. See [Code Signing Policy](CODE_SIGNING_POLICY.md) |
-| **macOS Desktop** | *Not yet published* — build-verified in CI, awaiting Apple Developer notarization | 🔒 Build-verified (Native WebExtension bridge, Secure Enclave PRF support implemented) |
+| **macOS Desktop** | `KalderaShield_7.2.5_x64.dmg` (Intel `x86_64`, Rosetta 2 on M1–M4) + `SHA256SUMS-MacOs.txt`, `USAGE-MacOs.txt`, `KULLANIM-MacOs.txt` | ⚠️ **Ad-hoc signed (not notarized)** — no Apple Developer ID yet; Gatekeeper warns on first launch (follow `USAGE-MacOs.txt` / `KULLANIM-MacOs.txt` & verify `SHA256SUMS-MacOs.txt`). Auto-update signing disabled. |
 | **Android Mobile** | Signed APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`), signed `.aab`, + `android-latest.json` | 🔒 Signed & Verified — 16 KB aligned, API 36, zero `DEPENDENCY_INFO_BLOCK`, AndroidKeyStore, Passkeys, Autofill, `FLAG_SECURE` |
 | **Browser Extensions** | **[Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)**, **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)**, Edge & Safari `.zip` on GitHub Releases | 🔒 Verified — Manifest V3, Closed Shadow DOM, automatic desktop Native Messaging registration, full Mozilla PSL eTLD+1 |
 

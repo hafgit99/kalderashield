@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "macOS Gatekeeper & Ad-hoc Signing",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ad-hoc signed (not notarized): No Apple Developer ID signature yet, so macOS Gatekeeper shows a “developer cannot be verified” warning on first launch. Verify SHA256SUMS-MacOs.txt first, then follow the guide below. On Apple Silicon (M1–M4), Rosetta 2 is required."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Independent 3rd-Party Audit",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store (Recommended): Signed by Microsoft with zero SmartScreen warnings and automatic updates. Direct GitHub .exe/.msi installers are not Authenticode-signed — verify with SHA256SUMS.txt + .pqsig.</div>
           </details>
           <details class="faq-item">
+            <summary>macOS Gatekeeper & Ad-hoc Signing</summary>
+            <div class="faq-answer">Ad-hoc signed (not notarized): No Apple Developer ID signature yet, so macOS Gatekeeper shows a “developer cannot be verified” warning on first launch. Verify SHA256SUMS-MacOs.txt first, then follow the guide below. On Apple Silicon (M1–M4), Rosetta 2 is required.</div>
+          </details>
+          <details class="faq-item">
             <summary>Independent 3rd-Party Audit</summary>
             <div class="faq-answer">Transparency: No 3rd-Party Security Audit Completed Yet. No independent 3rd-party security audit has been completed yet; our full threat model, source code, 2,655 tests, and signing policy are completely open.</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox Official Store (AMO)</a></li>
             <li><a href="/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

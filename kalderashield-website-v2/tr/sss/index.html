@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "macOS Gatekeeper & Ad-hoc İmzalama",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ad-hoc imzalı (notarize edilmemiş): Henüz Apple Developer ID imzası yoktur; ilk açılışta macOS Gatekeeper “geliştirici doğrulanamadı” uyarısı gösterir. Önce SHA256SUMS-MacOs.txt ile doğrulayın, ardından aşağıdaki adımları izleyin. Apple Silicon (M1–M4) için Rosetta 2 gerekir."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Bağımsız 3. Taraf Denetim",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store (Önerilen): Microsoft imzalıdır, SmartScreen uyarısı vermez ve otomatik güncellenir. Doğrudan GitHub .exe/.msi kurucuları henüz Authenticode imzalı değildir — SHA256SUMS.txt + .pqsig ile doğrulayın.</div>
           </details>
           <details class="faq-item">
+            <summary>macOS Gatekeeper & Ad-hoc İmzalama</summary>
+            <div class="faq-answer">Ad-hoc imzalı (notarize edilmemiş): Henüz Apple Developer ID imzası yoktur; ilk açılışta macOS Gatekeeper “geliştirici doğrulanamadı” uyarısı gösterir. Önce SHA256SUMS-MacOs.txt ile doğrulayın, ardından aşağıdaki adımları izleyin. Apple Silicon (M1–M4) için Rosetta 2 gerekir.</div>
+          </details>
+          <details class="faq-item">
             <summary>Bağımsız 3. Taraf Denetim</summary>
             <div class="faq-answer">Şeffaflık: 3. Taraf Bağımsız Denetim Henüz Yapılmadı. Henüz tamamlanmış bağımsız 3. taraf güvenlik denetimi yoktur; tehdit modeli, kaynak kod, 2,655 test ve imza politikası herkese açıktır.</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Mağazası (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox Resmi Mağaza (AMO)</a></li>
             <li><a href="/tr/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/tr/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/tr/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

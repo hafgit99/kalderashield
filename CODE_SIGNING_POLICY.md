@@ -243,10 +243,21 @@ only third parties a user interacts with.
 
 ## macOS
 
-macOS artifacts are signed with an Apple Developer ID and notarized by Apple.
-The certificate is not yet issued, so no macOS artifact has been signed and none
-is published. This is stated in the same terms as the Windows section: no
-platform is described as signed until it is.
+Full macOS code signing and notarization require an Apple Developer ID
+certificate and Apple Developer Program membership, which has not yet been
+obtained. Beginning with `v7.2.5`, an Intel (`x86_64`) DMG
+(`KalderaShield_7.2.5_x64.dmg`, requiring Rosetta 2 on Apple Silicon M1–M4
+Macs) is published on GitHub Releases with an **ad-hoc (local) signature** and
+**without Apple notarization**, accompanied by:
+
+- `SHA256SUMS-MacOs.txt` — SHA-256 digest for integrity verification
+- `USAGE-MacOs.txt` — English installation and Gatekeeper guide
+- `KULLANIM-MacOs.txt` — Turkish installation and Gatekeeper guide
+
+On first launch macOS Gatekeeper displays a "developer cannot be verified"
+warning (expected for ad-hoc builds), and automatic update signing is not
+enabled on macOS. No platform is described as Developer-ID-signed or notarized
+until it actually is.
 
 ## Linux
 
@@ -278,7 +289,7 @@ separate from Authenticode and is unaffected by anything on this page.
 | Desktop auto-updater manifest | Yes | Yes | Tauri minisign + Sigstore Cosign + ML-DSA-65 |
 | Windows (Microsoft Store) | Yes | **Yes** | Microsoft Store certification & code signing (<https://apps.microsoft.com/detail/9P5HS0KS6JXH>) |
 | Windows (GitHub direct `.exe`/`.msi`) | Yes (`latest`) | **No (Authenticode)** | Unsigned for Authenticode under explicit `ALLOW_UNSIGNED_PLATFORMS` opt-in; SHA-256 + Cosign + ML-DSA-65 published |
-| macOS | No | No | Apple Developer ID certificate not yet issued |
+| macOS (Intel `x86_64` DMG, Rosetta 2 on M1–M4) | Yes (`v7.2.5`) | **No (ad-hoc only)** | Ad-hoc local signature, **not notarized**; verify with `SHA256SUMS-MacOs.txt` (Apple Developer ID not yet issued) |
 
 Windows installers (`KalderaShield-<version>-windows-x64-setup.exe`,
 `KalderaShield-<version>-windows-x64.msi`, and

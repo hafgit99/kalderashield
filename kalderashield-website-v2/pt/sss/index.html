@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "macOS Gatekeeper e assinatura ad-hoc",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Assinado ad-hoc (não notarizado): Ainda sem Apple Developer ID; o Gatekeeper exibe aviso na primeira abertura. Verifique SHA256SUMS-MacOs.txt primeiro. Requer Rosetta 2 em Apple Silicon (M1–M4)."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Auditoria externa independente",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store (Recomendado): Assinado pela Microsoft sem alertas do SmartScreen. Instaladores diretos do GitHub .exe/.msi não possuem assinatura Authenticode — verifique com SHA256SUMS.txt + .pqsig.</div>
           </details>
           <details class="faq-item">
+            <summary>macOS Gatekeeper e assinatura ad-hoc</summary>
+            <div class="faq-answer">Assinado ad-hoc (não notarizado): Ainda sem Apple Developer ID; o Gatekeeper exibe aviso na primeira abertura. Verifique SHA256SUMS-MacOs.txt primeiro. Requer Rosetta 2 em Apple Silicon (M1–M4).</div>
+          </details>
+          <details class="faq-item">
             <summary>Auditoria externa independente</summary>
             <div class="faq-answer">Transparência: Ainda sem auditoria independente de terceiros concluída. Ainda não há auditoria externa concluída; modelo de ameaças, código-fonte, 2,655 testes e política de assinatura são públicos.</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Loja Firefox (AMO)</a></li>
             <li><a href="/pt/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/pt/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/pt/download/#dl-android">APK Android</a></li>
           </ul>
         </div>

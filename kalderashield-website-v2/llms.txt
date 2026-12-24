@@ -12,7 +12,7 @@ KalderaShield stores passwords, passkeys, TOTP 2FA codes, payment cards, secure 
 - **Official Microsoft Store (Windows 10/11):** https://apps.microsoft.com/detail/9P5HS0KS6JXH (Live, Microsoft-signed MSIX, zero SmartScreen warnings, automatic updates)
 - **Official Firefox Store (AMO):** https://addons.mozilla.org/firefox/addon/kalderashield-extension/
 - **Chrome Web Store:** https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk (Live; Edge and Safari bundles also on GitHub Releases)
-- **Platforms:** Windows 10/11 (Microsoft Store signed MSIX + GitHub NSIS/MSI/Portable), Linux (AppImage, DEB, RPM), Android (16 KB aligned, API 36 signed multi-ABI APK & AAB), Firefox/Chromium/Edge/Safari extensions. macOS builds are CI-verified and pending Apple notarization.
+- **Platforms:** Windows 10/11 (Microsoft Store signed MSIX + GitHub NSIS/MSI/Portable), Linux (AppImage, DEB, RPM), macOS 10.13+ (Intel x86_64 ad-hoc signed, unnotarized DMG; Rosetta 2 on Apple Silicon; verify with `SHA256SUMS-MacOs.txt`; guides: `USAGE-MacOs.txt` / `KULLANIM-MacOs.txt`), Android (16 KB aligned, API 36 signed multi-ABI APK & AAB), Firefox/Chromium/Edge/Safari extensions.
 - **Languages:** 12 fully localized languages (`en`, `tr`, `de`, `fr`, `es`, `it`, `pt`, `ru`, `ja`, `ko`, `zh`, `ar` RTL).
 
 ## Cryptography & Post-Quantum Defense
@@ -28,6 +28,7 @@ KalderaShield stores passwords, passkeys, TOTP 2FA codes, payment cards, secure 
 - **Security Standards:** OpenSSF Best Practices (#14390), OpenSSF Scorecard, GitHub CodeQL.
 - **Independent Audit Status:** No independent third-party security audit has been completed yet. Threat model (`docs/THREAT_MODEL.md`) and security policy (`SECURITY.md`) are publicly inspectable.
 - **Windows Signing Status:** The official Microsoft Store release (https://apps.microsoft.com/detail/9P5HS0KS6JXH) is signed by Microsoft with zero SmartScreen warnings. Direct GitHub Windows `.exe`/`.msi` installers are not yet Authenticode-signed (verify with `SHA256SUMS.txt`, `.pqsig`, and Cosign).
+- **macOS Signing Status:** `KalderaShield_7.2.5_x64.dmg` (Intel `x86_64`, Rosetta 2 on Apple Silicon) is published with an ad-hoc local signature only — no Apple Developer ID and no notarization. Gatekeeper warns on first launch; verify with `SHA256SUMS-MacOs.txt` and follow `USAGE-MacOs.txt` / `KULLANIM-MacOs.txt`. Automatic update signing is not enabled on macOS.
 
 ## Key Pages
 - Home (English Default): https://kalderashield.com/

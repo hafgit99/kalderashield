@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "macOS Gatekeeper и подпись ad-hoc",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Подпись ad-hoc (без нотаризации Apple): Сертификата Apple Developer ID пока нет, поэтому Gatekeeper покажет предупреждение при первом запуске. Сначала проверьте SHA256SUMS-MacOs.txt. Для Apple Silicon (M1–M4) нужна Rosetta 2."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Независимый внешний аудит",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store (Рекомендуется): Подписано Microsoft без предупреждений SmartScreen. Прямые установщики GitHub .exe/.msi без подписи Authenticode — проверяйте через SHA256SUMS.txt + .pqsig.</div>
           </details>
           <details class="faq-item">
+            <summary>macOS Gatekeeper и подпись ad-hoc</summary>
+            <div class="faq-answer">Подпись ad-hoc (без нотаризации Apple): Сертификата Apple Developer ID пока нет, поэтому Gatekeeper покажет предупреждение при первом запуске. Сначала проверьте SHA256SUMS-MacOs.txt. Для Apple Silicon (M1–M4) нужна Rosetta 2.</div>
+          </details>
+          <details class="faq-item">
             <summary>Независимый внешний аудит</summary>
             <div class="faq-answer">Прозрачность: Независимый внешний аудит пока не проводился. Внешний независимый аудит ещё не завершён; модель угроз, исходный код, 2,655 тестов и политика подписей полностью открыты.</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Store (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Магазин Firefox (AMO)</a></li>
             <li><a href="/ru/download/#dl-linux">Linux и Windows</a></li>
+            <li><a href="/ru/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ru/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

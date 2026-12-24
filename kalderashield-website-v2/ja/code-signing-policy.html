@@ -258,8 +258,8 @@
       <p><span>KalderaShield はオフラインファーストでゼロ知識に基づくパスワードマネージャーです。保管庫の内容はデバイス上でマスターパスワードから導出された鍵により暗号化され、送信されることはありません。アカウントも、同期サービスも、テレメトリも、分析も存在しません。内蔵のエアギャップ通信ポリシーにより外部通信は既定で遮断されます。任意のネットワーク機能はユーザー設定の同期サーバー、更新確認、および既定で無効な Have I Been Pwned の k-匿名性漏洩チェック（有効時のみ SHA-1 先頭 5 文字を送信）のみです。全文:</span> <a href="/ja/privacy.html">プライバシーポリシー</a>. <span>利用者に影響する第三者コンポーネントの挙動は LICENSE-3RD-PARTY.md に記載されています。</span></p>
 
       <h2>5. その他のプラットフォーム</h2>
-      <p><strong>macOS</strong> — 成果物は Apple Developer ID で署名され、Apple が notarize します。証明書はまだ発行されていないため、署名済みの macOS 成果物は存在せず、公開されているものもありません。<strong>Linux</strong> — <code>.deb</code>、<code>.rpm</code>、<code>.AppImage</code> は切り離された Tauri minisign 署名（<code>.sig</code>）付きで、SBOM とブラウザ拡張パッケージは鍵なし Sigstore 署名（<code>.sigstore.json</code>）付きで公開されます。<strong>Android</strong> — リリース APK は GitHub Actions のシークレットに保管されたリリース用 keystore で署名され、Android の署名は Authenticode とは別物です。実際に署名されるまで、どのプラットフォームも署名済みとは説明されません。</p>
-      <p><strong>現在の状況：</strong>Linux・Android・ブラウザ拡張は公開・署名済みです。<strong>Windows インストーラーは他プラットフォームと同じリリース（<code>latest</code>）に未署名で公開</strong>されており、Authenticode 署名はありません。Windows SmartScreen の警告が出ます（「詳細情報」→「実行」）。実行前に SHA256SUMS.txt で SHA-256 を検証してください。SignPath Foundation への申請は<strong>まだ提出されていません</strong>。macOS は証明書未取得のため未公開です。</p>
+      <p><strong>macOS</strong> — 完全な Apple Developer ID 署名と公証には Apple Developer Program が必要です（未取得）。v7.2.5 より Intel <code>x86_64</code> 版 DMG（<code>KalderaShield_&lt;version&gt;_x64.dmg</code>、Apple Silicon では Rosetta 2 必須）を <strong>ad-hoc 署名（未公証）</strong> として、<code>SHA256SUMS-MacOs.txt</code>・<code>USAGE-MacOs.txt</code>・<code>KULLANIM-MacOs.txt</code> とともに公開しています。初回起動時に Gatekeeper の警告が表示され、自動更新の署名は未対応です。<strong>Linux</strong> — <code>.deb</code>、<code>.rpm</code>、<code>.AppImage</code> は切り離された Tauri minisign 署名（<code>.sig</code>）付きで、SBOM とブラウザ拡張パッケージは鍵なし Sigstore 署名（<code>.sigstore.json</code>）付きで公開されます。<strong>Android</strong> — リリース APK は GitHub Actions のシークレットに保管されたリリース用 keystore で署名され、Android の署名は Authenticode とは別物です。実際に署名されるまで、どのプラットフォームも署名済みとは説明されません。</p>
+      <p><strong>現在の状況：</strong>Linux・Android・ブラウザ拡張は公開・署名済みです。<strong>Windows インストーラーは他プラットフォームと同じリリース（<code>latest</code>）に未署名で公開</strong>されており、Authenticode 署名はありません。Windows SmartScreen の警告が出ます（「詳細情報」→「実行」）。実行前に SHA256SUMS.txt で SHA-256 を検証してください。SignPath Foundation への申請は<strong>まだ提出されていません</strong>。macOS DMG は ad-hoc 署名（未公証）で公開中です（<code>SHA256SUMS-MacOs.txt</code> で検証してください。Developer ID 未取得）。</p>
       <p>Windows バイナリは <code>.github/workflows/</code> で明示的な変数 <code>ALLOW_UNSIGNED_PLATFORMS</code> が設定された場合のみ Authenticode 未署名で <code>latest</code> に含められます。すべてのファイルには SHA256SUMS.txt および minisign/Sigstore の検証ファイルが添付されます。証明書の設定後にこの例外は削除されます。詳細：<a href="https://github.com/hafgit99/kalderashield/blob/main/docs/CODE_SIGNING_GUIDE_2026.md" target="_blank" rel="noopener noreferrer">コード署名・成果物署名ガイド</a>。</p>
 
       <h2>6. 問題の報告</h2>
@@ -300,6 +300,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome ウェブストア (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 公式ストア (AMO)</a></li>
             <li><a href="/ja/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/ja/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ja/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

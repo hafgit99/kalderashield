@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "macOS Gatekeeper 与 Ad-hoc 签名",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ad-hoc 本地签名（未公证）： 暂无 Apple Developer ID，首次启动时 Gatekeeper 会提示无法验证开发者。请先用 SHA256SUMS-MacOs.txt 校验。Apple Silicon（M1–M4）需安装 Rosetta 2。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "独立第三方审计",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store（推荐）： 由微软官方签名，无 SmartScreen 警告且支持自动更新。GitHub 直接下载的 .exe/.msi 尚未进行 Authenticode 签名，请使用 SHA256SUMS.txt 和 .pqsig 校验。</div>
           </details>
           <details class="faq-item">
+            <summary>macOS Gatekeeper 与 Ad-hoc 签名</summary>
+            <div class="faq-answer">Ad-hoc 本地签名（未公证）： 暂无 Apple Developer ID，首次启动时 Gatekeeper 会提示无法验证开发者。请先用 SHA256SUMS-MacOs.txt 校验。Apple Silicon（M1–M4）需安装 Rosetta 2。</div>
+          </details>
+          <details class="faq-item">
             <summary>独立第三方审计</summary>
             <div class="faq-answer">透明声明：尚未完成独立第三方安全审计. 尚未完成独立第三方审计；完整威胁模型、源代码、2,655 项测试与签名政策全部公开可查。</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome 应用店 (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 官方商店 (AMO)</a></li>
             <li><a href="/zh/download/#dl-linux">Linux 与 Windows</a></li>
+            <li><a href="/zh/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/zh/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

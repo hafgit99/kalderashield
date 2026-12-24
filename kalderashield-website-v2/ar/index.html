@@ -116,7 +116,7 @@
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Password Manager",
-      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 10.13+, Android",
       "softwareVersion": "7.2.5",
       "url": "https://kalderashield.com/ar/",
       "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
@@ -256,8 +256,8 @@
                 data-href-linux="/ar/download/#dl-linux"
                 data-os-android="تنزيل Android APK"
                 data-href-android="/ar/download/#dl-android"
-                data-os-macos="استعراض الإصدارات (v7.2.5)"
-                data-href-macos="/ar/download/">
+                data-os-macos="تنزيل لنظام macOS"
+                data-href-macos="/ar/download/#dl-macos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
@@ -922,7 +922,7 @@
           <p class="lead">تُنشر مع SHA256SUMS.txt وML-DSA-65 (.pqsig) وشهادات Cosign.</p>
         </div>
 
-        <div class="hub-grid">
+        <div class="hub-grid hub-grid-2">
           <article class="hub-card hub-card-featured reveal">
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
             <a class="btn btn-primary btn-sm" href="/ar/download/#dl-linux">التنزيل</a>
@@ -932,6 +932,13 @@
             <div class="btn-row">
               <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
               <a class="btn btn-secondary btn-sm" href="/ar/download/#dl-windows">التنزيل</a>
+            </div>
+          </article>
+          <article class="hub-card reveal">
+            <div><span class="status-badge status-warn">AD-HOC · غير موثّق</span><h3 class="mt-md">macOS 10.13+ (Intel x64 · Rosetta 2)</h3><div class="warn-note mt-sm"><strong>توقيع ad-hoc (غير موثّق من Apple):</strong> لا يوجد توقيع Apple Developer ID بعد، لذلك سيعرض Gatekeeper تحذيرًا عند أول تشغيل. تحقّق أولًا من <code>SHA256SUMS-MacOs.txt</code>. يتطلب Rosetta 2 على معالجات Apple Silicon (M1–M4).</div></div>
+            <div class="btn-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg" target="_blank" rel="noopener noreferrer">تنزيل .dmg (6.5 MB)</a>
+              <a class="btn btn-ghost btn-sm" href="/ar/download/#macos-guide">دليل التثبيت</a>
             </div>
           </article>
           <article class="hub-card hub-card-featured reveal">
@@ -1020,6 +1027,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">متجر Chrome (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">متجر Firefox الرسمي (AMO)</a></li>
             <li><a href="/ar/download/#dl-linux">Linux وWindows</a></li>
+            <li><a href="/ar/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ar/download/#dl-android">ملف Android APK</a></li>
           </ul>
         </div>

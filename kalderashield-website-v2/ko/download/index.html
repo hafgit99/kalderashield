@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>다운로드 (v7.2.5) — KalderaShield</title>
-  <meta name="description" content="Linux, Windows, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.">
+  <meta name="description" content="Linux, Windows, macOS, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.">
   <meta name="keywords" content="오프라인 비밀번호 관리자, 로컬 비밀번호 관리자, 양자 내성 암호화, 오픈소스, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, 패스키, Apache-2.0">
   <meta name="author" content="KalderaShield">
   <meta name="google-site-verification" content="_BA8QIWoVlKupE-o4ThLR3bc9r6hDZokszWw-plrXOI">
@@ -44,7 +44,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:title" content="다운로드 (v7.2.5) — KalderaShield">
-  <meta property="og:description" content="Linux, Windows, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.">
+  <meta property="og:description" content="Linux, Windows, macOS, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.">
   <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1280">
@@ -52,7 +52,7 @@
   <meta property="og:image:alt" content="다운로드 (v7.2.5) — KalderaShield">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="다운로드 (v7.2.5) — KalderaShield">
-  <meta name="twitter:description" content="Linux, Windows, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.">
+  <meta name="twitter:description" content="Linux, Windows, macOS, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.">
   <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.jpg">
   <meta name="twitter:image:alt" content="다운로드 (v7.2.5) — KalderaShield">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -101,7 +101,7 @@
       "@id": "https://kalderashield.com/ko/download/#webpage",
       "url": "https://kalderashield.com/ko/download/",
       "name": "다운로드 (v7.2.5) — KalderaShield",
-      "description": "Linux, Windows, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.",
+      "description": "Linux, Windows, macOS, Android, Firefox AMO용 v7.2.5 다운로드 및 검증.",
       "inLanguage": "ko",
       "isPartOf": {
         "@id": "https://kalderashield.com/#website"
@@ -131,7 +131,7 @@
       "@type": "SoftwareApplication",
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 10.13+, Android",
       "softwareVersion": "7.2.5",
       "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -266,8 +266,16 @@
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Install from Chrome Web Store</a><span class="hub-meta">chromewebstore.google.com · Manifest V3</span></div>
           </article>
           <article class="hub-card reveal" id="dl-macos">
-            <div><span class="status-badge status-block">NOTARIZATION PENDING</span><h3 class="mt-md">macOS (Source Build)</h3><p class="muted mt-sm">Verified in CI; official DMG pending Apple notarization.</p></div>
-            <div class="hub-links"><a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a><span class="hub-meta">Tauri v2 · Apache-2.0</span></div>
+            <div><span class="status-badge status-warn">AD-HOC · 미공증 DMG</span><h3 class="mt-md">macOS 10.13+ (Intel x64 · Rosetta 2)</h3><div class="warn-note mt-sm"><strong>Ad-hoc 서명(Apple 미공증):</strong> 아직 Developer ID 서명이 없어 첫 실행 시 Gatekeeper 경고가 표시됩니다. 먼저 <code>SHA256SUMS-MacOs.txt</code>로 검증하세요. Apple Silicon(M1–M4)에서는 Rosetta 2가 필요합니다.</div></div>
+            <div class="hub-links">
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg" target="_blank" rel="noopener noreferrer">.dmg 다운로드 (6.5 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-MacOs.txt</a>
+                <a class="btn btn-ghost btn-sm" href="#macos-guide">설치 가이드</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/USAGE-MacOs.txt" target="_blank" rel="noopener noreferrer">USAGE-MacOs.txt</a>
+              </div>
+              <span class="hub-meta">Intel x86_64 · Apple Silicon (Rosetta 2) · macOS 10.13+ · Ad-hoc</span>
+            </div>
           </article>
         </div>
 
@@ -283,6 +291,97 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.pqsig
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.sigstore.json
 <span class="t-prompt">$</span> sha256sum -c --ignore-missing SHA256SUMS.txt</pre>
+        </div>
+
+        <div class="macos-guide-section reveal" id="macos-guide">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-warn">macOS 10.13+ · Ad-hoc DMG 가이드</span>
+            <h2>macOS 검증 및 설치 방법</h2>
+            <p class="lead">이 빌드는 Apple Developer ID와 공증 없이 ad-hoc 서명으로 패키징되어 첫 실행 시 macOS가 차단합니다. 먼저 SHA-256을 검증하고 아래 단계를 따르세요.</p>
+          </div>
+
+          <div class="macos-guide-grid">
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>1. 다운로드 무결성 검증(권장)</h3>
+              <p class="muted">DMG와 <code>SHA256SUMS-MacOs.txt</code>를 같은 폴더(예: Downloads)에 받은 뒤 터미널에서 검증합니다.</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>SHA256SUMS-MacOs.txt</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-sha-cmd" data-copied-label="복사됨!">복사</button>
+                </div>
+                <pre id="dl-macos-sha-cmd" class="terminal-code" data-copy-raw="curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg
+curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt
+shasum -a 256 -c SHA256SUMS-MacOs.txt"><span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg
+<span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt
+<span class="t-prompt">$</span> shasum -a 256 -c SHA256SUMS-MacOs.txt</pre>
+              </div>
+              <p class="muted">예상 출력: <code>KalderaShield_7.2.5_x64.dmg: OK</code>. <code>FAILED</code>가 나오면 설치하지 말고 다시 다운로드하세요.</p>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>2. DMG에서 설치</h3>
+              <ol class="macos-guide-list">
+                <li><code>KalderaShield_7.2.5_x64.dmg</code>를 두 번 클릭해 마운트합니다.</li>
+                <li><strong>KalderaShield</strong> 아이콘을 <strong>응용 프로그램(Applications)</strong> 폴더로 드래그합니다.</li>
+                <li>바탕화면의 디스크 아이콘을 우클릭하고 <strong>추출(Eject)</strong>을 선택합니다.</li>
+              </ol>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>4. Apple Silicon(Rosetta 2) 및 보안 참고</h3>
+              <p class="muted">이 패키지는 Intel(<code>x86_64</code>)용입니다. Apple Silicon(M1/M2/M3/M4)에서는 Rosetta 2가 필요합니다.</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Rosetta 2 (Apple Silicon)</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-rosetta-cmd" data-copied-label="복사됨!">복사</button>
+                </div>
+                <pre id="dl-macos-rosetta-cmd" class="terminal-code" data-copy-raw="softwareupdate --install-rosetta --agree-to-license"><span class="t-prompt">$</span> softwareupdate --install-rosetta --agree-to-license</pre>
+              </div>
+              <ul class="macos-guide-list">
+                <li><code>codesign -dv --verbose=2 /Applications/KalderaShield.app</code>에서 <code>Signature=adhoc</code>가 표시되며 <code>spctl --assess</code> 거부는 정상입니다.</li>
+                <li>SHA-256 검증은 무결성 확인용이며 Apple 공증을 대체하지 않습니다. macOS 서명 자동 업데이트는 아직 미지원으로 새 버전을 수동 설치·검증하세요.</li>
+                <li>추후 Apple Developer Program 가입 시 Developer ID 서명과 공증을 적용할 예정입니다.</li>
+              </ul>
+            </article>
+
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>3. 첫 실행(Gatekeeper 경고 통과)</h3>
+              <div class="macos-guide-grid">
+                <div>
+                  <h4>macOS 15(Sequoia) 이상</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    <li>응용 프로그램에서 <strong>KalderaShield</strong>를 열고 경고가 나타나면 <strong>완료(Done)</strong>를 누릅니다.</li>
+                <li><strong>시스템 설정 → 개인정보 보호 및 보안</strong>을 열고 <strong>보안</strong> 섹션으로 스크롤합니다.</li>
+                <li><strong>확인 없이 열기(Open Anyway)</strong>를 클릭하고 암호 또는 Touch ID로 인증한 뒤 다시 실행합니다.</li>
+                  </ol>
+                </div>
+                <div>
+                  <h4>macOS 14(Sonoma) 이하</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    <li>응용 프로그램에서 <strong>KalderaShield</strong>를 우클릭(또는 Control+클릭)하고 <strong>열기</strong>를 선택합니다.</li>
+                <li>경고 창에서 다시 <strong>열기</strong>를 클릭합니다.</li>
+                  </ol>
+                </div>
+              </div>
+              <h4>터미널 대안(격리 속성 제거)</h4>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Terminal · Gatekeeper / Quarantine</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-xattr-cmd" data-copied-label="복사됨!">복사</button>
+                </div>
+                <pre id="dl-macos-xattr-cmd" class="terminal-code" data-copy-raw="xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+open /Applications/KalderaShield.app"><span class="t-prompt">$</span> xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+<span class="t-prompt">$</span> open /Applications/KalderaShield.app</pre>
+              </div>
+              <p class="warn-note">“손상되어 열 수 없습니다” 메시지는 파일 손상이 아니라 격리 속성 때문이며, 위 명령으로 해결됩니다.</p>
+              <div class="btn-row">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/USAGE-MacOs.txt" target="_blank" rel="noopener noreferrer">USAGE-MacOs.txt</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KULLANIM-MacOs.txt" target="_blank" rel="noopener noreferrer">KULLANIM-MacOs.txt</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-MacOs.txt</a>
+                <a class="btn btn-ghost btn-sm" href="/ko/code-signing-policy.html">코드 서명 정책</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -317,6 +416,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome 웹 스토어 (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 공식 스토어 (AMO)</a></li>
             <li><a href="/ko/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/ko/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ko/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

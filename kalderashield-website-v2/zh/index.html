@@ -116,7 +116,7 @@
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Password Manager",
-      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 10.13+, Android",
       "softwareVersion": "7.2.5",
       "url": "https://kalderashield.com/zh/",
       "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
@@ -256,8 +256,8 @@
                 data-href-linux="/zh/download/#dl-linux"
                 data-os-android="下载 Android APK"
                 data-href-android="/zh/download/#dl-android"
-                data-os-macos="查看所有版本 (v7.2.5)"
-                data-href-macos="/zh/download/">
+                data-os-macos="下载 macOS 版"
+                data-href-macos="/zh/download/#dl-macos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
@@ -922,7 +922,7 @@
           <p class="lead">随附 SHA256SUMS.txt、ML-DSA-65 (.pqsig) 与 Cosign 证明。</p>
         </div>
 
-        <div class="hub-grid">
+        <div class="hub-grid hub-grid-2">
           <article class="hub-card hub-card-featured reveal">
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
             <a class="btn btn-primary btn-sm" href="/zh/download/#dl-linux">下载</a>
@@ -932,6 +932,13 @@
             <div class="btn-row">
               <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
               <a class="btn btn-secondary btn-sm" href="/zh/download/#dl-windows">下载</a>
+            </div>
+          </article>
+          <article class="hub-card reveal">
+            <div><span class="status-badge status-warn">AD-HOC · 未公证 DMG</span><h3 class="mt-md">macOS 10.13+ (Intel x64 · Rosetta 2)</h3><div class="warn-note mt-sm"><strong>Ad-hoc 本地签名（未公证）：</strong> 暂无 Apple Developer ID，首次启动时 Gatekeeper 会提示无法验证开发者。请先用 <code>SHA256SUMS-MacOs.txt</code> 校验。Apple Silicon（M1–M4）需安装 Rosetta 2。</div></div>
+            <div class="btn-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg" target="_blank" rel="noopener noreferrer">下载 .dmg (6.5 MB)</a>
+              <a class="btn btn-ghost btn-sm" href="/zh/download/#macos-guide">安装指南</a>
             </div>
           </article>
           <article class="hub-card hub-card-featured reveal">
@@ -1020,6 +1027,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome 应用店 (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 官方商店 (AMO)</a></li>
             <li><a href="/zh/download/#dl-linux">Linux 与 Windows</a></li>
+            <li><a href="/zh/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/zh/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

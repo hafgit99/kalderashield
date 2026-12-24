@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "Gatekeeper في macOS وتوقيع ad-hoc",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "توقيع ad-hoc (غير موثّق من Apple): لا يوجد توقيع Apple Developer ID بعد، لذلك سيعرض Gatekeeper تحذيرًا عند أول تشغيل. تحقّق أولًا من SHA256SUMS-MacOs.txt. يتطلب Rosetta 2 على معالجات Apple Silicon (M1–M4)."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "تدقيق أمني خارجي مستقل",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store (موصى به): موقّع من Microsoft بدون تنبيهات SmartScreen مع تحديثات تلقائية. ملفات GitHub المباشرة (.exe/.msi) غير موقّعة بـ Authenticode — تحقق عبر SHA256SUMS.txt و.pqsig.</div>
           </details>
           <details class="faq-item">
+            <summary>Gatekeeper في macOS وتوقيع ad-hoc</summary>
+            <div class="faq-answer">توقيع ad-hoc (غير موثّق من Apple): لا يوجد توقيع Apple Developer ID بعد، لذلك سيعرض Gatekeeper تحذيرًا عند أول تشغيل. تحقّق أولًا من SHA256SUMS-MacOs.txt. يتطلب Rosetta 2 على معالجات Apple Silicon (M1–M4).</div>
+          </details>
+          <details class="faq-item">
             <summary>تدقيق أمني خارجي مستقل</summary>
             <div class="faq-answer">الشفافية: لم يُستكمل تدقيق أمني خارجي مستقل بعد. لا يوجد تدقيق أمني خارجي مكتمل بعد؛ نموذج التهديد والكود المصدري و2,655 اختباراً وسياسة التوقيع متاحة للجميع.</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">متجر Chrome (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">متجر Firefox الرسمي (AMO)</a></li>
             <li><a href="/ar/download/#dl-linux">Linux وWindows</a></li>
+            <li><a href="/ar/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ar/download/#dl-android">ملف Android APK</a></li>
           </ul>
         </div>
