@@ -125,6 +125,7 @@ step('[1/10] JS syntax, inline styles, claim placeholders', () => {
     'i18n/locales.cjs',
     'i18n/locales-core.cjs',
     'i18n/locales-ext.cjs',
+    'i18n/macos-strings.cjs',
     'templates/layout.cjs',
     'templates/render-home.cjs',
     'templates/render-pages.cjs',

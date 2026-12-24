@@ -272,8 +272,23 @@ function renderDownload(lang) {
   const loc = LOCALES[lang] || LOCALES.en;
   const p = loc.pages.download;
   const h = loc.home;
+  const m = loc.macos;
+  const g = m.guide;
+  const ver = config.release.desktop;
+  const releaseBase = `https://github.com/hafgit99/kalderashield/releases/download/v${ver}`;
+  const macDmgFile = `KalderaShield_${ver}_x64.dmg`;
+  const macDmgUrl = `${releaseBase}/${macDmgFile}`;
+  const macSumsUrl = `${releaseBase}/SHA256SUMS-MacOs.txt`;
+  const macGuideUrl = `${releaseBase}/${m.guideFile}`;
+  const macNotesEnUrl = `${releaseBase}/USAGE-MacOs.txt`;
+  const macNotesTrUrl = `${releaseBase}/KULLANIM-MacOs.txt`;
 
-  const bodyHtml = `${pageHero(loc, loc.nav.download, `v${config.release.desktop} · Apache-2.0 · ML-DSA-65 + Cosign`, p.h1, p.lead)}
+  const macStep2Html = g.step2Items.map((item) => `<li>${item}</li>`).join('\n                ');
+  const macSequoiaHtml = g.step3SequoiaItems.map((item) => `<li>${item}</li>`).join('\n                ');
+  const macSonomaHtml = g.step3SonomaItems.map((item) => `<li>${item}</li>`).join('\n                ');
+  const macNotesHtml = g.step4Notes.map((item) => `<li>${item}</li>`).join('\n                ');
+
+  const bodyHtml = `${pageHero(loc, loc.nav.download, `v${ver} · Apache-2.0 · ML-DSA-65 + Cosign`, p.h1, p.lead)}
     <section class="section-band">
       <div class="wrap">
         <div class="hub-grid">
@@ -305,8 +320,16 @@ function renderDownload(lang) {
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Install from Chrome Web Store</a><span class="hub-meta">chromewebstore.google.com · Manifest V3</span></div>
           </article>
           <article class="hub-card reveal" id="dl-macos">
-            <div><span class="status-badge status-block">NOTARIZATION PENDING</span><h3 class="mt-md">macOS (Source Build)</h3><p class="muted mt-sm">Verified in CI; official DMG pending Apple notarization.</p></div>
-            <div class="hub-links"><a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">${h.ctaGithub}</a><span class="hub-meta">Tauri v2 · Apache-2.0</span></div>
+            <div><span class="status-badge status-warn">${m.badge}</span><h3 class="mt-md">${m.cardTitle}</h3><div class="warn-note mt-sm">${m.warn}</div></div>
+            <div class="hub-links">
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="${macDmgUrl}" target="_blank" rel="noopener noreferrer">${m.ctaDmg}</a>
+                <a class="btn btn-secondary btn-sm" href="${macSumsUrl}" target="_blank" rel="noopener noreferrer">${m.ctaChecksums}</a>
+                <a class="btn btn-ghost btn-sm" href="#macos-guide">${m.ctaGuide}</a>
+                <a class="btn btn-ghost btn-sm" href="${macGuideUrl}" target="_blank" rel="noopener noreferrer">${m.guideFile}</a>
+              </div>
+              <span class="hub-meta">${m.meta}</span>
+            </div>
           </article>
         </div>
 
@@ -323,6 +346,90 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.sigstore.json
 <span class="t-prompt">$</span> sha256sum -c --ignore-missing SHA256SUMS.txt</pre>
         </div>
+
+        <div class="macos-guide-section reveal" id="macos-guide">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-warn">${g.eyebrow}</span>
+            <h2>${g.h2}</h2>
+            <p class="lead">${g.lead}</p>
+          </div>
+
+          <div class="macos-guide-grid">
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>${g.step1Title}</h3>
+              <p class="muted">${g.step1Desc}</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>SHA256SUMS-MacOs.txt</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-sha-cmd" data-copied-label="${h.copiedBtn}">${h.copyBtn}</button>
+                </div>
+                <pre id="dl-macos-sha-cmd" class="terminal-code" data-copy-raw="curl -fsSLO ${macDmgUrl}
+curl -fsSLO ${macSumsUrl}
+shasum -a 256 -c SHA256SUMS-MacOs.txt"><span class="t-prompt">$</span> curl -fsSLO ${macDmgUrl}
+<span class="t-prompt">$</span> curl -fsSLO ${macSumsUrl}
+<span class="t-prompt">$</span> shasum -a 256 -c SHA256SUMS-MacOs.txt</pre>
+              </div>
+              <p class="muted">${g.step1Expected}</p>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>${g.step2Title}</h3>
+              <ol class="macos-guide-list">
+                ${macStep2Html}
+              </ol>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>${g.step4Title}</h3>
+              <p class="muted">${g.step4RosettaDesc}</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Rosetta 2 (Apple Silicon)</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-rosetta-cmd" data-copied-label="${h.copiedBtn}">${h.copyBtn}</button>
+                </div>
+                <pre id="dl-macos-rosetta-cmd" class="terminal-code" data-copy-raw="softwareupdate --install-rosetta --agree-to-license"><span class="t-prompt">$</span> softwareupdate --install-rosetta --agree-to-license</pre>
+              </div>
+              <ul class="macos-guide-list">
+                ${macNotesHtml}
+              </ul>
+            </article>
+
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>${g.step3Title}</h3>
+              <div class="macos-guide-grid">
+                <div>
+                  <h4>${g.step3SequoiaTitle}</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    ${macSequoiaHtml}
+                  </ol>
+                </div>
+                <div>
+                  <h4>${g.step3SonomaTitle}</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    ${macSonomaHtml}
+                  </ol>
+                </div>
+              </div>
+              <h4>${g.step3TermTitle}</h4>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Terminal · Gatekeeper / Quarantine</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-xattr-cmd" data-copied-label="${h.copiedBtn}">${h.copyBtn}</button>
+                </div>
+                <pre id="dl-macos-xattr-cmd" class="terminal-code" data-copy-raw="xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+open /Applications/KalderaShield.app"><span class="t-prompt">$</span> xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+<span class="t-prompt">$</span> open /Applications/KalderaShield.app</pre>
+              </div>
+              <p class="warn-note">${g.step3TermNote}</p>
+              <div class="btn-row">
+                <a class="btn btn-secondary btn-sm" href="${macNotesEnUrl}" target="_blank" rel="noopener noreferrer">${g.ctaNotesEn}</a>
+                <a class="btn btn-secondary btn-sm" href="${macNotesTrUrl}" target="_blank" rel="noopener noreferrer">${g.ctaNotesTr}</a>
+                <a class="btn btn-secondary btn-sm" href="${macSumsUrl}" target="_blank" rel="noopener noreferrer">${m.ctaChecksums}</a>
+                <a class="btn btn-ghost btn-sm" href="${localePath(loc.code, '/code-signing-policy.html')}">${g.ctaPolicy}</a>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
     </section>`;
 
@@ -330,7 +437,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
     '@type': 'SoftwareApplication',
     name: 'KalderaShield',
     applicationCategory: 'SecurityApplication',
-    operatingSystem: 'Windows 10, Windows 11, Linux, Android',
+    operatingSystem: 'Windows 10, Windows 11, Linux, macOS 10.13+, Android',
     softwareVersion: config.release.desktop,
     downloadUrl: 'https://apps.microsoft.com/detail/9P5HS0KS6JXH',
     license: 'https://www.apache.org/licenses/LICENSE-2.0',
@@ -348,6 +455,7 @@ function renderSss(lang) {
     { q: h.compRows[0][0], a: `${h.compRows[0][1]} — ${h.lead}` },
     { q: h.compRows[1][0], a: `${h.archLead}` },
     { q: 'Windows SmartScreen & Authenticode', a: stripHtmlTags(h.winWarn) },
+    { q: loc.macos.faqQuestion, a: stripHtmlTags(loc.macos.warn) },
     { q: h.compRows[9][0], a: `${h.auditPill}. ${h.transP}` },
     { q: h.compRows[3][0], a: `${h.tabPanels[1].p} ${h.tabPanels[1].pts.join(' · ')}` },
     { q: h.compRows[6][0], a: `${h.tabPanels[5].p} ${h.tabPanels[5].pts.join(' · ')}` },

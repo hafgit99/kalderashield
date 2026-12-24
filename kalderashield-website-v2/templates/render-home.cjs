@@ -132,7 +132,7 @@ ${ptsHtml}
       name: 'KalderaShield',
       applicationCategory: 'SecurityApplication',
       applicationSubCategory: 'Password Manager',
-      operatingSystem: 'Windows 10, Windows 11, Linux, Android',
+      operatingSystem: 'Windows 10, Windows 11, Linux, macOS 10.13+, Android',
       softwareVersion: config.release.desktop,
       url: `https://kalderashield.com${localePath(loc.code, '/')}`,
       downloadUrl: 'https://apps.microsoft.com/detail/9P5HS0KS6JXH',
@@ -192,7 +192,7 @@ ${ptsHtml}
                 data-os-android="${h.ctaOs.android}"
                 data-href-android="${dlHref}#dl-android"
                 data-os-macos="${h.ctaOs.mac}"
-                data-href-macos="${dlHref}">
+                data-href-macos="${dlHref}#dl-macos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
@@ -599,7 +599,7 @@ ${tracksHtml}
           <p class="lead">${h.dlLead}</p>
         </div>
 
-        <div class="hub-grid">
+        <div class="hub-grid hub-grid-2">
           <article class="hub-card hub-card-featured reveal">
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
             <a class="btn btn-primary btn-sm" href="${dlHref}#dl-linux">${loc.nav.download}</a>
@@ -609,6 +609,13 @@ ${tracksHtml}
             <div class="btn-row">
               <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">${h.ctaMsStore}</a>
               <a class="btn btn-secondary btn-sm" href="${dlHref}#dl-windows">${loc.nav.download}</a>
+            </div>
+          </article>
+          <article class="hub-card reveal">
+            <div><span class="status-badge status-warn">${loc.macos.badge}</span><h3 class="mt-md">${loc.macos.cardTitle}</h3><div class="warn-note mt-sm">${loc.macos.warn}</div></div>
+            <div class="btn-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v${config.release.desktop}/KalderaShield_${config.release.desktop}_x64.dmg" target="_blank" rel="noopener noreferrer">${loc.macos.ctaDmg}</a>
+              <a class="btn btn-ghost btn-sm" href="${dlHref}#macos-guide">${loc.macos.ctaGuide}</a>
             </div>
           </article>
           <article class="hub-card hub-card-featured reveal">

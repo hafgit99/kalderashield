@@ -171,6 +171,7 @@
   background: var(--bg-elevated);
   border: 1px solid var(--line-strong);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 22px;
 }
 
@@ -204,6 +205,7 @@
 
 .legal-card > div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -861,16 +863,24 @@
 }
 
 .status-badge {
+  display: inline-block;
+  max-width: 100%;
   padding: 3px 9px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .status-ok {
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.status-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
 }
 
 .status-block {
@@ -1339,6 +1349,68 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
+}
+
+.hub-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.warn-note code,
+.legal-card code,
+.macos-guide-card code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.macos-guide-section {
+  margin-top: 34px;
+  display: grid;
+  gap: 18px;
+}
+
+.macos-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.macos-guide-card {
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.macos-guide-card-wide {
+  grid-column: 1 / -1;
+}
+
+.macos-guide-card h3 {
+  font-size: 1.05rem;
+}
+
+.macos-guide-card h4 {
+  font-size: 0.92rem;
+  color: var(--text);
+  margin-top: 4px;
+}
+
+.macos-guide-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.macos-guide-card .terminal-card {
+  margin-top: 4px;
 }
 
 .hub-card {
@@ -1933,6 +2005,8 @@ body.lightbox-open {
 
 @media (max-width: 760px) {
   .hub-grid,
+  .hub-grid-2,
+  .macos-guide-grid,
   .lab-metrics,
   .footer-grid,
   .ext-gallery-pair,

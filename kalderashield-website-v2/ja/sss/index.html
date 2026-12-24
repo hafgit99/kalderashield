@@ -157,6 +157,14 @@
         },
         {
           "@type": "Question",
+          "name": "macOS Gatekeeper と Ad-hoc 署名",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ad-hoc 署名（Apple 未公証）： Developer ID 署名がないため、初回起動時に Gatekeeper の警告が表示されます。先に SHA256SUMS-MacOs.txt を検証してください。Apple Silicon（M1–M4）では Rosetta 2 が必要です。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "第三者独立監査",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -297,6 +305,10 @@
             <div class="faq-answer">Microsoft Store（推奨）： Microsoft 署名済みで SmartScreen 警告なし。GitHub 直接配布の .exe/.msi は Authenticode 未署名のため SHA256SUMS.txt と .pqsig で検証してください。</div>
           </details>
           <details class="faq-item">
+            <summary>macOS Gatekeeper と Ad-hoc 署名</summary>
+            <div class="faq-answer">Ad-hoc 署名（Apple 未公証）： Developer ID 署名がないため、初回起動時に Gatekeeper の警告が表示されます。先に SHA256SUMS-MacOs.txt を検証してください。Apple Silicon（M1–M4）では Rosetta 2 が必要です。</div>
+          </details>
+          <details class="faq-item">
             <summary>第三者独立監査</summary>
             <div class="faq-answer">透明性：独立第三者セキュリティ監査は未実施です. 独立第三者監査は未完了です。脅威モデル・ソースコード・2,655 件のテスト・署名ポリシーを全面公開しています。</div>
           </details>
@@ -344,6 +356,7 @@
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome ウェブストア (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 公式ストア (AMO)</a></li>
             <li><a href="/ja/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/ja/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ja/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

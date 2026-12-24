@@ -116,7 +116,7 @@
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
       "applicationSubCategory": "Password Manager",
-      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 10.13+, Android",
       "softwareVersion": "7.2.5",
       "url": "https://kalderashield.com/ja/",
       "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
@@ -256,8 +256,8 @@
                 data-href-linux="/ja/download/#dl-linux"
                 data-os-android="Android APK を入手"
                 data-href-android="/ja/download/#dl-android"
-                data-os-macos="リリース一覧 (v7.2.5)"
-                data-href-macos="/ja/download/">
+                data-os-macos="macOS 版を入手"
+                data-href-macos="/ja/download/#dl-macos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
@@ -922,7 +922,7 @@
           <p class="lead">SHA256SUMS.txt・ML-DSA-65 (.pqsig)・Cosign 証明付きで公開。</p>
         </div>
 
-        <div class="hub-grid">
+        <div class="hub-grid hub-grid-2">
           <article class="hub-card hub-card-featured reveal">
             <div><span class="status-badge status-ok">SIGNED</span><h3 class="mt-md">Linux Desktop</h3><p class="muted mt-sm">AppImage, DEB, RPM · Tauri .sig, Cosign &amp; ML-DSA-65 .pqsig.</p></div>
             <a class="btn btn-primary btn-sm" href="/ja/download/#dl-linux">ダウンロード</a>
@@ -932,6 +932,13 @@
             <div class="btn-row">
               <a class="btn btn-primary btn-sm" href="https://apps.microsoft.com/detail/9P5HS0KS6JXH" target="_blank" rel="noopener noreferrer">Microsoft Store</a>
               <a class="btn btn-secondary btn-sm" href="/ja/download/#dl-windows">ダウンロード</a>
+            </div>
+          </article>
+          <article class="hub-card reveal">
+            <div><span class="status-badge status-warn">AD-HOC・未公証 DMG</span><h3 class="mt-md">macOS 10.13+ (Intel x64・Rosetta 2)</h3><div class="warn-note mt-sm"><strong>Ad-hoc 署名（Apple 未公証）：</strong> Developer ID 署名がないため、初回起動時に Gatekeeper の警告が表示されます。先に <code>SHA256SUMS-MacOs.txt</code> を検証してください。Apple Silicon（M1–M4）では Rosetta 2 が必要です。</div></div>
+            <div class="btn-row">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg" target="_blank" rel="noopener noreferrer">.dmg をダウンロード (6.5 MB)</a>
+              <a class="btn btn-ghost btn-sm" href="/ja/download/#macos-guide">インストール手順</a>
             </div>
           </article>
           <article class="hub-card hub-card-featured reveal">
@@ -1020,6 +1027,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome ウェブストア (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox 公式ストア (AMO)</a></li>
             <li><a href="/ja/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/ja/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/ja/download/#dl-android">Android APK</a></li>
           </ul>
         </div>

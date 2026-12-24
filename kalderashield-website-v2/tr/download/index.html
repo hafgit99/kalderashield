@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>İndirme Merkezi (v7.2.5) — KalderaShield</title>
-  <meta name="description" content="Linux, Windows, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.">
+  <meta name="description" content="Linux, Windows, macOS, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.">
   <meta name="keywords" content="çevrimdışı şifre yöneticisi, yerel şifre yöneticisi, kuantum sonrası şifre yöneticisi, açık kaynak şifre yöneticisi, ML-KEM-768, ML-DSA-65, Argon2id, AES-256-GCM, passkey yöneticisi, sıfır telemetri, Apache-2.0, Firefox şifre eklentisi">
   <meta name="author" content="KalderaShield">
   <meta name="google-site-verification" content="_BA8QIWoVlKupE-o4ThLR3bc9r6hDZokszWw-plrXOI">
@@ -44,7 +44,7 @@
   <meta property="og:locale:alternate" content="zh_CN">
   <meta property="og:locale:alternate" content="ar_SA">
   <meta property="og:title" content="İndirme Merkezi (v7.2.5) — KalderaShield">
-  <meta property="og:description" content="Linux, Windows, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.">
+  <meta property="og:description" content="Linux, Windows, macOS, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.">
   <meta property="og:image" content="https://kalderashield.com/assets/images/og-card.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1280">
@@ -52,7 +52,7 @@
   <meta property="og:image:alt" content="İndirme Merkezi (v7.2.5) — KalderaShield">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="İndirme Merkezi (v7.2.5) — KalderaShield">
-  <meta name="twitter:description" content="Linux, Windows, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.">
+  <meta name="twitter:description" content="Linux, Windows, macOS, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.">
   <meta name="twitter:image" content="https://kalderashield.com/assets/images/og-card.jpg">
   <meta name="twitter:image:alt" content="İndirme Merkezi (v7.2.5) — KalderaShield">
   <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -101,7 +101,7 @@
       "@id": "https://kalderashield.com/tr/download/#webpage",
       "url": "https://kalderashield.com/tr/download/",
       "name": "İndirme Merkezi (v7.2.5) — KalderaShield",
-      "description": "Linux, Windows, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.",
+      "description": "Linux, Windows, macOS, Android APK ve resmi Firefox AMO eklentisi için indirme ve doğrulama merkezi.",
       "inLanguage": "tr",
       "isPartOf": {
         "@id": "https://kalderashield.com/#website"
@@ -131,7 +131,7 @@
       "@type": "SoftwareApplication",
       "name": "KalderaShield",
       "applicationCategory": "SecurityApplication",
-      "operatingSystem": "Windows 10, Windows 11, Linux, Android",
+      "operatingSystem": "Windows 10, Windows 11, Linux, macOS 10.13+, Android",
       "softwareVersion": "7.2.5",
       "downloadUrl": "https://apps.microsoft.com/detail/9P5HS0KS6JXH",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -266,8 +266,16 @@
             <div class="hub-links"><a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Install from Chrome Web Store</a><span class="hub-meta">chromewebstore.google.com · Manifest V3</span></div>
           </article>
           <article class="hub-card reveal" id="dl-macos">
-            <div><span class="status-badge status-block">NOTARIZATION PENDING</span><h3 class="mt-md">macOS (Source Build)</h3><p class="muted mt-sm">Verified in CI; official DMG pending Apple notarization.</p></div>
-            <div class="hub-links"><a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield" target="_blank" rel="noopener noreferrer">GitHub’da İncele</a><span class="hub-meta">Tauri v2 · Apache-2.0</span></div>
+            <div><span class="status-badge status-warn">AD-HOC · NOTARİZE EDİLMEMİŞ</span><h3 class="mt-md">macOS 10.13+ (Intel x64 · Rosetta 2)</h3><div class="warn-note mt-sm"><strong>Ad-hoc imzalı (notarize edilmemiş):</strong> Henüz Apple Developer ID imzası yoktur; ilk açılışta macOS Gatekeeper “geliştirici doğrulanamadı” uyarısı gösterir. Önce <code>SHA256SUMS-MacOs.txt</code> ile doğrulayın, ardından aşağıdaki adımları izleyin. Apple Silicon (M1–M4) için Rosetta 2 gerekir.</div></div>
+            <div class="hub-links">
+              <div class="btn-row">
+                <a class="btn btn-primary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg" target="_blank" rel="noopener noreferrer">.dmg İndir (6.5 MB)</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-MacOs.txt</a>
+                <a class="btn btn-ghost btn-sm" href="#macos-guide">Kurulum Rehberi</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KULLANIM-MacOs.txt" target="_blank" rel="noopener noreferrer">KULLANIM-MacOs.txt</a>
+              </div>
+              <span class="hub-meta">Intel x86_64 · Apple Silicon (Rosetta 2) · macOS 10.13+ · Ad-hoc</span>
+            </div>
           </article>
         </div>
 
@@ -283,6 +291,97 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.pqsig
 <span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/latest/download/SHA256SUMS.txt.sigstore.json
 <span class="t-prompt">$</span> sha256sum -c --ignore-missing SHA256SUMS.txt</pre>
+        </div>
+
+        <div class="macos-guide-section reveal" id="macos-guide">
+          <div class="section-head">
+            <span class="eyebrow eyebrow-warn">macOS 10.13+ · Ad-hoc DMG Rehberi</span>
+            <h2>macOS Üzerinde Doğrulama ve Kurulum</h2>
+            <p class="lead">Bu sürüm Apple Developer ID veya notarization olmadan ad-hoc (yerel) imzayla paketlendiği için macOS ilk açılışı varsayılan olarak engeller. Önce SHA-256 özetini doğrulayın ve aşağıdaki adımları izleyin.</p>
+          </div>
+
+          <div class="macos-guide-grid">
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>1. İndirme Bütünlüğünü Doğrulama (Önerilir)</h3>
+              <p class="muted">DMG dosyasını ve <code>SHA256SUMS-MacOs.txt</code> dosyasını aynı klasöre (örn. İndirilenler) indirin ve açmadan önce Terminalde doğrulayın.</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>SHA256SUMS-MacOs.txt</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-sha-cmd" data-copied-label="Kopyalandı!">Komutu Kopyala</button>
+                </div>
+                <pre id="dl-macos-sha-cmd" class="terminal-code" data-copy-raw="curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg
+curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt
+shasum -a 256 -c SHA256SUMS-MacOs.txt"><span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KalderaShield_7.2.5_x64.dmg
+<span class="t-prompt">$</span> curl -fsSLO https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt
+<span class="t-prompt">$</span> shasum -a 256 -c SHA256SUMS-MacOs.txt</pre>
+              </div>
+              <p class="muted">Beklenen çıktı: <code>KalderaShield_7.2.5_x64.dmg: OK</code>. <code>FAILED</code> görürseniz dosyayı kurmayın ve yeniden indirin.</p>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>2. DMG Dosyasından Kurulum</h3>
+              <ol class="macos-guide-list">
+                <li>Disk görüntüsünü bağlamak için <code>KalderaShield_7.2.5_x64.dmg</code> dosyasına çift tıklayın.</li>
+                <li><strong>KalderaShield</strong> simgesini <strong>Applications (Uygulamalar)</strong> klasörüne sürükleyin.</li>
+                <li>Masaüstündeki KalderaShield disk simgesine sağ tıklayıp <strong>Eject (Çıkar)</strong> seçin.</li>
+              </ol>
+            </article>
+
+            <article class="macos-guide-card">
+              <h3>4. Apple Silicon (Rosetta 2) ve Güvenlik Notları</h3>
+              <p class="muted">Bu paket Intel (<code>x86_64</code>) mimarisi içindir. Apple Silicon (M1/M2/M3/M4) Mac’lerde ilk açılışta Rosetta 2 istenir veya Terminalden kurulabilir:</p>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Rosetta 2 (Apple Silicon)</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-rosetta-cmd" data-copied-label="Kopyalandı!">Komutu Kopyala</button>
+                </div>
+                <pre id="dl-macos-rosetta-cmd" class="terminal-code" data-copy-raw="softwareupdate --install-rosetta --agree-to-license"><span class="t-prompt">$</span> softwareupdate --install-rosetta --agree-to-license</pre>
+              </div>
+              <ul class="macos-guide-list">
+                <li><code>codesign -dv --verbose=2 /Applications/KalderaShield.app</code> çıktısında <code>Signature=adhoc</code> görünür; <code>spctl --assess</code> komutunun reddetmesi beklenen bir durumdur.</li>
+                <li>SHA-256 doğrulaması dosya bütünlüğünü kontrol eder, Apple notarization yerine geçmez. macOS sürümünde otomatik güncelleme imzası henüz etkin değildir; yeni sürümleri manuel indirip doğrulayın.</li>
+                <li>İleride Apple Developer Program üyeliği alındığında paketler Developer ID ile imzalanıp notarize edilecektir.</li>
+              </ul>
+            </article>
+
+            <article class="macos-guide-card macos-guide-card-wide">
+              <h3>3. İlk Açılış (Gatekeeper Uyarısını Geçme)</h3>
+              <div class="macos-guide-grid">
+                <div>
+                  <h4>macOS 15 (Sequoia) ve sonrası</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    <li>Applications klasöründe <strong>KalderaShield</strong> uygulamasına çift tıklayın; uyarı çıkınca <strong>Done (Bitti)</strong> deyin.</li>
+                <li><strong>Sistem Ayarları → Gizlilik ve Güvenlik</strong> bölümünü açın ve <strong>Güvenlik</strong> alanına kaydırın.</li>
+                <li>KalderaShield uyarısının yanındaki <strong>Yine de Aç (Open Anyway)</strong> düğmesine tıklayın, parola veya Touch ID ile onaylayın ve yeniden açın.</li>
+                  </ol>
+                </div>
+                <div>
+                  <h4>macOS 14 (Sonoma) ve öncesi</h4>
+                  <ol class="macos-guide-list mt-sm">
+                    <li>Applications klasöründe <strong>KalderaShield</strong> simgesine sağ tıklayın (veya Control-click) ve <strong>Aç (Open)</strong> seçin.</li>
+                <li>Uyarı penceresinde tekrar <strong>Aç</strong> düğmesine tıklayın.</li>
+                  </ol>
+                </div>
+              </div>
+              <h4>Terminal alternatifi (karantina etiketini kaldırır)</h4>
+              <div class="terminal-card">
+                <div class="terminal-head">
+                  <span>Terminal · Gatekeeper / Quarantine</span>
+                  <button type="button" class="terminal-copy" data-copy-target="dl-macos-xattr-cmd" data-copied-label="Kopyalandı!">Komutu Kopyala</button>
+                </div>
+                <pre id="dl-macos-xattr-cmd" class="terminal-code" data-copy-raw="xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+open /Applications/KalderaShield.app"><span class="t-prompt">$</span> xattr -dr com.apple.quarantine /Applications/KalderaShield.app
+<span class="t-prompt">$</span> open /Applications/KalderaShield.app</pre>
+              </div>
+              <p class="warn-note">“KalderaShield hasar görmüş ve açılamıyor” uyarısı alırsanız dosya gerçekten bozuk değildir; karantina etiketi bu mesaja yol açar ve yukarıdaki komut sorunu çözer.</p>
+              <div class="btn-row">
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/USAGE-MacOs.txt" target="_blank" rel="noopener noreferrer">USAGE-MacOs.txt</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/KULLANIM-MacOs.txt" target="_blank" rel="noopener noreferrer">KULLANIM-MacOs.txt</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hafgit99/kalderashield/releases/download/v7.2.5/SHA256SUMS-MacOs.txt" target="_blank" rel="noopener noreferrer">SHA256SUMS-MacOs.txt</a>
+                <a class="btn btn-ghost btn-sm" href="/tr/code-signing-policy.html">Kod İmzalama Politikası</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -317,6 +416,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
             <li><a href="https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk" target="_blank" rel="noopener noreferrer">Chrome Web Mağazası (Chrome · Brave · Edge)</a></li>
             <li><a href="https://addons.mozilla.org/firefox/addon/kalderashield-extension/" target="_blank" rel="noopener noreferrer">Firefox Resmi Mağaza (AMO)</a></li>
             <li><a href="/tr/download/#dl-linux">Linux & Windows</a></li>
+            <li><a href="/tr/download/#dl-macos">macOS (.dmg)</a></li>
             <li><a href="/tr/download/#dl-android">Android APK</a></li>
           </ul>
         </div>
