@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Quais tipos e tamanhos de arquivo posso anexar aos cartões?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada cartão aceita anexos criptografados localmente de até 250 MB em qualquer formato (PDF, imagens, TXT/JSON, chaves SSH/PEM, ZIP, vídeo…). Cada arquivo recebe subchave HKDF-SHA256 derivada de Argon2id, AES-256-GCM com IV de 96 bits e vínculo AAD v1, com 0 B/s na nuvem."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Auditoria externa independente",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper e assinatura ad-hoc</summary>
             <div class="faq-answer">Assinado ad-hoc (não notarizado): Ainda sem Apple Developer ID; o Gatekeeper exibe aviso na primeira abertura. Verifique SHA256SUMS-MacOs.txt primeiro. Requer Rosetta 2 em Apple Silicon (M1–M4).</div>
+          </details>
+          <details class="faq-item">
+            <summary>Quais tipos e tamanhos de arquivo posso anexar aos cartões?</summary>
+            <div class="faq-answer">Cada cartão aceita anexos criptografados localmente de até 250 MB em qualquer formato (PDF, imagens, TXT/JSON, chaves SSH/PEM, ZIP, vídeo…). Cada arquivo recebe subchave HKDF-SHA256 derivada de Argon2id, AES-256-GCM com IV de 96 bits e vínculo AAD v1, com 0 B/s na nuvem.</div>
           </details>
           <details class="faq-item">
             <summary>Auditoria externa independente</summary>

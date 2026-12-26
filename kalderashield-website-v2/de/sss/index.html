@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Welche Dateitypen und Größen kann ich an Passwortkarten anhängen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Jede Passwortkarte unterstützt lokale verschlüsselte Anhänge bis 250 MB in jedem Format (PDF, Bilder, TXT/JSON, SSH/PEM-Schlüssel, ZIP, Video usw.). Jede Datei erhält einen eigenen HKDF-SHA256-Unterschlüssel, wird mit AES-256-GCM und 96-Bit-CSPRNG-IV verschlüsselt und per AAD v1 fest an den Eintrag gebunden — mit 0 B/s Cloud-Upload."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Unabhängiges 3rd-Party-Audit",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper & Ad-hoc-Signatur</summary>
             <div class="faq-answer">Ad-hoc-signiert (nicht notarisiert): Noch ohne Apple Developer ID; macOS Gatekeeper zeigt beim ersten Start eine Warnung („Entwickler kann nicht verifiziert werden“). Zuerst mit SHA256SUMS-MacOs.txt prüfen. Für Apple Silicon (M1–M4) ist Rosetta 2 erforderlich.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Welche Dateitypen und Größen kann ich an Passwortkarten anhängen?</summary>
+            <div class="faq-answer">Jede Passwortkarte unterstützt lokale verschlüsselte Anhänge bis 250 MB in jedem Format (PDF, Bilder, TXT/JSON, SSH/PEM-Schlüssel, ZIP, Video usw.). Jede Datei erhält einen eigenen HKDF-SHA256-Unterschlüssel, wird mit AES-256-GCM und 96-Bit-CSPRNG-IV verschlüsselt und per AAD v1 fest an den Eintrag gebunden — mit 0 B/s Cloud-Upload.</div>
           </details>
           <details class="faq-item">
             <summary>Unabhängiges 3rd-Party-Audit</summary>

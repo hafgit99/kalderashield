@@ -132,6 +132,7 @@
         "NIST FIPS 204 ML-DSA-65 post-quantum release signature verification",
         "Official Chrome Web Store (Chrome, Brave, Edge) & Mozilla Add-ons (AMO) browser extensions with PSL eTLD+1 anti-phishing",
         "WebAuthn / FIDO2 Passkeys and RFC 6238 TOTP authenticator",
+        "Up to 250 MB per-item local encrypted file attachments (PDF, images, TXT, keys, ZIP) with HKDF-SHA256, AES-256-GCM, and AAD v1",
         "24-word BIP-39 Emergency Recovery Kit and offline LAN/QR sync"
       ],
       "offers": {
@@ -683,6 +684,311 @@
       </div>
     </section>
 
+    <section class="section-band section-band-fv" id="encrypted-files">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">암호화 파일 금고 · 카드당 최대 250 MB</span>
+          <h2>PDF, 이미지, 키, 아카이브를 비밀번호 카드에 바로 첨부하세요</h2>
+          <p class="lead">최대 250 MB의 민감한 문서를 관련 로그인 정보 옆에 로컬로 저장하세요. 파일별 고유 키로 암호화되며 클라우드 비용은 0원입니다.</p>
+        </div>
+
+        <div class="filevault-shell reveal" data-file-vault data-active-file="pdf">
+          <div class="fv-left">
+            <div class="fv-stage" role="img" aria-label="HKDF-SHA256 및 AES-256-GCM 로컬 암호화 파일 금고의 인터랙티브 3D 미리보기">
+              <div class="fv-stage-hud" aria-hidden="true">
+                <span class="fv-hud-pill"><span class="live-dot"></span><span>클라우드 트래픽: <strong class="mono">0 B/s</strong></span></span>
+                <span class="fv-hud-pill fv-hud-limit">카드당 최대: <strong class="mono">250 MB</strong></span>
+              </div>
+
+              <div class="fv-scene">
+                <div class="fv-layer-cards">
+                <div class="fv-chip fv-chip-pdf" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+                  <span class="fv-chip-ext">PDF</span>
+                  <span class="fv-chip-size mono">4.2 MB</span>
+                </div>
+                <div class="fv-chip fv-chip-img" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+                  <span class="fv-chip-ext">PNG</span>
+                  <span class="fv-chip-size mono">8.6 MB</span>
+                </div>
+                <div class="fv-chip fv-chip-key" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg></span>
+                  <span class="fv-chip-ext">KEY</span>
+                  <span class="fv-chip-size mono">3 KB</span>
+                </div>
+                <div class="fv-chip fv-chip-txt" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg></span>
+                  <span class="fv-chip-ext">TXT</span>
+                  <span class="fv-chip-size mono">48 KB</span>
+                </div>
+                <div class="fv-chip fv-chip-zip" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span>
+                  <span class="fv-chip-ext">ZIP</span>
+                  <span class="fv-chip-size mono">184 MB</span>
+                </div>
+                </div>
+
+                <div class="fv-layer-prism" aria-hidden="true">
+                  <div class="fv-prism-ring">
+                    <span class="fv-prism-label mono">HKDF-SHA256</span>
+                    <span class="fv-prism-sub mono">AES-256-GCM · AAD v1</span>
+                  </div>
+                  <div class="fv-beam"></div>
+                </div>
+
+                <div class="fv-layer-core" aria-hidden="true">
+                  <div class="fv-core-lock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                  <span class="fv-core-title">봉인된 로컬 금고</span>
+                  <span class="fv-core-sub mono">AES-256-GCM · HKDF-SHA256 · AAD v1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fv-selector-wrap">
+              <span class="fv-selector-label">파일 유형별 암호화 미리보기</span>
+              <div class="fv-selector" role="tablist" aria-label="파일 유형별 암호화 미리보기">
+              <button
+                type="button"
+                class="fv-pill fv-pill-pdf"
+                role="tab"
+                id="home-fv-tab-pdf"
+                data-fv-select="pdf"
+                aria-selected="true"
+                aria-controls="home-fv-panel-pdf"
+                tabindex="0">
+                <span class="fv-pill-ext">PDF</span>
+                <span class="fv-pill-size mono">4.2 MB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-img"
+                role="tab"
+                id="home-fv-tab-img"
+                data-fv-select="img"
+                aria-selected="false"
+                aria-controls="home-fv-panel-img"
+                tabindex="-1">
+                <span class="fv-pill-ext">PNG</span>
+                <span class="fv-pill-size mono">8.6 MB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-key"
+                role="tab"
+                id="home-fv-tab-key"
+                data-fv-select="key"
+                aria-selected="false"
+                aria-controls="home-fv-panel-key"
+                tabindex="-1">
+                <span class="fv-pill-ext">KEY</span>
+                <span class="fv-pill-size mono">3 KB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-txt"
+                role="tab"
+                id="home-fv-tab-txt"
+                data-fv-select="txt"
+                aria-selected="false"
+                aria-controls="home-fv-panel-txt"
+                tabindex="-1">
+                <span class="fv-pill-ext">TXT</span>
+                <span class="fv-pill-size mono">48 KB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-zip"
+                role="tab"
+                id="home-fv-tab-zip"
+                data-fv-select="zip"
+                aria-selected="false"
+                aria-controls="home-fv-panel-zip"
+                tabindex="-1">
+                <span class="fv-pill-ext">ZIP</span>
+                <span class="fv-pill-size mono">184 MB</span>
+              </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fv-right">
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="home-fv-panel-pdf"
+              aria-labelledby="home-fv-tab-pdf">
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-pdf">PDF</span>
+                  <strong class="fv-file-name mono">passport-scan.pdf</strong>
+                </div>
+                <span class="fv-file-size mono">4.2 MB</span>
+              </div>
+              <p class="fv-usecase muted">신분증 스캔, 세무 서류, 계약서 및 복구용 PDF.</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 카드 한도</span>
+                  <span class="mono">4.2 MB / 250 MB (1.7%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-xs fv-fill-pdf"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>파생 하위 키</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-pdf-01")</dd></div>
+                <div><dt>암호화</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 바인딩</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-pdf-01</dd></div>
+                <div><dt>클라우드 업로드</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="home-fv-panel-img"
+              aria-labelledby="home-fv-tab-img" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-img">PNG</span>
+                  <strong class="fv-file-name mono">recovery-qr.png</strong>
+                </div>
+                <span class="fv-file-size mono">8.6 MB</span>
+              </div>
+              <p class="fv-usecase muted">2FA 백업 QR 스크린샷, 카드 사진 및 영수증.</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 카드 한도</span>
+                  <span class="mono">8.6 MB / 250 MB (3.4%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-sm fv-fill-img"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>파생 하위 키</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-img-02")</dd></div>
+                <div><dt>암호화</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 바인딩</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-img-02</dd></div>
+                <div><dt>클라우드 업로드</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="home-fv-panel-key"
+              aria-labelledby="home-fv-tab-key" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-key">KEY</span>
+                  <strong class="fv-file-name mono">ssh_ed25519.key</strong>
+                </div>
+                <span class="fv-file-size mono">3 KB</span>
+              </div>
+              <p class="fv-usecase muted">SSH 개인 키, TLS 인증서, PGP 내보내기 및 PEM 토큰.</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 카드 한도</span>
+                  <span class="mono">3 KB / 250 MB (<1%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-xs fv-fill-key"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>파생 하위 키</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-key-03")</dd></div>
+                <div><dt>암호화</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 바인딩</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-key-03</dd></div>
+                <div><dt>클라우드 업로드</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="home-fv-panel-txt"
+              aria-labelledby="home-fv-tab-txt" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-txt">TXT</span>
+                  <strong class="fv-file-name mono">contract-notes.txt</strong>
+                </div>
+                <span class="fv-file-size mono">48 KB</span>
+              </div>
+              <p class="fv-usecase muted">라이선스 파일, 복구 코드 목록, API 설정 및 메모.</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 카드 한도</span>
+                  <span class="mono">48 KB / 250 MB (<1%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-xs fv-fill-txt"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>파생 하위 키</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-txt-04")</dd></div>
+                <div><dt>암호화</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 바인딩</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-txt-04</dd></div>
+                <div><dt>클라우드 업로드</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="home-fv-panel-zip"
+              aria-labelledby="home-fv-tab-zip" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-zip">ZIP</span>
+                  <strong class="fv-file-name mono">tax-archive.zip</strong>
+                </div>
+                <span class="fv-file-size mono">184 MB</span>
+              </div>
+              <p class="fv-usecase muted">대용량 압축 파일, 암호화 백업 묶음 또는 영상 파일.</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 카드 한도</span>
+                  <span class="mono">184 MB / 250 MB (73.6%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-lg fv-fill-zip"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>파생 하위 키</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-zip-05")</dd></div>
+                <div><dt>암호화</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 바인딩</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-zip-05</dd></div>
+                <div><dt>클라우드 업로드</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>카드당 최대 250 MB:</strong> PDF, 사진, TXT/JSON, SSH/PEM 키, ZIP 아카이브, 영상 등 모든 파일 확장자를 지원합니다.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>파일별 고유 하위 키:</strong> 활성 Argon2id 금고 키에서 <code>HKDF-SHA256</code>으로 파생하며 마스터 비밀번호 문자열을 메모리에 재구성하지 않습니다.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>인증 암호화 및 위변조 방지:</strong> 고유 96-bit CSPRNG IV 기반 <code>AES-256-GCM</code>과 <code>AAD v1</code>으로 각 파일을 해당 카드에 결합합니다.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>100% 로컬 및 백업 통합:</strong> <code>0 B/s</code> 클라우드 트래픽, 유료 용량 제한 없음, 암호화 <code>.KalderaShield</code> 백업에 포함됩니다.</span>
+              </li>
+            </ul>
+
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="/ko/download/">KalderaShield 다운로드</a>
+              <a class="btn btn-secondary btn-sm" href="/ko/guvenlik/">암호화 구조 보기</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-band" id="architecture">
       <div class="wrap">
         <div class="section-head reveal">
@@ -878,6 +1184,12 @@
                     <td class="col-ks"><span class="cell-badge cell-partial">아직 미완료 (범위 공개)</span></td>
                     <td><span class="cell-badge cell-no">대체로 보유</span></td>
                     <td><span class="cell-badge cell-partial">상이함</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">암호화 파일 첨부</th>
+                    <td class="col-ks"><span class="cell-badge cell-yes">무료 · 250 MB / 카드 (AES-256-GCM)</span></td>
+                    <td><span class="cell-badge cell-no">유료 플랜 / 용량 제한</span></td>
+                    <td><span class="cell-badge cell-partial">제한적 / 플러그인</span></td>
                   </tr>
               </tbody>
             </table>

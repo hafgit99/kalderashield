@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Which file types and sizes can I attach to password cards?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every password card supports local encrypted attachments up to 250 MB in any format (PDF, images, TXT/JSON, SSH/PEM keys, ZIP archives, video, and more). Each file gets its own HKDF-SHA256 subkey derived from the Argon2id vault key, is encrypted with AES-256-GCM and a 96-bit CSPRNG IV, and is cryptographically bound to its record via AAD v1 — with 0 B/s cloud upload and no paid storage quota."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Independent 3rd-Party Audit",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper & Ad-hoc Signing</summary>
             <div class="faq-answer">Ad-hoc signed (not notarized): No Apple Developer ID signature yet, so macOS Gatekeeper shows a “developer cannot be verified” warning on first launch. Verify SHA256SUMS-MacOs.txt first, then follow the guide below. On Apple Silicon (M1–M4), Rosetta 2 is required.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Which file types and sizes can I attach to password cards?</summary>
+            <div class="faq-answer">Every password card supports local encrypted attachments up to 250 MB in any format (PDF, images, TXT/JSON, SSH/PEM keys, ZIP archives, video, and more). Each file gets its own HKDF-SHA256 subkey derived from the Argon2id vault key, is encrypted with AES-256-GCM and a 96-bit CSPRNG IV, and is cryptographically bound to its record via AAD v1 — with 0 B/s cloud upload and no paid storage quota.</div>
           </details>
           <details class="faq-item">
             <summary>Independent 3rd-Party Audit</summary>

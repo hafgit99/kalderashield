@@ -3,6 +3,7 @@
 const { LOCALES_CORE } = require('./locales-core.cjs');
 const { LOCALES_EXT } = require('./locales-ext.cjs');
 const { MACOS_STRINGS } = require('./macos-strings.cjs');
+const { ATTACHMENTS_STRINGS } = require('./attachments-strings.cjs');
 
 /**
  * Global default locale is English ('en') at root '/'.
@@ -143,6 +144,11 @@ for (const code of LOCALE_ORDER) {
     labEntropyNote: LAB_STRINGS[code].note,
   };
   LOCALES[code].macos = MACOS_STRINGS[code];
+  LOCALES[code].attachments = ATTACHMENTS_STRINGS[code];
+  LOCALES[code].home.compRows = [
+    ...LOCALES[code].home.compRows,
+    ATTACHMENTS_STRINGS[code].compRow,
+  ];
 }
 
 function localePath(code, relPath) {

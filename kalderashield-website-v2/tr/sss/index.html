@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Şifre kartlarına hangi dosya türlerini ve en fazla kaç MB ekleyebilirim?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Her şifre kartına 250 MB sınırına kadar herhangi bir uzantıda (PDF, görsel, TXT/JSON, SSH/PEM anahtar, ZIP arşivi, video vb.) şifreli dosya ekleyebilirsiniz. Her dosya Argon2id kasa anahtarından HKDF-SHA256 ile türetilen ayrı bir anahtarla, 96-bit CSPRNG IV ve AES-256-GCM kullanarak şifrelenir ve AAD v1 ile ilgili karta kriptografik olarak bağlanır. Buluta yükleme yapılmaz (0 B/s) ve ücretli depolama kotası yoktur."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Bağımsız 3. Taraf Denetim",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper & Ad-hoc İmzalama</summary>
             <div class="faq-answer">Ad-hoc imzalı (notarize edilmemiş): Henüz Apple Developer ID imzası yoktur; ilk açılışta macOS Gatekeeper “geliştirici doğrulanamadı” uyarısı gösterir. Önce SHA256SUMS-MacOs.txt ile doğrulayın, ardından aşağıdaki adımları izleyin. Apple Silicon (M1–M4) için Rosetta 2 gerekir.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Şifre kartlarına hangi dosya türlerini ve en fazla kaç MB ekleyebilirim?</summary>
+            <div class="faq-answer">Her şifre kartına 250 MB sınırına kadar herhangi bir uzantıda (PDF, görsel, TXT/JSON, SSH/PEM anahtar, ZIP arşivi, video vb.) şifreli dosya ekleyebilirsiniz. Her dosya Argon2id kasa anahtarından HKDF-SHA256 ile türetilen ayrı bir anahtarla, 96-bit CSPRNG IV ve AES-256-GCM kullanarak şifrelenir ve AAD v1 ile ilgili karta kriptografik olarak bağlanır. Buluta yükleme yapılmaz (0 B/s) ve ücretli depolama kotası yoktur.</div>
           </details>
           <details class="faq-item">
             <summary>Bağımsız 3. Taraf Denetim</summary>

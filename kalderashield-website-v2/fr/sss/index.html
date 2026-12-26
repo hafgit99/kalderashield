@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Quels types de fichiers et jusqu’à quelle taille puis-je joindre ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chaque fiche accepte des pièces jointes chiffrées localement jusqu’à 250 Mo dans tout format (PDF, images, TXT/JSON, clés SSH/PEM, ZIP, vidéo…). Chaque fichier utilise une sous-clé HKDF-SHA256 dérivée de la clé Argon2id, un chiffrement AES-256-GCM avec IV 96 bits et une liaison AAD v1, sans aucun envoi cloud (0 B/s)."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Audit indépendant tiers",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper et signature ad-hoc</summary>
             <div class="faq-answer">Signature ad-hoc (non notarié) : Pas encore d’Apple Developer ID ; Gatekeeper affiche « développeur non vérifié » au premier lancement. Vérifiez SHA256SUMS-MacOs.txt d’abord. Rosetta 2 est requis sur Apple Silicon (M1–M4).</div>
+          </details>
+          <details class="faq-item">
+            <summary>Quels types de fichiers et jusqu’à quelle taille puis-je joindre ?</summary>
+            <div class="faq-answer">Chaque fiche accepte des pièces jointes chiffrées localement jusqu’à 250 Mo dans tout format (PDF, images, TXT/JSON, clés SSH/PEM, ZIP, vidéo…). Chaque fichier utilise une sous-clé HKDF-SHA256 dérivée de la clé Argon2id, un chiffrement AES-256-GCM avec IV 96 bits et une liaison AAD v1, sans aucun envoi cloud (0 B/s).</div>
           </details>
           <details class="faq-item">
             <summary>Audit indépendant tiers</summary>

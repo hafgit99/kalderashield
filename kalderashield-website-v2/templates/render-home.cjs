@@ -7,6 +7,7 @@
 
 const { LOCALES, LOCALE_ORDER, localePath } = require('../i18n/locales.cjs');
 const { config, formatCount } = require('../scripts/site-config.cjs');
+const { renderAttachmentsSection } = require('./render-attachments-3d.cjs');
 
 const SUBTITLE_LABELS = {
   tr: 'Türkçe', en: 'English', de: 'Deutsch', fr: 'Français',
@@ -148,6 +149,7 @@ ${ptsHtml}
         'NIST FIPS 204 ML-DSA-65 post-quantum release signature verification',
         'Official Chrome Web Store (Chrome, Brave, Edge) & Mozilla Add-ons (AMO) browser extensions with PSL eTLD+1 anti-phishing',
         'WebAuthn / FIDO2 Passkeys and RFC 6238 TOTP authenticator',
+        'Up to 250 MB per-item local encrypted file attachments (PDF, images, TXT, keys, ZIP) with HKDF-SHA256, AES-256-GCM, and AAD v1',
         '24-word BIP-39 Emergency Recovery Kit and offline LAN/QR sync',
       ],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -429,6 +431,8 @@ ${panelsHtml}
         </div>
       </div>
     </section>
+
+${renderAttachmentsSection(loc, { idPrefix: 'home', sectionClass: 'section-band section-band-fv' })}
 
     <section class="section-band" id="architecture">
       <div class="wrap">

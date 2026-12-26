@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Quali tipi e dimensioni di file posso allegare alle schede?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ogni scheda supporta allegati cifrati in locale fino a 250 MB in qualsiasi formato (PDF, immagini, TXT/JSON, chiavi SSH/PEM, ZIP, video…). Ogni file usa una sottochiave HKDF-SHA256 derivata da Argon2id, AES-256-GCM con IV a 96 bit e vincolo AAD v1, con 0 B/s di traffico cloud."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Audit indipendente di terze parti",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper e firma ad-hoc</summary>
             <div class="faq-answer">Firmato ad-hoc (non notarizzato): Nessun Apple Developer ID; Gatekeeper mostra un avviso al primo avvio. Verifica prima SHA256SUMS-MacOs.txt. Su Apple Silicon (M1–M4) serve Rosetta 2.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Quali tipi e dimensioni di file posso allegare alle schede?</summary>
+            <div class="faq-answer">Ogni scheda supporta allegati cifrati in locale fino a 250 MB in qualsiasi formato (PDF, immagini, TXT/JSON, chiavi SSH/PEM, ZIP, video…). Ogni file usa una sottochiave HKDF-SHA256 derivata da Argon2id, AES-256-GCM con IV a 96 bit e vincolo AAD v1, con 0 B/s di traffico cloud.</div>
           </details>
           <details class="faq-item">
             <summary>Audit indipendente di terze parti</summary>

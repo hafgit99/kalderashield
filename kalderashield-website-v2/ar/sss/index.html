@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "ما أنواع وأحجام الملفات التي يمكن إرفاقها ببطاقات المرور؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تدعم كل بطاقة إرفاق ملفات مشفّرة محليًا حتى 250 MB بأي صيغة (PDF وصور وTXT/JSON ومفاتيح SSH/PEM وZIP وفيديو وغيرها). يُشفَّر كل ملف بمفتاح فرعي مستقل عبر HKDF-SHA256 وAES-256-GCM مع IV عشوائي 96 بت وربط AAD v1 بالبطاقة، دون أي رفع سحابي (0 B/s)."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "تدقيق أمني خارجي مستقل",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>Gatekeeper في macOS وتوقيع ad-hoc</summary>
             <div class="faq-answer">توقيع ad-hoc (غير موثّق من Apple): لا يوجد توقيع Apple Developer ID بعد، لذلك سيعرض Gatekeeper تحذيرًا عند أول تشغيل. تحقّق أولًا من SHA256SUMS-MacOs.txt. يتطلب Rosetta 2 على معالجات Apple Silicon (M1–M4).</div>
+          </details>
+          <details class="faq-item">
+            <summary>ما أنواع وأحجام الملفات التي يمكن إرفاقها ببطاقات المرور؟</summary>
+            <div class="faq-answer">تدعم كل بطاقة إرفاق ملفات مشفّرة محليًا حتى 250 MB بأي صيغة (PDF وصور وTXT/JSON ومفاتيح SSH/PEM وZIP وفيديو وغيرها). يُشفَّر كل ملف بمفتاح فرعي مستقل عبر HKDF-SHA256 وAES-256-GCM مع IV عشوائي 96 بت وربط AAD v1 بالبطاقة، دون أي رفع سحابي (0 B/s).</div>
           </details>
           <details class="faq-item">
             <summary>تدقيق أمني خارجي مستقل</summary>

@@ -495,4 +495,58 @@
 
     document.addEventListener('keydown', onLightboxKeydown);
   }
+
+  /* ── 8. Interactive 3D Encrypted File Vault Preview ─────────────────── */
+  var fileVaults = Array.prototype.slice.call(
+    document.querySelectorAll('[data-file-vault]')
+  );
+
+  fileVaults.forEach(function (vault) {
+    var buttons = Array.prototype.slice.call(
+      vault.querySelectorAll('[data-fv-select]')
+    );
+    var panels = Array.prototype.slice.call(
+      vault.querySelectorAll('.fv-inspector[role="tabpanel"]')
+    );
+
+    function selectFile(targetBtn, moveFocus) {
+      var fileId = targetBtn.getAttribute('data-fv-select');
+      var panelId = targetBtn.getAttribute('aria-controls');
+      if (fileId) {
+        vault.setAttribute('data-active-file', fileId);
+      }
+      buttons.forEach(function (btn) {
+        var active = btn === targetBtn;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+      });
+      panels.forEach(function (panel) {
+        if (panel.id === panelId) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+      if (moveFocus) {
+        targetBtn.focus();
+      }
+    }
+
+    buttons.forEach(function (btn, index) {
+      btn.addEventListener('click', function () {
+        selectFile(btn, false);
+      });
+      btn.addEventListener('keydown', function (ev) {
+        var nextIdx = null;
+        if (ev.key === 'ArrowRight') nextIdx = (index + 1) % buttons.length;
+        if (ev.key === 'ArrowLeft') nextIdx = (index - 1 + buttons.length) % buttons.length;
+        if (ev.key === 'Home') nextIdx = 0;
+        if (ev.key === 'End') nextIdx = buttons.length - 1;
+        if (nextIdx !== null) {
+          ev.preventDefault();
+          selectFile(buttons[nextIdx], true);
+        }
+      });
+    });
+  });
 })();

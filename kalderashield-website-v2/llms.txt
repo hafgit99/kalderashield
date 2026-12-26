@@ -18,6 +18,7 @@ KalderaShield stores passwords, passkeys, TOTP 2FA codes, payment cards, secure 
 ## Cryptography & Post-Quantum Defense
 - **Key Derivation (KDF):** Argon2id (RFC 9106) — `64 MiB / 4 iterations / 2 lanes` native (`32 MiB / 3 / 1` web).
 - **Vault Encryption (AEAD):** AES-256-GCM with per-entry `HKDF-SHA256` derived subkeys and 96-bit CSPRNG nonces stored in local SQLite OPFS.
+- **Encrypted File Attachments (250 MB / Card):** Local-only encrypted attachments up to 250 MB per vault item (PDF, images, TXT/JSON, SSH/PEM keys, ZIP archives, video, or any extension). Per-file `HKDF-SHA256` subkey derived from the Argon2id vault key, `AES-256-GCM` with unique 96-bit CSPRNG IV, and `AAD v1` binding (`kalderashield-attachment-aad-v1|id=<id>`) with `0 B/s` cloud upload.
 - **Post-Quantum Transport (NIST FIPS 203):** Hybrid TLS 1.3 (`X25519MLKEM768` and `secp256r1MLKEM768` via `rustls` + `aws-lc-rs` in `src-tauri/src/pq_tls.rs`) defending optional network/update fetches against Harvest Now, Decrypt Later.
 - **Post-Quantum Signatures (NIST FIPS 204):** `ML-DSA-65` (`.pqsig` files verified in `src-tauri/src/pq_sig.rs`) for release checksums and desktop update manifests alongside Ed25519 Tauri `.sig` and keyless Cosign Sigstore OIDC attestations.
 - **Recovery & Sync:** 24-word standard BIP-39 Emergency Recovery Kit, offline LAN sync, animated encrypted QR sync, `.ksbackup` archives, and optional self-hosted WebDAV / S3 / Nextcloud end-to-end encrypted sync.

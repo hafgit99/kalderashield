@@ -65,6 +65,54 @@
   transform: translateY(0);
 }
 
+/* 3D Encrypted File Vault motion */
+.fv-scene {
+  animation: fv-sway 9s ease-in-out infinite;
+}
+
+.fv-chip-pdf { animation: fv-float-a 5.4s ease-in-out infinite; }
+.fv-chip-img { animation: fv-float-b 6.1s ease-in-out 0.6s infinite; }
+.fv-chip-key { animation: fv-float-a 5.8s ease-in-out 1.1s infinite; }
+.fv-chip-txt { animation: fv-float-b 6.3s ease-in-out 0.3s infinite; }
+.fv-chip-zip { animation: fv-float-a 5.6s ease-in-out 1.5s infinite; }
+
+.fv-beam::after {
+  animation: fv-beam-flow 1.8s linear infinite;
+}
+
+.fv-prism-ring {
+  animation: fv-prism-glow 4.2s ease-in-out infinite;
+}
+
+.fv-inspector:not([hidden]) {
+  animation: panel-enter 0.28s ease-out;
+}
+
+@keyframes fv-sway {
+  0%, 100% { transform: rotateX(10deg) rotateY(-8deg); }
+  50% { transform: rotateX(7deg) rotateY(8deg); }
+}
+
+@keyframes fv-float-a {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes fv-float-b {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 6px; }
+}
+
+@keyframes fv-beam-flow {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+@keyframes fv-prism-glow {
+  0%, 100% { box-shadow: 0 0 24px rgba(45, 212, 191, 0.18), inset 0 0 18px rgba(129, 140, 248, 0.12); }
+  50% { box-shadow: 0 0 38px rgba(129, 140, 248, 0.28), inset 0 0 24px rgba(45, 212, 191, 0.2); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -75,7 +123,16 @@
   .float-delayed,
   .svg-pulse-vault,
   .svg-pulse-pq,
-  .showcase-stage:not([hidden]) {
+  .showcase-stage:not([hidden]),
+  .fv-scene,
+  .fv-chip-pdf,
+  .fv-chip-img,
+  .fv-chip-key,
+  .fv-chip-txt,
+  .fv-chip-zip,
+  .fv-beam::after,
+  .fv-prism-ring,
+  .fv-inspector:not([hidden]) {
     animation: none;
   }
 
