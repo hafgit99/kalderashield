@@ -13,7 +13,7 @@
 [![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Windows_10_%2F_11_(Signed_MSIX)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Chrome_%C2%B7_Brave_%C2%B7_Edge-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Official_AMO_Signed-FF7139?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)
-[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_Android_%C2%B7_v7.2.1-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_macOS_%C2%B7_Android_%C2%B7_v7.2.5-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
 
 <br />
 
@@ -27,14 +27,15 @@
 
 <br />
 
-[![Release](https://img.shields.io/badge/Release-v7.2.1-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v7.2.5-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![Extension](https://img.shields.io/badge/Extension-v7.2.5.3-0f766e?style=flat-square)](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
-![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C619_Passed_(278_Files)-success?style=flat-square&logo=vitest)
+![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C655_Passed_(281_Files)-success?style=flat-square&logo=vitest)
 ![Fuzz Tests](https://img.shields.io/badge/Fuzz_Tests-37_Passed_(9_Files)-success?style=flat-square&logo=vitest)
 ![Coverage Gate](https://img.shields.io/badge/Coverage_Gate-%E2%89%A590%25_Lines_·_%E2%89%A580%25_Branches-brightgreen?style=flat-square&logo=vitest)
 ![Mutation Testing](https://img.shields.io/badge/Mutation_Testing-8_Stryker_Suites_·_90.8%25_Peak-blue?style=flat-square&logo=stryker)
 ![TypeScript](https://img.shields.io/badge/TypeScript-0_Errors-blue?style=flat-square&logo=typescript)
-![i18n](https://img.shields.io/badge/i18n-12_Languages_·_1%2C328_Keys-purple?style=flat-square)
+![i18n](https://img.shields.io/badge/i18n-12_Languages_·_1%2C341_Keys-purple?style=flat-square)
 ![License](https://img.shields.io/badge/License-Apache_2.0-orange?style=flat-square)
 
 <sub>Badges reflect measured repository outputs and CI-enforced gates, not marketing estimates. Every number below can be reproduced locally via the commands in [Verification &amp; Testing](#verification--testing).</sub>
@@ -62,7 +63,7 @@ Unlike cloud-dependent password managers exposed to server breaches and key-escr
 
 KalderaShield publishes its threat model, security architecture notes, reproducible CI quality gates, and an audit scope document prepared for an independent assessment. **As of December 2026, this repository does not publish a completed independent third-party security audit report.** The scope document is preparation material, not an audit result.
 
-Earlier numerical scores and closure counts in historical reports were maintainer self-assessments of older snapshots; they are not independent certifications or an external audit of `v7.2.0`. See [Security Review Status](docs/SECURITY_REVIEW_STATUS_2026.md), [Threat Model](docs/THREAT_MODEL.md), and the [External Audit Scope](docs/EXTERNAL_AUDIT_SCOPE_EN.md).
+Earlier numerical scores and closure counts in historical reports were maintainer self-assessments of older snapshots; they are not independent certifications or an external audit of `v7.2.5`. See [Security Review Status](docs/SECURITY_REVIEW_STATUS_2026.md), [Threat Model](docs/THREAT_MODEL.md), and the [External Audit Scope](docs/EXTERNAL_AUDIT_SCOPE_EN.md).
 
 What *is* independently verifiable right now is the engineering evidence below: every number in the [Test Metrics Summary](#test-metrics-summary) comes from reproducible commands run on every push and pull request in CI, and every release publishes CycloneDX SBOMs, Sigstore Cosign keyless signatures, SLSA build provenance attestations, and NIST FIPS 204 ML-DSA-65 post-quantum signatures.
 
@@ -74,6 +75,7 @@ What *is* independently verifiable right now is the engineering evidence below: 
 - **Per-Item Key Isolation**: Every vault record (logins, payment cards, identities, secure notes, passkeys, attachments) is encrypted using a unique 256-bit `AES-256-GCM` key derived via `HKDF-SHA256` (`salt = itemId`).
 - **Argon2id KDF**: New vaults use runtime-specific profiles — Tauri native (Desktop/Android) uses **64 MiB memory, 4 iterations, 2 lanes**; Web/WASM uses **32 MiB, 3 iterations, 1 lane**. Parameters are stored in vault metadata so existing vaults remain deterministic across upgrades.
 - **At-Rest Field Masking**: SQLite rows mask sensitive columns (`title`, `username_db`, `password_db`, `notes_db`) with static placeholders (`[encrypted: aes-256-gcm]`); real metadata exists exclusively inside authenticated ciphertext envelopes.
+- **Encrypted File Attachments (Up to 250 MB / Card)**: Attach PDFs, images, TXT/JSON notes, SSH/PEM keys, ZIP archives, videos, or any other file extension directly to any vault card (`src/lib/attachments.ts`). Each file uses a unique `HKDF-SHA256` subkey derived from the active Argon2id vault key, `AES-256-GCM` with a unique 96-bit CSPRNG IV, and `AAD v1` binding (`kalderashield-attachment-aad-v1|id=<id>`) with `0 B/s` cloud upload, zero storage quotas, and inclusion in encrypted `.KalderaShield` backups.
 - **Zero-Knowledge Emergency Recovery**: 24-word BIP-39 Recovery Key generation with offline emergency recovery kit export.
 - **Ephemeral Zero-Knowledge Share Links**: Client-side encrypted sharing (`#share=<ciphertext>&s=<salt>`) where decryption keys are derived solely from the share password and never leave the URL fragment.
 
@@ -83,24 +85,24 @@ What *is* independently verifiable right now is the engineering evidence below: 
 - **Quantum-Resistant Symmetric Vault Core**: 256-bit `AES-256-GCM` retains a 128-bit effective security margin against Grover's algorithm alongside `Argon2id` and `HKDF-SHA256`.
 - **In-App Post-Quantum Visibility**: Users can inspect live Post-Quantum TLS, Release Signature, and Vault Cipher status directly inside the Cryptography Shield panel and Settings across all 12 languages.
 
-### 🔌 Browser Extension Companion (Manifest V3)
-- **Official Browser Stores (Chrome & Firefox)**: Publicly listed on both the [Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) and [Mozilla Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) with one-click install, automatic updates, and zero data collection. Edge and Safari packages are also published on GitHub Releases.
+### 🔌 Browser Extension Companion (Manifest V3 · `v7.2.5.3`)
+- **Official Browser Stores (Chrome & Firefox)**: Publicly listed on both the [Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk) and [Mozilla Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/) (`v7.2.5.3`) with one-click install, automatic updates, and zero data collection. Edge and Safari packages are also published on GitHub Releases.
 - **Zero-Config Automatic Native Host Registration & Encrypted Loopback IPC**: Desktop startup automatically registers `com.kalderashield.desktop` for Chrome, Edge, Brave, Chromium, and Firefox (`src-tauri/src/native_host_register.rs`) and communicates over an `XChaCha20-Poly1305` HKDF loopback session channel (`49155..=49165`).
 - **Full Mozilla PSL eTLD+1 Domain Guard**: Embedded SHA-256-pinned Mozilla Public Suffix List (10,000+ rules including wildcard and exception semantics) prevents cross-site credential leaks and flags lookalike/homograph domains.
-- **Closed Shadow DOM Isolation & Inline Generator**: Autofill dropdowns, 16/20/24-character password generators, and phishing alerts render inside closed Shadow DOM boundaries to prevent host page JavaScript tampering.
-- **Live 12-Language Sync & Passkey Relay**: WebAuthn passkey relay (`MAIN`/`ISOLATED` world bridge) and instant popup-to-page language synchronization via `chrome.storage.local` across all 12 supported locales.
+- **Closed Shadow DOM Isolation, Inline Shield Badges & Auto-Save**: Collision-aware inline autofill badges, 16/20/24-character password generators, and phishing alerts render inside closed Shadow DOM layers (zero light-DOM interference), alongside new-signup auto-save and password-change update prompts guarded when the vault is locked.
+- **Live 12-Language Sync & Passkey Relay**: WebAuthn passkey relay (`MAIN`/`ISOLATED` world bridge) with `credProps: { rk: true }` and writable `toJSON` compatibility (GitHub and modern FIDO2 relying parties), plus instant popup-to-page language synchronization via `chrome.storage.local` across all 12 supported locales.
 
-### 📱 Android Native Hardware Protection
+### 📱 Android Native Hardware Protection (`v7.2.5`)
 - **Hardware-Backed Biometrics**: `AndroidKeyStore` non-exportable auth-bound keys verified via `BiometricPrompt` `CryptoObject`.
 - **Android 14+ Passkey Provider & Encrypted Autofill**: Native Credential Manager passkey integration and `KalderaShieldAutofillService` transporting credentials over hardware AES-256-GCM encrypted `SecureTempFileStorage` + `FileProvider` URIs instead of plain `Intent` extras.
-- **Multi-ABI Signed APKs & Screen Protection**: Signed `universal`, `arm64-v8a`, `armeabi-v7a`, and `x86_64` APKs with `FLAG_SECURE` enforced across activities and task switcher previews.
+- **Multi-ABI Signed APKs, Reproducibility & Opt-In Updates**: Signed `universal`, `arm64-v8a`, `armeabi-v7a`, and `x86_64` APKs aligned for 16 KB page sizes (API 36), zero `DEPENDENCY_INFO_BLOCK`, opt-in manual update checks (zero background network traffic on startup), `FLAG_SECURE` screen protection, and reproducible builds ready for F-Droid and Huawei AppGallery.
 
 ### 🔑 Hardware-Bound Unlock & Security Keys
 - **Windows (TPM 2.0 via Windows Hello)**, **macOS (Secure Enclave via Touch ID)**, **Android (`AndroidKeyStore`)**, and **FIDO2 / YubiKey (e.g., YubiKey 5, firmware 5.3+ with WebAuthn PRF)**.
 - **Portability Invariant**: Hardware binding is strictly a convenience wrapping layer — canonical vault key derivation always remains **Master Password + Secret Key via Argon2id**, so losing a device or resetting a TPM never locks you out of your backups.
 
 ### 🌐 Internationalization (i18n)
-Full localization across **12 languages**, verified at **100% key parity (1,328 keys × 12 locales)** by `npm run i18n:audit`:  
+Full localization across **12 languages**, verified at **100% key parity (1,341 keys × 12 locales)** by `npm run i18n:audit`:  
 **Turkish (TR) • English (EN) • German (DE) • French (FR) • Spanish (ES) • Italian (IT) • Portuguese (PT) • Russian (RU) • Japanese (JA) • Chinese (ZH) • Korean (KO) • Arabic (AR)**.
 
 ---
@@ -117,7 +119,7 @@ All published artifacts ship on [GitHub Releases](https://github.com/hafgit99/ka
 | **Android Mobile** | Signed APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`), signed `.aab`, + `android-latest.json` | 🔒 Signed & Verified — 16 KB aligned, API 36, zero `DEPENDENCY_INFO_BLOCK`, AndroidKeyStore, Passkeys, Autofill, `FLAG_SECURE` |
 | **Browser Extensions** | **[Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)**, **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)**, Edge & Safari `.zip` on GitHub Releases | 🔒 Verified — Manifest V3, Closed Shadow DOM, automatic desktop Native Messaging registration, full Mozilla PSL eTLD+1 |
 
-**Release fail-closed policy (Y-19):** Platform publishing and signing posture are enforced by `scripts/security-release-signing-gate.cjs` and `desktop:release:signing:report --require-signed`. Check the [releases page](https://github.com/hafgit99/kalderashield/releases) for the exact asset manifest of any version and follow the [Verification Guide](https://kalderashield.com/en/guvenlik/dogrulama/) to verify SHA-256, Cosign, and ML-DSA-65 `.pqsig` signatures.
+**Release fail-closed policy (Y-19):** Platform publishing and signing posture are enforced by `scripts/security-release-signing-gate.cjs` and `desktop:release:signing:report --require-signed`. Check the [releases page](https://github.com/hafgit99/kalderashield/releases) for the exact asset manifest of any version and follow the [Download & Verification Hub](https://kalderashield.com/download/) to verify SHA-256, Cosign, and ML-DSA-65 `.pqsig` signatures.
 
 ---
 
@@ -132,17 +134,18 @@ Reproducible locally with `npm run typecheck`, `npm run test:unit`, `npm run tes
 | Metric | Result | Status | Framework / Tool |
 |---|---|---|---|
 | **TypeScript Typecheck** | **`0 errors`** | ✅ 100% Clean | `tsc --noEmit` |
-| **ESLint** | **`0 errors, 54 warnings`** | ✅ 0 Errors (pre-existing React Hooks / type-import warnings) | ESLint 10 flat config |
-| **Unit & Integration Suite** | **`2,619 tests across 278 files`** | ✅ 100% Green | Vitest 5 / React Testing Library |
+| **ESLint** | **`0 errors, 52 warnings`** | ✅ 0 Errors (pre-existing React Hooks / type-import warnings) | ESLint 10 flat config |
+| **Unit & Integration Suite** | **`2,655 tests across 281 files`** | ✅ 100% Green | Vitest 5 / React Testing Library |
 | **Property-Based Fuzz Tests** | **`37 tests across 9 files`** | ✅ 100% Green | `fast-check` v5 |
 | **End-to-End (E2E) Suites** | **Chromium CI smoke gate (`e2e-smoke`)** | ✅ Green (Firefox & WebKit runnable locally) | Playwright |
 | **Mutation Testing** | **`8 specialized Stryker suites · 90.84% peak`** | ✅ Measured & Gated | `@stryker-mutator/core` v10 |
 | **Rust Backend & PQ-Sig Tests** | **`124 unit tests` (`120` core + `4` `pq-sig`)** | ✅ 100% Green (`cargo clippy -D warnings` + `cargo deny`) | `cargo test` (Tauri 2) |
 | **Coverage Thresholds (CI-enforced)** | **`≥90% Lines · ≥88% Stmts · ≥85% Funcs · ≥80% Branches`** | ✅ Enforced on every PR | Vitest V8 Coverage |
-| **App Localization Parity** | **`12 locales × 1,328 keys — 100% parity`** | ✅ PASS | `npm run i18n:audit` |
-| **Website Quality Gates** | **`289 static pages · 12 locales · 14 checks`** | ✅ PASS | `npm run site:check` |
+| **App Localization Parity** | **`12 locales × 1,341 keys — 100% parity`** | ✅ PASS | `npm run i18n:audit` |
+| **Website v2 Quality Gates (Live)** | **`109 static pages · 12 locales · 10 gates`** | ✅ PASS | `check-v2.cjs` / `check-claims.cjs` / `check-mobile.cjs` |
+| **Website v1 Quality Gates (Legacy)** | **`289 static pages · 12 locales · 14 checks`** | ✅ PASS | `npm run site:check` |
 
-**What CI runs on every PR** (`.github/workflows/ci.yml` & `.github/workflows/codeql.yml`): `typecheck`, `unit-tests` (with V8 coverage thresholds), `e2e-smoke` (Playwright Chromium), `rust-tests` (`cargo check`, `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo deny`), `security` (CSP, hardening, release signing, Argon2 bounds parity), `website-gates` (`site:check`), and `CodeQL` (JavaScript/TypeScript + Rust).
+**What CI runs on every PR** (`.github/workflows/ci.yml` & `.github/workflows/codeql.yml`): `typecheck`, `unit-tests` (with V8 coverage thresholds), `e2e-smoke` (Playwright Chromium + site v2 mobile layout check), `rust-tests` (`cargo check`, `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo deny`), `security` (CSP, hardening, release signing, Argon2 bounds parity, fuzz tests, `deadcode:audit` via `knip`), `website-gates` (`site:check`), `website-v2-gates` (`check-v2.cjs` + `check-claims.cjs`), and `CodeQL` (JavaScript/TypeScript + Rust).
 
 ---
 
@@ -263,7 +266,12 @@ npm run package:chrome:zip -- --skip-build
 npm run package:firefox:xpi -- --skip-build
 npm run register:extension
 
-# Static Website (12 languages, 289 pages)
+# Static Website v2 (Live — 12 languages, 109 pages)
+node kalderashield-website-v2/scripts/build-v2.cjs
+node kalderashield-website-v2/scripts/check-v2.cjs
+node kalderashield-website-v2/scripts/check-claims.cjs
+
+# Static Website v1 (Legacy — 12 languages, 289 pages)
 npm run site:build
 npm run site:check
 ```
