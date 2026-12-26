@@ -331,6 +331,312 @@
         </div>
       </div>
     </section>
+
+    <section id="encrypted-files">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">加密文件保险库 · 单卡最高 250 MB</span>
+          <h2>将 PDF、图片、密钥与压缩包直接附着在密码卡片中</h2>
+          <p class="lead">在对应登录条目旁本地保存最高 250 MB 的敏感文件，每个文件独立派生密钥加密，零云存储费用。</p>
+        </div>
+
+        <div class="filevault-shell reveal" data-file-vault data-active-file="pdf">
+          <div class="fv-left">
+            <div class="fv-stage" role="img" aria-label="展示 HKDF-SHA256 与 AES-256-GCM 本地加密文件保险库的交互式 3D 预览">
+              <div class="fv-stage-hud" aria-hidden="true">
+                <span class="fv-hud-pill"><span class="live-dot"></span><span>云端流量: <strong class="mono">0 B/s</strong></span></span>
+                <span class="fv-hud-pill fv-hud-limit">单卡上限: <strong class="mono">250 MB</strong></span>
+              </div>
+
+              <div class="fv-scene">
+                <div class="fv-layer-cards">
+                <div class="fv-chip fv-chip-pdf" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+                  <span class="fv-chip-ext">PDF</span>
+                  <span class="fv-chip-size mono">4.2 MB</span>
+                </div>
+                <div class="fv-chip fv-chip-img" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+                  <span class="fv-chip-ext">PNG</span>
+                  <span class="fv-chip-size mono">8.6 MB</span>
+                </div>
+                <div class="fv-chip fv-chip-key" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6M15.5 7.5l3 3"/></svg></span>
+                  <span class="fv-chip-ext">KEY</span>
+                  <span class="fv-chip-size mono">3 KB</span>
+                </div>
+                <div class="fv-chip fv-chip-txt" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/><line x1="8" y1="9" x2="10" y2="9"/></svg></span>
+                  <span class="fv-chip-ext">TXT</span>
+                  <span class="fv-chip-size mono">48 KB</span>
+                </div>
+                <div class="fv-chip fv-chip-zip" aria-hidden="true">
+                  <span class="fv-chip-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg></span>
+                  <span class="fv-chip-ext">ZIP</span>
+                  <span class="fv-chip-size mono">184 MB</span>
+                </div>
+                </div>
+
+                <div class="fv-layer-prism" aria-hidden="true">
+                  <div class="fv-prism-ring">
+                    <span class="fv-prism-label mono">HKDF-SHA256</span>
+                    <span class="fv-prism-sub mono">AES-256-GCM · AAD v1</span>
+                  </div>
+                  <div class="fv-beam"></div>
+                </div>
+
+                <div class="fv-layer-core" aria-hidden="true">
+                  <div class="fv-core-lock">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </div>
+                  <span class="fv-core-title">已封印本地保险库</span>
+                  <span class="fv-core-sub mono">AES-256-GCM · HKDF-SHA256 · AAD v1</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fv-selector-wrap">
+              <span class="fv-selector-label">按文件类型预览加密流程</span>
+              <div class="fv-selector" role="tablist" aria-label="按文件类型预览加密流程">
+              <button
+                type="button"
+                class="fv-pill fv-pill-pdf"
+                role="tab"
+                id="urun-fv-tab-pdf"
+                data-fv-select="pdf"
+                aria-selected="true"
+                aria-controls="urun-fv-panel-pdf"
+                tabindex="0">
+                <span class="fv-pill-ext">PDF</span>
+                <span class="fv-pill-size mono">4.2 MB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-img"
+                role="tab"
+                id="urun-fv-tab-img"
+                data-fv-select="img"
+                aria-selected="false"
+                aria-controls="urun-fv-panel-img"
+                tabindex="-1">
+                <span class="fv-pill-ext">PNG</span>
+                <span class="fv-pill-size mono">8.6 MB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-key"
+                role="tab"
+                id="urun-fv-tab-key"
+                data-fv-select="key"
+                aria-selected="false"
+                aria-controls="urun-fv-panel-key"
+                tabindex="-1">
+                <span class="fv-pill-ext">KEY</span>
+                <span class="fv-pill-size mono">3 KB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-txt"
+                role="tab"
+                id="urun-fv-tab-txt"
+                data-fv-select="txt"
+                aria-selected="false"
+                aria-controls="urun-fv-panel-txt"
+                tabindex="-1">
+                <span class="fv-pill-ext">TXT</span>
+                <span class="fv-pill-size mono">48 KB</span>
+              </button>
+              <button
+                type="button"
+                class="fv-pill fv-pill-zip"
+                role="tab"
+                id="urun-fv-tab-zip"
+                data-fv-select="zip"
+                aria-selected="false"
+                aria-controls="urun-fv-panel-zip"
+                tabindex="-1">
+                <span class="fv-pill-ext">ZIP</span>
+                <span class="fv-pill-size mono">184 MB</span>
+              </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fv-right">
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="urun-fv-panel-pdf"
+              aria-labelledby="urun-fv-tab-pdf">
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-pdf">PDF</span>
+                  <strong class="fv-file-name mono">passport-scan.pdf</strong>
+                </div>
+                <span class="fv-file-size mono">4.2 MB</span>
+              </div>
+              <p class="fv-usecase muted">证件扫描件、税务文件、合同与恢复 PDF。</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 单卡配额</span>
+                  <span class="mono">4.2 MB / 250 MB (1.7%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-xs fv-fill-pdf"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>派生子密钥</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-pdf-01")</dd></div>
+                <div><dt>加密算法</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 绑定</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-pdf-01</dd></div>
+                <div><dt>云端上传</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="urun-fv-panel-img"
+              aria-labelledby="urun-fv-tab-img" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-img">PNG</span>
+                  <strong class="fv-file-name mono">recovery-qr.png</strong>
+                </div>
+                <span class="fv-file-size mono">8.6 MB</span>
+              </div>
+              <p class="fv-usecase muted">2FA 备用二维码截图、卡片照片与票据。</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 单卡配额</span>
+                  <span class="mono">8.6 MB / 250 MB (3.4%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-sm fv-fill-img"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>派生子密钥</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-img-02")</dd></div>
+                <div><dt>加密算法</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 绑定</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-img-02</dd></div>
+                <div><dt>云端上传</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="urun-fv-panel-key"
+              aria-labelledby="urun-fv-tab-key" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-key">KEY</span>
+                  <strong class="fv-file-name mono">ssh_ed25519.key</strong>
+                </div>
+                <span class="fv-file-size mono">3 KB</span>
+              </div>
+              <p class="fv-usecase muted">SSH 私钥、TLS 证书、PGP 导出与 PEM 凭证。</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 单卡配额</span>
+                  <span class="mono">3 KB / 250 MB (<1%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-xs fv-fill-key"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>派生子密钥</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-key-03")</dd></div>
+                <div><dt>加密算法</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 绑定</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-key-03</dd></div>
+                <div><dt>云端上传</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="urun-fv-panel-txt"
+              aria-labelledby="urun-fv-tab-txt" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-txt">TXT</span>
+                  <strong class="fv-file-name mono">contract-notes.txt</strong>
+                </div>
+                <span class="fv-file-size mono">48 KB</span>
+              </div>
+              <p class="fv-usecase muted">许可证文件、恢复代码清单、API 配置与笔记。</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 单卡配额</span>
+                  <span class="mono">48 KB / 250 MB (<1%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-xs fv-fill-txt"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>派生子密钥</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-txt-04")</dd></div>
+                <div><dt>加密算法</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 绑定</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-txt-04</dd></div>
+                <div><dt>云端上传</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+            <div
+              class="fv-inspector"
+              role="tabpanel"
+              id="urun-fv-panel-zip"
+              aria-labelledby="urun-fv-tab-zip" hidden>
+              <div class="fv-inspector-head">
+                <div>
+                  <span class="fv-file-badge fv-badge-zip">ZIP</span>
+                  <strong class="fv-file-name mono">tax-archive.zip</strong>
+                </div>
+                <span class="fv-file-size mono">184 MB</span>
+              </div>
+              <p class="fv-usecase muted">大型多文件归档、加密导出包或视频合集。</p>
+              <div class="fv-quota">
+                <div class="fv-quota-head">
+                  <span>250 MB 单卡配额</span>
+                  <span class="mono">184 MB / 250 MB (73.6%)</span>
+                </div>
+                <div class="fv-bar-track" aria-hidden="true">
+                  <span class="fv-bar-fill q-lg fv-fill-zip"></span>
+                </div>
+              </div>
+              <dl class="fv-kv-grid">
+                <div><dt>派生子密钥</dt><dd class="mono">HKDF-SHA256(vaultKey, "att-zip-05")</dd></div>
+                <div><dt>加密算法</dt><dd class="mono">AES-256-GCM · 96-bit CSPRNG IV</dd></div>
+                <div><dt>AAD v1 绑定</dt><dd class="mono">kalderashield-attachment-aad-v1|id=att-zip-05</dd></div>
+                <div><dt>云端上传</dt><dd class="mono fv-cloud-zero">0 B/s · Local Only</dd></div>
+              </dl>
+            </div>
+
+            <ul class="showcase-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>单卡最高 250 MB：</strong> 支持 PDF、图片、TXT/JSON、SSH/PEM 密钥、ZIP 压缩包、视频及任意扩展名。</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>单文件独立子密钥：</strong> 由当前 Argon2id 保险库密钥通过 <code>HKDF-SHA256</code> 派生，主密码字符串不会在内存中重建。</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>认证加密防篡改：</strong> 独立 96 位 CSPRNG IV 配合 <code>AES-256-GCM</code> 与 <code>AAD v1</code> 将文件与条目绑定。</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+                <span><strong>100% 本地且随备份导出：</strong> <code>0 B/s</code> 云端流量，无付费配额，自动纳入加密 <code>.KalderaShield</code> 备份。</span>
+              </li>
+            </ul>
+
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="/zh/download/">下载 KalderaShield</a>
+              <a class="btn btn-secondary btn-sm" href="/zh/guvenlik/">查看加密架构</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section-band">
       <div class="wrap">
         <div class="hub-grid reveal">

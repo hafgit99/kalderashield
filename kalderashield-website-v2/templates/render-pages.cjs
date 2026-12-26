@@ -9,6 +9,7 @@
 const { LOCALES, localePath } = require('../i18n/locales.cjs');
 const { config, formatCount } = require('../scripts/site-config.cjs');
 const LEGAL_CONTENT = require('../i18n/legal-content.json');
+const { renderAttachmentsSection } = require('./render-attachments-3d.cjs');
 
 /**
  * Turns one of the localized rich-text strings (`winWarn` carries `<strong>`
@@ -103,6 +104,9 @@ ${pts}
     `\n          <div class="btn-row mt-md"><a class="btn btn-primary" href="${localePath(loc.code, '/download/')}">${loc.ctaBtn}</a><a class="btn btn-secondary" href="${localePath(loc.code, '/eklenti/')}">${loc.nav.eklenti}</a></div>`
   )}
 ${splits}
+
+${renderAttachmentsSection(loc, { idPrefix: 'urun', sectionClass: '' })}
+
     <section class="section-band">
       <div class="wrap">
         <div class="hub-grid reveal">
@@ -197,7 +201,7 @@ function renderGuvenlik(lang) {
             <span class="hub-meta">Dual Classical + PQ Verification</span>
           </article>
           <article class="hub-card">
-            <div><span class="bento-tag">RFC 9106 · AEAD</span><h3 class="mt-sm">Argon2id + AES-256-GCM</h3><p class="muted mt-sm">Native <code>64 MiB / 4 iter / 2 lanes</code> KDF + per-entry <code>HKDF-SHA256</code> derived 256-bit AEAD keys.</p></div>
+            <div><span class="bento-tag">RFC 9106 · AEAD</span><h3 class="mt-sm">Argon2id + AES-256-GCM</h3><p class="muted mt-sm">Native <code>64 MiB / 4 iter / 2 lanes</code> KDF + per-entry <code>HKDF-SHA256</code> derived 256-bit AEAD keys, plus up to <strong>250 MB</strong> local encrypted file attachments per card (<code>AAD v1</code>).</p></div>
             <span class="hub-meta">0 B/s Cloud Vault Traffic</span>
           </article>
         </div>
@@ -456,6 +460,7 @@ function renderSss(lang) {
     { q: h.compRows[1][0], a: `${h.archLead}` },
     { q: 'Windows SmartScreen & Authenticode', a: stripHtmlTags(h.winWarn) },
     { q: loc.macos.faqQuestion, a: stripHtmlTags(loc.macos.warn) },
+    { q: loc.attachments.faqQuestion, a: loc.attachments.faqAnswer },
     { q: h.compRows[9][0], a: `${h.auditPill}. ${h.transP}` },
     { q: h.compRows[3][0], a: `${h.tabPanels[1].p} ${h.tabPanels[1].pts.join(' · ')}` },
     { q: h.compRows[6][0], a: `${h.tabPanels[5].p} ${h.tabPanels[5].pts.join(' · ')}` },

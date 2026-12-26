@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "¿Qué tipos y tamaños de archivo puedo adjuntar a las tarjetas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada tarjeta admite archivos cifrados localmente de hasta 250 MB en cualquier formato (PDF, imágenes, TXT/JSON, claves SSH/PEM, ZIP, vídeo…). Cada archivo obtiene su propia subclave HKDF-SHA256, cifrado AES-256-GCM con IV de 96 bits y enlace AAD v1 al registro, con 0 B/s en la nube."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Auditoría externa independiente",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper y firma ad-hoc</summary>
             <div class="faq-answer">Firmado ad-hoc (sin notarizar): Aún sin Apple Developer ID; Gatekeeper mostrará un aviso al abrir por primera vez. Verifica primero SHA256SUMS-MacOs.txt. Requiere Rosetta 2 en Apple Silicon (M1–M4).</div>
+          </details>
+          <details class="faq-item">
+            <summary>¿Qué tipos y tamaños de archivo puedo adjuntar a las tarjetas?</summary>
+            <div class="faq-answer">Cada tarjeta admite archivos cifrados localmente de hasta 250 MB en cualquier formato (PDF, imágenes, TXT/JSON, claves SSH/PEM, ZIP, vídeo…). Cada archivo obtiene su propia subclave HKDF-SHA256, cifrado AES-256-GCM con IV de 96 bits y enlace AAD v1 al registro, con 0 B/s en la nube.</div>
           </details>
           <details class="faq-item">
             <summary>Auditoría externa independiente</summary>

@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "密码卡片支持附加哪些文件类型和多大体积？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "每张卡片支持本地加密保存最高 250 MB 的任意格式文件（PDF、图片、TXT/JSON、SSH/PEM 密钥、ZIP、视频等）。每个文件使用基于 Argon2id 派生密钥的 HKDF-SHA256 独立子密钥、96 位 CSPRNG IV 与 AES-256-GCM 加密，并通过 AAD v1 绑定至条目，云端上传为 0 B/s。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "独立第三方审计",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper 与 Ad-hoc 签名</summary>
             <div class="faq-answer">Ad-hoc 本地签名（未公证）： 暂无 Apple Developer ID，首次启动时 Gatekeeper 会提示无法验证开发者。请先用 SHA256SUMS-MacOs.txt 校验。Apple Silicon（M1–M4）需安装 Rosetta 2。</div>
+          </details>
+          <details class="faq-item">
+            <summary>密码卡片支持附加哪些文件类型和多大体积？</summary>
+            <div class="faq-answer">每张卡片支持本地加密保存最高 250 MB 的任意格式文件（PDF、图片、TXT/JSON、SSH/PEM 密钥、ZIP、视频等）。每个文件使用基于 Argon2id 派生密钥的 HKDF-SHA256 独立子密钥、96 位 CSPRNG IV 与 AES-256-GCM 加密，并通过 AAD v1 绑定至条目，云端上传为 0 B/s。</div>
           </details>
           <details class="faq-item">
             <summary>独立第三方审计</summary>

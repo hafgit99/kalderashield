@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "Какие файлы и какого размера можно прикреплять к карточкам?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "К любой записи можно прикрепить локально зашифрованный файл до 250 МБ любого формата (PDF, фото, TXT/JSON, SSH/PEM, ZIP, видео и др.). Каждый файл шифруется отдельным ключом HKDF-SHA256 с AES-256-GCM, 96-битным CSPRNG IV и привязкой AAD v1 — при 0 B/s облачного трафика."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Независимый внешний аудит",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper и подпись ad-hoc</summary>
             <div class="faq-answer">Подпись ad-hoc (без нотаризации Apple): Сертификата Apple Developer ID пока нет, поэтому Gatekeeper покажет предупреждение при первом запуске. Сначала проверьте SHA256SUMS-MacOs.txt. Для Apple Silicon (M1–M4) нужна Rosetta 2.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Какие файлы и какого размера можно прикреплять к карточкам?</summary>
+            <div class="faq-answer">К любой записи можно прикрепить локально зашифрованный файл до 250 МБ любого формата (PDF, фото, TXT/JSON, SSH/PEM, ZIP, видео и др.). Каждый файл шифруется отдельным ключом HKDF-SHA256 с AES-256-GCM, 96-битным CSPRNG IV и привязкой AAD v1 — при 0 B/s облачного трафика.</div>
           </details>
           <details class="faq-item">
             <summary>Независимый внешний аудит</summary>

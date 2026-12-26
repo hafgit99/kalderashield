@@ -165,6 +165,14 @@
         },
         {
           "@type": "Question",
+          "name": "パスワードカードにはどの種類のファイルを何 MB まで添付できますか？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "各カードに最大 250 MB のあらゆる形式（PDF・画像・TXT/JSON・SSH/PEM 鍵・ZIP・動画など）をローカル暗号化して添付できます。HKDF-SHA256 による固有サブ鍵、96-bit CSPRNG IV 付き AES-256-GCM、AAD v1 結合で保護され、クラウド送信は 0 B/s です。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "第三者独立監査",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -307,6 +315,10 @@
           <details class="faq-item">
             <summary>macOS Gatekeeper と Ad-hoc 署名</summary>
             <div class="faq-answer">Ad-hoc 署名（Apple 未公証）： Developer ID 署名がないため、初回起動時に Gatekeeper の警告が表示されます。先に SHA256SUMS-MacOs.txt を検証してください。Apple Silicon（M1–M4）では Rosetta 2 が必要です。</div>
+          </details>
+          <details class="faq-item">
+            <summary>パスワードカードにはどの種類のファイルを何 MB まで添付できますか？</summary>
+            <div class="faq-answer">各カードに最大 250 MB のあらゆる形式（PDF・画像・TXT/JSON・SSH/PEM 鍵・ZIP・動画など）をローカル暗号化して添付できます。HKDF-SHA256 による固有サブ鍵、96-bit CSPRNG IV 付き AES-256-GCM、AAD v1 結合で保護され、クラウド送信は 0 B/s です。</div>
           </details>
           <details class="faq-item">
             <summary>第三者独立監査</summary>

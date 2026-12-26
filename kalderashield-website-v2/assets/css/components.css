@@ -2079,3 +2079,505 @@ body.lightbox-open {
     flex-wrap: wrap;
   }
 }
+
+/* ── 3D Interactive Encrypted File Vault (250 MB / Card) ─────────────────── */
+.section-band-fv {
+  background:
+    radial-gradient(620px 380px at 16% 24%, var(--accent-soft), transparent 72%),
+    radial-gradient(560px 360px at 88% 76%, var(--pq-soft), transparent 72%),
+    var(--bg-surface);
+}
+
+.filevault-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 3.5vw, 44px);
+  align-items: start;
+}
+
+.filevault-shell > * {
+  min-width: 0;
+}
+
+.fv-left,
+.fv-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 3D Stage */
+.fv-stage {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-height: 360px;
+  padding: 58px 18px 24px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(circle at 50% 44%, var(--accent-soft), transparent 64%),
+    radial-gradient(var(--dot-color) 1px, transparent 1px),
+    var(--bg-elevated);
+  background-size: auto, 22px 22px, auto;
+  box-shadow: var(--shadow-md);
+  perspective: 1100px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fv-stage-hud {
+  position: absolute;
+  top: 14px;
+  inset-inline: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 3;
+}
+
+.fv-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-surface);
+  color: var(--text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fv-hud-limit {
+  border-color: var(--line-accent);
+  color: var(--accent);
+}
+
+.fv-scene {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(10deg) rotateY(-8deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fv-stage:hover .fv-scene {
+  animation-play-state: paused;
+  transform: rotateX(3deg) rotateY(0deg);
+}
+
+/* Front Z-layer: Floating 3D File Cards */
+.fv-layer-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  transform: translateZ(34px);
+  z-index: 2;
+}
+
+.fv-chip {
+  width: 72px;
+  padding: 10px 6px 8px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.72;
+  transform: translateZ(0) scale(0.94);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fv-chip-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+}
+
+.fv-chip-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.fv-chip-ext {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.fv-chip-size {
+  font-size: 0.62rem;
+  color: var(--text-faint);
+}
+
+.fv-chip-pdf .fv-chip-icon, .fv-badge-pdf { color: #f87171; background: rgba(248, 113, 113, 0.14); border-color: rgba(248, 113, 113, 0.35); }
+.fv-chip-img .fv-chip-icon, .fv-badge-img { color: #38bdf8; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); }
+.fv-chip-key .fv-chip-icon, .fv-badge-key { color: var(--pq-strong); background: var(--pq-soft); border-color: rgba(129, 140, 248, 0.4); }
+.fv-chip-txt .fv-chip-icon, .fv-badge-txt { color: var(--accent); background: var(--accent-soft); border-color: var(--line-accent); }
+.fv-chip-zip .fv-chip-icon, .fv-badge-zip { color: var(--warn); background: var(--warn-soft); border-color: var(--warn-line); }
+
+/* Highlight active file chip in 3D space */
+[data-active-file="pdf"] .fv-chip-pdf,
+[data-active-file="img"] .fv-chip-img,
+[data-active-file="key"] .fv-chip-key,
+[data-active-file="txt"] .fv-chip-txt,
+[data-active-file="zip"] .fv-chip-zip {
+  opacity: 1;
+  transform: translateZ(26px) translateY(-6px) scale(1.08);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(45, 212, 191, 0.24);
+}
+
+/* Middle Z-layer: Encryption Prism Ring + Flow Beam */
+.fv-layer-prism {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateZ(18px);
+  margin: 4px 0 0;
+}
+
+.fv-beam {
+  position: relative;
+  width: 3px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  overflow: hidden;
+}
+
+.fv-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, var(--accent), var(--pq-strong), transparent);
+}
+
+.fv-prism-ring {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-accent);
+  background: linear-gradient(135deg, var(--accent-soft), var(--pq-soft));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.fv-prism-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+.fv-prism-sub {
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+/* Back Z-layer: Sealed Local Vault Core */
+.fv-layer-core {
+  margin-top: 12px;
+  width: min(100%, 290px);
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1px solid var(--line-accent);
+  background: linear-gradient(160deg, var(--bg-surface), var(--bg-elevated));
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform: translateZ(-8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.fv-core-lock {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  border: 1px solid var(--line-accent);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+
+.fv-core-lock svg {
+  width: 22px;
+  height: 22px;
+}
+
+.fv-core-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text);
+}
+
+.fv-core-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Interactive 5-File Selector */
+.fv-selector-wrap {
+  display: grid;
+  gap: 8px;
+}
+
+.fv-selector-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.fv-selector {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.fv-pill {
+  padding: 9px 6px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease, color 0.16s ease;
+}
+
+.fv-pill:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.fv-pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fv-pill[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.fv-pill-ext {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.fv-pill-size {
+  font-size: 0.64rem;
+  color: var(--text-faint);
+}
+
+.fv-pill[aria-selected="true"] .fv-pill-size {
+  color: var(--accent);
+}
+
+/* Live Crypto Inspector Panel */
+.fv-inspector {
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-elevated);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.fv-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.fv-inspector-head > div {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.fv-file-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.fv-file-name {
+  font-size: 0.9rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.fv-file-size {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.fv-usecase {
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.fv-quota {
+  display: grid;
+  gap: 6px;
+}
+
+.fv-quota-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.fv-bar-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.fv-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fv-bar-fill.q-xs { width: 4%; }
+.fv-bar-fill.q-sm { width: 9%; }
+.fv-bar-fill.q-lg { width: 74%; }
+
+.fv-fill-pdf { background: linear-gradient(90deg, #f87171, #fb923c); }
+.fv-fill-img { background: linear-gradient(90deg, #38bdf8, #2dd4bf); }
+.fv-fill-key { background: linear-gradient(90deg, #818cf8, #a78bfa); }
+.fv-fill-txt { background: linear-gradient(90deg, #2dd4bf, #34d399); }
+.fv-fill-zip { background: linear-gradient(90deg, #f59e0b, #fb923c); }
+
+.fv-kv-grid {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.fv-kv-grid > div {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg-surface);
+  min-width: 0;
+}
+
+.fv-kv-grid dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.fv-kv-grid dd {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.fv-cloud-zero {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .filevault-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .fv-stage {
+    min-height: 320px;
+    padding: 64px 12px 20px;
+  }
+
+  .fv-chip {
+    width: 56px;
+    padding: 8px 4px 6px;
+  }
+
+  .fv-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .fv-kv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 400px) {
+  .fv-hud-pill {
+    font-size: 0.66rem;
+    padding: 4px 8px;
+  }
+
+  .fv-chip {
+    width: 48px;
+  }
+
+  .fv-chip-size {
+    display: none;
+  }
+
+  .fv-prism-ring {
+    padding: 8px 12px;
+  }
+}
+
