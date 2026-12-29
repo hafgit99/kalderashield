@@ -198,6 +198,22 @@ Eight dedicated Stryker suites inject deliberate source mutants to ensure tests 
 
 ---
 
+### ⚡ Isolated Stress & Scale Testing
+
+KalderaShield includes a standalone synthetic stress-test suite (`vitest.stress.config.ts`, `tests/stress/`) designed to measure throughput, latency (`p50`/`p95`/max), and memory stability under heavy loads without ever touching a real vault, Tauri storage, or the network. Reports are written locally to `release-local/stress-report/` (gitignored), and the suite stays isolated from CI's unit-test gate.
+
+| Stress Suite | Target Modules | Scale Exercised (`quick` → `heavy`) |
+|---|---|---|
+| `vault-scale-and-search.stress.test.ts` | `webcrypto.ts`, `fuzzySearch.ts` | Per-item HKDF-SHA256 + AES-256-GCM encrypt/decrypt (`250 → 1,500` items); multi-field fuzzy search (`1,500 → 10,000` items, `40 → 250` queries) |
+| `attachments-large-files.stress.test.ts` | `attachments.ts`, `backupValidation.ts` | In-memory round-trips (`1 MB → 250 MB`), 1-bit tamper & AAD v1 swap rejection, exact `250 MB` limit enforcement |
+| `backup-import-pipeline.stress.test.ts` | `importer.ts`, `backupValidation.ts` | Quoted/multiline CSV & JSON imports (`1,000 → 10,000` rows), v7 envelope validation, `100 MB + 1 B` rejection |
+| `session-concurrency-and-churn.stress.test.ts` | `vaultSession.ts`, `otp.ts`, `recoveryKey.ts` | Rapid lock/unlock churn (`250 → 2,500` cycles) with heap-growth tracking, concurrent TOTP bursts (`200 → 2,500`), BIP-39 keys (`100 → 600`) |
+| `extension-psl-domain-guard.stress.test.ts` | `src-extension/src/psl.ts` | High-volume registrable-domain, multi-label TLD, exception-rule, and IDN/punycode phishing checks (`20,000 → 250,000` lookups) |
+
+All measurements are hardware-dependent and reproducible locally via `npm run test:stress:quick`, `npm run test:stress`, and `npm run test:stress:heavy`.
+
+---
+
 ## 🚀 Quick Start & Building
 
 ### Prerequisites
@@ -246,6 +262,11 @@ cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
 npm run i18n:audit
 npm run site:check
 npm run audit:doc-links
+
+# ── 7. Isolated Stress & Scale Testing (Local, Synthetic Data) ─────
+npm run test:stress:quick   # Fast profile (1,500 items, up to 16 MB)
+npm run test:stress         # Standard profile (5,000 items, up to 50 MB)
+npm run test:stress:heavy   # Heavy profile (10,000 items, up to 250 MB)
 ```
 
 ### Building Desktop, Android & Browser Extensions

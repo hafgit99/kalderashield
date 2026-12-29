@@ -108,7 +108,35 @@ export function useVaultQueries({
 
     return auditState.activeItems
       .map<FilteredVaultItem | null>((item) => {
-        // 1) Search scoring (exact OR fuzzy).
+        // Evaluate cheap structural filters before expensive fuzzy scoring.
+        if (favoritesOnly && !item.favorite) return null;
+        if (selectedCategory !== 'all' && item.category !== selectedCategory) return null;
+
+        if (selectedFolderId === ROOT_FOLDER_ID) {
+          if (item.folderId) return null;
+        } else if (selectedFolderId && folderIds) {
+          if (!item.folderId || !folderIds.has(item.folderId)) return null;
+        }
+
+        if (hasDateRange) {
+          const raw = dateField === 'createdAt' ? item.createdAt : item.updatedAt;
+          if (!isWithinDateRange(raw, dateRange!)) return null;
+        }
+
+        if (hasTags) {
+          const itemTags: string[] = Array.isArray((item as VaultItem & { tags?: string[] }).tags)
+            ? ((item as VaultItem & { tags?: string[] }).tags as string[]).map((t) =>
+                t.toLowerCase(),
+              )
+            : [];
+          if (!selectedTags.every((t) => itemTags.includes(t))) return null;
+        }
+
+        if (activeSmartFolder && smartCtx) {
+          if (!evaluateSmartFolder(activeSmartFolder, item, smartCtx)) return null;
+        }
+
+        // Search scoring (exact OR fuzzy) runs only for items passing all other filters.
         let match: FuzzyScore | null = null;
         if (hasQuery) {
           if (fuzzyEnabled) {
@@ -139,58 +167,10 @@ export function useVaultQueries({
               match = { score: 100, matchStart: -1, matchEnd: -1, matchedField: field };
             }
           }
+          if (match === null) return null;
         }
 
-        // 2) Category filter.
-        const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-
-        // 3) Tag filter (all-of). The legacy VaultItem has no `tags`
-        //    field, so we treat items that don't have tags as failing
-        //    the filter when one or more tags are required.
-        let matchesTags = true;
-        if (hasTags) {
-          const itemTags: string[] = Array.isArray((item as VaultItem & { tags?: string[] }).tags)
-            ? ((item as VaultItem & { tags?: string[] }).tags as string[]).map((t) =>
-                t.toLowerCase(),
-              )
-            : [];
-          matchesTags = selectedTags.every((t) => itemTags.includes(t));
-        }
-
-        // 4) Date range filter.
-        let matchesDate = true;
-        if (hasDateRange) {
-          const raw = dateField === 'createdAt' ? item.createdAt : item.updatedAt;
-          matchesDate = isWithinDateRange(raw, dateRange!);
-        }
-
-        // 5) Folder filter.
-        let matchesFolder = true;
-        if (selectedFolderId === ROOT_FOLDER_ID) {
-          matchesFolder = !item.folderId;
-        } else if (selectedFolderId && folderIds) {
-          matchesFolder = !!item.folderId && folderIds.has(item.folderId);
-        }
-
-        // 6) Smart folder filter.
-        let matchesSmartFolder = true;
-        if (activeSmartFolder && smartCtx) {
-          matchesSmartFolder = evaluateSmartFolder(activeSmartFolder, item, smartCtx);
-        }
-
-        const matchesSearch = !hasQuery || match !== null;
-        const passesFavorites = !favoritesOnly || item.favorite;
-
-        const accepted =
-          matchesSearch &&
-          matchesCategory &&
-          matchesTags &&
-          matchesDate &&
-          matchesFolder &&
-          matchesSmartFolder &&
-          passesFavorites;
-
-        return accepted ? { item, match } : null;
+        return { item, match };
       })
       .filter((value): value is FilteredVaultItem => value !== null)
       // When a query is active, sort by fuzzy score (highest first).
