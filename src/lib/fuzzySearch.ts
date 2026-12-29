@@ -223,13 +223,8 @@ function findBestApproximateWindow(
       : { bestSim: 0, bestIdx: -1 };
   }
 
-  let maxDist = Math.floor(window * (1 - APPROXIMATE_MATCH_MIN_SCORE) + 1e-9);
-  while (maxDist >= 0 && 1 - maxDist / window < APPROXIMATE_MATCH_MIN_SCORE) {
-    maxDist -= 1;
-  }
-  if (maxDist < 0) {
-    return { bestSim: 0, bestIdx: -1 };
-  }
+  // 1 - dist / window >= 0.55  <=>  dist <= floor(window * 45 / 100)
+  const maxDist = Math.floor((window * 45) / 100);
 
   let bestDist = maxDist + 1;
   let bestIdx = -1;

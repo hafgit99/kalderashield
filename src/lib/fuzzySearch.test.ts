@@ -228,6 +228,11 @@ describe('damerauLevenshteinDistance reference values', () => {
     // 'ca' -> 'ac' (transposition) -> 'abc' (insertion) = 2 edits
     expect(damerauLevenshteinDistance('ca', 'abc')).toBe(2);
     expect(damerauLevenshteinDistance('abc', 'ca')).toBe(2);
+    // High-Unicode paths (charCode >= 512) and buffer growth (> 64 chars)
+    expect(damerauLevenshteinDistance('кириллица', 'кириллиа')).toBe(1);
+    expect(damerauLevenshteinDistance('日本語テスト', '日本吾テスト')).toBe(1);
+    expect(damerauLevenshteinDistance('кириллица', 'latin')).toBe(9);
+    expect(damerauLevenshteinDistance('a'.repeat(70), `${'a'.repeat(69)}b`)).toBe(1);
   });
 });
 
@@ -289,6 +294,17 @@ describe('scoreField branch contracts (wave-2 mutation hardening)', () => {
     expect(result.score).toBe(Math.round((1 - 1 / 6) * 20));
     expect(result.matchStart).toBe(2);
     expect(result.matchEnd).toBe(8);
+    // Equal-length non-match (limit === 0 false branch)
+    expect(scoreField('abcdef', 'zzzzzz').score).toBe(0);
+    // High-Unicode (>= 512) sliding-window Map fallback, early break, and non-match
+    const cyrillic = scoreField('zzzz Кириллица пароль', 'кириллиыа');
+    expect(cyrillic.score).toBe(Math.round((1 - 1 / 9) * 20));
+    const jp = scoreField('メモ 日本語 パスワード管理', '日本吾');
+    expect(jp.score).toBe(Math.round((1 - 1 / 3) * 20));
+    expect(scoreField('unrelated ascii text', '日本語テスト').score).toBe(0);
+    // Mixed high-Unicode haystack with ASCII query
+    const mixed = scoreField('日本語 githbu テスト', 'github');
+    expect(mixed.score).toBe(Math.round((1 - 1 / 6) * 20));
   });
 
   it('keeps searching windows after an early dissimilar region', () => {
