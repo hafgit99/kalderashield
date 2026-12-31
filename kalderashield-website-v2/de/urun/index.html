@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" dir="ltr" data-theme="dark" data-site-version="7.2.5">
+<html lang="de" dir="ltr" data-site-version="7.2.5">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
   <meta name="author" content="KalderaShield">
   <meta name="google-site-verification" content="_BA8QIWoVlKupE-o4ThLR3bc9r6hDZokszWw-plrXOI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#fcfafd">
   <link rel="canonical" href="https://kalderashield.com/de/urun/">
   <link rel="alternate" hreflang="en" href="https://kalderashield.com/urun/">
   <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/urun/">
@@ -137,8 +137,10 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/de/" aria-label="KalderaShield Startseite">
-        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
-        <span>Kaldera<span class="brand-accent">Shield</span></span>
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/images/icon-128.png" alt="" width="28" height="28">
+        </span>
+        <span class="brand-wordmark">Kaldera<span class="brand-accent">Shield</span></span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Hauptnavigation">
@@ -150,20 +152,6 @@
       </nav>
 
       <div class="header-controls">
-        <button
-          type="button"
-          class="pill-switch"
-          data-theme-toggle
-          data-label-dark="Dunkel"
-          data-label-light="Hell"
-          data-label-system="System"
-          aria-label="Design wechseln">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <span data-theme-label>Dunkel</span>
-        </button>
-
         <details class="lang-menu">
           <summary class="pill-switch" aria-label="Sprache wählen">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -332,7 +320,7 @@
       </div>
     </section>
 
-    <section id="encrypted-files">
+    <section class="section-band section-band-fv surface-dark" id="encrypted-files">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Verschlüsselter Dateitresor · Bis zu 250 MB / Karte</span>
@@ -648,13 +636,15 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer surface-dark">
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="/de/">
-            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
-            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          <a class="brand" href="/de/" aria-label="KalderaShield Startseite">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="/assets/images/icon-128.png" alt="" width="28" height="28">
+            </span>
+            <span class="brand-wordmark">Kaldera<span class="brand-accent">Shield</span></span>
           </a>
           <p class="footer-brand-desc">Post-Quanten-fähiger, lokaler Open-Source-Passwortmanager ohne Telemetrie unter der Apache-2.0-Lizenz.</p>
         </div>

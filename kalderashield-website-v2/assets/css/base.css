@@ -217,10 +217,10 @@ p {
 }
 
 .gradient-text {
-  background: linear-gradient(110deg, var(--grad-hero-1) 0%, var(--grad-hero-2) 48%, var(--grad-hero-3) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--accent);
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
 }
 
 /* ── Buttons ─────────────────────────────────────────────────────────────── */

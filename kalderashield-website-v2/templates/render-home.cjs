@@ -5,15 +5,9 @@
  * Renders all 10 interactive sections using the selected locale dictionary.
  */
 
-const { LOCALES, LOCALE_ORDER, localePath } = require('../i18n/locales.cjs');
+const { LOCALES, localePath } = require('../i18n/locales.cjs');
 const { config, formatCount } = require('../scripts/site-config.cjs');
 const { renderAttachmentsSection } = require('./render-attachments-3d.cjs');
-
-const SUBTITLE_LABELS = {
-  tr: 'Türkçe', en: 'English', de: 'Deutsch', fr: 'Français',
-  es: 'Español', it: 'Italiano', pt: 'Português', ru: 'Русский',
-  ja: '日本語', ko: '한국어', zh: '中文', ar: 'العربية',
-};
 
 function renderHome(lang) {
   const loc = LOCALES[lang] || LOCALES.en;
@@ -121,11 +115,6 @@ ${ptsHtml}
     })
     .join('\n');
 
-  const tracksHtml = LOCALE_ORDER.map(
-    (code) =>
-      `            <track kind="subtitles" src="/assets/video/subs/${code}.vtt" srclang="${code}" label="${SUBTITLE_LABELS[code]}"${code === loc.code ? ' default' : ''}>`
-  ).join('\n');
-
   const jsonLd = [
     {
       '@type': 'SoftwareApplication',
@@ -153,15 +142,6 @@ ${ptsHtml}
         '24-word BIP-39 Emergency Recovery Kit and offline LAN/QR sync',
       ],
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    },
-    {
-      '@type': 'VideoObject',
-      name: h.videoH2,
-      description: h.videoLead,
-      thumbnailUrl: 'https://kalderashield.com/assets/images/video-poster.webp',
-      contentUrl: 'https://kalderashield.com/assets/video/kalderashield-promo.mp4',
-      uploadDate: '2026-04-01T00:00:00Z',
-      inLanguage: loc.code,
     },
   ];
 
@@ -432,7 +412,7 @@ ${panelsHtml}
       </div>
     </section>
 
-${renderAttachmentsSection(loc, { idPrefix: 'home', sectionClass: 'section-band section-band-fv' })}
+${renderAttachmentsSection(loc, { idPrefix: 'home', sectionClass: 'section-band section-band-fv surface-dark' })}
 
     <section class="section-band" id="architecture">
       <div class="wrap">
@@ -454,8 +434,8 @@ ${renderAttachmentsSection(loc, { idPrefix: 'home', sectionClass: 'section-band 
 
           <svg class="crypto-svg" viewBox="0 0 1120 420" role="img" aria-label="KalderaShield Cryptography &amp; Post-Quantum Architecture">
             <defs>
-              <marker id="arrow-v-${loc.code}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2dd4bf"/></marker>
-              <marker id="arrow-p-${loc.code}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#818cf8"/></marker>
+              <marker id="arrow-v-${loc.code}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#5b2e8a"/></marker>
+              <marker id="arrow-p-${loc.code}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c3fa8"/></marker>
             </defs>
             <text x="20" y="34" class="svg-badge-text">LAYER A · LOCAL VAULT ENCRYPTION (AES-256-GCM · 0 B/s CLOUD)</text>
             <path d="M 244 114 L 306 114" class="svg-track"/><path d="M 244 114 L 306 114" class="svg-pulse-vault" marker-end="url(#arrow-v-${loc.code})"/>
@@ -578,24 +558,7 @@ ${compRowsHtml}
       </div>
     </section>
 
-    <section id="video">
-      <div class="wrap">
-        <div class="section-head section-head-center reveal">
-          <span class="eyebrow">${h.videoEyebrow}</span>
-          <h2>${h.videoH2}</h2>
-          <p class="lead">${h.videoLead}</p>
-        </div>
-        <div class="video-frame reveal">
-          <video class="video-el" controls preload="metadata" playsinline poster="/assets/images/video-poster.webp">
-            <source src="/assets/video/kalderashield-promo.mp4" type="video/mp4">
-${tracksHtml}
-          </video>
-          <div class="video-meta"><span>${h.videoMeta}</span><span class="mono">12 WebVTT Tracks</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-band" id="downloads">
+    <section id="downloads">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">${h.dlEyebrow}</span>
@@ -646,7 +609,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
       </div>
     </section>
 
-    <section id="transparency">
+    <section class="section-band" id="transparency">
       <div class="wrap stack-lg">
         <div class="audit-banner reveal">
           <div>

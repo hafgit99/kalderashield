@@ -291,8 +291,8 @@ function auditHtmlFile(relFile, expectedLang, routePath, is404) {
         if (!types.has('Organization') || !types.has('WebSite') || !types.has('WebPage')) {
           fail(`Missing core @graph nodes in ${relFile}`);
         }
-        if (routePath === '/' && (!types.has('SoftwareApplication') || !types.has('VideoObject'))) {
-          fail(`Homepage missing SoftwareApplication/VideoObject in ${relFile}`);
+        if (routePath === '/' && !types.has('SoftwareApplication')) {
+          fail(`Homepage missing SoftwareApplication in ${relFile}`);
         }
         if (routePath === '/sss/' && !types.has('FAQPage')) {
           fail(`FAQ page missing FAQPage schema in ${relFile}`);

@@ -183,7 +183,7 @@ function renderPage({
     .join('\n');
 
   return applyClaims(`<!DOCTYPE html>
-<html lang="${loc.code}" dir="${loc.dir}" data-theme="dark" data-site-version="${config.release.desktop}">
+<html lang="${loc.code}" dir="${loc.dir}" data-site-version="${config.release.desktop}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -192,7 +192,7 @@ function renderPage({
   <meta name="keywords" content="${escapeAttr(loc.keywords)}">
   <meta name="author" content="KalderaShield">
 ${verificationTags ? `${verificationTags}\n` : ''}  <meta name="robots" content="${robotsContent}">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#fcfafd">
   <link rel="canonical" href="${canonicalUrl}">
 ${hreflangs}
   <link rel="manifest" href="/site.webmanifest">
@@ -230,8 +230,10 @@ ${JSON.stringify(ldObj, null, 2).replace(/</g, '\\u003c')}
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="${homeHref}" aria-label="KalderaShield ${escapeAttr(loc.homeLabel)}">
-        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
-        <span>Kaldera<span class="brand-accent">Shield</span></span>
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/images/icon-128.png" alt="" width="28" height="28">
+        </span>
+        <span class="brand-wordmark">Kaldera<span class="brand-accent">Shield</span></span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="${escapeAttr(loc.navAria)}">
@@ -239,20 +241,6 @@ ${navLinksHtml}
       </nav>
 
       <div class="header-controls">
-        <button
-          type="button"
-          class="pill-switch"
-          data-theme-toggle
-          data-label-dark="${escapeAttr(loc.themeDark)}"
-          data-label-light="${escapeAttr(loc.themeLight)}"
-          data-label-system="${escapeAttr(loc.themeSystem)}"
-          aria-label="${escapeAttr(loc.themeAria)}">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <span data-theme-label>${loc.themeDark}</span>
-        </button>
-
         <details class="lang-menu">
           <summary class="pill-switch" aria-label="${escapeAttr(loc.langAria)}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -287,13 +275,15 @@ ${langOptionsHtml}
 ${bodyHtml}
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer surface-dark">
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="${homeHref}">
-            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
-            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          <a class="brand" href="${homeHref}" aria-label="KalderaShield ${escapeAttr(loc.homeLabel)}">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="/assets/images/icon-128.png" alt="" width="28" height="28">
+            </span>
+            <span class="brand-wordmark">Kaldera<span class="brand-accent">Shield</span></span>
           </a>
           <p class="footer-brand-desc">${loc.footerDesc}</p>
         </div>
