@@ -26,8 +26,7 @@ publishing happens in a browser, by a person, with the gate untouched.
 ## Step 1 — bring the site live
 
 The site is first because its content already describes the Windows position, and
-every page of it would need rewriting if the preview shipped first. Full
-instructions in [GO_LIVE_CHECKLIST.md](GO_LIVE_CHECKLIST.md).
+every page of it would need rewriting if the preview shipped first.
 
 Short version: add an A record, write the nginx vhost, get the certificate,
 `rsync` the tree, verify ten URLs.
