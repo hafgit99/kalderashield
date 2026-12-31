@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr" dir="ltr" data-theme="dark" data-site-version="7.2.5">
+<html lang="tr" dir="ltr" data-site-version="7.2.5">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
   <meta name="author" content="KalderaShield">
   <meta name="google-site-verification" content="_BA8QIWoVlKupE-o4ThLR3bc9r6hDZokszWw-plrXOI">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="theme-color" content="#07090f">
+  <meta name="theme-color" content="#fcfafd">
   <link rel="canonical" href="https://kalderashield.com/tr/">
   <link rel="alternate" hreflang="en" href="https://kalderashield.com/">
   <link rel="alternate" hreflang="tr" href="https://kalderashield.com/tr/">
@@ -140,15 +140,6 @@
         "price": "0",
         "priceCurrency": "USD"
       }
-    },
-    {
-      "@type": "VideoObject",
-      "name": "Kasa deneyimini çalışırken izleyin",
-      "description": "Harici video oynatıcı veya takip çerezi yok — kendi sunucumuzdan 12 altyazı diliyle.",
-      "thumbnailUrl": "https://kalderashield.com/assets/images/video-poster.webp",
-      "contentUrl": "https://kalderashield.com/assets/video/kalderashield-promo.mp4",
-      "uploadDate": "2026-04-01T00:00:00Z",
-      "inLanguage": "tr"
     }
   ]
 }
@@ -160,8 +151,10 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/tr/" aria-label="KalderaShield Ana Sayfa">
-        <img src="/assets/images/icon-128.png" alt="KalderaShield" width="34" height="34">
-        <span>Kaldera<span class="brand-accent">Shield</span></span>
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/images/icon-128.png" alt="" width="28" height="28">
+        </span>
+        <span class="brand-wordmark">Kaldera<span class="brand-accent">Shield</span></span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Ana gezinme">
@@ -173,20 +166,6 @@
       </nav>
 
       <div class="header-controls">
-        <button
-          type="button"
-          class="pill-switch"
-          data-theme-toggle
-          data-label-dark="Koyu"
-          data-label-light="Açık"
-          data-label-system="Sistem"
-          aria-label="Tema değiştir">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-          </svg>
-          <span data-theme-label>Koyu</span>
-        </button>
-
         <details class="lang-menu">
           <summary class="pill-switch" aria-label="Dil seçin">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -684,7 +663,7 @@
       </div>
     </section>
 
-    <section class="section-band section-band-fv" id="encrypted-files">
+    <section class="section-band section-band-fv surface-dark" id="encrypted-files">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">Şifreli Dosya Kasası · Kart Başına 250 MB</span>
@@ -1009,8 +988,8 @@
 
           <svg class="crypto-svg" viewBox="0 0 1120 420" role="img" aria-label="KalderaShield Cryptography &amp; Post-Quantum Architecture">
             <defs>
-              <marker id="arrow-v-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#2dd4bf"/></marker>
-              <marker id="arrow-p-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#818cf8"/></marker>
+              <marker id="arrow-v-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#5b2e8a"/></marker>
+              <marker id="arrow-p-tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#7c3fa8"/></marker>
             </defs>
             <text x="20" y="34" class="svg-badge-text">LAYER A · LOCAL VAULT ENCRYPTION (AES-256-GCM · 0 B/s CLOUD)</text>
             <path d="M 244 114 L 306 114" class="svg-track"/><path d="M 244 114 L 306 114" class="svg-pulse-vault" marker-end="url(#arrow-v-tr)"/>
@@ -1198,35 +1177,7 @@
       </div>
     </section>
 
-    <section id="video">
-      <div class="wrap">
-        <div class="section-head section-head-center reveal">
-          <span class="eyebrow">90 Saniyede KalderaShield</span>
-          <h2>Kasa deneyimini çalışırken izleyin</h2>
-          <p class="lead">Harici video oynatıcı veya takip çerezi yok — kendi sunucumuzdan 12 altyazı diliyle.</p>
-        </div>
-        <div class="video-frame reveal">
-          <video class="video-el" controls preload="metadata" playsinline poster="/assets/images/video-poster.webp">
-            <source src="/assets/video/kalderashield-promo.mp4" type="video/mp4">
-            <track kind="subtitles" src="/assets/video/subs/en.vtt" srclang="en" label="English">
-            <track kind="subtitles" src="/assets/video/subs/tr.vtt" srclang="tr" label="Türkçe" default>
-            <track kind="subtitles" src="/assets/video/subs/de.vtt" srclang="de" label="Deutsch">
-            <track kind="subtitles" src="/assets/video/subs/fr.vtt" srclang="fr" label="Français">
-            <track kind="subtitles" src="/assets/video/subs/es.vtt" srclang="es" label="Español">
-            <track kind="subtitles" src="/assets/video/subs/it.vtt" srclang="it" label="Italiano">
-            <track kind="subtitles" src="/assets/video/subs/pt.vtt" srclang="pt" label="Português">
-            <track kind="subtitles" src="/assets/video/subs/ru.vtt" srclang="ru" label="Русский">
-            <track kind="subtitles" src="/assets/video/subs/ja.vtt" srclang="ja" label="日本語">
-            <track kind="subtitles" src="/assets/video/subs/ko.vtt" srclang="ko" label="한국어">
-            <track kind="subtitles" src="/assets/video/subs/zh.vtt" srclang="zh" label="中文">
-            <track kind="subtitles" src="/assets/video/subs/ar.vtt" srclang="ar" label="العربية">
-          </video>
-          <div class="video-meta"><span>Barındırma: %100 Yerel MP4 · Üçüncü parti iframe veya çerez yok</span><span class="mono">12 WebVTT Tracks</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section-band" id="downloads">
+    <section id="downloads">
       <div class="wrap">
         <div class="section-head reveal">
           <span class="eyebrow">İndirme & Dağıtım Merkezi</span>
@@ -1277,7 +1228,7 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
       </div>
     </section>
 
-    <section id="transparency">
+    <section class="section-band" id="transparency">
       <div class="wrap stack-lg">
         <div class="audit-banner reveal">
           <div>
@@ -1310,13 +1261,15 @@ sha256sum -c --ignore-missing SHA256SUMS.txt"><span class="t-prompt">$</span> cu
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer surface-dark">
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a class="brand" href="/tr/">
-            <img src="/assets/images/icon-128.png" alt="KalderaShield" width="32" height="32">
-            <span>Kaldera<span class="brand-accent">Shield</span></span>
+          <a class="brand" href="/tr/" aria-label="KalderaShield Ana Sayfa">
+            <span class="brand-mark" aria-hidden="true">
+              <img src="/assets/images/icon-128.png" alt="" width="28" height="28">
+            </span>
+            <span class="brand-wordmark">Kaldera<span class="brand-accent">Shield</span></span>
           </a>
           <p class="footer-brand-desc">Kuantum sonrası hazır, yerel-öncelikli, sıfır telemetrili açık kaynak şifre yöneticisi. Apache-2.0 lisansı altında geliştirilmektedir.</p>
         </div>

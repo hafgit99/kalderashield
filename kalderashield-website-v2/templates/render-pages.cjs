@@ -105,7 +105,7 @@ ${pts}
   )}
 ${splits}
 
-${renderAttachmentsSection(loc, { idPrefix: 'urun', sectionClass: '' })}
+${renderAttachmentsSection(loc, { idPrefix: 'urun', sectionClass: 'section-band section-band-fv surface-dark' })}
 
     <section class="section-band">
       <div class="wrap">
@@ -248,7 +248,7 @@ function renderGuvenlik(lang) {
       </div>
     </section>
 
-    <section class="section-band">
+    <section class="section-band surface-dark">
       <div class="wrap">
         <div class="audit-banner reveal">
           <div>

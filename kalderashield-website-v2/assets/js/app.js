@@ -11,58 +11,7 @@
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── 1. Theme Switcher (dark -> light -> system) ─────────────────────── */
-  var THEME_KEY = 'ks-v2-theme';
-  var THEME_ORDER = ['dark', 'light', 'system'];
-  var themeBtn = document.querySelector('[data-theme-toggle]');
-
-  function readSavedTheme() {
-    try {
-      var saved = window.localStorage.getItem(THEME_KEY);
-      if (THEME_ORDER.indexOf(saved) !== -1) {
-        return saved;
-      }
-    } catch (_err) {
-      /* localStorage may be disabled in strict privacy browsers */
-    }
-    return 'dark';
-  }
-
-  function applyTheme(theme) {
-    root.setAttribute('data-theme', theme);
-    if (!themeBtn) return;
-
-    var labelEl = themeBtn.querySelector('[data-theme-label]');
-    var nextLabel =
-      theme === 'light'
-        ? themeBtn.getAttribute('data-label-light') || 'Light'
-        : theme === 'system'
-          ? themeBtn.getAttribute('data-label-system') || 'System'
-          : themeBtn.getAttribute('data-label-dark') || 'Dark';
-
-    if (labelEl) {
-      labelEl.textContent = nextLabel;
-    }
-    themeBtn.setAttribute('data-active-theme', theme);
-  }
-
-  var currentTheme = readSavedTheme();
-  applyTheme(currentTheme);
-
-  if (themeBtn) {
-    themeBtn.addEventListener('click', function () {
-      var idx = THEME_ORDER.indexOf(currentTheme);
-      currentTheme = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
-      applyTheme(currentTheme);
-      try {
-        window.localStorage.setItem(THEME_KEY, currentTheme);
-      } catch (_err) {
-        /* ignore storage errors */
-      }
-    });
-  }
-
-  /* ── 2. Mobile Navigation Drawer ─────────────────────────────────────── */
+  /* ── 1. Mobile Navigation Drawer ─────────────────────────────────────── */
   var navToggle = document.querySelector('[data-nav-toggle]');
   var siteNav = document.getElementById('site-nav');
 
