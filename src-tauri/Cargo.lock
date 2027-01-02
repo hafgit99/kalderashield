@@ -1954,7 +1954,7 @@ dependencies = [
 
 [[package]]
 name = "kalderashield"
-version = "7.2.5"
+version = "7.2.6"
 dependencies = [
  "argon2",
  "base64 0.23.1",

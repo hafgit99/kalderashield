@@ -2,6 +2,19 @@
 
 All notable KalderaShield changes are tracked here. The project follows a security-first release style: release notes summarize user-facing changes, while this changelog also records release-gate and validation work.
 
+## 7.2.6.0 - Android WebView 111+ Compatibility Gate, ES5 Boot Guard & Search Performance
+
+### Added
+
+- **Native Android System WebView 111+ compatibility gate (`WebViewCompatibility.kt`, `MainActivity.kt`).** Checks the active WebView major version via `WebViewCompat.getCurrentWebViewPackage` on startup while keeping `minSdk = 24`. On unsupported legacy WebViews (e.g., stock Android 9 WebView 66), immediately halts WebView loading/JS timers to stop CPU spin and renders a localized native EN/TR notice with an **Open WebView Settings** shortcut. Includes `WebViewCompatibilityTest.kt` unit tests.
+- **Strict ES5, CSP-compliant boot watchdog (`public/boot-guard.js`, `index.html`, `src/main.tsx`).** Catches module syntax errors, load failures, or 20-second boot hangs even on legacy WebViews without inline styles or `innerHTML`, halts splash animations, and shows a clear EN/TR recovery screen.
+
+### Changed & Improved
+
+- **Reduced splash screen CPU usage (`public/splash.css`).** Replaced continuous `box-shadow` blur repaints with compositor-only opacity animation, added `prefers-reduced-motion` support, and added `.splash-failed` styles to stop animations completely on error.
+- **~68× faster fuzzy vault search & isolated stress test suite (`src/lib/fuzzySearch.ts`, `useVaultQueries.ts`, `tests/stress/`).** Verified across 1,500–10,000 vault items and 250 MB encrypted attachments.
+- **Fastlane metadata.** Added Chromium 111+ WebView requirement note to `en-US` and `tr-TR` `full_description.txt`, added `7002006.txt` changelogs, and trimmed `en-US/changelogs/7002000.txt` below the 500-character limit.
+
 ## 7.2.5.0 - Android Back Handler Fix
 
 ### Fixed

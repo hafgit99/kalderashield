@@ -13,7 +13,7 @@
 [![Get it from Microsoft Store](https://img.shields.io/badge/Microsoft_Store-Windows_10_%2F_11_(Signed_MSIX)-0078D4?style=for-the-badge&logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Chrome_%C2%B7_Brave_%C2%B7_Edge-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)
 [![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Official_AMO_Signed-FF7139?style=for-the-badge&logo=firefox&logoColor=white)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)
-[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_macOS_%C2%B7_Android_%C2%B7_v7.2.5-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![GitHub Releases](https://img.shields.io/badge/GitHub_Releases-Linux_%C2%B7_macOS_%C2%B7_Android_%C2%B7_v7.2.6-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/hafgit99/kalderashield/releases/latest)
 
 <br />
 
@@ -27,7 +27,7 @@
 
 <br />
 
-[![Release](https://img.shields.io/badge/Release-v7.2.5-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v7.2.6-1d4ed8?style=flat-square)](https://github.com/hafgit99/kalderashield/releases/latest)
 [![Extension](https://img.shields.io/badge/Extension-v7.2.5.3-0f766e?style=flat-square)](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)
 ![Post-Quantum](https://img.shields.io/badge/Post--Quantum-ML--KEM--768_·_ML--DSA--65-0d9488?style=flat-square)
 ![Unit Tests](https://img.shields.io/badge/Unit_Tests-2%2C655_Passed_(281_Files)-success?style=flat-square&logo=vitest)
@@ -63,7 +63,7 @@ Unlike cloud-dependent password managers exposed to server breaches and key-escr
 
 KalderaShield publishes its threat model, security architecture notes, reproducible CI quality gates, and an audit scope document prepared for an independent assessment. **As of December 2026, this repository does not publish a completed independent third-party security audit report.** The scope document is preparation material, not an audit result.
 
-Earlier numerical scores and closure counts in historical reports were maintainer self-assessments of older snapshots; they are not independent certifications or an external audit of `v7.2.5`. See [Security Review Status](docs/SECURITY_REVIEW_STATUS_2026.md), [Threat Model](docs/THREAT_MODEL.md), and the [External Audit Scope](docs/EXTERNAL_AUDIT_SCOPE_EN.md).
+Earlier numerical scores and closure counts in historical reports were maintainer self-assessments of older snapshots; they are not independent certifications or an external audit of `v7.2.6`. See [Security Review Status](docs/SECURITY_REVIEW_STATUS_2026.md), [Threat Model](docs/THREAT_MODEL.md), and the [External Audit Scope](docs/EXTERNAL_AUDIT_SCOPE_EN.md).
 
 What *is* independently verifiable right now is the engineering evidence below: every number in the [Test Metrics Summary](#test-metrics-summary) comes from reproducible commands run on every push and pull request in CI, and every release publishes CycloneDX SBOMs, Sigstore Cosign keyless signatures, SLSA build provenance attestations, and NIST FIPS 204 ML-DSA-65 post-quantum signatures.
 
@@ -92,7 +92,7 @@ What *is* independently verifiable right now is the engineering evidence below: 
 - **Closed Shadow DOM Isolation, Inline Shield Badges & Auto-Save**: Collision-aware inline autofill badges, 16/20/24-character password generators, and phishing alerts render inside closed Shadow DOM layers (zero light-DOM interference), alongside new-signup auto-save and password-change update prompts guarded when the vault is locked.
 - **Live 12-Language Sync & Passkey Relay**: WebAuthn passkey relay (`MAIN`/`ISOLATED` world bridge) with `credProps: { rk: true }` and writable `toJSON` compatibility (GitHub and modern FIDO2 relying parties), plus instant popup-to-page language synchronization via `chrome.storage.local` across all 12 supported locales.
 
-### 📱 Android Native Hardware Protection (`v7.2.5`)
+### 📱 Android Native Hardware Protection (`v7.2.6`)
 - **Hardware-Backed Biometrics**: `AndroidKeyStore` non-exportable auth-bound keys verified via `BiometricPrompt` `CryptoObject`.
 - **Android 14+ Passkey Provider & Encrypted Autofill**: Native Credential Manager passkey integration and `KalderaShieldAutofillService` transporting credentials over hardware AES-256-GCM encrypted `SecureTempFileStorage` + `FileProvider` URIs instead of plain `Intent` extras.
 - **Multi-ABI Signed APKs, Reproducibility & Opt-In Updates**: Signed `universal`, `arm64-v8a`, `armeabi-v7a`, and `x86_64` APKs aligned for 16 KB page sizes (API 36), zero `DEPENDENCY_INFO_BLOCK`, opt-in manual update checks (zero background network traffic on startup), `FLAG_SECURE` screen protection, and reproducible builds ready for F-Droid and Huawei AppGallery.
@@ -111,11 +111,11 @@ Full localization across **12 languages**, verified at **100% key parity (1,341 
 
 All published artifacts ship on [GitHub Releases](https://github.com/hafgit99/kalderashield/releases/latest) with `SHA256SUMS.txt`, Sigstore Cosign keyless bundles (`.sigstore.json`), NIST FIPS 204 ML-DSA-65 post-quantum signatures (`.pqsig`), SLSA build provenance attestations, and CycloneDX SBOMs (`npm-sbom.json`, `cargo-sbom.json`).
 
-| Platform | Published Artifacts (`v7.2.5`) | Security & Signing Status |
+| Platform | Published Artifacts (`v7.2.6`) | Security & Signing Status |
 |---|---|---|
 | **Linux Desktop** | `AppImage`, `DEB`, `RPM` (+ Tauri `.sig`, Cosign `.sigstore.json`, ML-DSA-65 `.pqsig`) | 🔒 Verified — PipeWire/D-Bus screen recording shield, Tauri + ML-DSA-65 updater verification |
 | **Windows Desktop** | **[Microsoft Store (Signed MSIX)](https://apps.microsoft.com/detail/9P5HS0KS6JXH)** (recommended) + GitHub `NSIS (.exe)`, `MSI (.msi)`, `Portable (.exe)` (+ Tauri `.sig`, Cosign, `.pqsig`, `SHA256SUMS.txt`) | 🔒 **Microsoft Store MSIX is signed by Microsoft (zero SmartScreen warning, automatic updates).** Direct GitHub `.exe`/`.msi` installers remain unsigned for Authenticode — verify with `SHA256SUMS.txt` & `.pqsig`. See [Code Signing Policy](CODE_SIGNING_POLICY.md) |
-| **macOS Desktop** | `KalderaShield_7.2.5_x64.dmg` (Intel `x86_64`, Rosetta 2 on M1–M4) + `SHA256SUMS-MacOs.txt`, `USAGE-MacOs.txt`, `KULLANIM-MacOs.txt` | ⚠️ **Ad-hoc signed (not notarized)** — no Apple Developer ID yet; Gatekeeper warns on first launch (follow `USAGE-MacOs.txt` / `KULLANIM-MacOs.txt` & verify `SHA256SUMS-MacOs.txt`). Auto-update signing disabled. |
+| **macOS Desktop** | `KalderaShield_7.2.6_x64.dmg` (Intel `x86_64`, Rosetta 2 on M1–M4) + `SHA256SUMS-MacOs.txt`, `USAGE-MacOs.txt`, `KULLANIM-MacOs.txt` | ⚠️ **Ad-hoc signed (not notarized)** — no Apple Developer ID yet; Gatekeeper warns on first launch (follow `USAGE-MacOs.txt` / `KULLANIM-MacOs.txt` & verify `SHA256SUMS-MacOs.txt`). Auto-update signing disabled. |
 | **Android Mobile** | Signed APKs (`universal`, `arm64-v8a`, `armeabi-v7a`, `x86_64`), signed `.aab`, + `android-latest.json` | 🔒 Signed & Verified — 16 KB aligned, API 36, zero `DEPENDENCY_INFO_BLOCK`, AndroidKeyStore, Passkeys, Autofill, `FLAG_SECURE` |
 | **Browser Extensions** | **[Chrome Web Store](https://chromewebstore.google.com/detail/kalderashield/oaeaklikcpdikgdeopmfibjljpdhjbfk)**, **[Firefox Add-ons (AMO)](https://addons.mozilla.org/firefox/addon/kalderashield-extension/)**, Edge & Safari `.zip` on GitHub Releases | 🔒 Verified — Manifest V3, Closed Shadow DOM, automatic desktop Native Messaging registration, full Mozilla PSL eTLD+1 |
 

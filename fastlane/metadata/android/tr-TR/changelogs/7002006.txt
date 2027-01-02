@@ -1,0 +1,5 @@
+v7.2.6:
+- Yerel Android System WebView 111+ uyumluluk kontrolü eklendi: eski WebView sürümlerinde (ör. Android 9 WebView 66) açılış ekranında takılma yerine WebView Ayarları kısayollu net uyarı ekranı gösterilir ve CPU yükü durdurulur.
+- Saf ES5 başlangıç koruyucusu eklendi ve açılış animasyonu CPU kullanımı düşürüldü.
+- Büyük kasalarda (1.500-10.000 kayıt) ~68 kat daha hızlı arama.
+- minSdk 24 (güncel WebView'lı Android 7.0+) korundu.
