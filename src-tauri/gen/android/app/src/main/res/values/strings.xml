@@ -8,4 +8,9 @@
     <string name="credential_provider_subtitle">Yerel şifreli passkey kasası</string>
     <string name="credential_provider_create_title">KalderaShield\'de Passkey Kaydet</string>
     <string name="credential_provider_get_title">KalderaShield Passkey ile Giriş Yap</string>
+    <string name="webview_unsupported_title">Unsupported Android System WebView</string>
+    <string name="webview_unsupported_detected">Detected: %1$s (%2$s)\nRequired: Chromium / WebView %3$d or newer</string>
+    <string name="webview_unsupported_body">KalderaShield requires Android System WebView 111 or newer for modern cryptography, security hardening, and UI rendering. Your Android version is supported once WebView is updated (via Google Play, Aurora Store, or F-Droid Mulch/Vanadium WebView). Your vault data has not been modified.</string>
+    <string name="webview_unsupported_open_settings">Open WebView Settings</string>
+    <string name="webview_unsupported_close">Close</string>
 </resources>

@@ -26,6 +26,7 @@ Ağ Kullanan Özellikler (tümü isteğe bağlı):
 Sıfır Bulut. Sıfır İzleyici:
 - Hesap zorunluluğu, uzak kasa sunucusu, analitik veya üçüncü taraf izleme SDK'sı yoktur.
 - 12 dil desteği ile telefon ve tablet uyumlu arayüz.
+- Gereksinimler: Güncel Android System WebView (Chromium 111+ — ör. Android System WebView, Mulch System WebView veya Vanadium WebView) kurulu Android 7.0+ cihaz.
 
 Kaynak kodu ve doğrulama belgeleri: https://kalderashield.com
 İletişim ve güvenlik: admin@kalderashield.com

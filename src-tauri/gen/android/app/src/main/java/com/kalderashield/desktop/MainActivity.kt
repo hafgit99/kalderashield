@@ -4,6 +4,9 @@ import android.app.Activity
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.database.Cursor
+import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -12,11 +15,20 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Process
 import android.provider.OpenableColumns
+import android.provider.Settings
 import android.util.Base64
 import android.util.Log
+import android.util.TypedValue
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.webkit.WebView
+import android.widget.Button
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.ViewCompat
@@ -40,6 +52,8 @@ import com.kalderashield.desktop.security.AutofillSecurityLog
 import com.kalderashield.desktop.security.PasskeyRequestRegistry
 import com.kalderashield.desktop.security.PasskeyResultMailbox
 import com.kalderashield.desktop.security.RuntimeSecurityPosture
+import com.kalderashield.desktop.security.WebViewCompatibility
+import com.kalderashield.desktop.security.WebViewCompatibilityStatus
 import java.util.concurrent.atomic.AtomicInteger
 import org.json.JSONObject
 
@@ -60,6 +74,7 @@ class MainActivity : TauriActivity() {
 
   private lateinit var secureKeyStore: SecureStorageKeyStore
   private lateinit var runtimePosture: RuntimeSecurityPosture
+  private var unsupportedWebViewStatus: WebViewCompatibilityStatus? = null
 
   override fun onCreate(savedInstanceState: Bundle?) {
     activeMainActivityCount.incrementAndGet()
@@ -100,6 +115,10 @@ class MainActivity : TauriActivity() {
       this,
       object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
+          if (unsupportedWebViewStatus != null) {
+            finish()
+            return
+          }
           val activeRequestId = pendingAutofillRequestId
           if (activeRequestId != null) {
             pendingAutofillRequestId = null
@@ -144,6 +163,12 @@ class MainActivity : TauriActivity() {
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {
     super.onWindowFocusChanged(hasFocus)
+    if (unsupportedWebViewStatus != null) {
+      if (hasFocus) {
+        window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
+      }
+      return
+    }
     if (hasFocus) {
       window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
       webViewRef?.let { wv ->
@@ -173,6 +198,9 @@ class MainActivity : TauriActivity() {
 
   override fun onResume() {
     super.onResume()
+    if (unsupportedWebViewStatus != null) {
+      return
+    }
     webViewRef?.let { wv ->
       wv.onResume()
       wv.resumeTimers()
@@ -219,6 +247,13 @@ class MainActivity : TauriActivity() {
   override fun onWebViewCreate(webView: WebView) {
     super.onWebViewCreate(webView)
     webViewRef = webView
+    val webViewStatus = WebViewCompatibility.inspect(this)
+    if (!webViewStatus.isSupported) {
+      unsupportedWebViewStatus = webViewStatus
+      haltUnsupportedWebView(webView)
+      showUnsupportedWebViewScreen(webViewStatus)
+      return
+    }
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
       // Prevent Android's AutofillManager from invoking KalderaShieldAutofillService
       // recursively on KalderaShield's own lock-screen or vault inputs.
@@ -312,6 +347,205 @@ class MainActivity : TauriActivity() {
       notifyAutofillSaveCandidate()
       notifyPasskeyIntent()
     }, 350L)
+  }
+
+  private fun haltUnsupportedWebView(webView: WebView) {
+    webView.visibility = View.GONE
+    webView.settings.javaScriptEnabled = false
+    val stopAction = Runnable {
+      try {
+        webView.stopLoading()
+        webView.loadUrl("about:blank")
+        webView.onPause()
+        webView.pauseTimers()
+      } catch (_: Throwable) {
+        // Best-effort halt for legacy WebView implementations.
+      }
+    }
+    stopAction.run()
+    webView.post(stopAction)
+    webView.postDelayed(stopAction, 350L)
+  }
+
+  private fun dp(value: Int): Int =
+    TypedValue.applyDimension(
+      TypedValue.COMPLEX_UNIT_DIP,
+      value.toFloat(),
+      resources.displayMetrics
+    ).toInt()
+
+  private fun showUnsupportedWebViewScreen(status: WebViewCompatibilityStatus) {
+    val contentRoot = findViewById<ViewGroup>(android.R.id.content) ?: return
+
+    val scrollView = ScrollView(this).apply {
+      isFillViewport = true
+      setBackgroundColor(Color.parseColor("#121412"))
+      layoutParams = ViewGroup.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.MATCH_PARENT
+      )
+    }
+
+    val container = LinearLayout(this).apply {
+      orientation = LinearLayout.VERTICAL
+      gravity = Gravity.CENTER
+      val padH = dp(28)
+      val padV = dp(36)
+      setPadding(padH, padV, padH, padV)
+      layoutParams = ViewGroup.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      )
+    }
+
+    ViewCompat.setOnApplyWindowInsetsListener(scrollView) { view, insets ->
+      val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+      view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+      insets
+    }
+
+    val iconView = ImageView(this).apply {
+      setImageResource(R.mipmap.ic_launcher)
+      contentDescription = getString(R.string.app_name)
+      layoutParams = LinearLayout.LayoutParams(dp(72), dp(72)).apply {
+        bottomMargin = dp(20)
+      }
+    }
+
+    val titleView = TextView(this).apply {
+      text = getString(R.string.webview_unsupported_title)
+      setTextColor(Color.WHITE)
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f)
+      typeface = Typeface.DEFAULT_BOLD
+      gravity = Gravity.CENTER
+      layoutParams = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      ).apply {
+        bottomMargin = dp(14)
+      }
+    }
+
+    val badgeBackground = GradientDrawable().apply {
+      shape = GradientDrawable.RECTANGLE
+      cornerRadius = dp(12).toFloat()
+      setColor(Color.parseColor("#2B1508"))
+      setStroke(dp(1), Color.parseColor("#66FF9100"))
+    }
+
+    val detectedVersion = status.versionName?.takeIf { it.isNotBlank() } ?: "unknown"
+    val detectedPackage = status.packageName?.takeIf { it.isNotBlank() } ?: "WebView"
+    val detectedView = TextView(this).apply {
+      text = getString(
+        R.string.webview_unsupported_detected,
+        detectedVersion,
+        detectedPackage,
+        status.minRequiredMajor
+      )
+      setTextColor(Color.parseColor("#FFB74D"))
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+      typeface = Typeface.MONOSPACE
+      gravity = Gravity.CENTER
+      background = badgeBackground
+      setPadding(dp(14), dp(10), dp(14), dp(10))
+      layoutParams = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      ).apply {
+        bottomMargin = dp(18)
+      }
+    }
+
+    val bodyView = TextView(this).apply {
+      text = getString(R.string.webview_unsupported_body)
+      setTextColor(Color.parseColor("#D1D5DB"))
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+      setLineSpacing(dp(3).toFloat(), 1f)
+      gravity = Gravity.CENTER
+      layoutParams = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      ).apply {
+        bottomMargin = dp(26)
+      }
+    }
+
+    val primaryButtonBg = GradientDrawable().apply {
+      shape = GradientDrawable.RECTANGLE
+      cornerRadius = dp(12).toFloat()
+      setColor(Color.parseColor("#E65100"))
+    }
+
+    val settingsButton = Button(this).apply {
+      text = getString(R.string.webview_unsupported_open_settings)
+      isAllCaps = false
+      setTextColor(Color.WHITE)
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+      typeface = Typeface.DEFAULT_BOLD
+      background = primaryButtonBg
+      setPadding(dp(20), dp(12), dp(20), dp(12))
+      layoutParams = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      ).apply {
+        bottomMargin = dp(12)
+      }
+      setOnClickListener { openWebViewSettings(status.packageName) }
+    }
+
+    val secondaryButtonBg = GradientDrawable().apply {
+      shape = GradientDrawable.RECTANGLE
+      cornerRadius = dp(12).toFloat()
+      setColor(Color.parseColor("#1E201E"))
+      setStroke(dp(1), Color.parseColor("#44FFFFFF"))
+    }
+
+    val closeButton = Button(this).apply {
+      text = getString(R.string.webview_unsupported_close)
+      isAllCaps = false
+      setTextColor(Color.parseColor("#E5E7EB"))
+      setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f)
+      background = secondaryButtonBg
+      setPadding(dp(20), dp(12), dp(20), dp(12))
+      layoutParams = LinearLayout.LayoutParams(
+        ViewGroup.LayoutParams.MATCH_PARENT,
+        ViewGroup.LayoutParams.WRAP_CONTENT
+      )
+      setOnClickListener { finish() }
+    }
+
+    container.addView(iconView)
+    container.addView(titleView)
+    container.addView(detectedView)
+    container.addView(bodyView)
+    container.addView(settingsButton)
+    container.addView(closeButton)
+    scrollView.addView(container)
+    contentRoot.addView(scrollView)
+    ViewCompat.requestApplyInsets(scrollView)
+  }
+
+  private fun openWebViewSettings(packageName: String?) {
+    val candidates = mutableListOf<Intent>()
+    candidates.add(Intent(Settings.ACTION_WEBVIEW_SETTINGS))
+    if (!packageName.isNullOrBlank()) {
+      candidates.add(
+        Intent(
+          Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+          Uri.parse("package:$packageName")
+        )
+      )
+    }
+    candidates.add(Intent(Settings.ACTION_SETTINGS))
+
+    for (intent in candidates) {
+      try {
+        startActivity(intent)
+        return
+      } catch (_: Throwable) {
+        // Try next fallback settings screen.
+      }
+    }
   }
 
   @Suppress("DEPRECATION")
