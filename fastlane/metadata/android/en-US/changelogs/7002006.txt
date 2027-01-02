@@ -1,0 +1,5 @@
+v7.2.6:
+- Added native Android System WebView 111+ compatibility check: legacy WebViews (e.g. stock Android 9 WebView 66) now halt cleanly with a clear update screen and WebView Settings shortcut instead of hanging on the splash screen.
+- Added strict ES5 boot watchdog and reduced splash animation CPU usage.
+- ~68x faster vault fuzzy search on large vaults (1,500-10,000 items).
+- Keeps minSdk 24 (Android 7.0+ with updated WebView).
