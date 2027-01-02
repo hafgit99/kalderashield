@@ -45,8 +45,8 @@ html.splash-root body {
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 50px rgba(255, 77, 0, 0.4),
-    inset 0 0 30px rgba(255, 77, 0, 0.1);
+    0 0 36px rgba(255, 77, 0, 0.35),
+    inset 0 0 20px rgba(255, 77, 0, 0.1);
   animation: splash-glow 1.5s ease-in-out infinite;
 }
 
@@ -121,13 +121,101 @@ html.splash-root body {
 
 @keyframes splash-glow {
   0%, 100% {
-    box-shadow:
-      0 0 50px rgba(255, 77, 0, 0.4),
-      inset 0 0 30px rgba(255, 77, 0, 0.1);
+    opacity: 0.88;
   }
   50% {
-    box-shadow:
-      0 0 80px rgba(255, 77, 0, 0.6),
-      inset 0 0 40px rgba(255, 77, 0, 0.2);
+    opacity: 1;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-icon-box,
+  .splash-spinner,
+  .splash-progress::after {
+    animation: none;
+  }
+}
+
+.splash-screen.splash-failed {
+  padding: 24px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.splash-screen.splash-failed .splash-icon-box {
+  animation: none;
+  opacity: 1;
+  width: 88px;
+  height: 88px;
+  margin-bottom: 20px;
+}
+
+.splash-screen.splash-failed .splash-icon-box img {
+  width: 68px;
+  height: 68px;
+}
+
+.splash-screen.splash-failed .splash-title {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.splash-screen.splash-failed .splash-spinner,
+.splash-screen.splash-failed .splash-progress {
+  display: none;
+}
+
+.splash-error-card {
+  max-width: 420px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(24, 24, 24, 0.96);
+  border: 1px solid rgba(255, 145, 0, 0.35);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+.splash-error-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.splash-error-body {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #d1d5db;
+}
+
+.splash-error-detail {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(43, 21, 8, 0.9);
+  border: 1px solid rgba(255, 145, 0, 0.25);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #ffb74d;
+  word-break: break-word;
+}
+
+.splash-error-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #e65100;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.splash-error-btn:hover {
+  background: #f57c00;
 }

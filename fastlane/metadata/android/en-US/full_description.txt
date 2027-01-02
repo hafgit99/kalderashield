@@ -26,6 +26,7 @@ Network Features (all optional):
 Zero Cloud. Zero Trackers:
 - No account registration, no remote vault servers, no analytics, and no third-party tracking SDKs.
 - Available in 12 languages with clean mobile and tablet ergonomics.
+- Requirements: Android 7.0+ with an up-to-date Android System WebView (Chromium 111+ — e.g., Android System WebView, Mulch System WebView, or Vanadium WebView).
 
 Source code, threat model, and verification docs: https://kalderashield.com
 Support & security contact: admin@kalderashield.com

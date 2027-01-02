@@ -52,6 +52,18 @@ if (!rootElement) {
 
 const root = createRoot(rootElement);
 
+type BootGuardWindow = Window & {
+  __KALDERASHIELD_BOOTED__?: boolean;
+  __KALDERASHIELD_CANCEL_BOOT_GUARD__?: () => void;
+};
+
+function markBootComplete(): void {
+  if (typeof window === 'undefined') return;
+  const guardWindow = window as BootGuardWindow;
+  guardWindow.__KALDERASHIELD_BOOTED__ = true;
+  guardWindow.__KALDERASHIELD_CANCEL_BOOT_GUARD__?.();
+}
+
 requestAnimationFrame(() => {
   revealNativeWindowAfterFirstPaint();
 
@@ -61,6 +73,7 @@ requestAnimationFrame(() => {
   import('./App.tsx')
     .then(({ default: App }) => {
       document.documentElement.classList.remove('splash-root');
+      markBootComplete();
       root.render(
         <StrictMode>
           <LanguageProvider>
@@ -73,6 +86,7 @@ requestAnimationFrame(() => {
     })
     .catch((err: unknown) => {
       document.documentElement.classList.remove('splash-root');
+      markBootComplete();
       console.error('Fatal: failed to load the application bundle.', err);
       logSecurityEvent(
         securityEventCodes.appBundleLoadFailed,
